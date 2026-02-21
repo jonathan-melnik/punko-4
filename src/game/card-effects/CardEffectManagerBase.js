@@ -10,7 +10,7 @@ export class CardEffectManagerBase {
 
     /**
      * Add an effect instance to the manager
-     * @param {Object} item - The effect instance to add (Fireball, LightningBolt, VolleyOfArrows, etc.)
+     * @param {Object} item - The effect instance to add
      * @returns {Object} The added item
      */
     add(item) {

@@ -1,8 +1,12 @@
 // -------------------------------------------------
-// Razor - Companion on the base next to Punko; shoots at enemies via CollisionShooter
+// Razor - Companion on the base next to Punko; shoots at enemies via TargetedShooter (MagicProjectile)
 // -------------------------------------------------
 
-import { CollisionShooter } from "../../projectiles/CollisionShooter.js";
+import { TargetedShooter } from "../../projectiles/TargetedShooter.js";
+import { PunkoWeapon } from "../../../config/enums.js";
+
+const MUZZLE_OFFSET_X = 5;
+const MUZZLE_OFFSET_Y = -25;
 
 export class Razor {
     constructor(scene, x, y) {
@@ -24,9 +28,19 @@ export class Razor {
         this.spine.skeleton.setSkinByName("bazooka");
 
         const enemyManager = this.scene.enemyManager;
-        this.collisionShooter = new CollisionShooter(this.scene, enemyManager, {
+        this.targetedShooter = new TargetedShooter(this.scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
+            weaponType: PunkoWeapon.normal,
+            getProjectileOrigin: (pos, facingRight) => this.getMuzzlePosition(pos, facingRight),
+            volleyCount: 3,
         });
+    }
+
+    getMuzzlePosition(from, facingRight) {
+        return {
+            x: from.x + (facingRight ? MUZZLE_OFFSET_X : -MUZZLE_OFFSET_X),
+            y: from.y + MUZZLE_OFFSET_Y,
+        };
     }
 
     onRequestShoot({ facingRight, playAttackAnimation }) {
@@ -45,13 +59,13 @@ export class Razor {
     }
 
     update(delta) {
-        this.collisionShooter.update(delta, this.getPosition(), true);
+        this.targetedShooter.update(delta, this.getPosition(), true);
     }
 
     destroy() {
-        if (this.collisionShooter) {
-            this.collisionShooter.destroy();
-            this.collisionShooter = null;
+        if (this.targetedShooter) {
+            this.targetedShooter.destroy();
+            this.targetedShooter = null;
         }
         if (this.spine) {
             this.spine.destroy();

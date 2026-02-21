@@ -1,33 +1,13 @@
 // -------------------------------------------------
-// Card Effects Coordinator - Coordinates volley of arrows managers
+// Card Effects Coordinator - Coordinates magic shield manager
 // -------------------------------------------------
 
-import { VolleyOfArrowsManager } from "./spells/VolleyOfArrowsManager.js";
 import { MagicShieldManager } from "./spells/MagicShieldManager.js";
 
 export class CardEffectsCoordinator {
     constructor(scene) {
         this.scene = scene;
-        this.volleyOfArrowsManager = new VolleyOfArrowsManager(scene);
         this.magicShieldManager = new MagicShieldManager(scene);
-    }
-
-    /**
-     * Add a volley of arrows to the manager
-     * @param {VolleyOfArrows} volleyOfArrows - The volley of arrows instance to add
-     * @returns {VolleyOfArrows} The added volley of arrows
-     */
-    addVolleyOfArrows(volleyOfArrows) {
-        return this.volleyOfArrowsManager.add(volleyOfArrows);
-    }
-
-
-    /**
-     * Get all volley of arrows
-     * @returns {Array} Array of volley of arrows instances
-     */
-    getVolleyOfArrows() {
-        return this.volleyOfArrowsManager.getItems();
     }
 
     /**
@@ -42,7 +22,6 @@ export class CardEffectsCoordinator {
      * Pause all card effect spine animations
      */
     pauseSpineAnimations() {
-        this.volleyOfArrowsManager.pauseSpineAnimations();
         this.magicShieldManager.pauseSpineAnimations();
     }
 
@@ -50,7 +29,6 @@ export class CardEffectsCoordinator {
      * Resume all card effect spine animations
      */
     resumeSpineAnimations() {
-        this.volleyOfArrowsManager.resumeSpineAnimations();
         this.magicShieldManager.resumeSpineAnimations();
     }
 
@@ -59,7 +37,6 @@ export class CardEffectsCoordinator {
      * @param {number} delta - Time delta in milliseconds
      */
     update(delta) {
-        this.volleyOfArrowsManager.update(delta);
         this.magicShieldManager.update(delta);
     }
 
@@ -67,7 +44,6 @@ export class CardEffectsCoordinator {
      * Clear all card effects
      */
     clear() {
-        this.volleyOfArrowsManager.clear();
         this.magicShieldManager.clear();
     }
 
@@ -75,7 +51,6 @@ export class CardEffectsCoordinator {
      * Destroy the coordinator and clean up
      */
     destroy() {
-        this.volleyOfArrowsManager.destroy();
         this.magicShieldManager.destroy();
     }
 }

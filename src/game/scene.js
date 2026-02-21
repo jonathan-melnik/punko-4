@@ -369,7 +369,7 @@ export default class GameScene extends Phaser.Scene {
             this.companionsManager.update(delta);
         }
 
-        // Update all card effects (fireballs, lightning bolts, volley of arrows)
+        // Update all card effects
         if (this.cardEffectsCoordinator) {
             const endEffects = this.debugOverlay?.beginSubsystem("cardEffects");
             this.cardEffectsCoordinator.update(delta);
