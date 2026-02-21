@@ -9,9 +9,9 @@ import { Sniper } from "./Sniper.js";
 
 /** Design-space slot positions on the base next to Punko (Punko at 180, 537) */
 const SLOT_POSITIONS = [
-    { x: 120, y: 537 },  // left of Punko
-    { x: 240, y: 537 },  // right of Punko
-    { x: 150, y: 537 },  // left-mid
+    { x: 120, y: 557 },  // left of Punko
+    { x: 240, y: 557 },  // right of Punko
+    { x: 150, y: 557 },  // left-mid
 ];
 
 export class CompanionsManager {
@@ -41,6 +41,11 @@ export class CompanionsManager {
             const sniper = new Sniper(this.scene, slot.x, slot.y);
             this.snipers.push(sniper);
         }
+    }
+
+    update(delta) {
+        this.razors.forEach(r => r.update(delta));
+        this.snipers.forEach(s => s.update(delta));
     }
 
     pauseSpineAnimations() {

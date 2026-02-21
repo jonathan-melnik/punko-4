@@ -359,6 +359,11 @@ export default class GameScene extends Phaser.Scene {
             endPunko?.();
         }
 
+        // Update companions (Sniper, Razor shooting)
+        if (this.companionsManager) {
+            this.companionsManager.update(delta);
+        }
+
         // Update all card effects (fireballs, lightning bolts, volley of arrows)
         if (this.cardEffectsCoordinator) {
             const endEffects = this.debugOverlay?.beginSubsystem("cardEffects");

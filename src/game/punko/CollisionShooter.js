@@ -10,7 +10,7 @@ export class CollisionShooter {
     constructor(scene, enemyManager, callbacks = {}) {
         this.scene = scene;
         this.enemyManager = enemyManager;
-        this.onRequestShoot = callbacks.onRequestShoot || (() => {});
+        this.onRequestShoot = callbacks.onRequestShoot || (() => { });
 
         this.shootTimer = 0;
         this.projectiles = [];
@@ -22,7 +22,7 @@ export class CollisionShooter {
     }
 
     getCooldown() {
-        return versionsConfig.values?.punko?.cooldowns?.shotgun || 1000;
+        return 1000;
     }
 
     getProjectileDelay() {
