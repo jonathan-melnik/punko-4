@@ -203,7 +203,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/cards/card-star-gray.png</key>
             <key type="filename">common/cards/card-star.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>

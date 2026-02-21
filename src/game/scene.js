@@ -28,19 +28,14 @@ import { CardEffectsCoordinator } from "./card-effects/CardEffectsCoordinator.js
 import { GridManager } from "./GridManager.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
 import { ScriptManager } from "./scripted-events/ScriptManager.js";
-
 import { CameraManager } from "./CameraManager.js";
 import { DebugOverlay } from "./debug/DebugOverlay.js";
 import { getBackgroundColor } from "../config/skin-config.js";
 import { SpineManager } from "../managers/spine-manager.js";
 import { eventBus, events } from "./eventBus.js";
-import { BossEnemy } from "./enemies/base/BossEnemy.js";
-import { GrayscaleShader } from "./fx/shaders/GrayscaleShader.js";
-import { TowerCardIds } from "../config/card-data.js";
 import { ErrorMessageManager } from "./ui/ErrorMessageManager.js";
 import { initRemoteLogger, remoteLog } from "../utils/remote-logger.js";
 import { ShowPunkoThunderEvent } from "./scripted-events/events/ShowPunkoThunderEvent.js";
-import { ScriptIds } from "../config/enums.js";
 
 // -------------------------------------------------
 // Game Scene - Orchestrates all managers
@@ -224,40 +219,6 @@ export default class GameScene extends Phaser.Scene {
         this.cameraManager.storeOriginalState();
 
         this.scriptedEventsManager.on("scriptComplete", script => this.onScriptComplete(script));
-
-        // Listen for cardUsed event to make enemies walk faster (if enabled)
-        eventBus.on(events.cardDragManager.cardUsed, cardId => {
-            if (TowerCardIds.includes(cardId)) {
-                // Do not walk faster for tower cards
-                return;
-            }
-            const handCardIds = this.playerHand?.getActiveCardIds() ?? [];
-            if (handCardIds.includes(CardId.Archer) || handCardIds.includes(CardId.ArcherEvo)) {
-                // Do not walk faster when archer or archer evo is in the hand
-                return;
-            }
-            const waslkFasterConfig = versionsConfig.enemiesWalkFasterAfterCardUsed;
-            if (waslkFasterConfig) {
-                // Get all alive enemies and trigger speed increase with random delay for each
-                const aliveEnemies = this.enemyManager.getEnemies().filter(enemy => !enemy.isDead);
-                for (const enemy of aliveEnemies) {
-                    // For boss enemies, only increase speed if lightning-bolt card was used
-                    if (enemy instanceof BossEnemy && cardId !== CardId.LightningBolt) {
-                        continue; // Skip this enemy
-                    }
-
-                    // Random delay between delayMin and delayMax
-                    const delay = waslkFasterConfig.delayMin + Math.random() * (waslkFasterConfig.delayMax - waslkFasterConfig.delayMin);
-                    this.time.delayedCall(delay, () => {
-                        enemy.increaseSpeed(waslkFasterConfig);
-                    });
-                }
-            }
-        });
-
-        if (!this.renderer.renderNodes.hasNode("grayscale")) {
-            this.renderer.renderNodes.addNodeConstructor("grayscale", GrayscaleShader);
-        }
 
         // Check if we should show a debug screen on start (for positioning/sizing)
         const startOn = gameConfig.startOn;

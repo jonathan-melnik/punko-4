@@ -22,12 +22,6 @@ export const BoostersMenuMode = {
 
 export const PunkoWeapon = {
     normal: "normal",
-    bazooka: "bazooka",
-    crystalStaff: "crystal_staff",
-    infernalAxe: "infernal_axe",
-    katana: "katana",
-    laserGun: "laser_gun",
-    magicScepter: "magic_scepter",
     shotgun: "shotgun",
 };
 
@@ -56,11 +50,6 @@ export const HandPointerDirection = {
 
 /** Card IDs - use these instead of string literals */
 export const CardId = {
-    VolleyOfArrows: "volley-of-arrows",
-    Fireball: "fireball",
-    LightningBolt: "lightning-bolt",
-    Archer: "archer",
-    ArcherEvo: "archer-evo",
     Sniper: "sniper",
     Punko: "punko",
     Razor: "razor",
@@ -70,11 +59,6 @@ export const CardId = {
 /** Version identifiers for version config map */
 export const versionIds = {
     default: "default",
-    thunderToStore: "thunderToStore",
-    withArcher: "withArcher",
-    withArcherThunderToStore: "withArcherThunderToStore",
-    withArcherMultiShooting: "withArcherMultiShooting",
-    withArcherMultiShootingThunderToStore: "withArcherMultiShootingThunderToStore",
 };
 
 export const ScriptIds = {
@@ -85,11 +69,8 @@ export const ScriptIds = {
 };
 
 export const EnemyIds = {
-    boss: "boss",
     zombieMale: "zombieMale",
     zombieFemale: "zombieFemale",
-    zombieBuckethead: "zombieBuckethead",
-    zombieBat: "zombieBat",
 };
 
 /** Scripted event types (event.type in script descriptors) */

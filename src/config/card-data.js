@@ -7,9 +7,9 @@ import { CardId } from "./enums.js";
 export { CardId };
 
 /** Card IDs that use placement/drag mode (ability cards) */
-export const SpellCardIds = [CardId.VolleyOfArrows, CardId.Fireball, CardId.LightningBolt];
+export const SpellCardIds = [CardId.MagicShield];
 /** Card IDs that use placement mode (tower cards) */
-export const TowerCardIds = [CardId.Archer, CardId.ArcherEvo];
+export const TowerCardIds = [CardId.Sniper, CardId.Punko, CardId.Razor];
 /** Default card cooldown: 2 minutes (ms) */
 const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
 
@@ -24,58 +24,6 @@ const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
  * - name: Display name of the card
  */
 const cardData = {};
-cardData[CardId.VolleyOfArrows] = {
-    id: CardId.VolleyOfArrows,
-    name: "Volley of Arrows".toUpperCase(),
-    manaCost: 2,
-    cooldownMs: CARD_COOLDOWN_DEFAULT_MS,
-    description: "Shoot arrows\nat enemies".toUpperCase(),
-    assetKey: "volley-of-arrows-card",
-    attackArea: { type: "circle", radius: 150 },
-};
-cardData[CardId.Fireball] = {
-    id: CardId.Fireball,
-    name: "Fireball".toUpperCase(),
-    manaCost: 3,
-    cooldownMs: CARD_COOLDOWN_DEFAULT_MS,
-    description: "Launch a\nfireball".toUpperCase(),
-    assetKey: "fireball-card",
-    attackArea: { type: "column" },
-};
-cardData[CardId.LightningBolt] = {
-    id: CardId.LightningBolt,
-    name: "Lightning Bolt".toUpperCase(),
-    manaCost: 4,
-    cooldownMs: CARD_COOLDOWN_DEFAULT_MS,
-    description: "Launch a\nlightning bolt".toUpperCase(),
-    assetKey: "lightning-bolt-card",
-    attackArea: { type: "circle", radius: 100 },
-};
-cardData[CardId.Archer] = {
-    id: CardId.Archer,
-    name: "Archer".toUpperCase(),
-    manaCost: 4,
-    cooldownMs: 5000,
-    description: "Shoots arrows".toUpperCase(),
-    assetKey: "archer-card",
-    attackArea: { type: "area", left: 1, right: 1, top: 5, bottom: 1 },
-    health: 300,
-    damage: 250,
-    shootInterval: 600,
-};
-cardData[CardId.ArcherEvo] = {
-    id: CardId.ArcherEvo,
-    replaces: CardId.Archer,
-    name: "Archer Evo".toUpperCase(),
-    manaCost: 4,
-    cooldownMs: 5000,
-    description: "Shoots arrows".toUpperCase(),
-    assetKey: "archer-evo-card",
-    attackArea: { type: "area", left: 2, right: 2, top: 10, bottom: 1 },
-    health: 1000,
-    damage: 500,
-    shootInterval: 300,
-};
 cardData[CardId.Sniper] = {
     id: CardId.Sniper,
     name: "Sniper".toUpperCase(),

@@ -9,11 +9,12 @@ import { CollisionShooter } from "./CollisionShooter.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
+        this.scale = 0.4;
         // Position in design coordinates (180, 537)
         const punkoX = 180;
         const punkoY = 537;
         const punkoSpine = scene.spineManager.createSpineObject(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
-        punkoSpine.setScale(0.1);
+        punkoSpine.setScale(this.scale);
         punkoSpine.setDepth(12);
 
         this.scene = scene;
@@ -38,7 +39,7 @@ export class Punko {
      */
     onRequestShoot({ facingRight, playAttackAnimation }) {
         if (!this.spineObject) return;
-        const scale = 0.1;
+        const scale = this.scale;
         this.spineObject.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spineObject.animationState) {
             const attackName = "attack_" + (versionsConfig.punkoWeapon === "normal" ? "crystal_staff" : versionsConfig.punkoWeapon);

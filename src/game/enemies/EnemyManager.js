@@ -31,8 +31,8 @@ export class EnemyManager {
      * Pre-load all enemy classes for the current skin
      */
     async preloadEnemyClasses() {
-        const symbols = ["M", "F", "B", "b", "Boss"];
-        const classNames = ["MaleZombieCreep", "FemaleZombieCreep", "BucketheadZombie", "Bat", "ButcherZombieBoss"];
+        const symbols = ["M", "F"];
+        const classNames = ["MaleZombieCreep", "FemaleZombieCreep"];
 
         // Pre-load by symbol
         for (const symbol of symbols) {
@@ -48,9 +48,6 @@ export class EnemyManager {
         const classToSymbolMap = {
             MaleZombieCreep: "M",
             FemaleZombieCreep: "F",
-            BucketheadZombie: "B",
-            ButcherZombieBoss: "Boss",
-            Bat: "b",
         };
 
         for (const className of classNames) {
