@@ -29,7 +29,7 @@ cardData[CardId.Sniper] = {
     name: "Sniper".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Shoots arrows".toUpperCase(),
+    description: "Sniperoni".toUpperCase(),
     assetKey: "sniper-card",
 };
 cardData[CardId.Punko] = {
@@ -45,7 +45,7 @@ cardData[CardId.Razor] = {
     name: "Razor".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Shoots arrows".toUpperCase(),
+    description: "Misilazos\npara todos\ny todas".toUpperCase(),
     assetKey: "razor-card",
 };
 cardData[CardId.MagicShield] = {
@@ -53,7 +53,7 @@ cardData[CardId.MagicShield] = {
     name: "Magic Shield".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Activates a magic shield that blocks base damage and pushes zombies back".toUpperCase(),
+    description: "Blocks damage".toUpperCase(),
     assetKey: "magic-shield-card",
 };
 export { cardData };
