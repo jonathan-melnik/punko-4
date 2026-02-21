@@ -1,3 +1,4 @@
+import { EventType } from "../../config/enums.js";
 import { SpawnEnemyEvent } from "./events/SpawnEnemyEvent.js";
 import { CameraTransitionEvent } from "./events/CameraTransitionEvent.js";
 import { WaitEvent } from "./events/WaitEvent.js";
@@ -77,53 +78,53 @@ class Script {
         }
 
         for (const event of this.events) {
-            if (event.type === "spawnEnemy") {
+            if (event.type === EventType.spawnEnemy) {
                 this._compiledEvents.push(
                     new SpawnEnemyEvent(this.scene, event.enemyType, event.x, event.y, event.playSpawnAnimation, this.scriptId)
                 );
-            } else if (event.type === "cameraTransition") {
+            } else if (event.type === EventType.cameraTransition) {
                 this._compiledEvents.push(new CameraTransitionEvent(this.scene, event.transition));
-            } else if (event.type === "wait") {
+            } else if (event.type === EventType.wait) {
                 this._compiledEvents.push(new WaitEvent(this.scene, event.duration));
-            } else if (event.type === "setShootingEnabled") {
+            } else if (event.type === EventType.setShootingEnabled) {
                 this._compiledEvents.push(new SetShootingEnabledEvent(this.scene, event.enabled));
-            } else if (event.type === "setGravestoneSpawnEnabled") {
+            } else if (event.type === EventType.setGravestoneSpawnEnabled) {
                 this._compiledEvents.push(new SetGravestoneSpawnEnabledEvent(this.scene, event.enabled));
-            } else if (event.type === "setCards") {
+            } else if (event.type === EventType.setCards) {
                 this._compiledEvents.push(new SetCardsEvent(this.scene, event.cardIds));
-            } else if (event.type === "addCards") {
+            } else if (event.type === EventType.addCards) {
                 this._compiledEvents.push(new AddCardsEvent(this.scene, event.cardIds));
-            } else if (event.type === "showCardSelector") {
+            } else if (event.type === EventType.showCardSelector) {
                 this._compiledEvents.push(
                     new ShowCardSelectorEvent(this.scene, event.withHandPointer, event.dontWait, event.direction, event.movementLength)
                 );
-            } else if (event.type === "showRedBorder") {
+            } else if (event.type === EventType.showRedBorder) {
                 this._compiledEvents.push(new ShowRedBorderEvent(this.scene));
-            } else if (event.type === "hideRedBorder") {
+            } else if (event.type === EventType.hideRedBorder) {
                 this._compiledEvents.push(new HideRedBorderEvent(this.scene, event.duration));
-            } else if (event.type === "showSurviveTheZombies") {
+            } else if (event.type === EventType.showSurviveTheZombies) {
                 this._compiledEvents.push(new ShowSurviveTheZombiesEvent(this.scene, event.fadeDuration));
-            } else if (event.type === "hideSurviveTheZombies") {
+            } else if (event.type === EventType.hideSurviveTheZombies) {
                 this._compiledEvents.push(new HideSurviveTheZombiesEvent(this.scene, event.fadeDuration));
-            } else if (event.type === "showPunkoWithCards") {
+            } else if (event.type === EventType.showPunkoWithCards) {
                 this._compiledEvents.push(new ShowPunkoWithCardsEvent(this.scene, event.text, event.dontWait));
-            } else if (event.type === "showPunkoAngry") {
+            } else if (event.type === EventType.showPunkoAngry) {
                 this._compiledEvents.push(new ShowPunkoAngryEvent(this.scene, event.dontWait, event.dialogBubble));
-            } else if (event.type === "showPunkoThunder") {
+            } else if (event.type === EventType.showPunkoThunder) {
                 this._compiledEvents.push(new ShowPunkoThunderEvent(this.scene, event.dontWait));
-            } else if (event.type === "stopEnemiesUntilCardUsed") {
+            } else if (event.type === EventType.stopEnemiesUntilCardUsed) {
                 this._compiledEvents.push(new StopEnemiesUntilCardUsedEvent(this.scene, event.dontWait));
-            } else if (event.type === "stopShootingUntilCardUsed") {
+            } else if (event.type === EventType.stopShootingUntilCardUsed) {
                 this._compiledEvents.push(new StopShootingUntilCardUsedEvent(this.scene, event.dontWait));
-            } else if (event.type === "showBoostersMenu") {
+            } else if (event.type === EventType.showBoostersMenu) {
                 this._compiledEvents.push(new ShowBoostersMenuEvent(this.scene, event.cardIds, event.dontWait));
-            } else if (event.type === "pauseGame") {
+            } else if (event.type === EventType.pauseGame) {
                 this._compiledEvents.push(new PauseGameEvent(this.scene, event.delay));
-            } else if (event.type === "pauseGameUntilCardUsed") {
+            } else if (event.type === EventType.pauseGameUntilCardUsed) {
                 this._compiledEvents.push(new PauseGameUntilCardUsedEvent(this.scene, event.dontWait));
-            } else if (event.type === "removeCardCooldown") {
+            } else if (event.type === EventType.removeCardCooldown) {
                 this._compiledEvents.push(new RemoveCardCooldownEvent(this.scene, event.cardId));
-            } else if (event.type === "enemiesStream") {
+            } else if (event.type === EventType.enemiesStream) {
                 this._compiledEvents.push(
                     new EnemiesStreamEvent(
                         this.scene,
@@ -139,12 +140,12 @@ class Script {
                         }
                     )
                 );
-            } else if (event.type === "stopEnemiesStream") {
+            } else if (event.type === EventType.stopEnemiesStream) {
                 this._compiledEvents.push(new StopEnemiesStreamEvent(this.scene));
-            } else if (event.type === "setEnemySpawnerRate") {
+            } else if (event.type === EventType.setEnemySpawnerRate) {
                 const intervalMs = event.intervalMs ?? (event.intervalSeconds != null ? event.intervalSeconds * 1000 : 2000);
                 this._compiledEvents.push(new SetEnemySpawnerRateEvent(this.scene, intervalMs));
-            } else if (event.type === "startEnemySpawner") {
+            } else if (event.type === EventType.startEnemySpawner) {
                 this._compiledEvents.push(new StartEnemySpawnerEvent(this.scene, event.configUrl ?? null));
             } else {
                 console.error("Unknown event type: " + event.type);
