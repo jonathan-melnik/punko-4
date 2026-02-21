@@ -63,6 +63,7 @@ export const CardId = {
     Sniper: "sniper",
     Punko: "punko",
     Razor: "razor",
+    MagicShield: "magic-shield",
 };
 
 /** Version identifiers for version config map */

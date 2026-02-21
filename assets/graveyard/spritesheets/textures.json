@@ -1210,7 +1210,7 @@
 					}
 				},
 				{
-					"filename": "razor-card.png",
+					"filename": "magic-shield-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1285,7 +1285,7 @@
 					}
 				},
 				{
-					"filename": "sniper-card.png",
+					"filename": "razor-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1335,6 +1335,31 @@
 					}
 				},
 				{
+					"filename": "sniper-card.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 136,
+						"h": 174
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 136,
+						"h": 174
+					},
+					"frame": {
+						"x": 1254,
+						"y": 629,
+						"w": 136,
+						"h": 174
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
 					"filename": "wipe-out-the-zombies-dialog-bubble.png",
 					"rotated": false,
 					"trimmed": false,
@@ -1349,7 +1374,7 @@
 						"h": 147
 					},
 					"frame": {
-						"x": 1254,
+						"x": 1398,
 						"y": 629,
 						"w": 208,
 						"h": 147
@@ -1374,35 +1399,10 @@
 						"h": 70
 					},
 					"frame": {
-						"x": 1470,
+						"x": 1614,
 						"y": 629,
 						"w": 419,
 						"h": 70
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "skull.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 115,
-						"h": 89
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 115,
-						"h": 89
-					},
-					"frame": {
-						"x": 1897,
-						"y": 629,
-						"w": 115,
-						"h": 89
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1424,7 +1424,7 @@
 						"h": 32
 					},
 					"frame": {
-						"x": 1470,
+						"x": 1614,
 						"y": 707,
 						"w": 223,
 						"h": 32
@@ -1435,24 +1435,24 @@
 					}
 				},
 				{
-					"filename": "tower-health-full.png",
+					"filename": "skull.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-						"w": 85,
-						"h": 36
+						"w": 115,
+						"h": 89
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-						"w": 85,
-						"h": 36
+						"w": 115,
+						"h": 89
 					},
 					"frame": {
-						"x": 1701,
+						"x": 1845,
 						"y": 707,
-						"w": 85,
-						"h": 36
+						"w": 115,
+						"h": 89
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1474,10 +1474,35 @@
 						"h": 76
 					},
 					"frame": {
-						"x": 1794,
+						"x": 1968,
 						"y": 707,
 						"w": 39,
 						"h": 76
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "tower-health-full.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 85,
+						"h": 36
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 85,
+						"h": 36
+					},
+					"frame": {
+						"x": 1614,
+						"y": 747,
+						"w": 85,
+						"h": 36
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1962,6 +1987,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:8155ea75ca89f53276b242ddfc348b89:7bcac3c69df860f726286c90264ab7b7:a8622fb58b4446fbdf4c9332db4f42a6$"
+		"smartupdate": "$TexturePacker:SmartUpdate:45c8f0e52cb4ff767d30a3993511ddee:4ad46a4772687d18af495c1292153775:a8622fb58b4446fbdf4c9332db4f42a6$"
 	}
 }

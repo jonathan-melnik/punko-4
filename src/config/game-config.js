@@ -18,7 +18,7 @@ export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ?
 let gameConfig = {
     // Debug: Select which screen/state to start with (use StartOnIds enum values)
     // Only one can be active at a time. Use StartOnIds.default for normal game start.
-    startOn: { id: StartOnIds.boostersMenu, params: { cardIds: [CardId.Razor, CardId.Punko, CardId.Sniper] } },
+    startOn: { id: StartOnIds.boostersMenu, params: { cardIds: [CardId.Razor, CardId.Punko, CardId.MagicShield] } },
     debug: {
         // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
         showPosition: false,

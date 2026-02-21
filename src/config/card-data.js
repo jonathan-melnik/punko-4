@@ -100,6 +100,14 @@ cardData[CardId.Razor] = {
     description: "Shoots arrows".toUpperCase(),
     assetKey: "razor-card",
 };
+cardData[CardId.MagicShield] = {
+    id: CardId.MagicShield,
+    name: "Magic Shield".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Shoots arrows".toUpperCase(),
+    assetKey: "magic-shield-card",
+};
 export { cardData };
 
 /**
