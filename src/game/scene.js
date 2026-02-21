@@ -25,7 +25,7 @@ import { TowersManager } from "./card-effects/towers/TowersManager.js";
 import { CardEffectsCoordinator } from "./card-effects/CardEffectsCoordinator.js";
 import { GridManager } from "./GridManager.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
-import { ScriptedEventsManager } from "./scripted-events/ScriptedEventsManager.js";
+import { ScriptManager } from "./scripted-events/ScriptManager.js";
 
 import { CameraManager } from "./CameraManager.js";
 import { DebugOverlay } from "./debug/DebugOverlay.js";
@@ -136,7 +136,7 @@ export default class GameScene extends Phaser.Scene {
         this.redBorderManager = new RedBorderManager(this);
         this.errorMessageManager = new ErrorMessageManager(this);
         this.uiManager = new UIManager(this);
-        this.scriptedEventsManager = new ScriptedEventsManager(this);
+        this.scriptedEventsManager = new ScriptManager(this);
 
         this.playerHand = new PlayerHand(this);
         this.boostersMenu = new BoostersMenu(this);
