@@ -1,0 +1,102 @@
+// -------------------------------------------------
+// Projectile - Base class for projectiles (sprite + trail + movement)
+// Subclasses set this.movement and implement create() and getHitCheckTargetPosition().
+// -------------------------------------------------
+
+import { WorldObject } from "../WorldObject.js";
+import { versionsConfig } from "../../config/game-config.js";
+
+export class Projectile extends WorldObject {
+    constructor(scene, startX, startY, targetEnemy) {
+        super(scene, startX, startY);
+        this.startX = startX;
+        this.startY = startY;
+        this.targetEnemy = targetEnemy;
+
+        this.isActive = true;
+        this.hasHit = false;
+        this.damage = versionsConfig.values.punko.damage || 100;
+        this.hitRadius = 5;
+    }
+
+    /**
+     * Create the projectile sprite and trail. Subclasses override and call this.movement.setup().
+     */
+    create() {}
+
+    /**
+     * Position used for distance-based hit check. Subclasses override.
+     * @returns {{ x: number, y: number } | null}
+     */
+    getHitCheckTargetPosition() {
+        return null;
+    }
+
+    /**
+     * Called when movement completes (e.g. reached end of path).
+     */
+    onAnimationComplete() {
+        if (!this.hasHit && this.targetEnemy && this.targetEnemy.isActive) {
+            this.hasHit = true;
+            this.targetEnemy.onHit(this.damage);
+        }
+        this.destroy();
+    }
+
+    /**
+     * Update projectile: advance movement, hit check, trail.
+     * @param {number} delta - Time delta in milliseconds
+     */
+    update(delta) {
+        if (!this.isActive || !this.sprite) return;
+
+        if (this.movement.isComplete()) {
+            this.destroy();
+            return;
+        }
+
+        if (!this.hasHit && (!this.targetEnemy || !this.targetEnemy.isActive || !this.targetEnemy.sprite)) {
+            this.destroy();
+            return;
+        }
+
+        this.movement.update(delta);
+
+        if (this.movement.isComplete()) {
+            this.onAnimationComplete();
+            return;
+        }
+
+        const pos = this.getHitCheckTargetPosition();
+        if (pos && !this.hasHit && this.targetEnemy && this.targetEnemy.isActive) {
+            const dx = pos.x - this.x;
+            const dy = pos.y - this.y;
+            const distanceToTarget = Math.sqrt(dx * dx + dy * dy);
+
+            if (distanceToTarget <= this.hitRadius) {
+                this.hasHit = true;
+                this.targetEnemy.onHit(this.damage);
+                this.destroy();
+                return;
+            }
+        }
+
+        this.trail.update(delta, this.x, this.y);
+    }
+
+    destroy() {
+        if (this.trail) {
+            this.trail.destroy();
+            this.trail = null;
+        }
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
+        }
+        this.isActive = false;
+    }
+
+    shouldRemove() {
+        return !this.isActive;
+    }
+}

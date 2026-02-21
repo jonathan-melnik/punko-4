@@ -1,0 +1,2602 @@
+{
+    "skeleton": {
+        "hash": "ovlwbLimHHU",
+        "spine": "4.1.24",
+        "x": -61.29,
+        "y": -151.19,
+        "width": 172.12,
+        "height": 1103.32,
+        "images": "",
+        "audio": ""
+    },
+    "bones": [
+        { "name": "root" },
+        { "name": "Master", "parent": "root", "x": 0.01, "y": 0.89 },
+        { "name": "ARROWFull_1", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "ARROWGROUND_1", "parent": "Master", "x": -0.01, "y": 910.73 },
+        { "name": "ArrowHalf_1", "parent": "ARROWGROUND_1", "y": -11.29 },
+        { "name": "ShadowArrow_1", "parent": "root", "y": 18.93 },
+        { "name": "LightExplosive_1", "parent": "ARROWFull_1", "y": 14.36 },
+        { "name": "LightArrow_1", "parent": "ARROWFull_1", "y": -2.67 },
+        { "name": "WayArrow_1", "parent": "ARROWFull_1", "x": -0.15, "y": -12.1 },
+        { "name": "TargetVolleyofarrows", "parent": "root", "y": 891.87 },
+        { "name": "ARROWFull_2", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_2", "parent": "ARROWFull_2", "y": 14.36 },
+        { "name": "LightArrow_2", "parent": "ARROWFull_2", "y": -2.67 },
+        { "name": "WayArrow_2", "parent": "ARROWFull_2", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWGROUND_2", "parent": "Master", "x": -0.01, "y": 881.73 },
+        { "name": "ArrowHalf_2", "parent": "ARROWGROUND_2", "y": -11.29 },
+        { "name": "ARROWFull_3", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_3", "parent": "ARROWFull_3", "y": 14.36 },
+        { "name": "LightArrow_3", "parent": "ARROWFull_3", "y": -2.67 },
+        { "name": "WayArrow_3", "parent": "ARROWFull_3", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWGROUND_3", "parent": "Master", "x": -16.62, "y": 900.92 },
+        { "name": "ArrowHalf_3", "parent": "ARROWGROUND_3", "rotation": 27, "y": -11.72 },
+        { "name": "ARROWFull_4", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_4", "parent": "ARROWFull_4", "y": 14.36 },
+        { "name": "LightArrow_4", "parent": "ARROWFull_4", "y": -2.67 },
+        { "name": "WayArrow_4", "parent": "ARROWFull_4", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWGROUND_4", "parent": "Master", "x": 15.39, "y": 900.03 },
+        { "name": "ArrowHalf_4", "parent": "ARROWGROUND_4", "rotation": -27, "y": -11.72 },
+        { "name": "ShadowArrow_2", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_4", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_3", "parent": "root", "y": 18.93 },
+        { "name": "TargetMegaVolleyofarrows", "parent": "root", "y": 891.87 },
+        { "name": "Explosion_1", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows", "parent": "Explosion_1" },
+        { "name": "LightExplosion1Volleyofarrows", "parent": "Explosion_1" },
+        { "name": "ARROWFull_5", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_5", "parent": "ARROWFull_5", "y": 14.36 },
+        { "name": "LightArrow_5", "parent": "ARROWFull_5", "y": -2.67 },
+        { "name": "WayArrow_5", "parent": "ARROWFull_5", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWFull_6", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_6", "parent": "ARROWFull_6", "y": 14.36 },
+        { "name": "LightArrow_6", "parent": "ARROWFull_6", "y": -2.67 },
+        { "name": "WayArrow_6", "parent": "ARROWFull_6", "x": -0.15, "y": -12.1 },
+        { "name": "ShadowArrow_5", "parent": "root", "y": 18.93 },
+        { "name": "ARROWFull_7", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_7", "parent": "ARROWFull_7", "y": 14.36 },
+        { "name": "LightArrow_7", "parent": "ARROWFull_7", "y": -2.67 },
+        { "name": "WayArrow_7", "parent": "ARROWFull_7", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWFull_8", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_8", "parent": "ARROWFull_8", "y": 14.36 },
+        { "name": "LightArrow_8", "parent": "ARROWFull_8", "y": -2.67 },
+        { "name": "WayArrow_8", "parent": "ARROWFull_8", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWFull_9", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_9", "parent": "ARROWFull_9", "y": 14.36 },
+        { "name": "LightArrow_9", "parent": "ARROWFull_9", "y": -2.67 },
+        { "name": "WayArrow_9", "parent": "ARROWFull_9", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWFull_10", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_10", "parent": "ARROWFull_10", "y": 14.36 },
+        { "name": "LightArrow_10", "parent": "ARROWFull_10", "y": -2.67 },
+        { "name": "WayArrow_10", "parent": "ARROWFull_10", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWFull_11", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_11", "parent": "ARROWFull_11", "y": 14.36 },
+        { "name": "LightArrow_11", "parent": "ARROWFull_11", "y": -2.67 },
+        { "name": "WayArrow_11", "parent": "ARROWFull_11", "x": -0.15, "y": -12.1 },
+        { "name": "ARROWFull_12", "parent": "Master", "x": -0.01, "y": 18.7 },
+        { "name": "LightExplosive_12", "parent": "ARROWFull_12", "y": 14.36 },
+        { "name": "LightArrow_12", "parent": "ARROWFull_12", "y": -2.67 },
+        { "name": "WayArrow_12", "parent": "ARROWFull_12", "x": -0.15, "y": -12.1 },
+        { "name": "ShadowArrow_6", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_7", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_8", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_9", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_10", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_11", "parent": "root", "y": 18.93 },
+        { "name": "ShadowArrow_12", "parent": "root", "y": 18.93 },
+        { "name": "ARROWGROUND_5", "parent": "Master", "x": -0.01, "y": 939.24 },
+        { "name": "ArrowHalf_5", "parent": "ARROWGROUND_5", "y": -11.29 },
+        { "name": "ARROWGROUND_6", "parent": "Master", "x": -0.01, "y": 853.58 },
+        { "name": "ArrowHalf_6", "parent": "ARROWGROUND_6", "y": -11.29 },
+        { "name": "ARROWGROUND_7", "parent": "Master", "x": 28, "y": 930.18 },
+        { "name": "ArrowHalf_7", "parent": "ARROWGROUND_7", "rotation": -27, "y": -11.72 },
+        { "name": "ARROWGROUND_8", "parent": "Master", "x": 39.5, "y": 899.45 },
+        { "name": "ArrowHalf_8", "parent": "ARROWGROUND_8", "rotation": -27, "y": -11.72 },
+        { "name": "ARROWGROUND_9", "parent": "Master", "x": 28.45, "y": 867.39 },
+        { "name": "ArrowHalf_9", "parent": "ARROWGROUND_9", "rotation": -27, "y": -11.72 },
+        { "name": "ARROWGROUND_10", "parent": "Master", "x": -26.57, "y": 930.77 },
+        { "name": "ArrowHalf_10", "parent": "ARROWGROUND_10", "rotation": 27, "y": -11.72 },
+        { "name": "ARROWGROUND_11", "parent": "Master", "x": -43.59, "y": 898.93 },
+        { "name": "ArrowHalf_11", "parent": "ARROWGROUND_11", "rotation": 27, "y": -11.72 },
+        { "name": "ARROWGROUND_12", "parent": "Master", "x": -28.78, "y": 868.86 },
+        { "name": "ArrowHalf_12", "parent": "ARROWGROUND_12", "rotation": 27, "y": -11.72 },
+        { "name": "Explosion_2", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows2", "parent": "Explosion_2" },
+        { "name": "LightExplosion1Volleyofarrows2", "parent": "Explosion_2" },
+        { "name": "Explosion_3", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows3", "parent": "Explosion_3" },
+        { "name": "LightExplosion1Volleyofarrows3", "parent": "Explosion_3" },
+        { "name": "Explosion_4", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows4", "parent": "Explosion_4" },
+        { "name": "LightExplosion1Volleyofarrows4", "parent": "Explosion_4" },
+        { "name": "Explosion_5", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows5", "parent": "Explosion_5" },
+        { "name": "LightExplosion1Volleyofarrows5", "parent": "Explosion_5" },
+        { "name": "Explosion_6", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows6", "parent": "Explosion_6" },
+        { "name": "LightExplosion1Volleyofarrows6", "parent": "Explosion_6" },
+        { "name": "Explosion_7", "parent": "Master", "x": -0.01, "y": -0.89 },
+        { "name": "Explosion1Volleyofarrows7", "parent": "Explosion_7" },
+        { "name": "LightExplosion1Volleyofarrows7", "parent": "Explosion_7" }
+    ],
+    "slots": [
+        { "name": "TargetVolleyofarrows", "bone": "TargetVolleyofarrows", "attachment": "Target" },
+        { "name": "TargetMegaVolleyofarrows", "bone": "TargetMegaVolleyofarrows", "attachment": "TargetMega" },
+        { "name": "ShadowArrow_1", "bone": "ShadowArrow_1", "attachment": "Shadow_1" },
+        { "name": "ShadowArrow_4", "bone": "ShadowArrow_4", "attachment": "Shadow_4" },
+        { "name": "ShadowArrow_9", "bone": "ShadowArrow_9", "attachment": "Shadow_9" },
+        { "name": "ShadowArrow_10", "bone": "ShadowArrow_10", "attachment": "Shadow_10" },
+        { "name": "ShadowArrow_5", "bone": "ShadowArrow_5", "attachment": "Shadow_5" },
+        { "name": "ShadowArrow_7", "bone": "ShadowArrow_7", "attachment": "Shadow_7" },
+        { "name": "ShadowArrow_8", "bone": "ShadowArrow_8", "attachment": "Shadow_8" },
+        { "name": "ShadowArrow_6", "bone": "ShadowArrow_6", "attachment": "Shadow_6" },
+        { "name": "ShadowArrow_3", "bone": "ShadowArrow_3", "attachment": "Shadow_3" },
+        { "name": "ShadowArrow_11", "bone": "ShadowArrow_11", "attachment": "Shadow_11" },
+        { "name": "ShadowArrow_12", "bone": "ShadowArrow_12", "attachment": "Shadow_12" },
+        { "name": "ShadowArrow_2", "bone": "ShadowArrow_2", "attachment": "Shadow_2" },
+        { "name": "ArrowHalf_1", "bone": "ArrowHalf_1", "attachment": "ArrowGround_1" },
+        { "name": "ArrowHalf_6", "bone": "ArrowHalf_6", "attachment": "ArrowGround_6" },
+        { "name": "ArrowHalf_3", "bone": "ArrowHalf_3", "attachment": "ArrowGround_3" },
+        { "name": "ArrowHalf_10", "bone": "ArrowHalf_10", "attachment": "ArrowGround_10" },
+        { "name": "ArrowHalf_11", "bone": "ArrowHalf_11", "attachment": "ArrowGround_11" },
+        { "name": "ArrowHalf_12", "bone": "ArrowHalf_12", "attachment": "ArrowGround_12" },
+        { "name": "ArrowHalf_4", "bone": "ArrowHalf_4", "attachment": "ArrowGround_4" },
+        { "name": "ArrowHalf_7", "bone": "ArrowHalf_7", "attachment": "ArrowGround_7" },
+        { "name": "ArrowHalf_8", "bone": "ArrowHalf_8", "attachment": "ArrowGround_8" },
+        { "name": "ArrowHalf_9", "bone": "ArrowHalf_9", "attachment": "ArrowGround_9" },
+        { "name": "ArrowHalf_2", "bone": "ArrowHalf_2", "attachment": "ArrowGround_2" },
+        { "name": "ArrowHalf_5", "bone": "ArrowHalf_5", "attachment": "ArrowGround_5" },
+        { "name": "LineGround_1", "bone": "ARROWGROUND_1", "attachment": "LineGround_1" },
+        { "name": "LineGround_6", "bone": "ARROWGROUND_6", "attachment": "LineGround_6" },
+        { "name": "LineGround_10", "bone": "ARROWGROUND_10", "attachment": "LineGround_10" },
+        { "name": "LineGround_3", "bone": "ARROWGROUND_3", "attachment": "LineGround_3" },
+        { "name": "LineGround_11", "bone": "ARROWGROUND_11", "attachment": "LineGround_11" },
+        { "name": "LineGround_12", "bone": "ARROWGROUND_12", "attachment": "LineGround_12" },
+        { "name": "LineGround_4", "bone": "ARROWGROUND_4", "attachment": "LineGround_4" },
+        { "name": "LineGround_7", "bone": "ARROWGROUND_7", "attachment": "LineGround_7" },
+        { "name": "LineGround_8", "bone": "ARROWGROUND_8", "attachment": "LineGround_8" },
+        { "name": "LineGround_9", "bone": "ARROWGROUND_9", "attachment": "LineGround_9" },
+        { "name": "LineGround_2", "bone": "ARROWGROUND_2", "attachment": "LineGround_2" },
+        { "name": "LineGround_5", "bone": "ARROWGROUND_5", "attachment": "LineGround_5" },
+        { "name": "LightArrow_1", "bone": "LightArrow_1", "attachment": "LlightArrow_1" },
+        { "name": "LightArrow_3", "bone": "LightArrow_3", "attachment": "LlightArrow_3" },
+        { "name": "LightArrow_11", "bone": "LightArrow_11", "attachment": "LlightArrow_11" },
+        { "name": "LightArrow_12", "bone": "LightArrow_12", "attachment": "LlightArrow_12" },
+        { "name": "LightArrow_4", "bone": "LightArrow_4", "attachment": "LlightArrow_4" },
+        { "name": "LightArrow_9", "bone": "LightArrow_9", "attachment": "LlightArrow_9" },
+        { "name": "LightArrow_10", "bone": "LightArrow_10", "attachment": "LlightArrow_10" },
+        { "name": "LightArrow_5", "bone": "LightArrow_5", "attachment": "LlightArrow_5" },
+        { "name": "LightArrow_7", "bone": "LightArrow_7", "attachment": "LlightArrow_7" },
+        { "name": "LightArrow_8", "bone": "LightArrow_8", "attachment": "LlightArrow_8" },
+        { "name": "LightArrow_6", "bone": "LightArrow_6", "attachment": "LlightArrow_6" },
+        { "name": "LightArrow_2", "bone": "LightArrow_2", "attachment": "LlightArrow_2" },
+        { "name": "WayArrow_1", "bone": "WayArrow_1", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_3", "bone": "WayArrow_3", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_11", "bone": "WayArrow_11", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_12", "bone": "WayArrow_12", "color": "ffffff64", "attachment": "WayArrow_12", "blend": "additive" },
+        { "name": "WayArrow_4", "bone": "WayArrow_4", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_9", "bone": "WayArrow_9", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_10", "bone": "WayArrow_10", "color": "ffffff64", "attachment": "WayArrow_10", "blend": "additive" },
+        { "name": "WayArrow_5", "bone": "WayArrow_5", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_7", "bone": "WayArrow_7", "color": "ffffff64", "attachment": "WayArrow_7", "blend": "additive" },
+        { "name": "WayArrow_8", "bone": "WayArrow_8", "color": "ffffff64", "attachment": "WayArrow_8", "blend": "additive" },
+        { "name": "WayArrow_6", "bone": "WayArrow_6", "color": "ffffff64", "blend": "additive" },
+        { "name": "WayArrow_2", "bone": "WayArrow_2", "color": "ffffff64", "blend": "additive" },
+        { "name": "LightExplosive_1", "bone": "LightExplosive_1" },
+        { "name": "LightExplosive_3", "bone": "LightExplosive_3" },
+        { "name": "LightExplosive_11", "bone": "LightExplosive_11" },
+        { "name": "LightExplosive_12", "bone": "LightExplosive_12" },
+        { "name": "LightExplosive_4", "bone": "LightExplosive_4" },
+        { "name": "LightExplosive_9", "bone": "LightExplosive_9" },
+        { "name": "LightExplosive_10", "bone": "LightExplosive_10" },
+        { "name": "LightExplosive_5", "bone": "LightExplosive_5" },
+        { "name": "LightExplosive_7", "bone": "LightExplosive_7" },
+        { "name": "LightExplosive_8", "bone": "LightExplosive_8" },
+        { "name": "LightExplosive_6", "bone": "LightExplosive_6" },
+        { "name": "LightExplosive_2", "bone": "LightExplosive_2" },
+        { "name": "ArrowFull_1", "bone": "ARROWFull_1", "attachment": "ArrowFull_1" },
+        { "name": "ArrowFull_3", "bone": "ARROWFull_3", "attachment": "ArrowFull_3" },
+        { "name": "ArrowFull_11", "bone": "ARROWFull_11", "attachment": "ArrowFull_11" },
+        { "name": "ArrowFull_12", "bone": "ARROWFull_12", "attachment": "ArrowFull_12" },
+        { "name": "ArrowFull_4", "bone": "ARROWFull_4", "attachment": "ArrowFull_4" },
+        { "name": "ArrowFull_9", "bone": "ARROWFull_9", "attachment": "ArrowFull_9" },
+        { "name": "ArrowFull_10", "bone": "ARROWFull_10", "attachment": "ArrowFull_10" },
+        { "name": "ArrowFull_5", "bone": "ARROWFull_5", "attachment": "ArrowFull_5" },
+        { "name": "ArrowFull_7", "bone": "ARROWFull_7", "attachment": "ArrowFull_7" },
+        { "name": "ArrowFull_8", "bone": "ARROWFull_8", "attachment": "ArrowFull_8" },
+        { "name": "ArrowFull_6", "bone": "ARROWFull_6", "attachment": "ArrowFull_6" },
+        { "name": "ArrowFull_2", "bone": "ARROWFull_2", "attachment": "ArrowFull_2" },
+        { "name": "LightExplosion1Volleyofarrows", "bone": "LightExplosion1Volleyofarrows" },
+        { "name": "LightExplosion1Volleyofarrows2", "bone": "LightExplosion1Volleyofarrows2" },
+        { "name": "LightExplosion1Volleyofarrows3", "bone": "LightExplosion1Volleyofarrows3" },
+        { "name": "LightExplosion1Volleyofarrows4", "bone": "LightExplosion1Volleyofarrows4" },
+        { "name": "LightExplosion1Volleyofarrows5", "bone": "LightExplosion1Volleyofarrows5" },
+        { "name": "LightExplosion1Volleyofarrows6", "bone": "LightExplosion1Volleyofarrows6" },
+        { "name": "LightExplosion1Volleyofarrows7", "bone": "LightExplosion1Volleyofarrows7" },
+        { "name": "Explosion1Volleyofarrows", "bone": "Explosion1Volleyofarrows" },
+        { "name": "Explosion1Volleyofarrows2", "bone": "Explosion1Volleyofarrows2" },
+        { "name": "Explosion1Volleyofarrows3", "bone": "Explosion1Volleyofarrows3" },
+        { "name": "Explosion1Volleyofarrows4", "bone": "Explosion1Volleyofarrows4" },
+        { "name": "Explosion1Volleyofarrows5", "bone": "Explosion1Volleyofarrows5" },
+        { "name": "Explosion1Volleyofarrows6", "bone": "Explosion1Volleyofarrows6" },
+        { "name": "Explosion1Volleyofarrows7", "bone": "Explosion1Volleyofarrows7" }
+    ],
+    "skins": [
+        {
+            "name": "default",
+            "attachments": {
+                "WayArrow_5": {
+                    "Volleyofarrows/wayVolleyofarrows": { "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_6": {
+                    "Volleyofarrows/wayVolleyofarrows": { "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_9": {
+                    "Volleyofarrows/wayVolleyofarrows": { "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_11": {
+                    "Volleyofarrows/wayVolleyofarrows": { "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                }
+            }
+        },
+        {
+            "name": "mega",
+            "attachments": {
+                "ArrowFull_1": {
+                    "ArrowFull_1": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_2": {
+                    "ArrowFull_2": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_3": {
+                    "ArrowFull_3": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_4": {
+                    "ArrowFull_4": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_5": {
+                    "ArrowFull_5": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_6": {
+                    "ArrowFull_6": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_7": {
+                    "ArrowFull_7": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_8": {
+                    "ArrowFull_8": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_9": {
+                    "ArrowFull_9": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_10": {
+                    "ArrowFull_10": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_11": {
+                    "ArrowFull_11": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "ArrowFull_12": {
+                    "ArrowFull_12": { "name": "Volleyofarrows/arrowExplosiveVolleyofarrows", "y": 3, "width": 17, "height": 40 }
+                },
+                "Explosion1Volleyofarrows": {
+                    "Explosion_1": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "Explosion1Volleyofarrows2": {
+                    "Explosion_2": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "Explosion1Volleyofarrows3": {
+                    "Explosion_3": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "Explosion1Volleyofarrows4": {
+                    "Explosion_4": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "Explosion1Volleyofarrows5": {
+                    "Explosion_5": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "Explosion1Volleyofarrows6": {
+                    "Explosion_6": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "Explosion1Volleyofarrows7": {
+                    "Explosion_7": { "name": "Volleyofarrows/explosionVolleyofarrows", "width": 114, "height": 116 }
+                },
+                "LightArrow_1": {
+                    "LlightArrow_1": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_2": {
+                    "LlightArrow_2": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_3": {
+                    "LlightArrow_3": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_4": {
+                    "LlightArrow_4": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_5": {
+                    "LlightArrow_5": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_6": {
+                    "LlightArrow_6": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_7": {
+                    "LlightArrow_7": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_8": {
+                    "LlightArrow_8": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_9": {
+                    "LlightArrow_9": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_10": {
+                    "LlightArrow_10": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_11": {
+                    "LlightArrow_11": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_12": {
+                    "LlightArrow_12": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightExplosion1Volleyofarrows": {
+                    "LightExplosion_1": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosion1Volleyofarrows2": {
+                    "LightExplosion_2": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosion1Volleyofarrows3": {
+                    "LightExplosion_3": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosion1Volleyofarrows4": {
+                    "LightExplosion_4": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosion1Volleyofarrows5": {
+                    "LightExplosion_5": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosion1Volleyofarrows6": {
+                    "LightExplosion_6": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosion1Volleyofarrows7": {
+                    "LightExplosion_7": { "name": "Volleyofarrows/lightExplosionVolleyofarrows", "width": 145, "height": 138 }
+                },
+                "LightExplosive_1": {
+                    "LightExplosive_1": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_2": {
+                    "LightExplosive_2": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_3": {
+                    "LightExplosive_3": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_4": {
+                    "LightExplosive_4": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_5": {
+                    "LightExplosive_4": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_6": {
+                    "LightExplosive_6": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_7": {
+                    "LightExplosive_7": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_8": {
+                    "LightExplosive_8": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_9": {
+                    "LightExplosive_9": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_10": {
+                    "LightExplosive_10": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_11": {
+                    "LightExplosive_11": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "LightExplosive_12": {
+                    "LightExplosive_12": { "name": "Volleyofarrows/lightExplosiveVolleyofarrows", "width": 63, "height": 63 }
+                },
+                "ShadowArrow_1": {
+                    "Shadow_1": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_2": {
+                    "Shadow_2": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_3": {
+                    "Shadow_3": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_4": {
+                    "Shadow_4": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_5": {
+                    "Shadow_5": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_6": {
+                    "Shadow_6": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_7": {
+                    "Shadow_7": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_8": {
+                    "Shadow_8": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_9": {
+                    "Shadow_9": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_10": {
+                    "Shadow_10": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_11": {
+                    "Shadow_11": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_12": {
+                    "Shadow_12": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "TargetMegaVolleyofarrows": {
+                    "TargetMega": { "name": "Volleyofarrows/targetMegaVolleyofarrows", "width": 121, "height": 120 }
+                },
+                "TargetVolleyofarrows": {
+                    "Target": { "name": "Volleyofarrows/targetVolleyofarrows", "width": 48, "height": 48 }
+                },
+                "WayArrow_7": {
+                    "WayArrow_7": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_8": {
+                    "WayArrow_8": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_10": {
+                    "WayArrow_10": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_12": {
+                    "WayArrow_12": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                }
+            }
+        },
+        {
+            "name": "mini",
+            "attachments": {
+                "ArrowFull_1": {
+                    "ArrowFull_1": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_2": {
+                    "ArrowFull_2": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_3": {
+                    "ArrowFull_3": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_4": {
+                    "ArrowFull_4": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowHalf_1": {
+                    "ArrowGround_1": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_2": {
+                    "ArrowGround_2": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_3": {
+                    "ArrowGround_3": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_4": {
+                    "ArrowGround_4": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "LightArrow_1": {
+                    "LlightArrow_1": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_2": {
+                    "LlightArrow_2": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_3": {
+                    "LlightArrow_3": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_4": {
+                    "LlightArrow_4": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LineGround_1": {
+                    "LineGround_1": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_2": {
+                    "LineGround_2": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_3": {
+                    "LineGround_3": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_4": {
+                    "LineGround_4": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "ShadowArrow_1": {
+                    "Shadow_1": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_2": {
+                    "Shadow_2": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_3": {
+                    "Shadow_3": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_4": {
+                    "Shadow_4": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "TargetVolleyofarrows": {
+                    "Target": { "name": "Volleyofarrows/targetVolleyofarrows", "width": 48, "height": 48 }
+                },
+                "WayArrow_1": {
+                    "WayArrow_1": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_2": {
+                    "WayArrow_2": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_3": {
+                    "WayArrow_3": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_4": {
+                    "WayArrow_4": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                }
+            }
+        },
+        {
+            "name": "normal",
+            "attachments": {
+                "ArrowFull_1": {
+                    "ArrowFull_1": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_2": {
+                    "ArrowFull_2": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_3": {
+                    "ArrowFull_3": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_4": {
+                    "ArrowFull_4": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_5": {
+                    "ArrowFull_5": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_6": {
+                    "ArrowFull_6": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_7": {
+                    "ArrowFull_7": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_8": {
+                    "ArrowFull_8": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_9": {
+                    "ArrowFull_9": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_10": {
+                    "ArrowFull_10": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_11": {
+                    "ArrowFull_11": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowFull_12": {
+                    "ArrowFull_12": { "name": "Volleyofarrows/arrowFullVolleyofarrows", "width": 16, "height": 34 }
+                },
+                "ArrowHalf_1": {
+                    "ArrowGround_1": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_2": {
+                    "ArrowGround_2": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_3": {
+                    "ArrowGround_3": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_4": {
+                    "ArrowGround_4": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_5": {
+                    "ArrowGround_5": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_6": {
+                    "ArrowGround_6": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_7": {
+                    "ArrowGround_7": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_8": {
+                    "ArrowGround_8": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_9": {
+                    "ArrowGround_9": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_10": {
+                    "ArrowGround_10": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_11": {
+                    "ArrowGround_11": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "ArrowHalf_12": {
+                    "ArrowGround_12": { "name": "Volleyofarrows/arrowHalfVolleyofarrows", "y": 11.29, "width": 16, "height": 24 }
+                },
+                "LightArrow_1": {
+                    "LlightArrow_1": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_2": {
+                    "LlightArrow_2": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_3": {
+                    "LlightArrow_3": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_4": {
+                    "LlightArrow_4": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_5": {
+                    "LlightArrow_5": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_6": {
+                    "LlightArrow_6": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_7": {
+                    "LlightArrow_7": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_8": {
+                    "LlightArrow_8": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_9": {
+                    "LlightArrow_9": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_10": {
+                    "LlightArrow_10": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_11": {
+                    "LlightArrow_11": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LightArrow_12": {
+                    "LlightArrow_12": { "name": "Volleyofarrows/lightArrowVolleyofarrows", "width": 120, "height": 121 }
+                },
+                "LineGround_1": {
+                    "LineGround_1": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_2": {
+                    "LineGround_2": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_3": {
+                    "LineGround_3": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_4": {
+                    "LineGround_4": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_5": {
+                    "LineGround_5": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_6": {
+                    "LineGround_6": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_7": {
+                    "LineGround_7": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_8": {
+                    "LineGround_8": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_9": {
+                    "LineGround_9": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_10": {
+                    "LineGround_10": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_11": {
+                    "LineGround_11": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "LineGround_12": {
+                    "LineGround_12": { "name": "Volleyofarrows/lineVolleyofarrows", "y": -11.72, "width": 14, "height": 2 }
+                },
+                "ShadowArrow_1": {
+                    "Shadow_1": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_2": {
+                    "Shadow_2": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_3": {
+                    "Shadow_3": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_4": {
+                    "Shadow_4": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_5": {
+                    "Shadow_5": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_6": {
+                    "Shadow_6": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_7": {
+                    "Shadow_7": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_8": {
+                    "Shadow_8": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_9": {
+                    "Shadow_9": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_10": {
+                    "Shadow_10": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_11": {
+                    "Shadow_11": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "ShadowArrow_12": {
+                    "Shadow_12": { "name": "Volleyofarrows/shadowVolleyofarrows", "width": 15, "height": 33 }
+                },
+                "TargetMegaVolleyofarrows": {
+                    "TargetMega": { "name": "Volleyofarrows/targetMegaVolleyofarrows", "width": 121, "height": 120 }
+                },
+                "TargetVolleyofarrows": {
+                    "Target": { "name": "Volleyofarrows/targetVolleyofarrows", "width": 48, "height": 48 }
+                },
+                "WayArrow_7": {
+                    "WayArrow_7": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_8": {
+                    "WayArrow_8": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_10": {
+                    "WayArrow_10": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                },
+                "WayArrow_12": {
+                    "WayArrow_12": { "name": "Volleyofarrows/wayVolleyofarrows", "x": 25.98, "y": -75.19, "width": 170, "height": 167 }
+                }
+            }
+        }
+    ],
+    "events": {
+        "damage": {}
+    },
+    "animations": {
+        "active": {
+            "slots": {
+                "ArrowFull_1": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_2": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_3": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_4": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_5": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_6": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_7": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_8": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_9": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_10": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_11": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowFull_12": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "ArrowHalf_1": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_1" }]
+                },
+                "ArrowHalf_2": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_2" }]
+                },
+                "ArrowHalf_3": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_3" }]
+                },
+                "ArrowHalf_4": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_4" }]
+                },
+                "ArrowHalf_5": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_5" }]
+                },
+                "ArrowHalf_6": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_6" }]
+                },
+                "ArrowHalf_7": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_7" }]
+                },
+                "ArrowHalf_8": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_8" }]
+                },
+                "ArrowHalf_9": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_9" }]
+                },
+                "ArrowHalf_10": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_10" }]
+                },
+                "ArrowHalf_11": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_11" }]
+                },
+                "ArrowHalf_12": {
+                    "attachment": [{}, { "time": 1, "name": "ArrowGround_12" }]
+                },
+                "Explosion1Volleyofarrows": {
+                    "rgba": [
+                        { "time": 1.4333, "color": "ffffffff" },
+                        { "time": 1.6333, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1, "name": "Explosion_1" }]
+                },
+                "Explosion1Volleyofarrows2": {
+                    "rgba": [
+                        { "time": 1.4, "color": "ffffffff" },
+                        { "time": 1.5667, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.0333, "name": "Explosion_2" }]
+                },
+                "Explosion1Volleyofarrows3": {
+                    "rgba": [
+                        { "time": 1.3667, "color": "ffffffff" },
+                        { "time": 1.5, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.0667, "name": "Explosion_3" }]
+                },
+                "Explosion1Volleyofarrows4": {
+                    "rgba": [
+                        { "time": 1.5667, "color": "ffffffff" },
+                        { "time": 1.8, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.1, "name": "Explosion_4" }]
+                },
+                "Explosion1Volleyofarrows5": {
+                    "rgba": [
+                        { "time": 1.3333, "color": "ffffffff" },
+                        { "time": 1.4333, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.1333, "name": "Explosion_5" }]
+                },
+                "Explosion1Volleyofarrows6": {
+                    "rgba": [
+                        { "time": 1.5, "color": "ffffffff" },
+                        { "time": 1.6667, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.1667, "name": "Explosion_6" }]
+                },
+                "Explosion1Volleyofarrows7": {
+                    "rgba": [
+                        { "time": 1.5, "color": "ffffffff" },
+                        { "time": 1.7, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.2, "name": "Explosion_7" }]
+                },
+                "LightArrow_1": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_2": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_3": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_4": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_5": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_6": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_7": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_8": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_9": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_10": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_11": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightArrow_12": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "LightExplosion1Volleyofarrows": {
+                    "rgba": [
+                        { "time": 1.2, "color": "ffffffff" },
+                        { "time": 1.6667, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1, "name": "LightExplosion_1" }]
+                },
+                "LightExplosion1Volleyofarrows2": {
+                    "rgba": [
+                        { "time": 1.2333, "color": "ffffffff" },
+                        { "time": 1.6, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.0333, "name": "LightExplosion_2" }]
+                },
+                "LightExplosion1Volleyofarrows3": {
+                    "rgba": [
+                        { "time": 1.2333, "color": "ffffffff" },
+                        { "time": 1.5333, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.0667, "name": "LightExplosion_3" }]
+                },
+                "LightExplosion1Volleyofarrows4": {
+                    "rgba": [
+                        { "time": 1.3667, "color": "ffffffff" },
+                        { "time": 1.8667, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.1, "name": "LightExplosion_4" }]
+                },
+                "LightExplosion1Volleyofarrows5": {
+                    "rgba": [
+                        { "time": 1.2333, "color": "ffffffff" },
+                        { "time": 1.4667, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.1333, "name": "LightExplosion_5" }]
+                },
+                "LightExplosion1Volleyofarrows6": {
+                    "rgba": [
+                        { "time": 1.3333, "color": "ffffffff" },
+                        { "time": 1.7, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.1667, "name": "LightExplosion_6" }]
+                },
+                "LightExplosion1Volleyofarrows7": {
+                    "rgba": [
+                        { "time": 1.3667, "color": "ffffffff" },
+                        { "time": 1.7333, "color": "ffffff00" }
+                    ],
+                    "attachment": [{ "time": 1.2, "name": "LightExplosion_7" }]
+                },
+                "LightExplosive_1": {
+                    "attachment": [{ "name": "LightExplosive_1" }, { "time": 1 }]
+                },
+                "LightExplosive_2": {
+                    "attachment": [{ "name": "LightExplosive_2" }, { "time": 1 }]
+                },
+                "LightExplosive_3": {
+                    "attachment": [{ "name": "LightExplosive_3" }, { "time": 1 }]
+                },
+                "LightExplosive_4": {
+                    "attachment": [{ "name": "LightExplosive_4" }, { "time": 1 }]
+                },
+                "LightExplosive_5": {
+                    "attachment": [{ "name": "LightExplosive_4" }, { "time": 1 }]
+                },
+                "LightExplosive_6": {
+                    "attachment": [{ "name": "LightExplosive_6" }, { "time": 1 }]
+                },
+                "LightExplosive_7": {
+                    "attachment": [{ "name": "LightExplosive_7" }, { "time": 1 }]
+                },
+                "LightExplosive_8": {
+                    "attachment": [{ "name": "LightExplosive_8" }, { "time": 1 }]
+                },
+                "LightExplosive_9": {
+                    "attachment": [{ "name": "LightExplosive_9" }, { "time": 1 }]
+                },
+                "LightExplosive_10": {
+                    "attachment": [{ "name": "LightExplosive_10" }, { "time": 1 }]
+                },
+                "LightExplosive_11": {
+                    "attachment": [{ "name": "LightExplosive_11" }, { "time": 1 }]
+                },
+                "LightExplosive_12": {
+                    "attachment": [{ "name": "LightExplosive_12" }, { "time": 1 }]
+                },
+                "LineGround_1": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_1" }]
+                },
+                "LineGround_2": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_2" }]
+                },
+                "LineGround_3": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_3" }]
+                },
+                "LineGround_4": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_4" }]
+                },
+                "LineGround_5": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_5" }]
+                },
+                "LineGround_6": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_6" }]
+                },
+                "LineGround_7": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_7" }]
+                },
+                "LineGround_8": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_8" }]
+                },
+                "LineGround_9": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_9" }]
+                },
+                "LineGround_10": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_10" }]
+                },
+                "LineGround_11": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_11" }]
+                },
+                "LineGround_12": {
+                    "attachment": [{}, { "time": 1, "name": "LineGround_12" }]
+                },
+                "ShadowArrow_1": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_2": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_3": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_4": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_5": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_6": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_7": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_8": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_9": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_10": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_11": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "ShadowArrow_12": {
+                    "rgba": [{ "color": "ffffffff" }, { "time": 0.6333, "color": "ffffff64" }, { "time": 1, "color": "ffffffff" }],
+                    "attachment": [{ "time": 1 }]
+                },
+                "WayArrow_2": {
+                    "attachment": [{ "time": 0.0667, "name": "WayArrow_2" }, { "time": 1 }]
+                },
+                "WayArrow_3": {
+                    "attachment": [{ "name": "WayArrow_3" }, { "time": 1 }]
+                },
+                "WayArrow_4": {
+                    "attachment": [{ "name": "WayArrow_4" }, { "time": 1 }]
+                },
+                "WayArrow_7": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "WayArrow_8": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "WayArrow_10": {
+                    "attachment": [{ "time": 1 }]
+                },
+                "WayArrow_12": {
+                    "attachment": [{ "time": 1 }]
+                }
+            },
+            "bones": {
+                "ARROWFull_1": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "y": -8.49,
+                            "curve": [0.247, -88.9, 0.688, -86.74, 0.016, -4.07, 1, 890.67]
+                        },
+                        { "time": 1, "y": 890.67 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.125, 0.489, 0.422, 1.5, 0.125, 0.489, 0.422, 1.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.756, 1.5, 0.964, 0.646, 0.756, 1.5, 0.964, 0.646]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "ShadowArrow_1": {
+                    "translate": [{ "y": -8.97 }, { "time": 1, "x": 1.92, "y": 884.59 }],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ArrowHalf_1": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.0667, "value": 15 },
+                        { "time": 1.1333, "value": -7 },
+                        { "time": 1.2, "value": 5 },
+                        { "time": 1.2667, "value": -3 },
+                        { "time": 1.3333 }
+                    ]
+                },
+                "WayArrow_1": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_2": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "y": -23.89,
+                            "curve": [0.269, -78.73, 0.806, -86.31, 0.474, 271.8, 0.943, 854.36]
+                        },
+                        { "time": 1, "x": -5.2, "y": 867.96 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.125, 0.489, 0.422, 1.5, 0.125, 0.489, 0.422, 1.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.756, 1.5, 0.964, 0.646, 0.756, 1.5, 0.964, 0.646]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_2": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ArrowHalf_2": {
+                    "rotate": [
+                        { "time": 1, "value": 20 },
+                        { "time": 1.0667, "value": -15 },
+                        { "time": 1.1333, "value": 7 },
+                        { "time": 1.2, "value": -5 },
+                        { "time": 1.2667, "value": 3 },
+                        { "time": 1.3333 }
+                    ]
+                },
+                "ARROWFull_3": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": -10.93,
+                            "y": -15.31,
+                            "curve": [0.284, -133, 0.728, -108.74, 0.266, 143.38, 0.927, 830.33]
+                        },
+                        { "time": 1, "x": -13.15, "y": 883.89 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_3": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ArrowHalf_3": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.1, "value": 15 },
+                        { "time": 1.1667, "value": -3 },
+                        { "time": 1.2333, "value": 3 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ARROWFull_4": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": 11.26,
+                            "y": -15.54,
+                            "curve": [0.29, -36.62, 0.812, -58.65, 0.331, 232.82, 0.903, 782.54]
+                        },
+                        { "time": 1, "x": 12.1, "y": 874.68 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_4": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ArrowHalf_4": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.1, "value": 15 },
+                        { "time": 1.1667, "value": -3 },
+                        { "time": 1.2333, "value": 3 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ShadowArrow_2": {
+                    "translate": [{ "y": -23.98 }, { "time": 1, "x": 1.92, "y": 857.99 }],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_4": {
+                    "translate": [
+                        { "x": 11.23, "y": -14.67 },
+                        { "time": 1, "x": 17.32, "y": 874.32 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_3": {
+                    "translate": [
+                        { "x": -11.29, "y": -16.04 },
+                        { "time": 1, "x": -14.18, "y": 874.32 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ARROWFull_5": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": 11.26,
+                            "y": -27.29,
+                            "curve": [0.549, -36.94, 0.919, -53.36, 0.353, 164.05, 0.866, 714.15]
+                        },
+                        { "time": 1, "x": 4.79, "y": 858.52 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_5": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_6": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": -10.44,
+                            "y": -27.29,
+                            "curve": [0.35, -126.37, 0.823, -92.55, 0.384, 133.6, 0.942, 822]
+                        },
+                        { "time": 1, "x": -25.16, "y": 872.86 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_6": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ShadowArrow_5": {
+                    "translate": [
+                        { "x": 11.23, "y": -27.7 },
+                        { "time": 1, "x": 17.48, "y": 850.33 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ARROWFull_7": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": 5.48,
+                            "y": -35.12,
+                            "curve": [0.501, -46.26, 0.971, -63.38, 0.419, 118.73, 0.96, 802.57]
+                        },
+                        { "time": 1, "x": -10.58, "y": 848.15 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_7": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_8": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": -4.53,
+                            "y": -35.12,
+                            "curve": [0.489, -91.43, 0.971, -75.61, 0.413, 99.8, 0.96, 811.8]
+                        },
+                        { "time": 1, "x": -22.82, "y": 857.38 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_8": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_9": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": 17.91,
+                            "y": -20.61,
+                            "curve": [0.37, 13.29, 0.849, -38.39, 0.331, 198, 0.903, 766.53]
+                        },
+                        { "time": 1, "x": 18.84, "y": 858.67 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_9": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_10": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": 17.61,
+                            "y": -33.59,
+                            "curve": [0.352, 50.84, 0.812, -54.84, 0.38, 125.54, 0.903, 751.59]
+                        },
+                        { "time": 1, "x": 5.09, "y": 843.72 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_10": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_11": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": -17.58,
+                            "y": -20.79,
+                            "curve": [0.357, -193.73, 0.857, -98.1, 0.248, 32.44, 0.927, 833.34]
+                        },
+                        { "time": 1, "x": -29.54, "y": 886.9 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_11": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ARROWFull_12": {
+                    "rotate": [
+                        {
+                            "curve": [0.34, 44.82, 0.901, -15.06]
+                        },
+                        { "time": 1, "value": -32.32 }
+                    ],
+                    "translate": [
+                        {
+                            "x": -16.58,
+                            "y": -33.45,
+                            "curve": [0.501, -171.94, 0.888, -94.02, 0.405, 70.22, 0.939, 823.98]
+                        },
+                        { "time": 1, "x": -36.28, "y": 869.43, "curve": "stepped" },
+                        { "time": 2, "x": -36.28, "y": 869.43 }
+                    ],
+                    "scale": [
+                        {
+                            "x": 0.3,
+                            "y": 0.3,
+                            "curve": [0.098, 0.449, 0.333, 1.5, 0.098, 0.449, 0.333, 1.5]
+                        },
+                        {
+                            "time": 0.5,
+                            "x": 1.5,
+                            "y": 1.5,
+                            "curve": [0.667, 1.5, 0.951, 0.699, 0.667, 1.5, 0.951, 0.699]
+                        },
+                        { "time": 1, "x": 0.5, "y": 0.5 }
+                    ]
+                },
+                "WayArrow_12": {
+                    "rotate": [
+                        {
+                            "time": 0.0667,
+                            "curve": [0.141, -4.2, 0.811, -13.55]
+                        },
+                        {
+                            "time": 0.8333,
+                            "value": -13.8,
+                            "curve": [0.889, -14.41, 0.944, 3.06]
+                        },
+                        { "time": 1 }
+                    ],
+                    "scale": [
+                        { "x": 0.093, "y": 0.135, "curve": "stepped" },
+                        {
+                            "time": 0.1333,
+                            "x": 0.093,
+                            "y": 0.135,
+                            "curve": [0.133, 0.182, 0.452, 0.4, 0.133, 0.217, 0.452, 0.4]
+                        },
+                        {
+                            "time": 0.5333,
+                            "x": 0.4,
+                            "y": 0.4,
+                            "curve": [0.68, 0.4, 1, 0.094, 0.68, 0.4, 1, 0.136]
+                        },
+                        { "time": 1, "x": 0.093, "y": 0.135 }
+                    ],
+                    "shear": [
+                        {
+                            "time": 0.0667,
+                            "x": -90,
+                            "curve": [0.185, -45, 0.578, 0, 0.132, 0.35, 0.578, 7.41]
+                        },
+                        {
+                            "time": 0.8333,
+                            "y": 7.41,
+                            "curve": [0.889, 0, 0.944, -111.18, 0.889, 7.41, 0.944, 0]
+                        },
+                        { "time": 1, "x": -90 }
+                    ]
+                },
+                "ShadowArrow_6": {
+                    "translate": [
+                        { "x": -10.68, "y": -27.7 },
+                        { "time": 1, "x": -14.26, "y": 850.33 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_7": {
+                    "translate": [
+                        { "x": 5.26, "y": -35.18 },
+                        { "time": 1, "x": 10.44, "y": 836.49 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_8": {
+                    "translate": [
+                        { "x": -4.17, "y": -35.18 },
+                        { "time": 1, "x": -7.79, "y": 836.49 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_9": {
+                    "translate": [
+                        { "x": 17.45, "y": -20.49 },
+                        { "time": 1, "x": 30.38, "y": 863.74 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_10": {
+                    "translate": [
+                        { "x": 17.45, "y": -33.54 },
+                        { "time": 1, "x": 30.38, "y": 845.69 }
+                    ],
+                    "scale": [
+                        {
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.745, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_11": {
+                    "translate": [
+                        { "x": -17.68, "y": -20.18 },
+                        { "time": 1, "x": -27.83, "y": 866.28 }
+                    ],
+                    "scale": [
+                        {
+                            "y": 0.98,
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.725, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ShadowArrow_12": {
+                    "translate": [
+                        { "x": -16.65, "y": -34.14 },
+                        { "time": 1, "x": -27.83, "y": 846.14 }
+                    ],
+                    "scale": [
+                        {
+                            "y": 0.98,
+                            "curve": [0.069, 0.745, 0.422, 0.5, 0.069, 0.725, 0.422, 0.5]
+                        },
+                        {
+                            "time": 0.6333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [0.756, 0.5, 0.969, 0.854, 0.756, 0.5, 0.969, 0.854]
+                        },
+                        { "time": 1 }
+                    ]
+                },
+                "ArrowHalf_5": {
+                    "rotate": [
+                        { "time": 1, "value": 20 },
+                        { "time": 1.0667, "value": -15 },
+                        { "time": 1.1333, "value": 7 },
+                        { "time": 1.2, "value": -5 },
+                        { "time": 1.2667, "value": 3 },
+                        { "time": 1.3333 }
+                    ]
+                },
+                "ArrowHalf_6": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.0667, "value": 15 },
+                        { "time": 1.1333, "value": -7 },
+                        { "time": 1.2, "value": 5 },
+                        { "time": 1.2667, "value": -3 },
+                        { "time": 1.3333 }
+                    ]
+                },
+                "ArrowHalf_7": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.1, "value": 15 },
+                        { "time": 1.1667, "value": -3 },
+                        { "time": 1.2333, "value": 3 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ArrowHalf_8": {
+                    "rotate": [
+                        { "time": 1, "value": 12.7 },
+                        { "time": 1.1, "value": -9.9 },
+                        { "time": 1.1667, "value": 4.2 },
+                        { "time": 1.2333, "value": -2.7 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ArrowHalf_9": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.1, "value": 15 },
+                        { "time": 1.1667, "value": -3 },
+                        { "time": 1.2333, "value": 3 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ArrowHalf_10": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.1, "value": 15 },
+                        { "time": 1.1667, "value": -3 },
+                        { "time": 1.2333, "value": 3 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ArrowHalf_11": {
+                    "rotate": [
+                        { "time": 1, "value": -35.6 },
+                        { "time": 1.1, "value": 6.6 },
+                        { "time": 1.1667, "value": -12.3 },
+                        { "time": 1.2333, "value": 5.7 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "ArrowHalf_12": {
+                    "rotate": [
+                        { "time": 1, "value": -20 },
+                        { "time": 1.1, "value": 15 },
+                        { "time": 1.1667, "value": -3 },
+                        { "time": 1.2333, "value": 3 },
+                        { "time": 1.3 }
+                    ]
+                },
+                "Explosion1Volleyofarrows": {
+                    "rotate": [
+                        {
+                            "time": 1,
+                            "value": 121.2,
+                            "curve": [1.056, 75.06, 1.163, 12.22]
+                        },
+                        {
+                            "time": 1.2667,
+                            "value": -2.87,
+                            "curve": [1.409, -20.26, 1.567, -22.46]
+                        },
+                        { "time": 1.6333, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.108, 0.831, 1.247, 1.1, 1.108, 0.831, 1.247, 1.1]
+                        },
+                        {
+                            "time": 1.3667,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.457, 1.1, 1.543, 0.8, 1.457, 1.1, 1.543, 0.8]
+                        },
+                        { "time": 1.6333, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows": {
+                    "scale": [
+                        {
+                            "time": 1,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.083, 0.783, 1.441, 1.2, 1.083, 0.783, 1.441, 1.2]
+                        },
+                        { "time": 1.6667, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_1": {
+                    "translate": [{ "time": 1, "y": 893.75 }]
+                },
+                "Explosion1Volleyofarrows2": {
+                    "rotate": [
+                        {
+                            "time": 1.0333,
+                            "value": 121.2,
+                            "curve": [1.08, 75.06, 1.18, 12.22]
+                        },
+                        {
+                            "time": 1.2667,
+                            "value": -2.87,
+                            "curve": [1.387, -20.26, 1.511, -22.46]
+                        },
+                        { "time": 1.5667, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1.0333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.124, 0.831, 1.232, 1.1, 1.124, 0.831, 1.232, 1.1]
+                        },
+                        {
+                            "time": 1.3333,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.409, 1.1, 1.491, 0.8, 1.409, 1.1, 1.491, 0.8]
+                        },
+                        { "time": 1.5667, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows2": {
+                    "scale": [
+                        {
+                            "time": 1.0333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.103, 0.783, 1.411, 1.2, 1.103, 0.783, 1.411, 1.2]
+                        },
+                        { "time": 1.6, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_2": {
+                    "translate": [{ "time": 1.0333, "x": 12, "y": 808.39 }]
+                },
+                "Explosion1Volleyofarrows3": {
+                    "rotate": [
+                        {
+                            "time": 1.0667,
+                            "value": 121.2,
+                            "curve": [1.104, 75.06, 1.164, 12.22]
+                        },
+                        {
+                            "time": 1.2333,
+                            "value": -2.87,
+                            "curve": [1.329, -20.26, 1.456, -22.46]
+                        },
+                        { "time": 1.5, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1.0667,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.139, 0.831, 1.219, 1.1, 1.139, 0.831, 1.219, 1.1]
+                        },
+                        {
+                            "time": 1.3,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.361, 1.1, 1.439, 0.8, 1.361, 1.1, 1.439, 0.8]
+                        },
+                        { "time": 1.5, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows3": {
+                    "scale": [
+                        {
+                            "time": 1.0667,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.122, 0.783, 1.382, 1.2, 1.122, 0.783, 1.382, 1.2]
+                        },
+                        { "time": 1.5333, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_3": {
+                    "translate": [{ "time": 1.0667, "x": -73.35, "y": 921.76 }]
+                },
+                "Explosion1Volleyofarrows4": {
+                    "rotate": [
+                        {
+                            "time": 1.1,
+                            "value": 121.2,
+                            "curve": [1.161, 75.06, 1.287, 12.22]
+                        },
+                        {
+                            "time": 1.4,
+                            "value": -2.87,
+                            "curve": [1.57, -21.84, 1.721, -22.44]
+                        },
+                        { "time": 1.8, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1.1,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.218, 0.831, 1.369, 1.1, 1.218, 0.831, 1.369, 1.1]
+                        },
+                        {
+                            "time": 1.5,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.611, 1.1, 1.689, 0.8, 1.611, 1.1, 1.689, 0.8]
+                        },
+                        { "time": 1.8, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows4": {
+                    "scale": [
+                        {
+                            "time": 1.1,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.19, 0.783, 1.621, 1.2, 1.19, 0.783, 1.621, 1.2]
+                        },
+                        { "time": 1.8667, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_4": {
+                    "translate": [{ "time": 1.1, "x": 73.35, "y": 860.4 }]
+                },
+                "Explosion1Volleyofarrows5": {
+                    "rotate": [
+                        {
+                            "time": 1.1333,
+                            "value": 121.2,
+                            "curve": [1.161, 75.06, 1.216, 12.22]
+                        },
+                        {
+                            "time": 1.2667,
+                            "value": -2.87,
+                            "curve": [1.337, -20.26, 1.401, -22.46]
+                        },
+                        { "time": 1.4333, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1.1333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.187, 0.831, 1.241, 1.1, 1.187, 0.831, 1.241, 1.1]
+                        },
+                        {
+                            "time": 1.3,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.344, 1.1, 1.389, 0.8, 1.344, 1.1, 1.389, 0.8]
+                        },
+                        { "time": 1.4333, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows5": {
+                    "scale": [
+                        {
+                            "time": 1.1333,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.174, 0.783, 1.356, 1.2, 1.174, 0.783, 1.356, 1.2]
+                        },
+                        { "time": 1.4667, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_5": {
+                    "translate": [{ "time": 1.1333, "x": -9.34, "y": 949.76 }]
+                },
+                "Explosion1Volleyofarrows6": {
+                    "rotate": [
+                        {
+                            "time": 1.1667,
+                            "value": 121.2,
+                            "curve": [1.212, 75.06, 1.317, 12.22]
+                        },
+                        {
+                            "time": 1.4,
+                            "value": -2.87,
+                            "curve": [1.515, -20.26, 1.614, -22.46]
+                        },
+                        { "time": 1.6667, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1.1667,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.254, 0.831, 1.337, 1.1, 1.254, 0.831, 1.337, 1.1]
+                        },
+                        {
+                            "time": 1.4333,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.506, 1.1, 1.594, 0.8, 1.506, 1.1, 1.594, 0.8]
+                        },
+                        { "time": 1.6667, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows6": {
+                    "scale": [
+                        {
+                            "time": 1.1667,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.233, 0.783, 1.519, 1.2, 1.233, 0.783, 1.519, 1.2]
+                        },
+                        { "time": 1.7, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_6": {
+                    "translate": [{ "time": 1.1667, "x": 65.35, "y": 936.43 }]
+                },
+                "Explosion1Volleyofarrows7": {
+                    "rotate": [
+                        {
+                            "time": 1.2,
+                            "value": 121.2,
+                            "curve": [1.244, 75.06, 1.32, 12.22]
+                        },
+                        {
+                            "time": 1.4,
+                            "value": -2.87,
+                            "curve": [1.511, -20.26, 1.649, -22.46]
+                        },
+                        { "time": 1.7, "value": -22.69 }
+                    ],
+                    "scale": [
+                        {
+                            "time": 1.2,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.284, 0.831, 1.373, 1.1, 1.284, 0.831, 1.373, 1.1]
+                        },
+                        {
+                            "time": 1.4667,
+                            "x": 1.1,
+                            "y": 1.1,
+                            "curve": [1.537, 1.1, 1.63, 0.8, 1.537, 1.1, 1.63, 0.8]
+                        },
+                        { "time": 1.7, "x": 0.8, "y": 0.8 }
+                    ]
+                },
+                "LightExplosion1Volleyofarrows7": {
+                    "scale": [
+                        {
+                            "time": 1.2,
+                            "x": 0.5,
+                            "y": 0.5,
+                            "curve": [1.264, 0.783, 1.558, 1.2, 1.264, 0.783, 1.558, 1.2]
+                        },
+                        { "time": 1.7333, "x": 1.2, "y": 1.2 }
+                    ]
+                },
+                "Explosion_7": {
+                    "translate": [{ "time": 1.2, "x": -52.02, "y": 839.06 }]
+                }
+            },
+            "events": [{ "time": 1, "name": "damage" }]
+        }
+    }
+}

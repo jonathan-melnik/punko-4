@@ -1,0 +1,28 @@
+{
+    "name": "template-playable-vite",
+    "description": "A Phaser 3 template using Vite.",
+    "version": "1.4.0",
+    "type": "module",
+    "scripts": {
+        "dev": "node tools/generate-assets-base64.js && vite --config vite/config.dev.mjs",
+        "assets": "node tools/generate-assets-base64.js",
+        "build": "node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js && node tools/packer.js",
+        "build:all": "node tools/build-all.js",
+        "build:all-versions": "node tools/build-all-versions.js",
+        "dist:index": "node tools/generate-dist-index.js",
+        "serve:dist": "node tools/generate-dist-index.js && serve dist -l 5000"
+    },
+    "devDependencies": {
+        "@esotericsoftware/spine-core": "^4.2.82",
+        "@esotericsoftware/spine-phaser-v4": "^4.2.82",
+        "mime-types": "^3.0.1",
+        "prettier": "^3.0.0",
+        "terser": "^5.39.0",
+        "serve": "^14.2.4",
+        "vite": "^6.3.1"
+    },
+    "dependencies": {
+        "pako": "^2.1.0",
+        "phaser": "^4.0.0-rc.4"
+    }
+}

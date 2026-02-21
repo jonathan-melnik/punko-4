@@ -1,0 +1,57 @@
+// -------------------------------------------------
+// Game Config - Aspect ratios and map dimensions
+// -------------------------------------------------
+
+import { versionIds, StartOnIds, CardId, ScriptIds } from "./enums.js";
+import { versionConfigMap, defaultConfig } from "./versions-config.js";
+
+export const isProductionBuild = typeof import.meta !== "undefined" && import.meta.env?.PROD === true;
+
+// Get version from Vite's define (injected at build time), default to defaultConfig
+// When VERSION is not set or empty, use defaultConfig for backward compatibility
+const VERSION = typeof __VERSION__ !== "undefined" ? __VERSION__ : "";
+const debugVersion = versionIds.withArcherMultiShooting;
+// Only use debugVersion during development (not during production builds)
+const actualVersion = isProductionBuild ? VERSION : debugVersion || VERSION;
+export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ? versionConfigMap[actualVersion] : defaultConfig;
+
+let gameConfig = {
+    // Debug: Select which screen/state to start with (use StartOnIds enum values)
+    // Only one can be active at a time. Use StartOnIds.default for normal game start.
+    startOn: { id: StartOnIds.default, params: { cardIds: [CardId.VolleyOfArrows] } },
+    debug: {
+        // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
+        showPosition: false,
+        // Debug flag: Show FPS meter (top-left corner)
+        showFps: true,
+        // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
+        showPerfProfiler: true,
+    },
+    // Remote logging: Set to your desktop server URL to receive logs from mobile
+    // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
+    remoteLogUrl: "",
+    // Debug flag: Start with a specific script (1: script1, 2: script2, 3: script3)
+    startScript: ScriptIds.script1,
+    // Mana cost for using cards
+    cardManaCost: 2,
+    // Enemy attack line - Y position in design space where enemies stop walking and start attacking
+    enemyAttackLineY: 510,
+    // Store URL for the game
+    storeUrl: "https://punko-io.onelink.me/Ak2p/punko",
+    // Sound settings - always on in production builds (npm run build / build:all / build:all-versions)
+    isSoundEnabled: false,
+};
+
+if (isProductionBuild) {
+    gameConfig = {
+        ...gameConfig,
+        isSoundEnabled: true,
+        debug: {
+            showPosition: false,
+            showFps: false,
+            showPerfProfiler: false,
+        },
+    };
+}
+
+export { gameConfig };

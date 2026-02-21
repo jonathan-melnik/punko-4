@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <title>Phaser - Template</title>
+        <style>
+            :root {
+                --vh: 1vh;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                color: rgba(255, 255, 255, 0.87);
+                background-color: #000000;
+                overflow: hidden;
+            }
+
+            #app {
+                width: 100%;
+                height: calc(var(--vh, 1vh) * 100);
+                overflow: hidden;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        </style>
+        <script>
+            // Set --vh to actual viewport height (accounts for mobile browser UI)
+            function setVH() {
+                document.documentElement.style.setProperty("--vh", window.innerHeight * 0.01 + "px");
+            }
+            setVH();
+            window.addEventListener("resize", setVH);
+            window.addEventListener("orientationchange", function () {
+                setTimeout(setVH, 100);
+            });
+        </script>
+    </head>
+
+    <body>
+        <div id="app">
+            <div id="game-container"></div>
+        </div>
+        <script type="module" src="src/init.js"></script>
+    </body>
+</html>

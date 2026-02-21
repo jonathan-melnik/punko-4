@@ -1,0 +1,241 @@
+// -------------------------------------------------
+// Enemy - Base class for all enemies
+// -------------------------------------------------
+
+import { WorldObject } from "../../WorldObject.js";
+
+let id = 0;
+export class Enemy extends WorldObject {
+    constructor(scene, x, y) {
+        super(scene, x, y);
+        this.id = null; // clases that inherit from Enemy should set this
+        this.speed = 0;
+        this.isActive = true;
+        this.isDead = false; // Track if enemy is dead (may still be animating)
+        this.health = 500;
+        this.xpValue = 10;
+        this.damagePerHit = 1;
+        this.scriptId = null; // ID of the script that spawned this enemy
+        this.isFlipped = Math.random() < 0.5;
+        this._stopped = false;
+
+        this.isStunned = false;
+        this.stunTimer = 0;
+        this.STUN_DURATION = 2000;
+
+        // Rectangle used only for walking collision with towers (subclasses can override)
+        this.walkArea = { width: 40, height: 60 };
+        // Set by EnemyManager when this enemy is blocked by a tower (null when not blocked)
+        this.blockingTower = null;
+        // Cause of death when playing a death animation: 'normal' | 'electricity' | 'fire' | null
+        this.deathCause = null;
+    }
+
+    /**
+     * Get walkArea bounds in design coordinates (centered on this.x, this.y).
+     * Used only for walking collision with towers.
+     * @returns {{ left: number, right: number, top: number, bottom: number }} Axis-aligned rectangle bounds
+     */
+    getWalkAreaBounds() {
+        if (!this.walkArea) {
+            return null;
+        }
+        const hw = this.walkArea.width / 2;
+        const hh = this.walkArea.height / 2;
+        return {
+            left: this.x - hw,
+            right: this.x + hw,
+            top: this.y - hh,
+            bottom: this.y + hh,
+        };
+    }
+
+    create() {}
+
+    update(delta) {
+        if (!this.isActive || !this.sprite) {
+            return;
+        }
+    }
+
+    destroy() {
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
+        }
+        this.isActive = false;
+    }
+
+    shouldRemove() {
+        return !this.isActive;
+    }
+
+    showDamageEffects(damage, actualDamage, showHitEffect = true) {
+        if (this.scene.effectsManager && actualDamage > 0) {
+            this.scene.effectsManager.showDamageNumber(this.x, this.y, damage);
+            // Only show hit effect if enemy survives the hit
+            if (showHitEffect) {
+                this.scene.effectsManager.showHitEffect(this.x, this.y);
+            }
+        }
+    }
+
+    onHit(damage) {
+        if (!this.isActive || !this.sprite) {
+            return 0;
+        }
+
+        if (this.isDying()) {
+            return 0;
+        }
+
+        const actualDamage = Math.min(damage, this.health);
+        this.health -= actualDamage;
+
+        this.showDamageEffects(damage, actualDamage);
+
+        if (this.health <= 0) {
+            this.isDead = true; // Mark as dead immediately
+            this.destroy();
+        }
+
+        return actualDamage;
+    }
+
+    // Scales from 0 to normal size with a bounce effect
+    playSpawnAnimation() {
+        this.playTweenSpawnAnimation();
+    }
+
+    /**
+     * Play a tween-based spawn animation (scale up with bounce effect)
+     * Can be called by subclasses that need tween animation instead of spine animation
+     * @param {boolean} playWalkAnimation - Whether to play walk animation after spawn completes (default: false)
+     */
+    playTweenSpawnAnimation(playWalkAnimation = false) {
+        if (!this.sprite || !this.isActive) {
+            return;
+        }
+
+        this.applyFlip(this.isFlipped);
+
+        const originalScaleX = this.sprite.scaleX;
+        const originalScaleY = this.sprite.scaleY;
+        this.canWalk = false;
+
+        this.sprite.setScale(0, 0);
+
+        // Fallback timeout to ensure canWalk is set to true even if tween doesn't complete
+        // This prevents zombies from being stuck unable to move
+        const fallbackTimer = this.scene.time.delayedCall(500, () => {
+            if (this.isActive && this.canWalk === false) {
+                this.canWalk = true;
+            }
+        });
+
+        this.scene.tweens.add({
+            targets: this.sprite,
+            scaleX: originalScaleX * 1.6, // Slightly overshoot
+            scaleY: originalScaleY * 1.6,
+            duration: 100,
+            ease: "Sine.easeOut",
+            onComplete: () => {
+                if (this.sprite && this.isActive) {
+                    this.scene.tweens.add({
+                        targets: this.sprite,
+                        scaleX: originalScaleX,
+                        scaleY: originalScaleY,
+                        duration: 200,
+                        ease: "Sine.easeIn",
+                        onComplete: () => {
+                            if (fallbackTimer) {
+                                this.scene.time.removeEvent(fallbackTimer);
+                            }
+                        },
+                    });
+                    this.canWalk = true;
+                    if (playWalkAnimation && this.playAnimation) {
+                        this.playAnimation("walk", true);
+                    }
+                } else {
+                    if (fallbackTimer) {
+                        this.scene.time.removeEvent(fallbackTimer);
+                    }
+                }
+            },
+        });
+    }
+
+    applyStun() {
+        if (!this.isActive || !this.sprite) {
+            return;
+        }
+        this.isStunned = true;
+        this.stunTimer = this.STUN_DURATION;
+    }
+
+    /**
+     * Apply or re-apply the horizontal flip using negative scaleX
+     */
+    applyFlip(value) {
+        this.isFlipped = value;
+        if (this.sprite) {
+            const currentScaleY = this.sprite.scaleY;
+            const currentScaleX = this.isFlipped ? -Math.abs(this.sprite.scaleX) : Math.abs(this.sprite.scaleX);
+            this.sprite.setScale(-currentScaleX, currentScaleY);
+        }
+    }
+
+    /**
+     * Whether the enemy is currently playing a death animation (dead but not yet destroyed).
+     * While true, the enemy cannot move, attack, or be affected by tower-block logic.
+     * @returns {boolean}
+     */
+    isDying() {
+        return this.deathCause != null;
+    }
+
+    /**
+     * Mark the enemy as dead and starting a death animation. Sets deathCause, isDead, health to 0.
+     * Subclasses call this (or startDeathAnimation) when beginning any death animation.
+     * @param {string} cause - Cause of death: 'normal' | 'electricity' | 'fire'
+     */
+    beginDeath(cause) {
+        this.deathCause = cause;
+        this.isDead = true;
+        this.health = 0;
+    }
+
+    isStopped() {
+        return this._stopped;
+    }
+
+    setStopped(value) {
+        this._stopped = value;
+    }
+
+    /**
+     * Increase enemy speed with easing animation
+     * @param {Object} config - Configuration object with speedMultiplier and transitionDuration
+     */
+    increaseSpeed(config) {
+        if (!this.isActive || this.isDead || !this.scene) {
+            return;
+        }
+
+        // Store original speed if not already stored (so we can calculate target)
+        if (this._originalSpeed === undefined) {
+            this._originalSpeed = this.speed;
+        }
+
+        const targetSpeed = this._originalSpeed * config.speedMultiplier;
+
+        // Use Phaser tween to ease the speed increase
+        this.scene.tweens.add({
+            targets: this,
+            speed: targetSpeed,
+            duration: config.transitionDuration,
+            ease: "Sine.easeInOut",
+        });
+    }
+}

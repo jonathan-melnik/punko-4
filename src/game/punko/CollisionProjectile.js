@@ -1,0 +1,105 @@
+// -------------------------------------------------
+// CollisionProjectile - No target; moves in a direction and damages any enemy it overlaps.
+// Each enemy can only be damaged once per shot (hitEnemies Set).
+// -------------------------------------------------
+
+import { WorldObject } from "../WorldObject.js";
+import { ProjectileTrail } from "../fx/ProjectileTrail.js";
+import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
+import { versionsConfig } from "../../config/game-config.js";
+
+export class CollisionProjectile extends WorldObject {
+    constructor(scene, startX, startY, direction, enemyManager) {
+        super(scene, startX, startY);
+        this.startX = startX;
+        this.startY = startY;
+        this.enemyManager = enemyManager;
+        /** Direction: number (radians) or { directionX, directionY } */
+        this.direction = direction;
+        this.hitEnemies = new Set();
+        this.isActive = true;
+        this.damage = versionsConfig.values?.punko?.damage || 100;
+        this.hitRadius = 8;
+
+        const movementConfig =
+            typeof direction === "number"
+                ? { directionAngle: direction }
+                : { directionX: direction.directionX, directionY: direction.directionY };
+        this.movement = new ProjectileMovementStraightDirection(this, {
+            ...movementConfig,
+            speed: 450,
+            spriteAngleOffset: -Math.PI / 2,
+        });
+    }
+
+    create() {
+        this.sprite = this.scene.imageManager.addImageWithConfig({
+            assetKey: "bullet",
+            x: this.startX,
+            y: this.startY,
+            origin: { x: 0.5, y: 0.5 },
+            depth: 1,
+            scale: 0.4,
+        });
+
+        this.trail = new ProjectileTrail({
+            scene: this.scene,
+            depth: 0.9,
+            color: 0xfff8dc,
+            tailWidth: 0,
+            bodyWidth: 2,
+            headWidth: 2.5,
+        });
+
+        this.movement.setup();
+    }
+
+    update(delta) {
+        if (!this.isActive || !this.sprite) return;
+
+        if (this.movement.isComplete()) {
+            this.destroy();
+            return;
+        }
+
+        this.movement.update(delta);
+
+        if (this.movement.isComplete()) {
+            this.destroy();
+            return;
+        }
+
+        const enemies = this.enemyManager.getEnemies();
+        for (const enemy of enemies) {
+            if (!enemy || !enemy.sprite || enemy.isDead || !enemy.isActive) continue;
+            if (this.hitEnemies.has(enemy)) continue;
+            const dx = enemy.sprite.x - this.x;
+            const dy = enemy.sprite.y - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance <= this.hitRadius) {
+                this.hitEnemies.add(enemy);
+                enemy.onHit(this.damage);
+            }
+        }
+
+        if (this.trail) {
+            this.trail.update(delta, this.x, this.y);
+        }
+    }
+
+    destroy() {
+        if (this.trail) {
+            this.trail.destroy();
+            this.trail = null;
+        }
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
+        }
+        this.isActive = false;
+    }
+
+    shouldRemove() {
+        return !this.isActive;
+    }
+}

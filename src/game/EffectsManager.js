@@ -1,0 +1,92 @@
+// -------------------------------------------------
+// Effects Manager - Handles visual effects
+// -------------------------------------------------
+
+import Phaser from "phaser";
+import { screenUtils } from "../utils/screen-utils.js";
+
+export class EffectsManager {
+    constructor(scene) {
+        this.scene = scene;
+    }
+
+    spawnRipple(x, y) {
+        const ripple = this.scene.shapeManager.addCircle({
+            x,
+            y,
+            radius: 10,
+            fillColor: 0xffffff,
+            fillAlpha: 0.25,
+            depth: 2,
+        });
+
+        this.scene.tweens.add({
+            targets: ripple,
+            radius: 50,
+            alpha: 0,
+            duration: 420,
+            ease: "Quad.easeOut",
+            onComplete: () => ripple.destroy(),
+        });
+    }
+
+    showHitEffect(x, y) {
+        const maxRand = 20;
+        x += Math.random() * maxRand - maxRand / 2;
+        y += Math.random() * maxRand - maxRand / 2 - 5;
+        const hitEffect = this.scene.imageManager.addImageWithConfig({
+            assetKey: "Hit",
+            x: x,
+            y: y,
+            depth: 1.5,
+            scale: 0.5,
+        });
+
+        this.scene.time.delayedCall(300, () => {
+            if (hitEffect && hitEffect.active) {
+                hitEffect.destroy();
+            }
+        });
+    }
+
+    showDamageNumber(x, y, damage) {
+        const fontSize = 2 * 16;
+
+        const damageText = this.scene.textManager.addText({
+            text: `${Math.round(damage)}`,
+            x: x,
+            y: y,
+            fontSize: `${fontSize}px`,
+            fill: "#ffffff",
+            fontFamily: "'Lilita One', Arial, sans-serif",
+            align: "center",
+            depth: 1,
+            fontStyle: "bold",
+            strokeThickness: 8,
+            scale: 0.5, // I had to scale up the fontSize and scale down the scale because of zoom(when I fix zoom I can remove this)
+        });
+
+        const baseMoveDistance = 20;
+        const moveDistance = screenUtils.designToScreenValue(baseMoveDistance);
+
+        damageText.setAlpha(1);
+
+        this.scene.tweens.add({
+            targets: damageText,
+            y: y - moveDistance,
+            duration: 1000,
+            ease: "Power2.easeOut",
+        });
+
+        this.scene.tweens.add({
+            targets: damageText,
+            alpha: 0,
+            delay: 800,
+            duration: 200,
+            ease: "Power2.easeOut",
+            onComplete: () => {
+                damageText.destroy();
+            },
+        });
+    }
+}
