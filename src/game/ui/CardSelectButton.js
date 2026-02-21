@@ -51,6 +51,7 @@ export class CardSelectButton {
             scale: 0.475 * this.scaleFactor,
             depth: this.depth + 1,
             showBorder: false,
+            showStar: true,
         });
 
         // Create button title text

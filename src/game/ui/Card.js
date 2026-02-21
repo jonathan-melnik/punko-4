@@ -14,12 +14,16 @@ export class Card {
         this.depth = config.depth || 0;
         this.showBorder = config.showBorder !== undefined ? config.showBorder : false;
         this.showStar = config.showStar !== undefined ? config.showStar : true;
+        // starCount: 1–5 stars in a row (0 = none). Default 1 when showStar true, else 0.
+        this.starCount = config.starCount !== undefined
+            ? Math.max(0, Math.min(5, Math.round(config.starCount)))
+            : (this.showStar ? 1 : 0);
         this.isUI = config.isUI !== undefined ? config.isUI : false;
         this.cooldownProgress = 0.0; // 0.0 = fully hidden, 1.0 = fully revealed
         this.cardImageKey = null;
         this.cardImage = null;
         this.borderImage = null;
-        this.starImage = null;
+        this.starImages = []; // 1–5 star images in a row
         this.manaDropletImage = null;
         this.cooldownOverlayImage = null; // for disabled cards because of cooldown
         this.manaCostText = null;
@@ -52,14 +56,17 @@ export class Card {
         });
 
 
-        // Create star image on top of the card (if enabled)
-        this.starImage = this.scene.imageManager.addImageWithConfig({
-            assetKey: "card-star",
-            isUI: this.isUI,
-        });
-
-        if (this.starImage) {
-            this.starImage.setVisible(this.showStar);
+        // Create star images on top of the card (1–5 in a row, centered)
+        for (let i = 0; i < this.starCount; i++) {
+            const starImg = this.scene.imageManager.addImageWithConfig({
+                assetKey: "card-star",
+                depth: this.depth,
+                isUI: this.isUI,
+            });
+            if (starImg) {
+                starImg.setVisible(true);
+                this.starImages.push(starImg);
+            }
         }
 
 
@@ -107,12 +114,17 @@ export class Card {
         this.setScale(this.scale);
     }
 
+    /** Horizontal spacing between star centers (before scale) */
+    static get STAR_SPACING() {
+        return 20;
+    }
+
     setScale(scale) {
         this.scale = scale;
         this.borderImage.setScale(scale * 1.65);
         this.cooldownOverlayImage.setScale(scale * 1.6);
         this.cardImage.setScale(scale);
-        this.starImage.setScale(scale * 0.8);
+        this.starImages.forEach((img) => img.setScale(scale * 0.8));
         this.manaDropletImage.setScale(scale * 0.55);
         this.manaCostText.setScale(scale);
     }
@@ -143,7 +155,7 @@ export class Card {
             images.push(this.cooldownOverlayImage);
         }
         if (this.cardImage) images.push(this.cardImage);
-        if (this.starImage) images.push(this.starImage);
+        this.starImages.forEach((img) => images.push(img));
         if (this.manaDropletImage) images.push(this.manaDropletImage);
         return images;
     }
@@ -159,9 +171,7 @@ export class Card {
         if (this.cardImage) {
             images.push(this.cardImage);
         }
-        if (this.starImage) {
-            images.push(this.starImage);
-        }
+        this.starImages.forEach((img) => images.push(img));
         if (this.manaDropletImage) {
             images.push(this.manaDropletImage);
         }
@@ -218,9 +228,13 @@ export class Card {
         if (this.cardImage) {
             this.cardImage.setPosition(x, y - 9 * this.scale);
         }
-        if (this.starImage) {
-            this.starImage.setPosition(x, y + 29 * this.scale);
-        }
+        const starY = y + 29 * this.scale;
+        const spacing = Card.STAR_SPACING * this.scale;
+        const n = this.starImages.length;
+        this.starImages.forEach((img, i) => {
+            const starX = n === 1 ? x : x + (i - (n - 1) / 2) * spacing;
+            img.setPosition(starX, starY);
+        });
         if (this.manaDropletImage) {
             this.manaDropletImage.setPosition(x, y + 66 * this.scale);
         }
@@ -288,7 +302,7 @@ export class Card {
         this.borderImage = null;
         this.cooldownOverlayImage = null;
         this.cardImage = null;
-        this.starImage = null;
+        this.starImages = [];
         this.manaDropletImage = null;
         if (this.manaCostText) {
             this.manaCostText.destroy();
