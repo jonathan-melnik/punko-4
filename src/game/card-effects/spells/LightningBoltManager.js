@@ -16,11 +16,12 @@ export class LightningBoltManager extends CardEffectManagerBase {
     }
     onCardUsed(cardId, pointer) {
         if (cardId === CardId.LightningBolt) {
-            // pointer.worldX/worldY are in design coordinates — snap to grid
-            const snapped = this.scene.gridManager.snapToGrid(pointer.worldX, pointer.worldY);
+            // pointer.worldX/worldY are in design coordinates
+            const x = pointer.worldX ?? pointer.x;
+            const y = pointer.worldY ?? pointer.y;
 
             // Create lightning bolt at tap location (in design coordinates)
-            const lightningBolt = new LightningBolt(this.scene, snapped.x, snapped.y, this.scene.enemyManager);
+            const lightningBolt = new LightningBolt(this.scene, x, y, this.scene.enemyManager);
             lightningBolt.create();
             this.scene.cardEffectsCoordinator.addLightningBolt(lightningBolt);
 

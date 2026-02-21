@@ -330,49 +330,6 @@ export class EnemyManager {
             }
         });
 
-        // Tower-block check: set/clear blockingTower for non-flying enemies with walkArea
-        if (this.scene.towersManager) {
-            const towers = this.scene.towersManager.getTowers();
-            this.enemies.forEach(enemy => {
-                if (!enemy.isActive || enemy instanceof FlyingEnemy || !enemy.walkArea) {
-                    return;
-                }
-                if (enemy.isDying()) {
-                    return;
-                }
-                const walkBounds = enemy.getWalkAreaBounds();
-                if (!walkBounds) {
-                    return;
-                }
-                let blockedBy = null;
-                for (const tower of towers) {
-                    if (!tower.isActive) {
-                        continue;
-                    }
-                    const towerBounds = tower.getBlockingAreaBounds();
-                    if (!towerBounds) {
-                        continue;
-                    }
-                    if (
-                        walkBounds.left < towerBounds.right &&
-                        walkBounds.right > towerBounds.left &&
-                        walkBounds.top < towerBounds.bottom &&
-                        walkBounds.bottom > towerBounds.top
-                    ) {
-                        blockedBy = tower;
-                        break;
-                    }
-                }
-                const wasBlocked = enemy.blockingTower !== null;
-                enemy.blockingTower = blockedBy;
-                if (blockedBy && !wasBlocked && enemy.playAnimation) {
-                    enemy.playAnimation("attack", true);
-                } else if (!blockedBy && wasBlocked && enemy.playAnimation) {
-                    enemy.playAnimation("walk", true);
-                }
-            });
-        }
-
         // Remove destroyed enemies and detect zombie death
         this.enemies = this.enemies.filter(enemy => {
             if (enemy.shouldRemove()) {

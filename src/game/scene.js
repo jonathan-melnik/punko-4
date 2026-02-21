@@ -19,14 +19,9 @@ import { EnemyManager } from "./enemies/EnemyManager.js";
 import { EnemySpawner } from "./enemies/EnemySpawner.js";
 import { EnemyPlacementEditor } from "./editor/EnemyPlacementEditor.js";
 import { Punko } from "./punko/Punko.js";
-import { PlayerHand } from "./ui/PlayerHand.js";
 import { BoostersMenu } from "./ui/BoostersMenu.js";
-import { CardDragManager } from "./ui/CardDragManager.js";
-import { TowerEditor } from "./card-effects/towers/TowerEditor.js";
-import { TowersManager } from "./card-effects/towers/TowersManager.js";
 import { CompanionsManager } from "./card-effects/companions/CompanionsManager.js";
 import { CardEffectsCoordinator } from "./card-effects/CardEffectsCoordinator.js";
-import { GridManager } from "./GridManager.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
 import { ScriptManager } from "./scripted-events/ScriptManager.js";
 import { CameraManager } from "./CameraManager.js";
@@ -55,14 +50,10 @@ export default class GameScene extends Phaser.Scene {
         this.enemySpawner = null;
         this.enemyPlacementEditor = null;
         this.redBorderManager = null;
-        this.playerHand = null;
         this.boostersMenu = null;
-        this.cardDragManager = null;
         this.cameraTransitionManager = null;
-        this.gridManager = null;
         this.scriptedEventsManager = null;
         this.cardEffectsCoordinator = null;
-        this.towersManager = null;
         this.companionsManager = null;
         this.errorMessageManager = null;
         this.spineManager = null;
@@ -71,8 +62,6 @@ export default class GameScene extends Phaser.Scene {
         this.imageManager = null;
         this.assets = null;
 
-        // Tower placement
-        this.towerEditor = null; // TowerEditor instance (initialized in create())
 
         // Game state
         this.isPaused = false;
@@ -134,18 +123,13 @@ export default class GameScene extends Phaser.Scene {
         this.enemyManager = new EnemyManager(this);
         this.enemySpawner = new EnemySpawner(this);
         this.cardEffectsCoordinator = new CardEffectsCoordinator(this);
-        this.towersManager = new TowersManager(this);
         this.companionsManager = new CompanionsManager(this);
         this.redBorderManager = new RedBorderManager(this);
         this.errorMessageManager = new ErrorMessageManager(this);
         this.uiManager = new UIManager(this);
         this.scriptedEventsManager = new ScriptManager(this);
 
-        this.playerHand = new PlayerHand(this);
         this.boostersMenu = new BoostersMenu(this);
-
-        // Initialize card drag manager
-        this.cardDragManager = new CardDragManager(this);
 
         // Initialize screen utils with current viewport dimensions
         // Use scale manager (not game.config) since config holds the initial values
@@ -168,14 +152,6 @@ export default class GameScene extends Phaser.Scene {
         this.uiManager.create();
         this.uiManager.updateTapCount(gameState.TAP_GOAL);
 
-        // Initialize grid manager
-        this.gridManager = new GridManager(this);
-
-        // Check if we should show grid on start (for debugging)
-        if (gameConfig.startOn.id === StartOnIds.grid) {
-            this.gridManager.drawGrid();
-        }
-
         // Initialize remote logger (for mobile debugging over WiFi)
         if (gameConfig.remoteLogUrl) {
             initRemoteLogger(gameConfig.remoteLogUrl);
@@ -184,22 +160,11 @@ export default class GameScene extends Phaser.Scene {
 
         this.debugOverlay = new DebugOverlay(this);
 
-        // Initialize tower editor
-        this.towerEditor = new TowerEditor(this);
-
         // Setup input
         this.inputManager.setup();
 
         // Unlock sound volume on first tap (keeps all sounds silent until user interacts)
         this.input.once("pointerdown", () => soundManager.unlockVolume());
-
-        // Connect drag cancel callback to card drag manager
-        // This handles cases where pointer leaves game, tab loses focus, etc.
-        this.inputManager.setDragCancelCallback(() => {
-            if (this.cardDragManager) {
-                this.cardDragManager.cancelDrag();
-            }
-        });
 
         // Layout elements
         this.uiManager.layout();
@@ -229,14 +194,8 @@ export default class GameScene extends Phaser.Scene {
 
             switch (startOn.id) {
                 case StartOnIds.cardMenu:
-                    // Set cards to show all available cards
-                    this.playerHand.setCards(startOn.params.cardIds || [CardId.VolleyOfArrows, CardId.Fireball, CardId.LightningBolt]);
-                    // Show the menu
-                    this.playerHand.show();
-                    break;
                 case StartOnIds.boostersMenu:
-                    // Show boosters menu with same cards as cardMenu
-                    this.boostersMenu.show(startOn.params.cardIds || [CardId.VolleyOfArrows, CardId.Archer]);
+                    this.boostersMenu.show(startOn.params.cardIds || [CardId.Razor, CardId.Punko, CardId.MagicShield]);
                     break;
                 case StartOnIds.youWin:
                     if (this.uiManager) this.uiManager.showYouWinScreen();
@@ -306,31 +265,17 @@ export default class GameScene extends Phaser.Scene {
             endEnemies?.();
         }
 
-        // Handle attack damage from enemies (to player and to towers)
+        // Handle attack damage from enemies (to player)
         if (this.enemyManager) {
             const endDamage = this.debugOverlay?.beginSubsystem("attackDamage");
             const enemies = this.enemyManager.getEnemies();
-            const attackingPlayer = enemies.filter(enemy => enemy.isAttacking && !enemy.blockingTower);
-            const attackingTower = enemies.filter(enemy => enemy.blockingTower != null);
-            const attackingEnemyCount = attackingPlayer.length + attackingTower.length;
+            const attackingPlayer = enemies.filter(enemy => enemy.isAttacking);
+            const attackingEnemyCount = attackingPlayer.length;
 
             if (attackingEnemyCount > 0) {
                 this.attackDamageTimer += Math.min(25, delta * attackingEnemyCount);
                 if (this.attackDamageTimer >= this.ATTACK_DAMAGE_INTERVAL) {
-                    // Deal damage to towers (enemies blocked by a tower)
-                    const damageByTower = new Map();
-                    for (const enemy of attackingTower) {
-                        const tower = enemy.blockingTower;
-                        if (tower && tower.isActive) {
-                            const dmg = (enemy.damagePerHit || 1) + (damageByTower.get(tower) ?? 0);
-                            damageByTower.set(tower, dmg);
-                        }
-                    }
-                    damageByTower.forEach((totalDamage, tower) => {
-                        tower.takeDamage(totalDamage);
-                    });
-
-                    // Deal damage to player (enemies at attack line, not blocked by tower)
+                    // Deal damage to player (enemies at attack line)
                     const totalPlayerDamage = attackingPlayer.reduce((sum, enemy) => sum + (enemy.damagePerHit || 1), 0);
                     if (totalPlayerDamage > 0) {
                         gameState.takeDamage(totalPlayerDamage);
@@ -414,25 +359,11 @@ export default class GameScene extends Phaser.Scene {
             endPunko?.();
         }
 
-        // Update all towers (handles shooting and arrows)
-        if (this.towersManager) {
-            const endTowers = this.debugOverlay?.beginSubsystem("towers");
-            this.towersManager.update(delta);
-            endTowers?.();
-        }
-
         // Update all card effects (fireballs, lightning bolts, volley of arrows)
         if (this.cardEffectsCoordinator) {
             const endEffects = this.debugOverlay?.beginSubsystem("cardEffects");
             this.cardEffectsCoordinator.update(delta);
             endEffects?.();
-        }
-
-        // Update player hand (handles card cooldown reveal)
-        if (this.playerHand) {
-            const endHand = this.debugOverlay?.beginSubsystem("playerHand");
-            this.playerHand.update(delta);
-            endHand?.();
         }
 
         // End profiling the update() call
@@ -451,10 +382,6 @@ export default class GameScene extends Phaser.Scene {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerMove(pointer)) return;
         }
-        // Delegate card dragging to card drag manager
-        if (this.cardDragManager) {
-            this.cardDragManager.handlePointerMove(pointer);
-        }
     }
 
     handlePointerUp(pointer) {
@@ -467,9 +394,6 @@ export default class GameScene extends Phaser.Scene {
             this.ignoreNextTapFromUI = false;
             return;
         }
-
-        // Delegate card dragging to card drag manager
-        this.cardDragManager.handlePointerUp(pointer);
     }
 
     handleTap(pointer) {
@@ -568,11 +492,6 @@ export default class GameScene extends Phaser.Scene {
         // Update camera zoom to fit new viewport size
         this.cameraManager.updateBaseZoom();
 
-        // Update grid manager with new dimensions
-        if (this.gridManager) {
-            this.gridManager.layout();
-        }
-
         // Update UI images through ImageManager
         this.imageManager.layout();
 
@@ -633,15 +552,6 @@ export default class GameScene extends Phaser.Scene {
             this.punko.spineObject.animationState.timeScale = 0;
         }
 
-        // Pause all tower spine animations
-        if (this.towersManager) {
-            this.towersManager.getTowers().forEach(tower => {
-                if (tower.spineObject && tower.spineObject.animationState) {
-                    tower.spineObject.animationState.timeScale = 0;
-                }
-            });
-        }
-
         // Pause all card effect spine animations
         if (this.cardEffectsCoordinator) {
             this.cardEffectsCoordinator.pauseSpineAnimations();
@@ -674,15 +584,6 @@ export default class GameScene extends Phaser.Scene {
         // Resume Punko's spine animation
         if (this.punko && this.punko.spineObject && this.punko.spineObject.animationState) {
             this.punko.spineObject.animationState.timeScale = 1;
-        }
-
-        // Resume all tower spine animations
-        if (this.towersManager) {
-            this.towersManager.getTowers().forEach(tower => {
-                if (tower.spineObject && tower.spineObject.animationState) {
-                    tower.spineObject.animationState.timeScale = 1;
-                }
-            });
         }
 
         // Resume all card effect spine animations

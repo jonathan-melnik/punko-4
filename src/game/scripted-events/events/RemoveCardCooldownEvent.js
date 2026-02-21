@@ -9,9 +9,7 @@ class RemoveCardCooldownEvent {
     }
 
     execute() {
-        if (this.scene.playerHand && this.cardId) {
-            this.scene.playerHand.clearCardCooldown(this.cardId);
-        }
+        // No player hand in this playable.
         return Promise.resolve();
     }
 }

@@ -7,7 +7,7 @@ import { CardSelectButtonSmall } from "./CardSelectButtonSmall.js";
 import { CardSelectButton } from "./CardSelectButton.js";
 import { BoostersMenuMode, CardId } from "../../config/enums.js";
 import { versionsConfig } from "../../config/game-config.js";
-import { cardData, getCardData } from "../../config/card-data.js";
+import { cardData, getCardData, getCardManaCost } from "../../config/card-data.js";
 import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 
@@ -222,7 +222,7 @@ export class BoostersMenu {
     }
 
     /**
-     * Handle card selection
+     * Handle card selection. Consumes mana, emits cardUsed so companions/spells/towers react, then resolves.
      */
     selectCard(cardId) {
         // Track that this card has been acquired
@@ -230,12 +230,14 @@ export class BoostersMenu {
             this.acquiredCardIds.push(cardId);
         }
 
-        // When selecting LightningBolt, ensure at least 4 mana (preserves recovery progress)
-        if (cardId === CardId.LightningBolt) {
-            const manaMeter = this.scene.uiManager?.manaMeter;
-            if (manaMeter && manaMeter.manaCount < 4) {
-                manaMeter.setManaCount(4);
-            }
+        const manaCost = getCardManaCost(cardId);
+        const manaMeter = this.scene.uiManager?.manaMeter;
+        if (manaMeter && manaMeter.manaCount < manaCost) {
+            this.scene.errorMessageManager?.showInsufficientMana?.();
+            return;
+        }
+        if (manaMeter) {
+            manaMeter.consumeMana(manaCost);
         }
 
         // Hide the menu
@@ -248,6 +250,7 @@ export class BoostersMenu {
         }
 
         eventBus.emit(events.boostersMenu.cardSelected, cardId);
+        eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
     }
 
     /**

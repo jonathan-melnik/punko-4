@@ -284,7 +284,7 @@ class Script {
                 return !!this.scene.boostersMenuCardSelected;
 
             case "secondTowerPlaced":
-                return this.scene.towersManager.towers.length >= 2;
+                return false;
 
             default:
                 console.warn(`Unknown completion check: ${check}`);

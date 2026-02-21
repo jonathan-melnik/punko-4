@@ -16,9 +16,6 @@ class ShowBoostersMenuEvent {
             // If a card was selected, add it to the card select menu and mark for script completion
             if (selectedCardId) {
                 this.scene.boostersMenuCardSelected = true;
-                if (this.scene.playerHand) {
-                    this.scene.playerHand.addCard(selectedCardId);
-                }
             }
         }
 

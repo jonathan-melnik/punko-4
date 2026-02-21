@@ -5,11 +5,7 @@ class SetCardsEvent {
     }
 
     execute() {
-        // Set the active cards in the card select menu
-        if (this.scene.playerHand) {
-            this.scene.playerHand.setCards(this.cardIds);
-        }
-        // Return resolved promise for synchronous events
+        // No player hand in this playable.
         return Promise.resolve();
     }
 }

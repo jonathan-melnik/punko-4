@@ -18,17 +18,13 @@ export class FireballManager extends CardEffectManagerBase {
             // Get Punko's position (in design coordinates)
             const punkoPos = this.scene.punko ? this.scene.punko.getPosition() : { x: 0, y: 0 };
 
-            // Snap target X to grid cell center (pointer.worldX/worldY are in design coordinates)
-            let snappedTargetX = pointer.x;
-            if (this.scene.gridManager) {
-                const snapped = this.scene.gridManager.snapToGrid(pointer.worldX, pointer.worldY);
-                snappedTargetX = snapped.x;
-            }
+            // Target X in design coordinates
+            const targetX = pointer.worldX ?? pointer.x;
 
             // Create fireball from center X and Punko's Y toward tap location (in design coordinates)
-            const startX = snappedTargetX;
+            const startX = targetX;
             const targetY = punkoPos.y - 1; // to set up direction
-            const fireball = new Fireball(this.scene, startX, punkoPos.y, snappedTargetX, targetY, this.scene.enemyManager);
+            const fireball = new Fireball(this.scene, startX, punkoPos.y, targetX, targetY, this.scene.enemyManager);
             this.scene.cardEffectsCoordinator.addFireball(fireball);
 
             // Play sound

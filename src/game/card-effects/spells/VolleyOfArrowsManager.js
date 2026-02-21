@@ -17,11 +17,12 @@ export class VolleyOfArrowsManager extends CardEffectManagerBase {
     onCardUsed(cardId, pointer) {
         // Place the ability based on card type
         if (cardId === CardId.VolleyOfArrows) {
-            // snap target position to grid
-            const snapped = this.scene.gridManager.snapToGrid(pointer.worldX, pointer.worldY);
+            // Target position in design coordinates
+            const x = pointer.worldX ?? pointer.x;
+            const y = pointer.worldY ?? pointer.y;
 
             // Create volley of arrows at tap location (in design coordinates)
-            const volleyOfArrows = new VolleyOfArrows(this.scene, snapped.x, snapped.y, "normal");
+            const volleyOfArrows = new VolleyOfArrows(this.scene, x, y, "normal");
             volleyOfArrows.create();
             this.scene.cardEffectsCoordinator.addVolleyOfArrows(volleyOfArrows);
 

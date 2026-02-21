@@ -29,9 +29,6 @@ export const events = {
     manaMeter: {
         newValue: "manaMeter.newValue",
     },
-    playerHand: {
-        cardAdded: "playerHand.cardAdded",
-    },
 };
 
 export const eventBus = new EventBus();
