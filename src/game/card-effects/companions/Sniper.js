@@ -1,9 +1,15 @@
 // -------------------------------------------------
-// Sniper - Companion on the base next to Punko; shoots at enemies via CollisionShooter
+// Sniper - Companion on the base next to Punko; lock-in 3s then piercing shot, red line while locking.
 // -------------------------------------------------
 
-import { CollisionShooter } from "../../punko/CollisionShooter.js";
-import { TargetedShooter } from "../../punko/TargetedShooter";
+import { SniperShooter } from "../../punko/SniperShooter.js";
+import { eventBus, events } from "../../eventBus.js";
+
+const LINE_WIDTH = 2;
+const LINE_COLOR = 0xff0000;
+const MUZZLE_OFFSET_X = 5;
+const MUZZLE_OFFSET_Y = -20;
+const TARGET_OFFSET_Y = -10;
 
 export class Sniper {
     constructor(scene, x, y) {
@@ -11,6 +17,10 @@ export class Sniper {
         this._x = x;
         this._y = y;
         this.scale = 0.6;
+
+        this.lineGraphics = this.scene.add.graphics();
+        this.lineGraphics.setDepth(12);
+        eventBus.emit(events.gameObject.created, this.lineGraphics, false);
 
         this.spine = this.scene.spineManager.createSpine(
             this._x,
@@ -25,9 +35,28 @@ export class Sniper {
         this.spine.skeleton.setSkinByName("base");
 
         const enemyManager = this.scene.enemyManager;
-        this.shooter = new TargetedShooter(this.scene, enemyManager, {
+        this.shooter = new SniperShooter(this.scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
+            onAimStateChange: aiming => this.onAimStateChange(aiming),
+            onAimUpdate: (facingRight, from, to) => this.onAimUpdate(facingRight, from, to),
+            onClearLockLine: () => this.clearLockLine(),
+            getMuzzlePosition: (from, facingRight) => this.getMuzzlePosition(from, facingRight),
         });
+    }
+
+    drawLockLine(facingRight, from, to) {
+        if (!this.lineGraphics) return;
+        this.lineGraphics.clear();
+        this.lineGraphics.lineStyle(LINE_WIDTH, LINE_COLOR, 1);
+        this.lineGraphics.beginPath();
+        const muzzle = this.getMuzzlePosition(from, facingRight);
+        this.lineGraphics.moveTo(muzzle.x, muzzle.y);
+        this.lineGraphics.lineTo(to.x, to.y + TARGET_OFFSET_Y);
+        this.lineGraphics.strokePath();
+    }
+
+    clearLockLine() {
+        if (this.lineGraphics) this.lineGraphics.clear();
     }
 
     onRequestShoot({ facingRight, playAttackAnimation }) {
@@ -38,6 +67,25 @@ export class Sniper {
             this.spine.animationState.setAnimation(0, "attack", false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
         }
+    }
+
+    onAimStateChange(aiming) {
+        if (!this.spine?.animationState) return;
+        this.spine.animationState.setAnimation(0, aiming ? "attack" : "idle", aiming);
+    }
+
+    onAimUpdate(facingRight, from, to) {
+        if (!this.spine) return;
+        const scale = this.scale;
+        this.spine.setScale(facingRight ? -scale : scale, scale);
+        this.drawLockLine(facingRight, from, to);
+    }
+
+    getMuzzlePosition(from, facingRight) {
+        return {
+            x: from.x + (facingRight ? MUZZLE_OFFSET_X : -MUZZLE_OFFSET_X),
+            y: from.y + MUZZLE_OFFSET_Y,
+        };
     }
 
     getPosition() {
@@ -53,6 +101,11 @@ export class Sniper {
         if (this.shooter) {
             this.shooter.destroy();
             this.shooter = null;
+        }
+        this.clearLockLine();
+        if (this.lineGraphics) {
+            this.lineGraphics.destroy();
+            this.lineGraphics = null;
         }
         if (this.spine) {
             this.spine.destroy();

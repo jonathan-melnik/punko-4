@@ -8,7 +8,7 @@ import { ProjectileMovementStraightDirection } from "../projectile-movement/Proj
 import { versionsConfig } from "../../config/game-config.js";
 
 export class CollisionProjectile {
-    constructor(scene, startX, startY, direction, enemyManager) {
+    constructor(scene, startX, startY, direction, enemyManager, options = {}) {
         this.scene = scene;
         this.x = startX;
         this.y = startY;
@@ -20,8 +20,9 @@ export class CollisionProjectile {
         this.direction = direction;
         this.hitEnemies = new Set();
         this.isActive = true;
-        this.damage = versionsConfig.values?.punko?.damage || 100;
+        this.damage = options.damage ?? versionsConfig.values?.punko?.damage ?? 100;
         this.hitRadius = 8;
+        this.trailOptions = options.trail ?? null;
 
         const movementConfig =
             typeof direction === "number"
@@ -29,7 +30,7 @@ export class CollisionProjectile {
                 : { directionX: direction.directionX, directionY: direction.directionY };
         this.movement = new ProjectileMovementStraightDirection(this, {
             ...movementConfig,
-            speed: 450,
+            speed: options.speed ?? 450,
             spriteAngleOffset: -Math.PI / 2,
         });
     }
@@ -44,14 +45,16 @@ export class CollisionProjectile {
             scale: 0.4,
         });
 
-        this.trail = new ProjectileTrail({
+        const trailConfig = {
             scene: this.scene,
             depth: 0.9,
             color: 0xfff8dc,
             tailWidth: 0,
             bodyWidth: 2,
             headWidth: 2.5,
-        });
+        };
+        if (this.trailOptions) Object.assign(trailConfig, this.trailOptions);
+        this.trail = new ProjectileTrail(trailConfig);
 
         this.movement.setup();
     }
