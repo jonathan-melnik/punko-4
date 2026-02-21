@@ -7,7 +7,7 @@ export class Sniper {
         this.scene = scene;
         this._x = x;
         this._y = y;
-        this.scale = 0.4;
+        this.scale = 1;
 
         this.spineObject = this.scene.spineManager.createSpineObject(
             this._x,
