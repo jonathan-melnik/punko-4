@@ -22,7 +22,7 @@ export class Projectile extends WorldObject {
     /**
      * Create the projectile sprite and trail. Subclasses override and call this.movement.setup().
      */
-    create() {}
+    create() { }
 
     /**
      * Position used for distance-based hit check. Subclasses override.
@@ -48,7 +48,7 @@ export class Projectile extends WorldObject {
      * @param {number} delta - Time delta in milliseconds
      */
     update(delta) {
-        if (!this.isActive || !this.sprite) return;
+        if (!this.isActive || !this.spine) return;
 
         if (this.movement.isComplete()) {
             this.destroy();
@@ -89,9 +89,9 @@ export class Projectile extends WorldObject {
             this.trail.destroy();
             this.trail = null;
         }
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
         this.isActive = false;
     }

@@ -11,7 +11,7 @@ export class BaseZombieMinion extends BaseZombie {
 
     // Uses spine animation instead of tween for gravestone spawn
     playSpawnAnimation() {
-        if (!this.sprite || !this.isActive) {
+        if (!this.spine || !this.isActive) {
             return;
         }
 
@@ -25,8 +25,8 @@ export class BaseZombieMinion extends BaseZombie {
 
         this.canWalk = false;
 
-        if (this.sprite && this.sprite.animationState) {
-            const trackEntry = this.sprite.animationState.setAnimation(0, this.getGravestoneAnimationName(), false);
+        if (this.spine && this.spine.animationState) {
+            const trackEntry = this.spine.animationState.setAnimation(0, this.getGravestoneAnimationName(), false);
             this.applyFlip(this.isFlipped);
 
             if (trackEntry) {

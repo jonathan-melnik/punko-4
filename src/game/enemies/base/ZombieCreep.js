@@ -37,7 +37,7 @@ export class ZombieCreep extends BaseZombieMinion {
     create() {
         const scale = 0.45;
 
-        this.sprite = this.scene.spineManager.createSpine(
+        this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
@@ -45,10 +45,10 @@ export class ZombieCreep extends BaseZombieMinion {
             this.getDefaultAnimation(),
             true
         );
-        this.sprite.setScale(scale);
-        this.sprite.setDepth(0);
-        this.sprite.setVisible(true);
-        this.sprite.skeleton.setSkinByName("color");
+        this.spine.setScale(scale);
+        this.spine.setDepth(0);
+        this.spine.setVisible(true);
+        this.spine.skeleton.setSkinByName("color");
 
         if (Math.random() < 0.5) {
             this.applyFlip(true);
@@ -56,7 +56,7 @@ export class ZombieCreep extends BaseZombieMinion {
     }
 
     onHit(damage) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return 0;
         }
 
@@ -76,14 +76,14 @@ export class ZombieCreep extends BaseZombieMinion {
 
         this.showDamageEffects(damage, actualDamage);
 
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return actualDamage;
         }
 
-        this.sprite.skeleton.setSkinByName("white");
+        this.spine.skeleton.setSkinByName("white");
         this.hitFlashTimer = this.scene.time.delayedCall(300, () => {
-            if (this.isActive && this.sprite) {
-                this.sprite.skeleton.setSkinByName("color");
+            if (this.isActive && this.spine) {
+                this.spine.skeleton.setSkinByName("color");
             }
             this.hitFlashTimer = null;
         });
@@ -92,7 +92,7 @@ export class ZombieCreep extends BaseZombieMinion {
     }
 
     dieNormally() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -101,8 +101,8 @@ export class ZombieCreep extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
+        if (this.spine) {
+            this.spine.setVisible(true);
         }
 
         this.startDeathAnimation("normal", "die_normal");
@@ -110,7 +110,7 @@ export class ZombieCreep extends BaseZombieMinion {
     }
 
     dieFromElectricity() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -119,15 +119,15 @@ export class ZombieCreep extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
+        if (this.spine) {
+            this.spine.setVisible(true);
         }
 
         super.dieFromElectricity();
     }
 
     dieFromFire() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -136,15 +136,15 @@ export class ZombieCreep extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
+        if (this.spine) {
+            this.spine.setVisible(true);
         }
 
         super.dieFromFire();
     }
 
     update(delta) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
@@ -166,9 +166,9 @@ export class ZombieCreep extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
 
         this.isActive = false;

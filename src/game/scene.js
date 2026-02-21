@@ -275,70 +275,75 @@ export default class GameScene extends Phaser.Scene {
             if (attackingEnemyCount > 0) {
                 this.attackDamageTimer += Math.min(25, delta * attackingEnemyCount);
                 if (this.attackDamageTimer >= this.ATTACK_DAMAGE_INTERVAL) {
-                    // Deal damage to player (enemies at attack line)
+                    // Deal damage to player (enemies at attack line) or to magic shield if active
                     const totalPlayerDamage = attackingPlayer.reduce((sum, enemy) => sum + (enemy.damagePerHit || 1), 0);
                     if (totalPlayerDamage > 0) {
-                        gameState.takeDamage(totalPlayerDamage);
+                        const shield = this.cardEffectsCoordinator?.getActiveMagicShield?.() ?? null;
+                        if (shield) {
+                            shield.takeDamage(totalPlayerDamage);
+                        } else {
+                            gameState.takeDamage(totalPlayerDamage);
 
-                        // Play base damage sound
-                        soundManager.playRandomSound([
-                            "sfx/033_base_dmg_fx-001",
-                            "sfx/034_base_dmg_fx-002",
-                            "sfx/035_base_dmg_fx-003",
-                            "sfx/036_base_dmg_fx-004",
-                        ]);
+                            // Play base damage sound
+                            soundManager.playRandomSound([
+                                "sfx/033_base_dmg_fx-001",
+                                "sfx/034_base_dmg_fx-002",
+                                "sfx/035_base_dmg_fx-003",
+                                "sfx/036_base_dmg_fx-004",
+                            ]);
 
-                        // Update health meter
-                        if (this.uiManager) {
-                            const healthPercentage = gameState.getHealthPercentage();
-                            this.uiManager.setHealth(healthPercentage, true);
-                        }
-
-                        // Check if health reached 0 - game over
-                        if (!this.isGameOver && gameState.health <= 0) {
-                            this.isGameOver = true;
-                            this.isPaused = true;
-
-                            // Stop mana recharging when game ends
+                            // Update health meter
                             if (this.uiManager) {
-                                this.uiManager.stopManaRecharging();
+                                const healthPercentage = gameState.getHealthPercentage();
+                                this.uiManager.setHealth(healthPercentage, true);
                             }
 
-                            // Hide health meter immediately
-                            if (this.uiManager) {
-                                this.uiManager.hideHealthMeter();
+                            // Check if health reached 0 - game over
+                            if (!this.isGameOver && gameState.health <= 0) {
+                                this.isGameOver = true;
+                                this.isPaused = true;
+
+                                // Stop mana recharging when game ends
+                                if (this.uiManager) {
+                                    this.uiManager.stopManaRecharging();
+                                }
+
+                                // Hide health meter immediately
+                                if (this.uiManager) {
+                                    this.uiManager.hideHealthMeter();
+                                }
+
+                                // Clean up hand pointer if it's showing
+                                this.scriptedEventsManager.cleanupHandPointer();
+
+                                // Play die animation
+                                if (this.punko) {
+                                    this.punko.playDieAnimation();
+                                }
+
+                                // Show FAIL screen
+                                if (this.uiManager) {
+                                    this.uiManager.showFailScreen();
+                                }
+
+                                // Show retry screen after 1 second (only if play now button is not enabled)
+                                if (!versionsConfig.showPlayNowInFailScreen && !versionsConfig.showRetryInFailScreen) {
+                                    this.time.delayedCall(2300, () => {
+                                        if (this.uiManager) {
+                                            this.uiManager.hideFailScreen();
+                                            this.uiManager.showRetryScreen();
+                                        }
+                                    });
+                                }
                             }
 
-                            // Clean up hand pointer if it's showing
-                            this.scriptedEventsManager.cleanupHandPointer();
-
-                            // Play die animation
-                            if (this.punko) {
-                                this.punko.playDieAnimation();
+                            // Flash graveyardBase and bottomContainer to show player is being hit
+                            if (this.backgroundManager) {
+                                this.backgroundManager.flashRed();
                             }
-
-                            // Show FAIL screen
-                            if (this.uiManager) {
-                                this.uiManager.showFailScreen();
+                            if (this.uiManager && this.uiManager.bottomContainer) {
+                                this.uiManager.bottomContainer.flashRed();
                             }
-
-                            // Show retry screen after 1 second (only if play now button is not enabled)
-                            if (!versionsConfig.showPlayNowInFailScreen && !versionsConfig.showRetryInFailScreen) {
-                                this.time.delayedCall(2300, () => {
-                                    if (this.uiManager) {
-                                        this.uiManager.hideFailScreen();
-                                        this.uiManager.showRetryScreen();
-                                    }
-                                });
-                            }
-                        }
-
-                        // Flash graveyardBase and bottomContainer to show player is being hit
-                        if (this.backgroundManager) {
-                            this.backgroundManager.flashRed();
-                        }
-                        if (this.uiManager && this.uiManager.bottomContainer) {
-                            this.uiManager.bottomContainer.flashRed();
                         }
                     }
 

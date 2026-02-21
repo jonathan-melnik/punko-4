@@ -1,0 +1,327 @@
+{
+"skeleton": { "hash": "q08I89m2wSk", "spine": "4.2.43", "images": "../Magic Shield/", "audio": "../Magic Shield/" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "Master", "parent": "root", "x": 0.01, "y": 0.89 },
+	{ "name": "Wave", "parent": "Master", "x": 0.33, "y": 96.4 },
+	{ "name": "Fx", "parent": "Wave", "x": -0.34, "y": -14.59 },
+	{ "name": "ExpansiveHalfLeft1", "parent": "Master", "x": -221.6, "y": 52.86 },
+	{ "name": "ExpansiveHalfRigth1", "parent": "Master", "x": 238.71, "y": 52.86 },
+	{ "name": "ExpansiveFull", "parent": "Master", "x": -0.01, "y": 96.33 },
+	{ "name": "ExpansiveHalfLeft2", "parent": "Master", "x": -221.6, "y": 52.86 },
+	{ "name": "ExpansiveHalfRigth2", "parent": "Master", "x": 238.71, "y": 52.86 }
+],
+"slots": [
+	{ "name": "ExpansiveHalfLeft1", "bone": "ExpansiveHalfLeft1" },
+	{ "name": "ExpansiveHalfLeft2", "bone": "ExpansiveHalfLeft2" },
+	{ "name": "ExpansiveHalfRigth1", "bone": "ExpansiveHalfRigth1" },
+	{ "name": "ExpansiveHalfRigth2", "bone": "ExpansiveHalfRigth2" },
+	{ "name": "ExpansiveFull", "bone": "ExpansiveFull" },
+	{ "name": "MagicShield-waveMagicShield", "bone": "Wave", "attachment": "MagicShield/waveMagicShield" },
+	{ "name": "MagicShield-fxMagicShield", "bone": "Fx", "attachment": "MagicShield/fxMagicShield" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"ExpansiveFull": {
+				"MagicShield/expansiveMagicShield": { "y": -87.3, "width": 859, "height": 245 }
+			},
+			"ExpansiveHalfLeft1": {
+				"MagicShield/expansiveHalfMagicShield": { "x": 22.77, "y": -50.09, "width": 457, "height": 241 }
+			},
+			"ExpansiveHalfLeft2": {
+				"MagicShield/expansiveHalfMagicShield": { "x": 22.77, "y": -50.09, "width": 457, "height": 241 }
+			},
+			"ExpansiveHalfRigth1": {
+				"MagicShield/expansiveHalfMagicShield": { "x": -36.76, "y": -50.09, "scaleX": -1, "width": 457, "height": 241 }
+			},
+			"ExpansiveHalfRigth2": {
+				"MagicShield/expansiveHalfMagicShield": { "x": -36.76, "y": -50.09, "scaleX": -1, "width": 457, "height": 241 }
+			},
+			"MagicShield-fxMagicShield": {
+				"MagicShield/fxMagicShield": { "y": -30.48, "width": 495, "height": 65 }
+			},
+			"MagicShield-waveMagicShield": {
+				"MagicShield/waveMagicShield": { "x": -0.34, "y": -97.29, "width": 819, "height": 200 }
+			}
+		}
+	}
+],
+"animations": {
+	"active": {
+		"slots": {
+			"MagicShield-fxMagicShield": {
+				"rgba": [
+					{ "color": "ffffff32" },
+					{ "time": 0.1667, "color": "ffffffff" }
+				]
+			},
+			"MagicShield-waveMagicShield": {
+				"rgba": [
+					{ "color": "ffffff3e" },
+					{ "time": 0.1, "color": "ffffffff" }
+				]
+			}
+		},
+		"bones": {
+			"Wave": {
+				"translate": [
+					{
+						"y": -95.24,
+						"curve": [ 0.044, 0, 0.089, 0, 0.044, -95.24, 0.089, 29.76 ]
+					},
+					{
+						"time": 0.1333,
+						"y": 29.76,
+						"curve": [ 0.2, 0, 0.267, 0, 0.2, 29.76, 0.267, -11.9 ]
+					},
+					{ "time": 0.3333, "y": -11.9 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "x": 0.805, "y": 1.29 },
+					{
+						"time": 0.0667,
+						"x": 0.8,
+						"y": 1.3,
+						"curve": [ 0.111, 0.888, 0.156, 1.07, 0.111, 1.168, 0.156, 0.9 ]
+					},
+					{
+						"time": 0.2,
+						"x": 1.07,
+						"y": 0.9,
+						"curve": [ 0.256, 1.07, 0.311, 0.93, 0.256, 0.9, 0.311, 1.01 ]
+					},
+					{ "time": 0.3667, "x": 0.93, "y": 1.01 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Fx": {
+				"translate": [
+					{
+						"y": -92.28,
+						"curve": [ 0.056, 0, 0.111, 0, 0.056, -92.28, 0.111, 8.45 ]
+					},
+					{
+						"time": 0.1667,
+						"y": 8.45,
+						"curve": [ 0.222, 0, 0.278, 0, 0.222, 8.45, 0.278, -5.96 ]
+					},
+					{
+						"time": 0.3333,
+						"y": -5.96,
+						"curve": [ 0.378, 0, 0.422, 0, 0.378, -5.96, 0.422, 10.85 ]
+					},
+					{ "time": 0.4667, "y": 10.85 }
+				],
+				"scale": [
+					{
+						"x": 0.696,
+						"y": 1.464,
+						"curve": [ 0.056, 0.696, 0.111, 1.11, 0.056, 1.464, 0.111, 1 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 1.11,
+						"curve": [ 0.222, 1.11, 0.278, 1, 0.222, 1, 0.278, 1 ]
+					},
+					{ "time": 0.3333 }
+				]
+			}
+		}
+	},
+	"idle": {
+		"slots": {
+			"ExpansiveFull": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.3667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "MagicShield/expansiveMagicShield" },
+					{ "time": 0.4 }
+				]
+			},
+			"ExpansiveHalfLeft1": {
+				"rgba": [
+					{ "time": 0.5, "color": "ffffff00" },
+					{ "time": 0.6, "color": "ffffffff" },
+					{ "time": 0.8, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.5, "name": "MagicShield/expansiveHalfMagicShield" },
+					{ "time": 0.8333 }
+				]
+			},
+			"ExpansiveHalfLeft2": {
+				"rgba": [
+					{ "time": 0.7667, "color": "ffffff00" },
+					{ "time": 0.8667, "color": "ffffffff" },
+					{ "time": 1.0667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.7667, "name": "MagicShield/expansiveHalfMagicShield" },
+					{ "time": 1.1 }
+				]
+			},
+			"ExpansiveHalfRigth1": {
+				"rgba": [
+					{ "time": 0.5, "color": "ffffff00" },
+					{ "time": 0.6, "color": "ffffffff" },
+					{ "time": 0.8, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.5, "name": "MagicShield/expansiveHalfMagicShield" },
+					{ "time": 0.8333 }
+				]
+			},
+			"ExpansiveHalfRigth2": {
+				"rgba": [
+					{ "time": 0.7667, "color": "ffffff00" },
+					{ "time": 0.8667, "color": "ffffffff" },
+					{ "time": 1.0667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.7667, "name": "MagicShield/expansiveHalfMagicShield" },
+					{ "time": 1.1 }
+				]
+			},
+			"MagicShield-fxMagicShield": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.2333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.9667, "color": "ffffff00" },
+					{ "time": 1.2, "color": "ffffffff" }
+				]
+			},
+			"MagicShield-waveMagicShield": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.6667, "color": "ffffff7d" },
+					{ "time": 1.3333, "color": "ffffffff" }
+				]
+			}
+		},
+		"bones": {
+			"Wave": {
+				"translate": [
+					{
+						"curve": [ 0.111, 0, 0.222, 0, 0.111, 0, 0.222, -11.9 ]
+					},
+					{
+						"time": 0.3333,
+						"y": -11.9,
+						"curve": [ 0.444, 0, 0.556, 0, 0.444, -11.9, 0.556, 0 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, 0, 0.889, 0, 0.778, 0, 0.889, -11.9 ]
+					},
+					{
+						"time": 1,
+						"y": -11.9,
+						"curve": [ 1.111, 0, 1.222, 0, 1.111, -11.9, 1.222, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.106, 0.973, 0.228, 1.016, 0.108, 1.029, 0.227, 0.913 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 1.03,
+						"y": 0.9,
+						"curve": [ 0.494, 1.052, 0.556, 1.029, 0.5, 0.879, 0.556, 0.97 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.772, 0.973, 0.894, 1.016, 0.775, 1.029, 0.894, 0.913 ]
+					},
+					{
+						"time": 1,
+						"x": 1.03,
+						"y": 0.9,
+						"curve": [ 1.161, 1.052, 1.236, 1.022, 1.166, 0.879, 1.233, 0.959 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"Fx": {
+				"translate": [
+					{
+						"y": 10.85,
+						"curve": [ 0.078, 0, 0.156, 0, 0.021, 12.06, 0.156, 13.31 ]
+					},
+					{ "time": 0.2333, "y": 13.31, "curve": "stepped" },
+					{ "time": 0.9667, "y": -47.44 },
+					{ "time": 1.3333, "y": 10.85 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.03, 0.951, 0.166, 0.902, 0.03, 0.783, 0.166, 0.567 ]
+					},
+					{ "time": 0.2333, "x": 0.902, "y": 0.567, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.643, "y": 1.34 },
+					{ "time": 1.3333 }
+				]
+			},
+			"ExpansiveFull": {
+				"translate": [
+					{
+						"curve": [ 0.122, 0, 0.244, 0, 0.106, 25.7, 0.244, 51.81 ]
+					},
+					{ "time": 0.3667, "y": 51.81 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.07, 1.098, 0.244, 1.2, 0.07, 1.049, 0.244, 1.1 ]
+					},
+					{ "time": 0.3667, "x": 1.2, "y": 1.1 }
+				]
+			},
+			"ExpansiveHalfLeft1": {
+				"translate": [
+					{ "time": 0.5 },
+					{ "time": 0.8333, "x": -46.16, "y": 39.94 }
+				],
+				"scale": [
+					{ "time": 0.5 },
+					{ "time": 0.8333, "x": 0.5, "y": 0.4 }
+				]
+			},
+			"ExpansiveHalfRigth1": {
+				"translate": [
+					{ "time": 0.5 },
+					{ "time": 0.8333, "x": 49.74, "y": 44.61 }
+				],
+				"scale": [
+					{ "time": 0.5 },
+					{ "time": 0.8333, "x": 0.5, "y": 0.4 }
+				]
+			},
+			"ExpansiveHalfLeft2": {
+				"translate": [
+					{ "time": 0.7667 },
+					{ "time": 1.1, "x": -90.83, "y": 63.37 }
+				],
+				"scale": [
+					{ "time": 0.7667 },
+					{ "time": 1.1, "x": 0.5, "y": 0.4 }
+				]
+			},
+			"ExpansiveHalfRigth2": {
+				"translate": [
+					{ "time": 0.7667 },
+					{ "time": 1.1, "x": 75.19, "y": 62.23 }
+				],
+				"scale": [
+					{ "time": 0.7667 },
+					{ "time": 1.1, "x": 0.5, "y": 0.4 }
+				]
+			}
+		}
+	}
+}
+}

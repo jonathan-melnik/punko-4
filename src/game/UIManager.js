@@ -47,7 +47,7 @@ export class UIManager {
         this.topContainer = new TopContainer(this.scene, this.baseDepth);
         this.topContainer.create();
 
-        this.bottomContainer = new BottomContainer(this.scene, this.baseDepth);
+        this.bottomContainer = new BottomContainer(this.scene, this.baseDepth + 2);
         this.bottomContainer.create(centerX, centerY);
 
         // this.coinsMeter = new CoinsMeter(this.scene, centerX + 120, centerY - 330, this.baseDepth);

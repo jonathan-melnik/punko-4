@@ -53,7 +53,7 @@ cardData[CardId.MagicShield] = {
     name: "Magic Shield".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Shoots arrows".toUpperCase(),
+    description: "Activates a magic shield that blocks base damage and pushes zombies back".toUpperCase(),
     assetKey: "magic-shield-card",
 };
 export { cardData };

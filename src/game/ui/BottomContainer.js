@@ -5,7 +5,7 @@
 import { screenUtils } from "../../utils/screen-utils.js";
 
 export class BottomContainer {
-    constructor(scene, baseDepth = 10) {
+    constructor(scene, baseDepth = 14) {
         this.scene = scene;
         this.baseDepth = baseDepth;
         this.bottomRectangle = null;

@@ -33,7 +33,7 @@ export class CollisionProjectile extends WorldObject {
     }
 
     create() {
-        this.sprite = this.scene.imageManager.addImageWithConfig({
+        this.spine = this.scene.imageManager.addImageWithConfig({
             assetKey: "bullet",
             x: this.startX,
             y: this.startY,
@@ -55,7 +55,7 @@ export class CollisionProjectile extends WorldObject {
     }
 
     update(delta) {
-        if (!this.isActive || !this.sprite) return;
+        if (!this.isActive || !this.spine) return;
 
         if (this.movement.isComplete()) {
             this.destroy();
@@ -92,9 +92,9 @@ export class CollisionProjectile extends WorldObject {
             this.trail.destroy();
             this.trail = null;
         }
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
         this.isActive = false;
     }

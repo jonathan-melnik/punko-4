@@ -57,7 +57,7 @@ export class FlyingEnemy extends Enemy {
     }
 
     /** For compatibility with code that uses enemy.sprite (e.g. scene pause/resume, shooters). */
-    get sprite() {
+    get spine() {
         return this.spine;
     }
 

@@ -9,7 +9,7 @@ const ANIMATION_OFFSET_Y = 500; // the bigger the scale, the bigger this value s
 export class VolleyOfArrows {
     constructor(scene, x, y, skinName = "mega") {
         this.scene = scene;
-        this.sprite = null;
+        this.spine = null;
         this.isActive = true;
         this.skinName = skinName; // Store skin name: "mega" (with explosives) or "normal" (mega size without explosives)
 
@@ -37,7 +37,7 @@ export class VolleyOfArrows {
      */
     create() {
         // Create Spine object at position
-        this.sprite = this.scene.spineManager.createSpine(
+        this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             "volley-of-arrows-data",
@@ -45,12 +45,12 @@ export class VolleyOfArrows {
             "active",
             false // Don't loop animation
         );
-        this.sprite.setDepth(11); // Above zombies but below UI
-        this.sprite.setScale(this.scale); // Adjust scale as needed
+        this.spine.setDepth(11); // Above zombies but below UI
+        this.spine.setScale(this.scale); // Adjust scale as needed
 
         // Set skin to combine "default" + skinName
         // "mega" = mega size with explosives, "normal" = mega size without explosives
-        if (this.sprite.skeleton) {
+        if (this.spine.skeleton) {
             this.setSkin(this.skinName);
         }
 
@@ -68,12 +68,12 @@ export class VolleyOfArrows {
      * @param {string} skinName - Name of the additional skin to apply ("normal")
      */
     setSkin(skinName) {
-        if (!this.sprite || !this.sprite.skeleton) {
+        if (!this.spine || !this.spine.skeleton) {
             return;
         }
 
         try {
-            const skeleton = this.sprite.skeleton;
+            const skeleton = this.spine.skeleton;
             const skeletonData = skeleton.data;
 
             // Find the skins we need
@@ -132,9 +132,9 @@ export class VolleyOfArrows {
             console.error("Error setting volley of arrows skin:", error);
             // Final fallback: try simple skin application
             try {
-                if (this.sprite && this.sprite.skeleton) {
-                    this.sprite.skeleton.setSkinByName(skinName);
-                    this.sprite.skeleton.setSlotsToSetupPose();
+                if (this.spine && this.spine.skeleton) {
+                    this.spine.skeleton.setSkinByName(skinName);
+                    this.spine.skeleton.setSlotsToSetupPose();
                 }
             } catch (fallbackError) {
                 console.error("Fallback skin application also failed:", fallbackError);
@@ -204,7 +204,7 @@ export class VolleyOfArrows {
      * @param {number} delta - Time delta in milliseconds
      */
     update(delta) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
@@ -221,9 +221,9 @@ export class VolleyOfArrows {
      * Destroy the volley of arrows
      */
     destroy() {
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
         if (this.debugCircle) {
             this.debugCircle.destroy();

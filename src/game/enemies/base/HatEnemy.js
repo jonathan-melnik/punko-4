@@ -74,7 +74,7 @@ export class HatEnemy extends BaseZombieMinion {
     create() {
         const scale = 0.45;
 
-        this.sprite = this.scene.spineManager.createSpine(
+        this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
@@ -82,14 +82,14 @@ export class HatEnemy extends BaseZombieMinion {
             this.getDefaultAnimation(),
             true
         );
-        this.sprite.setScale(scale);
-        this.sprite.setDepth(0);
-        this.sprite.setVisible(true);
+        this.spine.setScale(scale);
+        this.spine.setDepth(0);
+        this.spine.setVisible(true);
 
         if (this.equipHatOnSpawn) {
             this.equipHat();
         } else {
-            this.sprite.skeleton.setSkinByName("color");
+            this.spine.skeleton.setSkinByName("color");
         }
 
         this.applyFlip(this.isFlipped);
@@ -97,36 +97,36 @@ export class HatEnemy extends BaseZombieMinion {
 
     setWhiteSkin() {
         if (this.hasHat) {
-            this.sprite.skeleton.setSkinByName("HatWhite");
+            this.spine.skeleton.setSkinByName("HatWhite");
         } else {
-            this.sprite.skeleton.setSkinByName("white");
+            this.spine.skeleton.setSkinByName("white");
         }
     }
 
     setColorSkin() {
         if (this.hasHat) {
-            this.sprite.skeleton.setSkinByName("Hat");
+            this.spine.skeleton.setSkinByName("Hat");
         } else {
-            this.sprite.skeleton.setSkinByName("color");
+            this.spine.skeleton.setSkinByName("color");
         }
     }
 
     // Equips the hat by setting the Hat skin on the single sprite
     equipHat() {
-        if (!this.sprite || !this.sprite.skeleton) {
+        if (!this.spine || !this.spine.skeleton) {
             return;
         }
-        this.sprite.skeleton.setSkinByName(this.getHatSkinName());
-        this.sprite.skeleton.setSlotsToSetupPose();
+        this.spine.skeleton.setSkinByName(this.getHatSkinName());
+        this.spine.skeleton.setSlotsToSetupPose();
         this.hasHat = true;
     }
 
     removeHat() {
-        if (!this.sprite || !this.sprite.skeleton) {
+        if (!this.spine || !this.spine.skeleton) {
             return;
         }
-        this.sprite.skeleton.setSkinByName("color");
-        this.sprite.skeleton.setSlotsToSetupPose();
+        this.spine.skeleton.setSkinByName("color");
+        this.spine.skeleton.setSlotsToSetupPose();
         this.hasHat = false;
     }
 
@@ -140,7 +140,7 @@ export class HatEnemy extends BaseZombieMinion {
 
     // Tracks hits to trigger hat fall animation after 2 hits
     onHit(damage) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return 0;
         }
 
@@ -161,7 +161,7 @@ export class HatEnemy extends BaseZombieMinion {
 
         this.showDamageEffects(damage, actualDamage);
 
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return actualDamage;
         }
 
@@ -176,7 +176,7 @@ export class HatEnemy extends BaseZombieMinion {
 
         this.setWhiteSkin();
         this.hitFlashTimer = this.scene.time.delayedCall(300, () => {
-            if (this.isActive && this.sprite) {
+            if (this.isActive && this.spine) {
                 this.setColorSkin();
             }
             this.hitFlashTimer = null;
@@ -191,8 +191,8 @@ export class HatEnemy extends BaseZombieMinion {
         if (this.hitCount >= 2 && !this.hasPlayedHatFall) {
             this.hasPlayedHatFall = true;
 
-            if (this.sprite && this.sprite.animationState) {
-                const currentTrack = this.sprite.animationState.getCurrent(0);
+            if (this.spine && this.spine.animationState) {
+                const currentTrack = this.spine.animationState.getCurrent(0);
                 if (currentTrack && currentTrack.animation) {
                     this.preHatFallAnimation = currentTrack.animation.name;
                 } else {
@@ -210,8 +210,8 @@ export class HatEnemy extends BaseZombieMinion {
 
             // The hat is part of the hat_fall animation, so we don't remove it yet
             const hatFallAnim = this.getHatFallAnimation();
-            if (this.sprite && this.sprite.animationState) {
-                const trackEntry = this.sprite.animationState.setAnimation(0, hatFallAnim, false);
+            if (this.spine && this.spine.animationState) {
+                const trackEntry = this.spine.animationState.setAnimation(0, hatFallAnim, false);
 
                 if (trackEntry) {
                     trackEntry.listener = {
@@ -243,7 +243,7 @@ export class HatEnemy extends BaseZombieMinion {
     }
 
     dieNormally() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -252,9 +252,9 @@ export class HatEnemy extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
-            this.sprite.skeleton.setSkinByName(this.hasHat ? "Hat" : "color");
+        if (this.spine) {
+            this.spine.setVisible(true);
+            this.spine.skeleton.setSkinByName(this.hasHat ? "Hat" : "color");
         }
 
         this.beginDeath("normal");
@@ -263,8 +263,8 @@ export class HatEnemy extends BaseZombieMinion {
         this.blockingTower = null;
         this._deathAnimationName = "die_normal";
 
-        if (this.sprite && this.sprite.animationState) {
-            const trackEntry = this.sprite.animationState.setAnimation(0, "die_normal", false);
+        if (this.spine && this.spine.animationState) {
+            const trackEntry = this.spine.animationState.setAnimation(0, "die_normal", false);
             this.applyFlip(this.isFlipped);
             if (trackEntry) {
                 trackEntry.listener = {
@@ -279,7 +279,7 @@ export class HatEnemy extends BaseZombieMinion {
     }
 
     dieFromElectricity() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -288,16 +288,16 @@ export class HatEnemy extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
-            this.sprite.skeleton.setSkinByName(this.hasHat ? "Hat" : "color");
+        if (this.spine) {
+            this.spine.setVisible(true);
+            this.spine.skeleton.setSkinByName(this.hasHat ? "Hat" : "color");
         }
 
         super.dieFromElectricity();
     }
 
     dieFromFire() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -306,22 +306,22 @@ export class HatEnemy extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
-            this.sprite.skeleton.setSkinByName(this.hasHat ? "Hat" : "color");
+        if (this.spine) {
+            this.spine.setVisible(true);
+            this.spine.skeleton.setSkinByName(this.hasHat ? "Hat" : "color");
         }
 
         super.dieFromFire();
     }
 
     update(delta) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
         if (this.isDying()) {
-            if (this.sprite && this.sprite.animationState && this._deathAnimationName) {
-                const currentTrack = this.sprite.animationState.getCurrent(0);
+            if (this.spine && this.spine.animationState && this._deathAnimationName) {
+                const currentTrack = this.spine.animationState.getCurrent(0);
                 if (
                     currentTrack &&
                     currentTrack.animation &&
@@ -343,9 +343,9 @@ export class HatEnemy extends BaseZombieMinion {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
 
         this.isActive = false;

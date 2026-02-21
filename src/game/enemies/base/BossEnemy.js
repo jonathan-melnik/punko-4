@@ -16,7 +16,7 @@ export class BossEnemy extends BaseZombie {
         this.applySkinOnSpawn = applySkinOnSpawn; // Whether to apply skin when created
         this.xpValue = 100; // XP value for boss
         this.damagePerHit = 100;
-        this.whiteSprite = null;
+        this.whiteSpine = null;
         this.hitFlashTimer = null;
         this.lastColorSpriteShownAt = 0; // Time when color sprite was last shown (for 100ms min between white flashes)
         this.speed = versionsConfig.values?.boss?.speed || 23;
@@ -73,7 +73,7 @@ export class BossEnemy extends BaseZombie {
         const scale = 0.45;
 
         // Create main sprite
-        this.sprite = this.scene.spineManager.createSpine(
+        this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
@@ -81,12 +81,12 @@ export class BossEnemy extends BaseZombie {
             this.getDefaultAnimation(),
             true
         );
-        this.sprite.setScale(scale);
-        this.sprite.setDepth(this.spriteDepth);
-        this.sprite.setVisible(true);
+        this.spine.setScale(scale);
+        this.spine.setDepth(this.spriteDepth);
+        this.spine.setVisible(true);
 
         // Create white sprite for hit flash
-        this.whiteSprite = this.scene.spineManager.createSpine(
+        this.whiteSpine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
@@ -94,16 +94,16 @@ export class BossEnemy extends BaseZombie {
             this.getDefaultAnimation(),
             true
         );
-        this.whiteSprite.setScale(scale);
-        this.whiteSprite.setDepth(this.spriteDepth);
-        this.whiteSprite.setVisible(false);
+        this.whiteSpine.setScale(scale);
+        this.whiteSpine.setDepth(this.spriteDepth);
+        this.whiteSpine.setVisible(false);
 
         // Sync white sprite with main sprite initially
-        if (this.sprite && this.whiteSprite) {
-            this.whiteSprite.x = this.sprite.x;
-            this.whiteSprite.y = this.sprite.y;
-            this.whiteSprite.setScale(this.sprite.scaleX, this.sprite.scaleY);
-            this.whiteSprite.setDepth(this.sprite.depth);
+        if (this.spine && this.whiteSpine) {
+            this.whiteSpine.x = this.spine.x;
+            this.whiteSpine.y = this.spine.y;
+            this.whiteSpine.setScale(this.spine.scaleX, this.spine.scaleY);
+            this.whiteSpine.setDepth(this.spine.depth);
         }
 
         // Apply skin if requested
@@ -120,7 +120,7 @@ export class BossEnemy extends BaseZombie {
      * This uses Spine's skin system to show themed attachments
      */
     applySkin(skinName) {
-        const sprites = [this.sprite, this.whiteSprite].filter(s => s && s.skeleton);
+        const sprites = [this.spine, this.whiteSpine].filter(s => s && s.skeleton);
 
         if (sprites.length === 0) {
             return;
@@ -179,7 +179,7 @@ export class BossEnemy extends BaseZombie {
      * Remove the skin by applying only the default skin
      */
     removeSkin() {
-        const sprites = [this.sprite, this.whiteSprite].filter(s => s && s.skeleton);
+        const sprites = [this.spine, this.whiteSpine].filter(s => s && s.skeleton);
 
         if (sprites.length === 0) {
             return;
@@ -213,7 +213,7 @@ export class BossEnemy extends BaseZombie {
      * @returns {number} Actual damage dealt
      */
     onHit(damage) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return 0;
         }
 
@@ -232,7 +232,7 @@ export class BossEnemy extends BaseZombie {
         this.showDamageEffects(damage, actualDamage);
 
         // Show white sprite flash on hit (only if color sprite was visible for at least 100ms)
-        if (!this.isActive || !this.sprite || !this.whiteSprite) {
+        if (!this.isActive || !this.spine || !this.whiteSpine) {
             return actualDamage;
         }
 
@@ -247,31 +247,31 @@ export class BossEnemy extends BaseZombie {
         }
 
         // Sync white sprite with main sprite before showing it
-        this.whiteSprite.x = this.sprite.x;
-        this.whiteSprite.y = this.sprite.y;
-        this.whiteSprite.setScale(this.sprite.scaleX, this.sprite.scaleY);
-        this.whiteSprite.setDepth(this.sprite.depth);
+        this.whiteSpine.x = this.spine.x;
+        this.whiteSpine.y = this.spine.y;
+        this.whiteSpine.setScale(this.spine.scaleX, this.spine.scaleY);
+        this.whiteSpine.setDepth(this.spine.depth);
 
         // Sync animation state
-        if (this.sprite.animationState && this.whiteSprite.animationState) {
-            const currentTrack = this.sprite.animationState.getCurrent(0);
+        if (this.spine.animationState && this.whiteSpine.animationState) {
+            const currentTrack = this.spine.animationState.getCurrent(0);
             if (currentTrack && currentTrack.animation) {
-                this.whiteSprite.animationState.setAnimation(0, currentTrack.animation.name, currentTrack.loop);
+                this.whiteSpine.animationState.setAnimation(0, currentTrack.animation.name, currentTrack.loop);
                 // Also sync the track time to match the current animation frame
-                const whiteTrack = this.whiteSprite.animationState.getCurrent(0);
+                const whiteTrack = this.whiteSpine.animationState.getCurrent(0);
                 if (whiteTrack) {
                     whiteTrack.trackTime = currentTrack.trackTime;
                 }
             }
         }
 
-        this.sprite.setVisible(false);
-        this.whiteSprite.setVisible(true);
+        this.spine.setVisible(false);
+        this.whiteSpine.setVisible(true);
 
         this.hitFlashTimer = this.scene.time.delayedCall(300, () => {
-            if (this.isActive && this.sprite && this.whiteSprite) {
-                this.sprite.setVisible(true);
-                this.whiteSprite.setVisible(false);
+            if (this.isActive && this.spine && this.whiteSpine) {
+                this.spine.setVisible(true);
+                this.whiteSpine.setVisible(false);
                 this.lastColorSpriteShownAt = this.scene.time.now;
             }
             this.hitFlashTimer = null;
@@ -287,7 +287,7 @@ export class BossEnemy extends BaseZombie {
      * The boss can only be killed by thunder/lightning (dieFromElectricity)
      */
     dieFromFire() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -304,7 +304,7 @@ export class BossEnemy extends BaseZombie {
         }
 
         // Show white sprite flash on hit by fireball (only if color sprite was visible for at least 100ms)
-        if (!this.isActive || !this.sprite || !this.whiteSprite) {
+        if (!this.isActive || !this.spine || !this.whiteSpine) {
             return;
         }
 
@@ -319,31 +319,31 @@ export class BossEnemy extends BaseZombie {
         }
 
         // Sync white sprite with main sprite before showing it
-        this.whiteSprite.x = this.sprite.x;
-        this.whiteSprite.y = this.sprite.y;
-        this.whiteSprite.setScale(this.sprite.scaleX, this.sprite.scaleY);
-        this.whiteSprite.setDepth(this.sprite.depth);
+        this.whiteSpine.x = this.spine.x;
+        this.whiteSpine.y = this.spine.y;
+        this.whiteSpine.setScale(this.spine.scaleX, this.spine.scaleY);
+        this.whiteSpine.setDepth(this.spine.depth);
 
         // Sync animation state
-        if (this.sprite.animationState && this.whiteSprite.animationState) {
-            const currentTrack = this.sprite.animationState.getCurrent(0);
+        if (this.spine.animationState && this.whiteSpine.animationState) {
+            const currentTrack = this.spine.animationState.getCurrent(0);
             if (currentTrack && currentTrack.animation) {
-                this.whiteSprite.animationState.setAnimation(0, currentTrack.animation.name, currentTrack.loop);
+                this.whiteSpine.animationState.setAnimation(0, currentTrack.animation.name, currentTrack.loop);
                 // Also sync the track time to match the current animation frame
-                const whiteTrack = this.whiteSprite.animationState.getCurrent(0);
+                const whiteTrack = this.whiteSpine.animationState.getCurrent(0);
                 if (whiteTrack) {
                     whiteTrack.trackTime = currentTrack.trackTime;
                 }
             }
         }
 
-        this.sprite.setVisible(false);
-        this.whiteSprite.setVisible(true);
+        this.spine.setVisible(false);
+        this.whiteSpine.setVisible(true);
 
         this.hitFlashTimer = this.scene.time.delayedCall(200, () => {
-            if (this.isActive && this.sprite && this.whiteSprite) {
-                this.sprite.setVisible(true);
-                this.whiteSprite.setVisible(false);
+            if (this.isActive && this.spine && this.whiteSpine) {
+                this.spine.setVisible(true);
+                this.whiteSpine.setVisible(false);
                 this.lastColorSpriteShownAt = this.scene.time.now;
             }
             this.hitFlashTimer = null;
@@ -359,11 +359,11 @@ export class BossEnemy extends BaseZombie {
         if (!this.isActive) {
             return;
         }
-        if (this.sprite && this.sprite.animationState) {
-            this.sprite.animationState.setAnimation(0, animationName, loop);
+        if (this.spine && this.spine.animationState) {
+            this.spine.animationState.setAnimation(0, animationName, loop);
         }
-        if (this.whiteSprite && this.whiteSprite.animationState) {
-            this.whiteSprite.animationState.setAnimation(0, animationName, loop);
+        if (this.whiteSpine && this.whiteSpine.animationState) {
+            this.whiteSpine.animationState.setAnimation(0, animationName, loop);
         }
     }
 
@@ -371,7 +371,7 @@ export class BossEnemy extends BaseZombie {
      * Override dieFromElectricity to handle white sprite
      */
     dieFromElectricity() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -380,17 +380,17 @@ export class BossEnemy extends BaseZombie {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
+        if (this.spine) {
+            this.spine.setVisible(true);
         }
-        if (this.whiteSprite) {
-            this.whiteSprite.setVisible(false);
+        if (this.whiteSpine) {
+            this.whiteSpine.setVisible(false);
         }
 
         super.dieFromElectricity();
 
-        if (this.whiteSprite && this.whiteSprite.animationState) {
-            this.whiteSprite.animationState.setAnimation(0, "die_electric", false);
+        if (this.whiteSpine && this.whiteSpine.animationState) {
+            this.whiteSpine.animationState.setAnimation(0, "die_electric", false);
         }
     }
 
@@ -400,20 +400,20 @@ export class BossEnemy extends BaseZombie {
     update(delta) {
         super.update(delta);
 
-        if (this.isActive && this.sprite && this.whiteSprite) {
-            this.whiteSprite.x = this.sprite.x;
-            this.whiteSprite.y = this.sprite.y;
-            this.whiteSprite.setScale(this.sprite.scaleX, this.sprite.scaleY);
-            this.whiteSprite.setDepth(this.sprite.depth);
+        if (this.isActive && this.spine && this.whiteSpine) {
+            this.whiteSpine.x = this.spine.x;
+            this.whiteSpine.y = this.spine.y;
+            this.whiteSpine.setScale(this.spine.scaleX, this.spine.scaleY);
+            this.whiteSpine.setDepth(this.spine.depth);
 
-            if (this.sprite.animationState && this.whiteSprite.animationState) {
-                const currentTrack = this.sprite.animationState.getCurrent(0);
+            if (this.spine.animationState && this.whiteSpine.animationState) {
+                const currentTrack = this.spine.animationState.getCurrent(0);
                 if (currentTrack && currentTrack.animation) {
-                    const whiteTrack = this.whiteSprite.animationState.getCurrent(0);
+                    const whiteTrack = this.whiteSpine.animationState.getCurrent(0);
                     // Sync animation name if it differs
                     if (!whiteTrack || whiteTrack.animation.name !== currentTrack.animation.name) {
-                        this.whiteSprite.animationState.setAnimation(0, currentTrack.animation.name, currentTrack.loop);
-                    } else if (whiteTrack && this.whiteSprite.visible) {
+                        this.whiteSpine.animationState.setAnimation(0, currentTrack.animation.name, currentTrack.loop);
+                    } else if (whiteTrack && this.whiteSpine.visible) {
                         // If white sprite is visible, sync track time to match main sprite
                         whiteTrack.trackTime = currentTrack.trackTime;
                     }
@@ -431,14 +431,14 @@ export class BossEnemy extends BaseZombie {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
 
-        if (this.whiteSprite) {
-            this.whiteSprite.destroy();
-            this.whiteSprite = null;
+        if (this.whiteSpine) {
+            this.whiteSpine.destroy();
+            this.whiteSpine = null;
         }
 
         this.isActive = false;

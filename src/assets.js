@@ -99,6 +99,7 @@ export class AssetManager {
         this.scene.load.spineJson64("razor-data", getSkinAssetPath("spine/Razor.json"));
         this.scene.load.spineJson64("sniper-data", getSkinAssetPath("spine/Sniper.json"));
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
+        this.scene.load.spineJson64("magic-shield-data", getSkinAssetPath("spine/Magic Shield.json"));
 
         // Load audio assets via sound manager
         soundManager.preload();

@@ -3,11 +3,13 @@
 // -------------------------------------------------
 
 import { VolleyOfArrowsManager } from "./spells/VolleyOfArrowsManager.js";
+import { MagicShieldManager } from "./spells/MagicShieldManager.js";
 
 export class CardEffectsCoordinator {
     constructor(scene) {
         this.scene = scene;
         this.volleyOfArrowsManager = new VolleyOfArrowsManager(scene);
+        this.magicShieldManager = new MagicShieldManager(scene);
     }
 
     /**
@@ -29,10 +31,19 @@ export class CardEffectsCoordinator {
     }
 
     /**
+     * Get active magic shield instance, or null
+     * @returns {MagicShield|null}
+     */
+    getActiveMagicShield() {
+        return this.magicShieldManager.getActiveShield();
+    }
+
+    /**
      * Pause all card effect spine animations
      */
     pauseSpineAnimations() {
         this.volleyOfArrowsManager.pauseSpineAnimations();
+        this.magicShieldManager.pauseSpineAnimations();
     }
 
     /**
@@ -40,6 +51,7 @@ export class CardEffectsCoordinator {
      */
     resumeSpineAnimations() {
         this.volleyOfArrowsManager.resumeSpineAnimations();
+        this.magicShieldManager.resumeSpineAnimations();
     }
 
     /**
@@ -48,6 +60,7 @@ export class CardEffectsCoordinator {
      */
     update(delta) {
         this.volleyOfArrowsManager.update(delta);
+        this.magicShieldManager.update(delta);
     }
 
     /**
@@ -55,6 +68,7 @@ export class CardEffectsCoordinator {
      */
     clear() {
         this.volleyOfArrowsManager.clear();
+        this.magicShieldManager.clear();
     }
 
     /**
@@ -62,5 +76,6 @@ export class CardEffectsCoordinator {
      */
     destroy() {
         this.volleyOfArrowsManager.destroy();
+        this.magicShieldManager.destroy();
     }
 }

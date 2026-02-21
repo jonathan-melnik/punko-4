@@ -24,7 +24,7 @@ export class MagicProjectile extends Projectile {
     }
 
     create() {
-        this.sprite = this.scene.imageManager.addImageWithConfig({
+        this.spine = this.scene.imageManager.addImageWithConfig({
             assetKey: "shot",
             x: this.startX,
             y: this.startY,

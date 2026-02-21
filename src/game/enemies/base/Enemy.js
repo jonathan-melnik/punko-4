@@ -50,18 +50,18 @@ export class Enemy extends WorldObject {
         };
     }
 
-    create() {}
+    create() { }
 
     update(delta) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
     }
 
     destroy() {
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
         this.isActive = false;
     }
@@ -81,7 +81,7 @@ export class Enemy extends WorldObject {
     }
 
     onHit(damage) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return 0;
         }
 
@@ -113,17 +113,17 @@ export class Enemy extends WorldObject {
      * @param {boolean} playWalkAnimation - Whether to play walk animation after spawn completes (default: false)
      */
     playTweenSpawnAnimation(playWalkAnimation = false) {
-        if (!this.sprite || !this.isActive) {
+        if (!this.spine || !this.isActive) {
             return;
         }
 
         this.applyFlip(this.isFlipped);
 
-        const originalScaleX = this.sprite.scaleX;
-        const originalScaleY = this.sprite.scaleY;
+        const originalScaleX = this.spine.scaleX;
+        const originalScaleY = this.spine.scaleY;
         this.canWalk = false;
 
-        this.sprite.setScale(0, 0);
+        this.spine.setScale(0, 0);
 
         // Fallback timeout to ensure canWalk is set to true even if tween doesn't complete
         // This prevents zombies from being stuck unable to move
@@ -134,15 +134,15 @@ export class Enemy extends WorldObject {
         });
 
         this.scene.tweens.add({
-            targets: this.sprite,
+            targets: this.spine,
             scaleX: originalScaleX * 1.6, // Slightly overshoot
             scaleY: originalScaleY * 1.6,
             duration: 100,
             ease: "Sine.easeOut",
             onComplete: () => {
-                if (this.sprite && this.isActive) {
+                if (this.spine && this.isActive) {
                     this.scene.tweens.add({
-                        targets: this.sprite,
+                        targets: this.spine,
                         scaleX: originalScaleX,
                         scaleY: originalScaleY,
                         duration: 200,
@@ -167,7 +167,7 @@ export class Enemy extends WorldObject {
     }
 
     applyStun() {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
         this.isStunned = true;
@@ -179,10 +179,10 @@ export class Enemy extends WorldObject {
      */
     applyFlip(value) {
         this.isFlipped = value;
-        if (this.sprite) {
-            const currentScaleY = this.sprite.scaleY;
-            const currentScaleX = this.isFlipped ? -Math.abs(this.sprite.scaleX) : Math.abs(this.sprite.scaleX);
-            this.sprite.setScale(-currentScaleX, currentScaleY);
+        if (this.spine) {
+            const currentScaleY = this.spine.scaleY;
+            const currentScaleX = this.isFlipped ? -Math.abs(this.spine.scaleX) : Math.abs(this.spine.scaleX);
+            this.spine.setScale(-currentScaleX, currentScaleY);
         }
     }
 

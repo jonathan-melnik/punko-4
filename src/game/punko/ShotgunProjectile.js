@@ -14,7 +14,7 @@ export class ShotgunProjectile extends Projectile {
     }
 
     create() {
-        this.sprite = this.scene.imageManager.addImageWithConfig({
+        this.spine = this.scene.imageManager.addImageWithConfig({
             assetKey: "bullet",
             x: this.startX,
             y: this.startY,

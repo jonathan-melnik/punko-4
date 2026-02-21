@@ -54,7 +54,7 @@ export class BaseZombie extends Enemy {
     create() {
         // this.x, this.y are in design coordinates
         // Create Spine object for zombie using abstract methods
-        this.sprite = this.scene.spineManager.createSpine(
+        this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
@@ -63,10 +63,10 @@ export class BaseZombie extends Enemy {
             true // Loop animation
         );
 
-        this.sprite.setScale(0.45);
+        this.spine.setScale(0.45);
 
         // Set depth so zombies appear above background but below UI
-        this.sprite.setDepth(this.spriteDepth);
+        this.spine.setDepth(this.spriteDepth);
     }
 
     /**
@@ -78,8 +78,8 @@ export class BaseZombie extends Enemy {
         if (!this.isActive) {
             return;
         }
-        if (this.sprite && this.sprite.animationState) {
-            this.sprite.animationState.setAnimation(0, animationName, loop);
+        if (this.spine && this.spine.animationState) {
+            this.spine.animationState.setAnimation(0, animationName, loop);
         }
         this.applyFlip(this.isFlipped);
     }
@@ -89,7 +89,7 @@ export class BaseZombie extends Enemy {
      * Overrides parent to handle animation and state
      */
     applyStun() {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
@@ -124,7 +124,7 @@ export class BaseZombie extends Enemy {
      * @param {string} animationName - Spine animation name (e.g. 'die_electric', 'die_fire', 'die_normal')
      */
     startDeathAnimation(cause, animationName) {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -134,8 +134,8 @@ export class BaseZombie extends Enemy {
         this.blockingTower = null;
         this._deathAnimationName = animationName;
 
-        if (this.sprite.animationState) {
-            const trackEntry = this.sprite.animationState.setAnimation(0, animationName, false);
+        if (this.spine.animationState) {
+            const trackEntry = this.spine.animationState.setAnimation(0, animationName, false);
             if (trackEntry) {
                 trackEntry.listener = {
                     complete: () => {
@@ -168,13 +168,13 @@ export class BaseZombie extends Enemy {
      * @param {number} delta - Time delta in milliseconds
      */
     update(delta) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
         if (this.isDying()) {
-            if (this.sprite && this.sprite.animationState && this._deathAnimationName) {
-                const currentTrack = this.sprite.animationState.getCurrent(0);
+            if (this.spine && this.spine.animationState && this._deathAnimationName) {
+                const currentTrack = this.spine.animationState.getCurrent(0);
                 if (
                     currentTrack &&
                     currentTrack.animation &&
