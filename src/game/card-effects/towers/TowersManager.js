@@ -16,6 +16,9 @@ export class TowersManager {
     }
 
     onCardUsed(cardId, pointer) {
+        if (cardId === CardId.Razor || cardId === CardId.Sniper) {
+            return;
+        }
         if (TowerCardIds.includes(cardId)) {
             const snapped = this.scene.gridManager.snapToGrid(pointer.worldX, pointer.worldY);
 

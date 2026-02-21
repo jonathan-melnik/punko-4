@@ -10,7 +10,7 @@ export const isProductionBuild = typeof import.meta !== "undefined" && import.me
 // Get version from Vite's define (injected at build time), default to defaultConfig
 // When VERSION is not set or empty, use defaultConfig for backward compatibility
 const VERSION = typeof __VERSION__ !== "undefined" ? __VERSION__ : "";
-const debugVersion = versionIds.withArcherMultiShooting;
+const debugVersion = versionIds.default;
 // Only use debugVersion during development (not during production builds)
 const actualVersion = isProductionBuild ? VERSION : debugVersion || VERSION;
 export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ? versionConfigMap[actualVersion] : defaultConfig;

@@ -24,6 +24,7 @@ import { BoostersMenu } from "./ui/BoostersMenu.js";
 import { CardDragManager } from "./ui/CardDragManager.js";
 import { TowerEditor } from "./card-effects/towers/TowerEditor.js";
 import { TowersManager } from "./card-effects/towers/TowersManager.js";
+import { CompanionsManager } from "./card-effects/companions/CompanionsManager.js";
 import { CardEffectsCoordinator } from "./card-effects/CardEffectsCoordinator.js";
 import { GridManager } from "./GridManager.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
@@ -62,6 +63,7 @@ export default class GameScene extends Phaser.Scene {
         this.scriptedEventsManager = null;
         this.cardEffectsCoordinator = null;
         this.towersManager = null;
+        this.companionsManager = null;
         this.errorMessageManager = null;
         this.spineManager = null;
         this.shapeManager = null;
@@ -133,6 +135,7 @@ export default class GameScene extends Phaser.Scene {
         this.enemySpawner = new EnemySpawner(this);
         this.cardEffectsCoordinator = new CardEffectsCoordinator(this);
         this.towersManager = new TowersManager(this);
+        this.companionsManager = new CompanionsManager(this);
         this.redBorderManager = new RedBorderManager(this);
         this.errorMessageManager = new ErrorMessageManager(this);
         this.uiManager = new UIManager(this);
@@ -217,8 +220,6 @@ export default class GameScene extends Phaser.Scene {
 
         // Store original camera state AFTER zoom is set (so originalZoom captures the calculated zoom)
         this.cameraManager.storeOriginalState();
-
-        this.scriptedEventsManager.on("scriptComplete", script => this.onScriptComplete(script));
 
         // Check if we should show a debug screen on start (for positioning/sizing)
         const startOn = gameConfig.startOn;
@@ -645,6 +646,11 @@ export default class GameScene extends Phaser.Scene {
         if (this.cardEffectsCoordinator) {
             this.cardEffectsCoordinator.pauseSpineAnimations();
         }
+
+        // Pause companion spine animations
+        if (this.companionsManager) {
+            this.companionsManager.pauseSpineAnimations();
+        }
     }
 
     /**
@@ -682,6 +688,11 @@ export default class GameScene extends Phaser.Scene {
         // Resume all card effect spine animations
         if (this.cardEffectsCoordinator) {
             this.cardEffectsCoordinator.resumeSpineAnimations();
+        }
+
+        // Resume companion spine animations
+        if (this.companionsManager) {
+            this.companionsManager.resumeSpineAnimations();
         }
     }
 

@@ -4,7 +4,6 @@
 
 import { BoostersMenuMode, CameraZoomMode, CardId, PunkoTalksMode, PunkoWeapon, versionIds } from "./enums.js";
 
-// Merged base + default + withArcher config (single source of truth for "with archer" version)
 export const defaultConfig = {
     // camera zoom mode: CameraZoomMode enum values(original version used "all")
     cameraZoom: CameraZoomMode.none,
@@ -92,9 +91,7 @@ export const defaultConfig = {
             cardIds: [CardId.Fireball],
         },
         cards: {
-            archer: {
-                firstCooldownMs: 30000,
-            },
+
         },
     },
 };
