@@ -547,12 +547,8 @@ export default class GameScene extends Phaser.Scene {
         if (this.enemyManager) {
             const enemies = this.enemyManager.getEnemies();
             enemies.forEach(enemy => {
-                if (enemy.sprite && enemy.sprite.animationState) {
-                    enemy.sprite.animationState.timeScale = 0;
-                }
-                // Some enemies (like BossEnemy) also have whiteSprite
-                if (enemy.whiteSprite && enemy.whiteSprite.animationState) {
-                    enemy.whiteSprite.animationState.timeScale = 0;
+                if (enemy.spine && enemy.spine.animationState) {
+                    enemy.spine.animationState.timeScale = 0;
                 }
             });
         }
@@ -581,12 +577,8 @@ export default class GameScene extends Phaser.Scene {
         if (this.enemyManager) {
             const enemies = this.enemyManager.getEnemies();
             enemies.forEach(enemy => {
-                if (enemy.sprite && enemy.sprite.animationState) {
-                    enemy.sprite.animationState.timeScale = 1;
-                }
-                // Some enemies (like BossEnemy) also have whiteSprite
-                if (enemy.whiteSprite && enemy.whiteSprite.animationState) {
-                    enemy.whiteSprite.animationState.timeScale = 1;
+                if (enemy.spine && enemy.spine.animationState) {
+                    enemy.spine.animationState.timeScale = 1;
                 }
             });
         }

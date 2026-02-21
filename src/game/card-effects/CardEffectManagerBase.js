@@ -31,8 +31,8 @@ export class CardEffectManagerBase {
      */
     pauseSpineAnimations() {
         this.items.forEach(item => {
-            if (item.sprite && item.sprite.animationState) {
-                item.sprite.animationState.timeScale = 0;
+            if (item.spine && item.spine.animationState) {
+                item.spine.animationState.timeScale = 0;
             }
         });
     }
@@ -42,8 +42,8 @@ export class CardEffectManagerBase {
      */
     resumeSpineAnimations() {
         this.items.forEach(item => {
-            if (item.sprite && item.sprite.animationState) {
-                item.sprite.animationState.timeScale = 1;
+            if (item.spine && item.spine.animationState) {
+                item.spine.animationState.timeScale = 1;
             }
         });
     }

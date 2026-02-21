@@ -12,7 +12,7 @@ export class TargetedShooter {
     constructor(scene, enemyManager, callbacks = {}) {
         this.scene = scene;
         this.enemyManager = enemyManager;
-        this.onRequestShoot = callbacks.onRequestShoot || (() => {});
+        this.onRequestShoot = callbacks.onRequestShoot || (() => { });
 
         this.currentTarget = null;
         this.shootTimer = 0;
@@ -33,7 +33,7 @@ export class TargetedShooter {
         }
 
         let targetZombie = null;
-        if (this.currentTarget && this.currentTarget.isActive && !this.currentTarget.isDead && this.currentTarget.sprite) {
+        if (this.currentTarget && this.currentTarget.isActive && !this.currentTarget.isDead && this.currentTarget.spine) {
             targetZombie = this.currentTarget;
         } else {
             this.currentTarget = null;
@@ -41,9 +41,9 @@ export class TargetedShooter {
             let closestDistance = Infinity;
 
             enemies.forEach(enemy => {
-                if (!enemy || !enemy.sprite || enemy.isDead) return;
-                const dx = enemy.sprite.x - punkoPosition.x;
-                const dy = enemy.sprite.y - punkoPosition.y;
+                if (!enemy || !enemy.spine || enemy.isDead) return;
+                const dx = enemy.spine.x - punkoPosition.x;
+                const dy = enemy.spine.y - punkoPosition.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
                 if (distance < closestDistance) {
                     closestDistance = distance;
@@ -57,9 +57,10 @@ export class TargetedShooter {
             }
         }
 
-        if (!targetZombie || !targetZombie.sprite) return false;
 
-        const shotDx = targetZombie.sprite.x - punkoPosition.x;
+        if (!targetZombie || !targetZombie.spine) return false;
+
+        const shotDx = targetZombie.spine.x - punkoPosition.x;
         const facingRight = shotDx >= 0;
         const delay = this.getWeaponProjectileAnimationDelay(versionsConfig.punkoWeapon);
 

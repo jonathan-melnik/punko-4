@@ -172,7 +172,7 @@ export class VolleyOfArrows {
         const enemies = this.scene.enemyManager.getEnemies();
 
         enemies.forEach(enemy => {
-            if (!enemy || !enemy.isActive || !enemy.sprite) {
+            if (!enemy || !enemy.isActive || !enemy.spine) {
                 return;
             }
 
@@ -182,8 +182,8 @@ export class VolleyOfArrows {
             }
 
             // Calculate distance from volley of arrows to enemy
-            const dx = enemy.sprite.x - this.x;
-            const dy = enemy.sprite.y - this.y + this.animationOffsetY; // this is the offset of the animation
+            const dx = enemy.spine.x - this.x;
+            const dy = enemy.spine.y - this.y + this.animationOffsetY; // this is the offset of the animation
             const distance = Math.sqrt(dx * dx + dy * dy);
 
             // If enemy is within damage radius, damage it

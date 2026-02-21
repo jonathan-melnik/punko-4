@@ -13,7 +13,6 @@ export class MagicShield {
         this.scene = scene;
         this.health = SHIELD_HEALTH;
         this.destroyed = false;
-        this.spine = null;
 
         const x = screenUtils.getDesignCenterX();
         const y = 530;

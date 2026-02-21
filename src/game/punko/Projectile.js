@@ -48,14 +48,14 @@ export class Projectile extends WorldObject {
      * @param {number} delta - Time delta in milliseconds
      */
     update(delta) {
-        if (!this.isActive || !this.spine) return;
+        if (!this.isActive || !this.sprite) return;
 
         if (this.movement.isComplete()) {
             this.destroy();
             return;
         }
 
-        if (!this.hasHit && (!this.targetEnemy || !this.targetEnemy.isActive || !this.targetEnemy.sprite)) {
+        if (!this.hasHit && (!this.targetEnemy || !this.targetEnemy.isActive || !this.targetEnemy.spine)) {
             this.destroy();
             return;
         }
@@ -89,9 +89,9 @@ export class Projectile extends WorldObject {
             this.trail.destroy();
             this.trail = null;
         }
-        if (this.spine) {
-            this.spine.destroy();
-            this.spine = null;
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
         }
         this.isActive = false;
     }

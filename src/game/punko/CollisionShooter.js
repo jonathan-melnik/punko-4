@@ -3,7 +3,6 @@
 // Owns CollisionProjectiles. Uses same cooldown/delay as targeted for balance.
 // -------------------------------------------------
 
-import { versionsConfig } from "../../config/game-config.js";
 import { CollisionProjectile } from "./CollisionProjectile.js";
 
 export class CollisionShooter {
@@ -43,19 +42,19 @@ export class CollisionShooter {
         let nearest = null;
         let nearestDist = Infinity;
         for (const enemy of enemies) {
-            if (!enemy?.sprite || enemy.isDead) continue;
-            const dx = enemy.sprite.x - punkoPosition.x;
-            const dy = enemy.sprite.y - punkoPosition.y;
+            if (!enemy?.spine || enemy.isDead) continue;
+            const dx = enemy.spine.x - punkoPosition.x;
+            const dy = enemy.spine.y - punkoPosition.y;
             const d = Math.sqrt(dx * dx + dy * dy);
             if (d < nearestDist) {
                 nearestDist = d;
                 nearest = enemy;
             }
         }
-        if (!nearest?.sprite) return false;
+        if (!nearest?.spine) return false;
 
-        const dx = nearest.sprite.x - punkoPosition.x;
-        const dy = nearest.sprite.y - punkoPosition.y;
+        const dx = nearest.spine.x - punkoPosition.x;
+        const dy = nearest.spine.y - punkoPosition.y;
         const directionAngle = Math.atan2(dy, dx) + angleOffset;
         const facingRight = dx >= 0;
 

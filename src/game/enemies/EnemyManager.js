@@ -6,7 +6,6 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { ENEMY_SPAWN_SCHEDULE } from "../../config/enemy-spawn-schedule.js";
 import { SKIN } from "../../config/skin-config.js";
 import { getEnemyClass } from "../../config/enemy-config.js";
-import { FlyingEnemy } from "./base/FlyingEnemy.js";
 
 // Cache for loaded enemy classes
 const enemyClassCache = new Map();

@@ -35,13 +35,13 @@ export class ProjectileMovementArc extends ProjectileMovement {
         const p = this.projectile;
         this.startPos = { x: p.startX, y: p.startY };
 
-        if (!p.targetEnemy || !p.targetEnemy.sprite) {
+        if (!p.targetEnemy || !p.targetEnemy.spine) {
             this._complete = true;
             return;
         }
 
-        const targetX = p.targetEnemy.sprite.x;
-        const targetY = p.targetEnemy.sprite.y;
+        const targetX = p.targetEnemy.spine.x;
+        const targetY = p.targetEnemy.spine.y;
         this.endPos = { x: targetX, y: targetY };
 
         const targetDirection = Math.sign(this.endPos.x - this.startPos.x);
@@ -113,9 +113,9 @@ export class ProjectileMovementArc extends ProjectileMovement {
         const curveValue = this.evaluateEasing(t, this.arcEasing);
         const prevPos = { x: p.x, y: p.y };
 
-        if (p.targetEnemy && p.targetEnemy.sprite && p.targetEnemy.isActive) {
-            this.endPos.x = p.targetEnemy.sprite.x;
-            this.endPos.y = p.targetEnemy.sprite.y;
+        if (p.targetEnemy && p.targetEnemy.spine && p.targetEnemy.isActive) {
+            this.endPos.x = p.targetEnemy.spine.x;
+            this.endPos.y = p.targetEnemy.spine.y;
             if (this.fixedXTargetPosition) this.endPos.x = this.startPos.x;
         }
 

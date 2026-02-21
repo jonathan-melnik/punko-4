@@ -12,10 +12,10 @@ class Script1 extends Script {
             fadeDuration: 500,
         });
 
-        this.events.push({
-            type: "showRedBorder",
-            duration: 1000,
-        });
+        // this.events.push({
+        //     type: "showRedBorder",
+        //     duration: 1000,
+        // });
 
         this.events.push({
             type: "wait",

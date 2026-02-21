@@ -33,7 +33,7 @@ export class CollisionProjectile extends WorldObject {
     }
 
     create() {
-        this.spine = this.scene.imageManager.addImageWithConfig({
+        this.sprite = this.scene.imageManager.addImageWithConfig({
             assetKey: "bullet",
             x: this.startX,
             y: this.startY,
@@ -55,7 +55,7 @@ export class CollisionProjectile extends WorldObject {
     }
 
     update(delta) {
-        if (!this.isActive || !this.spine) return;
+        if (!this.isActive || !this.sprite) return;
 
         if (this.movement.isComplete()) {
             this.destroy();
@@ -71,10 +71,10 @@ export class CollisionProjectile extends WorldObject {
 
         const enemies = this.enemyManager.getEnemies();
         for (const enemy of enemies) {
-            if (!enemy || !enemy.sprite || enemy.isDead || !enemy.isActive) continue;
+            if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
             if (this.hitEnemies.has(enemy)) continue;
-            const dx = enemy.sprite.x - this.x;
-            const dy = enemy.sprite.y - this.y;
+            const dx = enemy.spine.x - this.x;
+            const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.hitRadius) {
                 this.hitEnemies.add(enemy);
@@ -92,9 +92,9 @@ export class CollisionProjectile extends WorldObject {
             this.trail.destroy();
             this.trail = null;
         }
-        if (this.spine) {
-            this.spine.destroy();
-            this.spine = null;
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
         }
         this.isActive = false;
     }

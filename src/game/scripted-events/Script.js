@@ -4,8 +4,6 @@ import { CameraTransitionEvent } from "./events/CameraTransitionEvent.js";
 import { WaitEvent } from "./events/WaitEvent.js";
 import { SetShootingEnabledEvent } from "./events/SetShootingEnabledEvent.js";
 import { SetGravestoneSpawnEnabledEvent } from "./events/SetGravestoneSpawnEnabledEvent.js";
-import { SetCardsEvent } from "./events/SetCardsEvent.js";
-import { AddCardsEvent } from "./events/AddCardsEvent.js";
 import { ShowCardSelectorEvent } from "./events/ShowCardSelectorEvent.js";
 import { ShowRedBorderEvent } from "./events/ShowRedBorderEvent.js";
 import { HideRedBorderEvent } from "./events/HideRedBorderEvent.js";
@@ -19,12 +17,8 @@ import { StopShootingUntilCardUsedEvent } from "./events/StopShootingUntilCardUs
 import { ShowBoostersMenuEvent } from "./events/ShowBoostersMenuEvent.js";
 import { PauseGameEvent } from "./events/PauseGameEvent.js";
 import { PauseGameUntilCardUsedEvent } from "./events/PauseGameUntilCardUsedEvent.js";
-import { RemoveCardCooldownEvent } from "./events/RemoveCardCooldownEvent.js";
-import { EnemiesStreamEvent } from "./events/EnemiesStreamEvent.js";
-import { StopEnemiesStreamEvent } from "./events/StopEnemiesStreamEvent.js";
 import { SetEnemySpawnerRateEvent } from "./events/SetEnemySpawnerRateEvent.js";
 import { StartEnemySpawnerEvent } from "./events/StartEnemySpawnerEvent.js";
-import { BossEnemy } from "../enemies/base/BossEnemy.js";
 
 class Script {
     constructor(scene, id, completionChecks = [], delayToComplete = 0) {
@@ -90,14 +84,6 @@ class Script {
                 this._compiledEvents.push(new SetShootingEnabledEvent(this.scene, event.enabled));
             } else if (event.type === EventType.setGravestoneSpawnEnabled) {
                 this._compiledEvents.push(new SetGravestoneSpawnEnabledEvent(this.scene, event.enabled));
-            } else if (event.type === EventType.setCards) {
-                this._compiledEvents.push(new SetCardsEvent(this.scene, event.cardIds));
-            } else if (event.type === EventType.addCards) {
-                this._compiledEvents.push(new AddCardsEvent(this.scene, event.cardIds));
-            } else if (event.type === EventType.showCardSelector) {
-                this._compiledEvents.push(
-                    new ShowCardSelectorEvent(this.scene, event.withHandPointer, event.dontWait, event.direction, event.movementLength)
-                );
             } else if (event.type === EventType.showRedBorder) {
                 this._compiledEvents.push(new ShowRedBorderEvent(this.scene));
             } else if (event.type === EventType.hideRedBorder) {
@@ -122,26 +108,6 @@ class Script {
                 this._compiledEvents.push(new PauseGameEvent(this.scene, event.delay));
             } else if (event.type === EventType.pauseGameUntilCardUsed) {
                 this._compiledEvents.push(new PauseGameUntilCardUsedEvent(this.scene, event.dontWait));
-            } else if (event.type === EventType.removeCardCooldown) {
-                this._compiledEvents.push(new RemoveCardCooldownEvent(this.scene, event.cardId));
-            } else if (event.type === EventType.enemiesStream) {
-                this._compiledEvents.push(
-                    new EnemiesStreamEvent(
-                        this.scene,
-                        event.enemyChances,
-                        event.newRowY,
-                        event.secondsPerRow,
-                        event.enemiesPerRow,
-                        this.scriptId,
-                        {
-                            rowCenterX: event.rowCenterX,
-                            duration: event.duration,
-                            playSpawnAnimation: event.playSpawnAnimation,
-                        }
-                    )
-                );
-            } else if (event.type === EventType.stopEnemiesStream) {
-                this._compiledEvents.push(new StopEnemiesStreamEvent(this.scene));
             } else if (event.type === EventType.setEnemySpawnerRate) {
                 const intervalMs = event.intervalMs ?? (event.intervalSeconds != null ? event.intervalSeconds * 1000 : 2000);
                 this._compiledEvents.push(new SetEnemySpawnerRateEvent(this.scene, intervalMs));
@@ -257,34 +223,8 @@ class Script {
 
     evaluateCompletionCheck(check) {
         switch (check) {
-            case "allScriptEnemiesDead":
-                return this.scene.enemyManager.areAllScriptEnemiesDead(this.scriptId);
-
-            case "noActiveFireballOnScreen":
-                return !this.scene.hasActiveFireballsOnScreen();
-
-            case "allScriptEnemiesDeadMinusBoss": {
-                const allScriptEnemies = this.scene.enemyManager.enemies.filter(
-                    enemy => enemy.scriptId === this.scriptId && !enemy.isDead
-                );
-                const nonBossEnemies = allScriptEnemies.filter(enemy => !(enemy instanceof BossEnemy));
-                return nonBossEnemies.length === 0;
-            }
-
-            case "allEnemiesDead":
-                return this.scene.enemyManager.enemies.every(enemy => enemy.isDead);
-
-            case "allEnemiesDeadMinusBoss": {
-                const aliveEnemies = this.scene.enemyManager.enemies.filter(enemy => !enemy.isDead);
-                const aliveNonBoss = aliveEnemies.filter(enemy => !(enemy instanceof BossEnemy));
-                return aliveNonBoss.length === 0;
-            }
-
             case "boostersMenuCardSelected":
                 return !!this.scene.boostersMenuCardSelected;
-
-            case "secondTowerPlaced":
-                return false;
 
             default:
                 console.warn(`Unknown completion check: ${check}`);

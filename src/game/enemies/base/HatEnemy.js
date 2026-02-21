@@ -111,7 +111,7 @@ export class HatEnemy extends BaseZombieMinion {
         }
     }
 
-    // Equips the hat by setting the Hat skin on the single sprite
+    // Equips the hat by setting the Hat skin on the spine
     equipHat() {
         if (!this.spine || !this.spine.skeleton) {
             return;
@@ -260,7 +260,6 @@ export class HatEnemy extends BaseZombieMinion {
         this.beginDeath("normal");
         this.canWalk = false;
         this.isAttacking = false;
-        this.blockingTower = null;
         this._deathAnimationName = "die_normal";
 
         if (this.spine && this.spine.animationState) {

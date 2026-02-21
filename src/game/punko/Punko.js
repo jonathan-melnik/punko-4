@@ -73,8 +73,9 @@ export class Punko {
     }
 
     update(delta) {
-        if (this.isDead) return;
-
+        if (this.isDead) {
+            return;
+        }
         const punkoPosition = this.getPosition();
         this.activeShooter.update(delta, punkoPosition, this.shootingEnabled);
     }

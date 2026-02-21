@@ -12,11 +12,11 @@ export class ProjectileMovement {
      * Optional setup called once after projectile is created (e.g. to compute trajectory).
      * Override in subclasses that need it.
      */
-    setup() {}
+    setup() { }
 
     /**
      * Advance movement for this frame. Subclasses must set projectile.x, projectile.y,
-     * and optionally projectile.sprite.setRotation(). May call projectile.syncSpritePosition().
+     * and optionally projectile.spine.setRotation(). May call projectile.syncSpinePosition().
      * @param {number} delta - Time delta in milliseconds
      */
     update(delta) {

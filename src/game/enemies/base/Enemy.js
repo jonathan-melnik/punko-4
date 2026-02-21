@@ -19,14 +19,8 @@ export class Enemy extends WorldObject {
         this.isFlipped = Math.random() < 0.5;
         this._stopped = false;
 
-        this.isStunned = false;
-        this.stunTimer = 0;
-        this.STUN_DURATION = 2000;
-
         // Rectangle used only for walking collision with towers (subclasses can override)
         this.walkArea = { width: 40, height: 60 };
-        // Set by EnemyManager when this enemy is blocked by a tower (null when not blocked)
-        this.blockingTower = null;
         // Cause of death when playing a death animation: 'normal' | 'electricity' | 'fire' | null
         this.deathCause = null;
     }
@@ -164,14 +158,6 @@ export class Enemy extends WorldObject {
                 }
             },
         });
-    }
-
-    applyStun() {
-        if (!this.isActive || !this.spine) {
-            return;
-        }
-        this.isStunned = true;
-        this.stunTimer = this.STUN_DURATION;
     }
 
     /**

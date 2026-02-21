@@ -14,7 +14,7 @@ export class ShotgunProjectile extends Projectile {
     }
 
     create() {
-        this.spine = this.scene.imageManager.addImageWithConfig({
+        this.sprite = this.scene.imageManager.addImageWithConfig({
             assetKey: "bullet",
             x: this.startX,
             y: this.startY,
@@ -36,10 +36,10 @@ export class ShotgunProjectile extends Projectile {
     }
 
     getHitCheckTargetPosition() {
-        if (this.targetEnemy?.sprite) {
+        if (this.targetEnemy?.spine) {
             return {
-                x: this.targetEnemy.sprite.x,
-                y: this.targetEnemy.sprite.y,
+                x: this.targetEnemy.spine.x,
+                y: this.targetEnemy.spine.y,
             };
         }
         return null;

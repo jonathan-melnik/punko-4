@@ -4,7 +4,6 @@
 
 import { eventBus, events } from "../../eventBus.js";
 import { CardId } from "../../../config/card-data.js";
-import { gameConfig } from "../../../config/game-config.js";
 import { screenUtils } from "../../../utils/screen-utils.js";
 import { MagicShield } from "./MagicShield.js";
 

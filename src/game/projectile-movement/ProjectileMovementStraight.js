@@ -21,10 +21,10 @@ export class ProjectileMovementStraight extends ProjectileMovement {
         if (this._complete) return;
 
         const p = this.projectile;
-        if (!p.targetEnemy || !p.targetEnemy.sprite) return;
+        if (!p.targetEnemy || !p.targetEnemy.spine) return;
 
-        const targetX = p.targetEnemy.sprite.x;
-        const targetY = p.targetEnemy.sprite.y;
+        const targetX = p.targetEnemy.spine.x;
+        const targetY = p.targetEnemy.spine.y;
 
         if (this.totalDistance === 0) {
             const dx = targetX - p.startX;

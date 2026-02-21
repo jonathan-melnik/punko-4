@@ -14,11 +14,7 @@ export class BaseZombie extends Enemy {
         this.speed = versionsConfig.values?.enemies?.speed || 20; // Slow walk speed
         this.canWalk = true;
         this.isAttacking = false;
-        // Track previous animation state for stun recovery
-        this.preStunAnimation = null;
-        this.preStunCanWalk = true;
-        this.preStunIsAttacking = false;
-        this.spriteDepth = depth;
+        this.spineDepth = depth;
     }
 
     /**
@@ -49,7 +45,7 @@ export class BaseZombie extends Enemy {
     }
 
     /**
-     * Create the zombie sprite using Spine animation
+     * Create the zombie spine using Spine animation
      */
     create() {
         // this.x, this.y are in design coordinates
@@ -66,7 +62,7 @@ export class BaseZombie extends Enemy {
         this.spine.setScale(0.45);
 
         // Set depth so zombies appear above background but below UI
-        this.spine.setDepth(this.spriteDepth);
+        this.spine.setDepth(this.spineDepth);
     }
 
     /**
@@ -82,33 +78,6 @@ export class BaseZombie extends Enemy {
             this.spine.animationState.setAnimation(0, animationName, loop);
         }
         this.applyFlip(this.isFlipped);
-    }
-
-    /**
-     * Apply stun effect to the zombie
-     * Overrides parent to handle animation and state
-     */
-    applyStun() {
-        if (!this.isActive || !this.spine) {
-            return;
-        }
-
-        // Save current state if not already stunned
-        if (!this.isStunned) {
-            this.preStunAnimation = this.isAttacking ? "attack" : "walk";
-            this.preStunCanWalk = this.canWalk;
-            this.preStunIsAttacking = this.isAttacking;
-        }
-
-        // Call parent to set stun state and timer
-        super.applyStun();
-
-        // Prevent movement and attacking while stunned
-        this.canWalk = false;
-        this.isAttacking = false;
-
-        // Play stun animation (looping)
-        this.playAnimation("stun", true);
     }
 
     /**
@@ -131,7 +100,6 @@ export class BaseZombie extends Enemy {
         this.beginDeath(cause);
         this.canWalk = false;
         this.isAttacking = false;
-        this.blockingTower = null;
         this._deathAnimationName = animationName;
 
         if (this.spine.animationState) {
@@ -187,75 +155,43 @@ export class BaseZombie extends Enemy {
             return;
         }
 
-        // Handle stun state
-        if (this.isStunned) {
-            // Decrement stun timer
-            this.stunTimer -= delta;
-
-            // Prevent movement and attacking while stunned
-            this.canWalk = false;
-            this.isAttacking = false;
-
-            // Check if stun has expired
-            if (this.stunTimer <= 0) {
-                this.isStunned = false;
-                this.stunTimer = 0;
-
-                // Restore previous state
-                this.canWalk = this.preStunCanWalk;
-                this.isAttacking = this.preStunIsAttacking;
-
-                // Restore previous animation
-                if (this.preStunAnimation) {
-                    const shouldLoop = this.preStunAnimation === "attack" || this.preStunAnimation === "walk";
-                    this.playAnimation(this.preStunAnimation, shouldLoop);
-                } else {
-                    // Fallback to walk animation
-                    this.playAnimation("walk", true);
-                }
+        // Check if enemy has reached the attack line (only when not blocked by a tower)
+        if (!this.isAttacking) {
+            const designPos = this.getDesignPosition();
+            if (designPos.y >= gameConfig.enemyAttackLineY) {
+                // Stop movement and start attacking the player
+                this.canWalk = false;
+                this.isAttacking = true;
+                this.playAnimation("attack", true);
             }
         }
 
-        // Only check attack line and move if not stunned
-        if (!this.isStunned) {
-            // Check if enemy has reached the attack line (only when not blocked by a tower)
-            if (!this.blockingTower && !this.isAttacking) {
-                const designPos = this.getDesignPosition();
-                if (designPos.y >= gameConfig.enemyAttackLineY) {
-                    // Stop movement and start attacking the player
-                    this.canWalk = false;
-                    this.isAttacking = true;
-                    this.playAnimation("attack", true);
-                }
-            }
+        // Move only when not blocked by a tower
+        if (this.canWalk && !this.isStopped()) {
+            // Convert delta from milliseconds to seconds
+            const deltaSeconds = delta / 1000;
+            const moveDistance = this.speed * deltaSeconds;
 
-            // Move only when not blocked by a tower
-            if (this.canWalk && !this.isStopped() && !this.blockingTower) {
-                // Convert delta from milliseconds to seconds
-                const deltaSeconds = delta / 1000;
-                const moveDistance = this.speed * deltaSeconds;
-
-                if (gameConfig.enemiesMoveTowardBaseCenter) {
-                    const baseCenterX = screenUtils.getDesignCenterX();
-                    const baseCenterY = screenUtils.getDesignCenterY() + gameConfig.baseCenterYOffset;
-                    const dx = baseCenterX - this.x;
-                    const dy = baseCenterY - this.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist > 0) {
-                        const step = Math.min(moveDistance, dist);
-                        this.x += (dx / dist) * step;
-                        this.y += (dy / dist) * step;
-                        // Face movement direction: left when moving left (dx < 0), right when moving right
-                        this.isFlipped = dx > 0;
-                        this.applyFlip(this.isFlipped);
-                    } else {
-                        this.y += moveDistance;
-                    }
+            if (gameConfig.enemiesMoveTowardBaseCenter) {
+                const baseCenterX = screenUtils.getDesignCenterX();
+                const baseCenterY = screenUtils.getDesignCenterY() + gameConfig.baseCenterYOffset;
+                const dx = baseCenterX - this.x;
+                const dy = baseCenterY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist > 0) {
+                    const step = Math.min(moveDistance, dist);
+                    this.x += (dx / dist) * step;
+                    this.y += (dy / dist) * step;
+                    // Face movement direction: left when moving left (dx < 0), right when moving right
+                    this.isFlipped = dx > 0;
+                    this.applyFlip(this.isFlipped);
                 } else {
                     this.y += moveDistance;
                 }
-                this.syncSpritePosition();
+            } else {
+                this.y += moveDistance;
             }
+            this.syncSpritePosition();
         }
 
         // Check if zombie has moved off the bottom of the screen

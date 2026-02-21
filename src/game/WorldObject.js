@@ -8,7 +8,7 @@ export class WorldObject {
         this.scene = scene;
         this.x = x;
         this.y = y;
-        this.spine = null;
+        this.sprite = null;
     }
 
     /**
@@ -16,8 +16,8 @@ export class WorldObject {
      * Should be called after updating this.x or this.y
      */
     syncSpritePosition() {
-        if (this.spine) {
-            this.spine.setPosition(this.x, this.y);
+        if (this.sprite) {
+            this.sprite.setPosition(this.x, this.y);
         }
     }
 
