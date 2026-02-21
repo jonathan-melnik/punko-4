@@ -22,11 +22,7 @@ export class Card {
         this.starImage = null;
         this.manaDropletImage = null;
         this.cooldownOverlayImage = null; // for disabled cards because of cooldown
-        this.grayscaleCardImage = null;
-        this.grayscaleManaDropletImage = null;
-        this.grayscaleStarImage = null;
         this.manaCostText = null;
-        this.grayscaleValue = 0;
 
         if (!this.cardId) {
             throw new Error("Card ID is required");
@@ -55,28 +51,17 @@ export class Card {
             isUI: this.isUI,
         });
 
-        this.grayscaleCardImage = this.scene.imageManager.addImageWithConfig({
-            assetKey: this.cardImageKey + "-gray",
-            depth: this.depth,
-            isUI: this.isUI,
-        });
 
         // Create star image on top of the card (if enabled)
         this.starImage = this.scene.imageManager.addImageWithConfig({
             assetKey: "card-star",
             isUI: this.isUI,
         });
-        this.grayscaleStarImage = this.scene.imageManager.addImageWithConfig({
-            assetKey: "card-star-gray",
-            isUI: this.isUI,
-            depth: this.depth,
-        });
+
         if (this.starImage) {
             this.starImage.setVisible(this.showStar);
         }
-        if (this.grayscaleStarImage) {
-            this.grayscaleStarImage.setVisible(this.showStar);
-        }
+
 
         // Create card overlay below the mana droplet
         // Use top-center origin so crop reveals from bottom (new pixels appear at bottom)
@@ -101,11 +86,7 @@ export class Card {
                 isUI: this.isUI,
                 depth: this.depth,
             });
-            this.grayscaleManaDropletImage = this.scene.imageManager.addImageWithConfig({
-                assetKey: "mana-droplet-gray",
-                isUI: this.isUI,
-                depth: this.depth,
-            });
+
         }
 
         // Create mana cost text on top of the card
@@ -123,20 +104,16 @@ export class Card {
             });
         }
 
-        this.setGrayscaleValue(0);
         this.setScale(this.scale);
     }
 
     setScale(scale) {
         this.scale = scale;
-        this.borderImage.setScale(scale * 1.6);
+        this.borderImage.setScale(scale * 1.65);
         this.cooldownOverlayImage.setScale(scale * 1.6);
         this.cardImage.setScale(scale);
         this.starImage.setScale(scale * 0.8);
         this.manaDropletImage.setScale(scale * 0.55);
-        this.grayscaleCardImage.setScale(scale);
-        this.grayscaleManaDropletImage.setScale(scale * 0.55);
-        this.grayscaleStarImage.setScale(scale * 0.8);
         this.manaCostText.setScale(scale);
     }
 
@@ -168,9 +145,6 @@ export class Card {
         if (this.cardImage) images.push(this.cardImage);
         if (this.starImage) images.push(this.starImage);
         if (this.manaDropletImage) images.push(this.manaDropletImage);
-        if (this.grayscaleCardImage) images.push(this.grayscaleCardImage);
-        if (this.grayscaleManaDropletImage) images.push(this.grayscaleManaDropletImage);
-        if (this.grayscaleStarImage) images.push(this.grayscaleStarImage);
         return images;
     }
 
@@ -190,15 +164,6 @@ export class Card {
         }
         if (this.manaDropletImage) {
             images.push(this.manaDropletImage);
-        }
-        if (this.grayscaleCardImage && this.grayscaleValue > 0) {
-            images.push(this.grayscaleCardImage);
-        }
-        if (this.grayscaleManaDropletImage && this.grayscaleValue > 0) {
-            images.push(this.grayscaleManaDropletImage);
-        }
-        if (this.grayscaleStarImage && this.grayscaleValue > 0) {
-            images.push(this.grayscaleStarImage);
         }
         return images;
     }
@@ -259,15 +224,6 @@ export class Card {
         if (this.manaDropletImage) {
             this.manaDropletImage.setPosition(x, y + 66 * this.scale);
         }
-        if (this.grayscaleCardImage) {
-            this.grayscaleCardImage.setPosition(this.cardImage.x, this.cardImage.y);
-        }
-        if (this.grayscaleStarImage) {
-            this.grayscaleStarImage.setPosition(this.starImage.x, this.starImage.y);
-        }
-        if (this.grayscaleManaDropletImage) {
-            this.grayscaleManaDropletImage.setPosition(this.manaDropletImage.x, this.manaDropletImage.y);
-        }
         if (this.manaCostText) {
             this.manaCostText.setPosition(x, y + 72 * this.scale);
         }
@@ -323,32 +279,6 @@ export class Card {
         }
     }
 
-    setGrayscaleValue(value) {
-        this.grayscaleValue = value;
-        if (!this.grayscaleCardImage) {
-            return;
-        }
-        if (value > 0) {
-            this.grayscaleCardImage.setVisible(true);
-            this.grayscaleCardImage.setAlpha(value);
-            if (this.grayscaleManaDropletImage) {
-                this.grayscaleManaDropletImage.setVisible(true);
-                this.grayscaleManaDropletImage.setAlpha(value);
-            }
-            if (this.grayscaleStarImage) {
-                this.grayscaleStarImage.setVisible(true);
-                this.grayscaleStarImage.setAlpha(value);
-            }
-        } else {
-            this.grayscaleCardImage.setVisible(false);
-            if (this.grayscaleManaDropletImage) {
-                this.grayscaleManaDropletImage.setVisible(false);
-            }
-            if (this.grayscaleStarImage) {
-                this.grayscaleStarImage.setVisible(false);
-            }
-        }
-    }
 
     /**
      * Destroy the card and clean up resources
@@ -360,9 +290,6 @@ export class Card {
         this.cardImage = null;
         this.starImage = null;
         this.manaDropletImage = null;
-        this.grayscaleCardImage = null;
-        this.grayscaleManaDropletImage = null;
-        this.grayscaleStarImage = null;
         if (this.manaCostText) {
             this.manaCostText.destroy();
             this.manaCostText = null;

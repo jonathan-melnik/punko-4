@@ -76,6 +76,30 @@ cardData[CardId.ArcherEvo] = {
     damage: 500,
     shootInterval: 300,
 };
+cardData[CardId.Sniper] = {
+    id: CardId.Sniper,
+    name: "Sniper".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Shoots arrows".toUpperCase(),
+    assetKey: "sniper-card",
+};
+cardData[CardId.Punko] = {
+    id: CardId.Punko,
+    name: "Punko".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Shoots arrows".toUpperCase(),
+    assetKey: "punko-card",
+};
+cardData[CardId.Razor] = {
+    id: CardId.Razor,
+    name: "Razor".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Shoots arrows".toUpperCase(),
+    assetKey: "razor-card",
+};
 export { cardData };
 
 /**

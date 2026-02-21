@@ -173,24 +173,6 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">common/cards/archer-card-gray.png</key>
-            <key type="filename">common/cards/archer-card.png</key>
-            <key type="filename">common/cards/archer-evo-card-gray.png</key>
-            <key type="filename">common/cards/archer-evo-card.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.8</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>43,54,85,109</rect>
-                <key>scale9Paddings</key>
-                <rect>43,54,85,109</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">common/cards/card-border-drag.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -252,8 +234,9 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/cards/fireball-card-gray.png</key>
-            <key type="filename">common/cards/fireball-card.png</key>
+            <key type="filename">common/cards/punko-card.png</key>
+            <key type="filename">common/cards/razor-card.png</key>
+            <key type="filename">common/cards/sniper-card.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -262,41 +245,9 @@
                 <key>scale9Enabled</key>
                 <false/>
                 <key>scale9Borders</key>
-                <rect>42,54,85,108</rect>
+                <rect>43,54,85,109</rect>
                 <key>scale9Paddings</key>
-                <rect>42,54,85,108</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/cards/lightning-bolt-card-gray.png</key>
-            <key type="filename">common/cards/lightning-bolt-card.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.8</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>42,54,85,107</rect>
-                <key>scale9Paddings</key>
-                <rect>42,54,85,107</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/cards/volley-of-arrows-card-gray.png</key>
-            <key type="filename">common/cards/volley-of-arrows-card.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.8</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>43,54,85,108</rect>
-                <key>scale9Paddings</key>
-                <rect>43,54,85,108</rect>
+                <rect>43,54,85,109</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>

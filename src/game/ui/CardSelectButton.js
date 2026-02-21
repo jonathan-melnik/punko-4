@@ -20,7 +20,7 @@ export class CardSelectButton {
         this.textYOffset = config.textYOffset || -100; // Vertical offset for text relative to button
         this.descriptionTextOffsetX = config.descriptionTextOffsetX || -43; // Horizontal offset for description text relative to button
         this.descriptionYOffset = config.descriptionYOffset || 20; // Vertical offset for description relative to button
-        this.cardYOffset = -35; // Vertical offset for card relative to button
+        this.cardYOffset = -36; // Vertical offset for card relative to button
 
         this.buttonImage = null;
         this.titleText = null;

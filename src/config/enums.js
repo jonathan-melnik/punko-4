@@ -60,6 +60,9 @@ export const CardId = {
     LightningBolt: "lightning-bolt",
     Archer: "archer",
     ArcherEvo: "archer-evo",
+    Sniper: "sniper",
+    Punko: "punko",
+    Razor: "razor",
 };
 
 /** Version identifiers for version config map */
