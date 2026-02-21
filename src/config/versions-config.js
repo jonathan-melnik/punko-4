@@ -4,75 +4,52 @@
 
 import { BoostersMenuMode, CameraZoomMode, CardId, PunkoTalksMode, PunkoWeapon, versionIds } from "./enums.js";
 
-const baseConfig = {
+// Merged base + default + withArcher config (single source of truth for "with archer" version)
+export const defaultConfig = {
     // camera zoom mode: CameraZoomMode enum values(original version used "all")
-    cameraZoom: CameraZoomMode.all,
+    cameraZoom: CameraZoomMode.none,
     // punko talking mode: PunkoTalksMode enum values (original version used "all")
-    punkoTalks: PunkoTalksMode.all,
+    punkoTalks: PunkoTalksMode.none,
     // enable/disable use retry button at end of the game
     useRetryButtonAtEnd: true,
     // punko uses the weapon specified below
-    punkoWeapon: PunkoWeapon.normal,
+    punkoWeapon: PunkoWeapon.shotgun,
     // enable/disable enemies static until action
     enemiesStaticUntilAction: false,
     // boosters menu mode: BoostersMenuMode enum values
-    boostersMenu: BoostersMenuMode.none,
+    boostersMenu: BoostersMenuMode.bigCards,
     // display the rewards at the end of the game
-    showRewardsAtEnd: false,
+    showRewardsAtEnd: true,
     // enable/disable auto redirect to store on success
     showPlayNowInWinScreen: false,
     // enable/disable auto redirect to store on fail
-    showPlayNowInFailScreen: false,
+    showPlayNowInFailScreen: true,
     // keep used cards visible in hand with reduced alpha (instead of removing them)
-    keepUsedCardsInHand: false,
+    keepUsedCardsInHand: true,
     // enable/disable card cooldown
-    cardCooldown: false,
+    cardCooldown: true,
     // initial mana count at game start (default 6)
-    initialMana: 8,
+    initialMana: 6,
     // mana regen: duration in ms for one mana to fill (default 2000)
-    manaAutoFillDurationMs: 2000,
+    manaAutoFillDurationMs: 3000,
     // show card border behind hand pointer in card selector hint
-    handPointerWithCardBorder: false,
+    handPointerWithCardBorder: true,
     // show hand pointer pointing at first card in boosters menu (bobbing only)
-    pointToCardInBoostersMenu: false,
+    pointToCardInBoostersMenu: true,
+    useNextLevelButtonInsteadOfPlayNow: true,
     // show retry button in fail screen
     showRetryInFailScreen: false,
     // open store link when retry button is clicked
-    retryButtonOpenStoreLike: false,
+    retryButtonOpenStoreLike: true,
     // enemies walk faster after using card - null to disable, or config object to enable
-    // speedMultiplier: factor to multiply speed by
-    // transitionDuration: time in ms to ease from normal to max speed
-    // delayMin/delayMax: random delay range in ms before speed increase triggers
-    enemiesWalkFasterAfterCardUsed: null,
-    // card IDs that open the store link when chosen from player hand (empty = none)
-    cardsThatOpenStoreLink: [],
-    values: {
-        punko: {
-            damage: 100,
-        },
-    },
-};
-
-export const defaultConfig = {
-    ...baseConfig,
-    cameraZoom: CameraZoomMode.none,
-    punkoTalks: PunkoTalksMode.none,
-    punkoWeapon: PunkoWeapon.shotgun,
-    boostersMenu: BoostersMenuMode.bigCards,
-    showRewardsAtEnd: true,
-    keepUsedCardsInHand: true,
-    cardCooldown: true,
-    handPointerWithCardBorder: true,
-    pointToCardInBoostersMenu: true,
-    useNextLevelButtonInsteadOfPlayNow: true,
-    showPlayNowInFailScreen: true,
-
     enemiesWalkFasterAfterCardUsed: {
         speedMultiplier: 6,
         transitionDuration: 1000,
         delayMin: 2000,
         delayMax: 3000,
     },
+    // card IDs that open the store link when chosen from player hand (empty = none)
+    cardsThatOpenStoreLink: [],
     showPunkoInBoostersMenu: {
         punkoWithCards: true,
         punkoAngry: true,
@@ -93,77 +70,23 @@ export const defaultConfig = {
     offsets: {
         script2: {
             spawn: {
-                enemies: {
-                    y: 0,
-                },
-                boss: {
-                    y: 130,
-                },
+                enemies: { y: 0 },
+                boss: { y: 130 },
             },
         },
     },
     values: {
-        boss: {
-            speed: 16,
-        },
-        enemies: {
-            speed: 18,
-        },
+        boss: { speed: 16 },
+        enemies: { speed: 18 },
         punko: {
-            damage: 100,
+            damage: 50,
             cooldowns: {
                 normal: 1000,
-                shotgun: 500,
+                shotgun: 300,
             },
         },
         script1: {
-            // cardIds: [CardId.VolleyOfArrows, CardId.Archer],
-        },
-        script2: {
-            // cardIds: [CardId.Fireball, CardId.Archer],
-        },
-    },
-    enemiesAlignment: [
-        "MB ",
-        "Mb",
-        "M",
-        "B B",
-        "FFM",
-        "",
-        "F M",
-        "FM",
-        "b M",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "b M",
-        "MB ",
-        "Mb",
-        " FB",
-        "MF",
-        "",
-        "B",
-    ],
-};
-
-// add fast shooting to default
-defaultConfig.values.punko.cooldowns.shotgun = 300;
-defaultConfig.values.punko.damage = 50;
-
-const withArcherConfig = {
-    ...defaultConfig,
-    initialMana: 6,
-    manaAutoFillDurationMs: 3000,
-    // showRetryInFailScreen: true,
-    retryButtonOpenStoreLike: true,
-    values: {
-        ...defaultConfig.values,
-        script1: {
-            cardIds: [CardId.Archer, CardId.VolleyOfArrows],
+            cardIds: [CardId.Archer, CardId.VolleyOfArrows, CardId.Fireball],
         },
         script2: {
             cardIds: [CardId.Fireball],
@@ -176,68 +99,6 @@ const withArcherConfig = {
     },
 };
 
-const thunderToStoreConfig = {
-    ...defaultConfig,
-    cardsThatOpenStoreLink: [CardId.LightningBolt],
-};
-
-const withArcherThunderToStoreConfig = {
-    ...withArcherConfig,
-    cardsThatOpenStoreLink: [CardId.LightningBolt],
-};
-
-const fastShootingConfig = {
-    ...withArcherConfig,
-    values: {
-        ...withArcherConfig.values,
-        punko: {
-            damage: 100,
-            cooldowns: {
-                normal: 500,
-                shotgun: 300,
-            },
-        },
-    },
-};
-
-const withArcherMultiShooting = {
-    ...withArcherConfig,
-    // use collision shooting (no target; projectile damages what it overlaps, once per enemy per shot)
-    useCollisionShooting: true,
-    values: {
-        ...withArcherConfig.values,
-        punko: {
-            damage: 50,
-            cooldowns: {
-                normal: 500,
-                shotgun: 1000,
-            },
-        },
-    },
-};
-
-const withArcherMultiShootingThunderToStore = {
-    ...withArcherThunderToStoreConfig,
-    // use collision shooting (no target; projectile damages what it overlaps, once per enemy per shot)
-    useCollisionShooting: true,
-    values: {
-        ...withArcherConfig.values,
-        punko: {
-            damage: 50,
-            cooldowns: {
-                normal: 500,
-                shotgun: 1000,
-            },
-        },
-    },
-};
-
 // Map of version names to their configs
 export const versionConfigMap = {};
 versionConfigMap[versionIds.default] = defaultConfig;
-versionConfigMap[versionIds.thunderToStore] = thunderToStoreConfig;
-versionConfigMap[versionIds.withArcher] = withArcherConfig;
-versionConfigMap[versionIds.withArcherThunderToStore] = withArcherThunderToStoreConfig;
-// versionConfigMap[versionIds.fastShooting] = fastShootingConfig;
-versionConfigMap[versionIds.withArcherMultiShooting] = withArcherMultiShooting;
-versionConfigMap[versionIds.withArcherMultiShootingThunderToStore] = withArcherMultiShootingThunderToStore;

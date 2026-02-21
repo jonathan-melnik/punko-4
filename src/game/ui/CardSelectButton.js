@@ -13,9 +13,10 @@ export class CardSelectButton {
         this.text = config.text;
         this.description = config.description || "";
         this.cardId = config.cardId || null; // CardId value
-        this.onPointerDown = config.onPointerDown || (() => {});
+        this.onPointerDown = config.onPointerDown || (() => { });
         this.depth = config.depth || 0;
         this.textDepth = config.textDepth || 1;
+        this.scaleFactor = config.scaleFactor ?? 1;
         this.textYOffset = config.textYOffset || -100; // Vertical offset for text relative to button
         this.descriptionTextOffsetX = config.descriptionTextOffsetX || -43; // Horizontal offset for description text relative to button
         this.descriptionYOffset = config.descriptionYOffset || 20; // Vertical offset for description relative to button
@@ -25,6 +26,58 @@ export class CardSelectButton {
         this.titleText = null;
         this.card = null;
         this.descriptionText = null;
+
+        this.buttonImage = this.scene.imageManager.addImageWithConfig({
+            assetKey: "CardSelectContainer",
+            x: this.x,
+            y: this.y,
+            origin: { x: 0.5, y: 0.5 },
+            depth: this.depth,
+            scale: 0.6 * this.scaleFactor,
+        });
+
+        // Make button interactive
+        if (this.buttonImage) {
+            this.buttonImage.setInteractive({ useHandCursor: true });
+            this.buttonImage.on("pointerdown", pointer => {
+                this.onPointerDown(pointer);
+            });
+        }
+
+        // Create card image
+        this.card = new Card({
+            scene: this.scene,
+            cardId: this.cardId,
+            scale: 0.475 * this.scaleFactor,
+            depth: this.depth + 1,
+            showBorder: false,
+        });
+
+        // Create button title text
+        this.titleText = this.scene.textManager.addText({
+            text: this.text,
+            fontSize: 10 * 2 * this.scaleFactor,
+            fill: "#ffffff",
+            align: "center",
+            strokeColor: "#000000",
+            strokeThickness: 6,
+            origin: { x: 0.5, y: 0.5 },
+            depth: this.textDepth,
+            scale: 0.5,
+        });
+
+        // Create description text
+        this.descriptionText = this.scene.textManager.addText({
+            text: this.description,
+            fontSize: 10 * 2 * this.scaleFactor,
+            fill: "#ffffff",
+            align: "left",
+            strokeColor: "#000000",
+            strokeThickness: 5,
+            origin: { x: 0, y: 0 },
+            depth: this.textDepth,
+            scale: 0.5,
+        });
     }
 
     /**
@@ -35,94 +88,6 @@ export class CardSelectButton {
             return this.buttonImage.displayWidth;
         }
         return 0;
-    }
-
-    /**
-     * Create the button UI elements
-     */
-    create() {
-        // Create button image
-        if (!this.buttonImage) {
-            this.buttonImage = this.scene.imageManager.addImageWithConfig({
-                assetKey: "CardSelectContainer",
-                x: this.x,
-                y: this.y,
-                origin: { x: 0.5, y: 0.5 },
-                depth: this.depth,
-                scale: 0.6,
-            });
-
-            // Make button interactive
-            if (this.buttonImage) {
-                this.buttonImage.setInteractive({ useHandCursor: true });
-                this.buttonImage.on("pointerdown", pointer => {
-                    this.onPointerDown(pointer);
-                });
-            }
-        } else {
-            this.buttonImage.setVisible(true);
-        }
-
-        // Create card image
-        if (this.cardId) {
-            if (!this.card) {
-                this.card = new Card({
-                    scene: this.scene,
-                    cardId: this.cardId,
-                    x: this.x,
-                    y: this.y + this.cardYOffset,
-                    scale: 0.475,
-                    depth: this.depth + 1,
-                    showBorder: false,
-                });
-            } else {
-                this.card.show();
-            }
-        }
-
-        // Create button title text
-        if (this.text) {
-            if (!this.titleText) {
-                this.titleText = this.scene.textManager.addText({
-                    text: this.text,
-                    x: this.x,
-                    y: this.y + this.textYOffset,
-                    fontSize: 10 * 2,
-                    fill: "#ffffff",
-                    align: "center",
-                    strokeColor: "#000000",
-                    strokeThickness: 6,
-                    origin: { x: 0.5, y: 0.5 },
-                    depth: this.textDepth,
-                    scale: 0.5,
-                });
-            } else {
-                this.titleText.setText(this.text);
-                this.titleText.setVisible(true);
-            }
-        }
-
-        // Create description text
-        if (this.description) {
-            if (!this.descriptionText) {
-                this.descriptionText = this.scene.textManager.addText({
-                    text: this.description,
-                    x: this.x,
-                    y: this.y + this.descriptionYOffset,
-                    fontSize: 10 * 2,
-                    fill: "#ffffff",
-                    align: "left",
-                    strokeColor: "#000000",
-                    strokeThickness: 5,
-                    origin: { x: 0, y: 0 },
-                    depth: this.textDepth,
-                    scale: 0.5,
-                });
-            } else {
-                this.descriptionText.setText(this.description);
-                this.descriptionText.setVisible(true);
-            }
-        }
     }
 
     /**
@@ -190,13 +155,13 @@ export class CardSelectButton {
             this.buttonImage.setPosition(x, y);
         }
         if (this.card) {
-            this.card.updatePosition(x, y + this.cardYOffset);
+            this.card.updatePosition(x, y + this.cardYOffset * this.scaleFactor);
         }
         if (this.titleText) {
-            this.titleText.setPosition(x, y + this.textYOffset);
+            this.titleText.setPosition(x, y + this.textYOffset * this.scaleFactor);
         }
         if (this.descriptionText) {
-            this.descriptionText.setPosition(x + this.descriptionTextOffsetX, y + this.descriptionYOffset);
+            this.descriptionText.setPosition(x + this.descriptionTextOffsetX * this.scaleFactor, y + this.descriptionYOffset * this.scaleFactor);
         }
     }
 

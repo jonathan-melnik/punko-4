@@ -115,11 +115,12 @@ export class BoostersMenu {
         this.cardButtons.forEach(button => button.destroy());
         this.cardButtons = [];
 
-        const gapBetweenButtons = 20;
         const useBigButtons = versionsConfig.boostersMenu === BoostersMenuMode.bigCards;
 
         // Create buttons
         if (useBigButtons) {
+            const scaleFactor = cardsToShow.length === 3 ? 0.9 : 1;
+            const gapBetweenButtons = cardsToShow.length === 3 ? 12 : 20;
             const buttonY = centerY;
 
             for (let i = 0; i < cardsToShow.length; i++) {
@@ -132,8 +133,8 @@ export class BoostersMenu {
                     onPointerDown: () => this.selectCard(cardConfig.id),
                     depth: this.menuDepth,
                     textDepth: this.menuDepth + 1,
+                    scaleFactor: scaleFactor,
                 });
-                button.create();
                 this.cardButtons.push(button);
             }
 
@@ -149,6 +150,7 @@ export class BoostersMenu {
                 });
             }
         } else {
+            const gapBetweenButtons = 20;
             const buttonY = centerY + 15;
 
             // Use CardSelectButtonSmall (small buttons)

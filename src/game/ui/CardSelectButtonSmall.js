@@ -9,6 +9,7 @@ export class CardSelectButtonSmall {
         this.scene = config.scene || null;
         this.cardId = config.cardId || null; // CardId value
         this.onPointerDown = config.onPointerDown || (() => {});
+        this.scaleFactor = config.scaleFactor ?? 1;
 
         this.card = null;
         this.x = 0;
@@ -33,7 +34,7 @@ export class CardSelectButtonSmall {
             this.card = new Card({
                 scene: this.scene,
                 cardId: this.cardId,
-                scale: 0.5375,
+                scale: 0.5375 * this.scaleFactor,
                 depth: depth,
                 showBorder: true,
             });

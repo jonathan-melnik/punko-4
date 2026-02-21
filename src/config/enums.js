@@ -68,7 +68,6 @@ export const versionIds = {
     thunderToStore: "thunderToStore",
     withArcher: "withArcher",
     withArcherThunderToStore: "withArcherThunderToStore",
-    // fastShooting: "fastShooting",
     withArcherMultiShooting: "withArcherMultiShooting",
     withArcherMultiShootingThunderToStore: "withArcherMultiShootingThunderToStore",
 };
@@ -76,12 +75,8 @@ export const versionIds = {
 export const ScriptIds = {
     script1: "script1",
     script2: "script2",
-    script2Archer: "script2Archer",
     script3: "script3",
-    script3Archer: "script3Archer",
     script4: "script4",
-    script4Archer: "script4Archer",
-    script5Archer: "script5Archer",
 };
 
 export const EnemyIds = {

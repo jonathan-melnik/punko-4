@@ -2,14 +2,7 @@ import { ScriptedEvents } from "./ScriptedEvents.js";
 import { EventEmitter } from "./EventEmitter.js";
 
 import Script1 from "./scripts/Script1.js";
-import Script2 from "./scripts/Script2.js";
-import Script2Archer from "./scripts/Script2Archer.js";
-import Script3 from "./scripts/Script3.js";
-import Script3Archer from "./scripts/Script3Archer.js";
-import Script4 from "./scripts/Script4.js";
-import Script4Archer from "./scripts/Script4Archer.js";
 import { ScriptIds } from "../../config/enums.js";
-import Script5Archer from "./scripts/Script5Archer.js";
 
 export class ScriptedEventsManager extends EventEmitter {
     constructor(scene) {
@@ -36,13 +29,6 @@ export class ScriptedEventsManager extends EventEmitter {
     createScript(scriptId) {
         const classMap = {
             [ScriptIds.script1]: Script1,
-            [ScriptIds.script2]: Script2,
-            [ScriptIds.script3]: Script3,
-            [ScriptIds.script4]: Script4,
-            [ScriptIds.script2Archer]: Script2Archer,
-            [ScriptIds.script3Archer]: Script3Archer,
-            [ScriptIds.script4Archer]: Script4Archer,
-            [ScriptIds.script5Archer]: Script5Archer,
         };
         const ScriptClass = classMap[scriptId];
         return new ScriptClass(this.scene);
