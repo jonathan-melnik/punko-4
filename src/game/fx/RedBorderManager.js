@@ -4,7 +4,6 @@
 
 import { soundManager } from "../../managers/sound-manager.js";
 import { screenUtils } from "../../utils/screen-utils.js";
-import { eventBus, events } from "../eventBus.js";
 
 export class RedBorderManager {
     constructor(scene) {
@@ -14,27 +13,42 @@ export class RedBorderManager {
     }
 
     /**
+     * Layout for red border: center in design space and scale to cover viewport
+     */
+    redBorderLayout(img) {
+        img.setPosition(screenUtils.getDesignCenterX(), screenUtils.getDesignCenterY());
+        const frame = img.frame;
+        const imageWidth = frame.width;
+        const imageHeight = frame.height;
+        const viewportDesignWidth = screenUtils.getViewportRightInDesign() - screenUtils.getViewportLeftInDesign();
+        const viewportDesignHeight = screenUtils.getViewportBottomInDesign() - screenUtils.getViewportTopInDesign();
+        const scaleX = viewportDesignWidth / imageWidth;
+        const scaleY = viewportDesignHeight / imageHeight;
+        img.setScale(scaleX, scaleY);
+    }
+
+    /**
      * Create the red border alert image
      */
     create() {
-        // Get red border image dimensions from atlas
-        const result = this.scene.assets.findAtlasFrame("red-border");
-        if (!result) {
+        if (!this.scene.assets.findAtlasFrame("red-border")) {
             console.warn("Red border: frame not found in any atlas");
             return;
         }
 
-        // Create image directly in screen space (not using imageManager's design-space conversion)
-        // Since it's a UI element, we'll position it directly in screen coordinates
-        this.redBorder = this.scene.add.image(0, 0, result.atlasKey, result.frameName);
-        this.redBorder.setOrigin(0.5, 0.5);
-        this.redBorder.setDepth(100);
-        this.redBorder.setAlpha(0);
-        this.redBorder.isUI = true;
-
-        this.layout();
-
-        eventBus.emit(events.gameObject.created, this.redBorder, true);
+        try {
+            this.redBorder = this.scene.imageManager.addImageWithConfig({
+                assetKey: "red-border",
+                depth: 100,
+                alpha: 0,
+                visible: false,
+                isUI: true,
+                layout: (img) => this.redBorderLayout(img),
+            });
+        } catch (e) {
+            console.warn("Red border: failed to create image", e);
+            return;
+        }
     }
 
     /**
@@ -104,33 +118,4 @@ export class RedBorderManager {
         });
     }
 
-    /**
-     * Update the red border size and position when viewport changes
-     */
-    layout() {
-        if (!this.redBorder) {
-            return;
-        }
-
-        // Position at design center (UI camera zoom places this at screen center)
-        this.redBorder.setPosition(screenUtils.getDesignCenterX(), screenUtils.getDesignCenterY());
-
-        // Get red border image dimensions
-        const texture = this.scene.assets.getImage("red-border");
-        if (!texture) {
-            return;
-        }
-
-        const source = texture.source[0];
-        const imageWidth = source.width;
-        const imageHeight = source.height;
-
-        // Calculate scale to cover entire viewport in design space
-        const viewportDesignWidth = screenUtils.getViewportRightInDesign() - screenUtils.getViewportLeftInDesign();
-        const viewportDesignHeight = screenUtils.getViewportBottomInDesign() - screenUtils.getViewportTopInDesign();
-        const scaleX = viewportDesignWidth / imageWidth;
-        const scaleY = viewportDesignHeight / imageHeight;
-
-        this.redBorder.setScale(scaleX, scaleY);
-    }
 }

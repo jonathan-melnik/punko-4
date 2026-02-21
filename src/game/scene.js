@@ -619,11 +619,6 @@ export default class GameScene extends Phaser.Scene {
 
         // Update UI
         this.uiManager.layout();
-
-        // Update red border manager
-        if (this.redBorderManager) {
-            this.redBorderManager.layout();
-        }
     }
 
     /**

@@ -13,6 +13,11 @@ class Script1 extends Script {
         });
 
         this.events.push({
+            type: "showRedBorder",
+            duration: 1000,
+        });
+
+        this.events.push({
             type: "wait",
             duration: 1000,
         });
