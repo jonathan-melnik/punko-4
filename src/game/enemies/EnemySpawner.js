@@ -6,7 +6,6 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
 
 const DEFAULT_SPAWN_RATE_MS = 2000;
-const DEFAULT_SPAWN_ENEMY_TYPE = "M";
 const SPAWN_TOP_Y = 50;
 const SPAWN_PADDING_X = 40;
 
@@ -34,7 +33,6 @@ export class EnemySpawner {
     constructor(scene) {
         this.scene = scene;
         this.spawnRateMs = DEFAULT_SPAWN_RATE_MS;
-        this.defaultSpawnEnemyType = DEFAULT_SPAWN_ENEMY_TYPE;
         this.timer = null;
         this.isActive = false;
     }
@@ -64,15 +62,21 @@ export class EnemySpawner {
         });
     }
 
+    getEnemyType() {
+        const types = ["M", "F"];
+        return types[Math.floor(Math.random() * types.length)];
+    }
+
     /**
      * Spawn one enemy at the top of the game (random X, fixed Y).
      */
     _spawnOneFromTop() {
+        if (this.scene.isPaused) return;
         const minX = SPAWN_PADDING_X;
         const maxX = screenUtils.getDesignWidth() - SPAWN_PADDING_X;
         const x = minX + Math.random() * (maxX - minX);
         const y = SPAWN_TOP_Y;
-        this.scene.enemyManager.spawnEnemyAtPosition(x, y, this.defaultSpawnEnemyType, false, null);
+        this.scene.enemyManager.spawnEnemyAtPosition(x, y, this.getEnemyType(), false, null);
     }
 
     /**
