@@ -3,12 +3,14 @@
 // Subclasses set this.movement and implement create() and getHitCheckTargetPosition().
 // -------------------------------------------------
 
-import { WorldObject } from "../WorldObject.js";
 import { versionsConfig } from "../../config/game-config.js";
 
-export class Projectile extends WorldObject {
+export class Projectile {
     constructor(scene, startX, startY, targetEnemy) {
-        super(scene, startX, startY);
+        this.scene = scene;
+        this.x = startX;
+        this.y = startY;
+        this.sprite = null;
         this.startX = startX;
         this.startY = startY;
         this.targetEnemy = targetEnemy;
@@ -30,6 +32,16 @@ export class Projectile extends WorldObject {
      */
     getHitCheckTargetPosition() {
         return null;
+    }
+
+    /**
+     * Sync sprite position from logical position (this.x, this.y).
+     * Call after updating this.x or this.y.
+     */
+    syncSpritePosition() {
+        if (this.sprite) {
+            this.sprite.setPosition(this.x, this.y);
+        }
     }
 
     /**

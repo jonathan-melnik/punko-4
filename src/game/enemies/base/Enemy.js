@@ -2,12 +2,12 @@
 // Enemy - Base class for all enemies
 // -------------------------------------------------
 
-import { WorldObject } from "../../WorldObject.js";
-
 let id = 0;
-export class Enemy extends WorldObject {
+export class Enemy {
     constructor(scene, x, y) {
-        super(scene, x, y);
+        this.scene = scene;
+        this.x = x;
+        this.y = y;
         this.id = null; // clases that inherit from Enemy should set this
         this.speed = 0;
         this.isActive = true;

@@ -3,14 +3,16 @@
 // Each enemy can only be damaged once per shot (hitEnemies Set).
 // -------------------------------------------------
 
-import { WorldObject } from "../WorldObject.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
 import { versionsConfig } from "../../config/game-config.js";
 
-export class CollisionProjectile extends WorldObject {
+export class CollisionProjectile {
     constructor(scene, startX, startY, direction, enemyManager) {
-        super(scene, startX, startY);
+        this.scene = scene;
+        this.x = startX;
+        this.y = startY;
+        this.sprite = null;
         this.startX = startX;
         this.startY = startY;
         this.enemyManager = enemyManager;
@@ -52,6 +54,16 @@ export class CollisionProjectile extends WorldObject {
         });
 
         this.movement.setup();
+    }
+
+    /**
+     * Sync sprite position from logical position (this.x, this.y).
+     * Call after updating this.x or this.y.
+     */
+    syncSpritePosition() {
+        if (this.sprite) {
+            this.sprite.setPosition(this.x, this.y);
+        }
     }
 
     update(delta) {

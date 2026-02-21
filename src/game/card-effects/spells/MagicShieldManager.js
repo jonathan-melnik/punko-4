@@ -55,9 +55,6 @@ export class MagicShieldManager {
             const ny = dy / dist;
             enemy.x += nx * pushDistance;
             enemy.y += ny * pushDistance;
-            if (enemy.syncSpritePosition) {
-                enemy.syncSpritePosition();
-            }
         }
     }
 

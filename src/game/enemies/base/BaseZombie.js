@@ -157,8 +157,7 @@ export class BaseZombie extends Enemy {
 
         // Check if enemy has reached the attack line (only when not blocked by a tower)
         if (!this.isAttacking) {
-            const designPos = this.getDesignPosition();
-            if (designPos.y >= gameConfig.enemyAttackLineY) {
+            if (this.y >= gameConfig.enemyAttackLineY) {
                 // Stop movement and start attacking the player
                 this.canWalk = false;
                 this.isAttacking = true;
@@ -191,7 +190,7 @@ export class BaseZombie extends Enemy {
             } else {
                 this.y += moveDistance;
             }
-            this.syncSpritePosition();
+            this.spine.setPosition(this.x, this.y);
         }
 
         // Check if zombie has moved off the bottom of the screen
@@ -201,13 +200,5 @@ export class BaseZombie extends Enemy {
             // Zombie is off screen, mark for removal
             this.destroy();
         }
-    }
-
-    /**
-     * Get the current position in design space
-     * @returns {{x: number, y: number}} Position in design space
-     */
-    getDesignPosition() {
-        return this.getPosition();
     }
 }
