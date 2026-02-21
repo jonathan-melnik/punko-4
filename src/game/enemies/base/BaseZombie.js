@@ -5,6 +5,7 @@
 import { Enemy } from "./Enemy.js";
 import { gameConfig } from "../../../config/game-config.js";
 import { versionsConfig } from "../../../config/game-config.js";
+import { screenUtils } from "../../../utils/screen-utils.js";
 
 export class BaseZombie extends Enemy {
     constructor(scene, x, y, depth = 0) {
@@ -232,10 +233,27 @@ export class BaseZombie extends Enemy {
             if (this.canWalk && !this.isStopped() && !this.blockingTower) {
                 // Convert delta from milliseconds to seconds
                 const deltaSeconds = delta / 1000;
-
-                // Move down (increase Y) - update logical position first
                 const moveDistance = this.speed * deltaSeconds;
-                this.y += moveDistance;
+
+                if (gameConfig.enemiesMoveTowardBaseCenter) {
+                    const baseCenterX = screenUtils.getDesignCenterX();
+                    const baseCenterY = screenUtils.getDesignCenterY() + gameConfig.baseCenterYOffset;
+                    const dx = baseCenterX - this.x;
+                    const dy = baseCenterY - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist > 0) {
+                        const step = Math.min(moveDistance, dist);
+                        this.x += (dx / dist) * step;
+                        this.y += (dy / dist) * step;
+                        // Face movement direction: left when moving left (dx < 0), right when moving right
+                        this.isFlipped = dx > 0;
+                        this.applyFlip(this.isFlipped);
+                    } else {
+                        this.y += moveDistance;
+                    }
+                } else {
+                    this.y += moveDistance;
+                }
                 this.syncSpritePosition();
             }
         }

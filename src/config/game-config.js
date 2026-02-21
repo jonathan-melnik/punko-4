@@ -36,6 +36,10 @@ let gameConfig = {
     cardManaCost: 2,
     // Enemy attack line - Y position in design space where enemies stop walking and start attacking
     enemyAttackLineY: 510,
+    // When true, enemies move toward the center of the base instead of straight down
+    enemiesMoveTowardBaseCenter: true,
+    // Y offset from design center to base center (matches BackgroundManager base position)
+    baseCenterYOffset: 250, // at 188 should be the top of the base, if bigger then the radius of the enemies becomes bigger and they arrive to the base more spread apart
     // Enemy spawn initial config is loaded from embedded assets (common/data/enemy-spawn-config.json) for single-HTML playable.
     // Store URL for the game
     storeUrl: "https://punko-io.onelink.me/Ak2p/punko",

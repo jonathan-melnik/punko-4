@@ -5,6 +5,7 @@
 import { Enemy } from "./Enemy.js";
 import { gameConfig } from "../../../config/game-config.js";
 import { versionsConfig } from "../../../config/game-config.js";
+import { screenUtils } from "../../../utils/screen-utils.js";
 
 export class FlyingEnemy extends Enemy {
     constructor(scene, x, y) {
@@ -218,13 +219,27 @@ export class FlyingEnemy extends Enemy {
             }
 
             if (this.canMove && !this.isStopped()) {
-                // Speed is already in design-space pixels per second
-                // Since bats are stored in design-space coordinates, we don't need to scale the speed
-                // Phaser handles the visual scaling automatically based on the viewport size
                 const deltaSeconds = delta / 1000;
                 const moveDistance = this.speed * deltaSeconds;
-                // Update logical position first, then sync sprite
-                this.y += moveDistance;
+
+                if (gameConfig.enemiesMoveTowardBaseCenter) {
+                    const baseCenterX = screenUtils.getDesignCenterX();
+                    const baseCenterY = screenUtils.getDesignCenterY() + gameConfig.baseCenterYOffset;
+                    const dx = baseCenterX - this.x;
+                    const dy = baseCenterY - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist > 0) {
+                        const step = Math.min(moveDistance, dist);
+                        this.x += (dx / dist) * step;
+                        this.y += (dy / dist) * step;
+                        this.isFlipped = dx > 0;
+                        this.applyFlip(this.isFlipped);
+                    } else {
+                        this.y += moveDistance;
+                    }
+                } else {
+                    this.y += moveDistance;
+                }
                 this.syncSpritePosition();
             }
         }
