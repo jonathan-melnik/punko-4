@@ -35,7 +35,7 @@ let gameConfig = {
     // Mana cost for using cards
     cardManaCost: 2,
     // Enemy attack line - Y position in design space where enemies stop walking and start attacking
-    enemyAttackLineY: 510,
+    enemyAttackLineY: 530,
     // When true, enemies move toward the center of the base instead of straight down
     enemiesMoveTowardBaseCenter: true,
     // Y offset from design center to base center (matches BackgroundManager base position)

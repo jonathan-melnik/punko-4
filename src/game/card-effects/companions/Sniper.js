@@ -3,6 +3,7 @@
 // -------------------------------------------------
 
 import { CollisionShooter } from "../../punko/CollisionShooter.js";
+import { TargetedShooter } from "../../punko/TargetedShooter";
 
 export class Sniper {
     constructor(scene, x, y) {
@@ -24,7 +25,7 @@ export class Sniper {
         this.spine.skeleton.setSkinByName("base");
 
         const enemyManager = this.scene.enemyManager;
-        this.collisionShooter = new CollisionShooter(this.scene, enemyManager, {
+        this.shooter = new TargetedShooter(this.scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
         });
     }
@@ -45,13 +46,13 @@ export class Sniper {
     }
 
     update(delta) {
-        this.collisionShooter.update(delta, this.getPosition(), true);
+        this.shooter.update(delta, this.getPosition(), true);
     }
 
     destroy() {
-        if (this.collisionShooter) {
-            this.collisionShooter.destroy();
-            this.collisionShooter = null;
+        if (this.shooter) {
+            this.shooter.destroy();
+            this.shooter = null;
         }
         if (this.spine) {
             this.spine.destroy();

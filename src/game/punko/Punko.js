@@ -32,7 +32,6 @@ export class Punko {
             onRequestShoot: opts => this.onRequestShoot(opts),
         });
         this.activeShooter = versionsConfig.useCollisionShooting ? this.collisionShooter : this.targetedShooter;
-
     }
 
     /**
