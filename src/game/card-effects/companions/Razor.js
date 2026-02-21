@@ -2,7 +2,7 @@
 // Razor - Companion on the base next to Punko; shoots at enemies via CollisionShooter
 // -------------------------------------------------
 
-import { CollisionShooter } from "../../punko/CollisionShooter.js";
+import { CollisionShooter } from "../../projectiles/CollisionShooter.js";
 
 export class Razor {
     constructor(scene, x, y) {

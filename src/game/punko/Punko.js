@@ -4,8 +4,8 @@
 // -------------------------------------------------
 
 import { versionsConfig } from "../../config/game-config.js";
-import { TargetedShooter } from "./TargetedShooter.js";
-import { CollisionShooter } from "./CollisionShooter.js";
+import { TargetedShooter } from "../projectiles/TargetedShooter.js";
+import { CollisionShooter } from "../projectiles/CollisionShooter.js";
 
 export class Punko {
     constructor(scene, enemyManager) {

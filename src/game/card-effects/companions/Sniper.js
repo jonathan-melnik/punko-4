@@ -2,7 +2,7 @@
 // Sniper - Companion on the base next to Punko; lock-in 3s then piercing shot, red line while locking.
 // -------------------------------------------------
 
-import { SniperShooter } from "../../punko/SniperShooter.js";
+import { SniperShooter } from "../../projectiles/SniperShooter.js";
 import { eventBus, events } from "../../eventBus.js";
 
 const LINE_WIDTH = 2;
