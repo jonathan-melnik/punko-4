@@ -2,22 +2,37 @@ import { soundManager } from "./managers/sound-manager.js";
 import { getSkinAssetPath, getCommonAssetPath, SKIN } from "./config/skin-config.js";
 import { getSpineAssetKeys, getSpineAssetFileName } from "./config/spine-asset-config.js";
 
-// All texture atlas keys for multi-texture support
-const TEXTURE_ATLASES = [
-    "textures-atlas",
-    "textures-atlas-1",
-    "textures-atlas-2",
-    "textures-atlas-3",
-    "textures-atlas-4",
-    "textures-atlas-5",
-    "textures-atlas-6",
-];
-
 export class AssetManager {
     constructor(scene) {
         this.scene = scene;
+        this._textureAtlasKeys = null;
         // Initialize sound manager with the scene
         soundManager.initialize(scene);
+    }
+
+    /**
+     * Atlas keys for the multi-sheet texture atlas, derived from the TexturePacker JSON.
+     * @returns {string[]}
+     */
+    getTextureAtlasKeys() {
+        if (this._textureAtlasKeys) return this._textureAtlasKeys;
+        const jsonPath = getSkinAssetPath("spritesheets/textures.json");
+        const asset = typeof window !== "undefined" && window.assets && window.assets[jsonPath];
+        if (!asset || !asset.data) {
+            this._textureAtlasKeys = [];
+            return this._textureAtlasKeys;
+        }
+        try {
+            const jsonData = JSON.parse(atob(asset.data));
+            const textures = jsonData.textures || [];
+            this._textureAtlasKeys = textures.map((tex, i) =>
+                `${i}-${tex.image}`
+            );
+            return this._textureAtlasKeys;
+        } catch {
+            this._textureAtlasKeys = [];
+            return this._textureAtlasKeys;
+        }
     }
 
     /**
@@ -30,7 +45,7 @@ export class AssetManager {
         const frameName = key.replace(/^(ui|map-elements|misc|screen-fx|punko-elements)\//, "");
         const frameNameWithExt = frameName.includes(".") ? frameName : frameName + ".png";
         // Check each texture atlas
-        for (const atlasKey of TEXTURE_ATLASES) {
+        for (const atlasKey of this.getTextureAtlasKeys()) {
             if (this.scene.textures.exists(atlasKey)) {
                 const atlas = this.scene.textures.get(atlasKey);
 
@@ -55,8 +70,8 @@ export class AssetManager {
 
     preload() {
         // Load sprite sheet atlas (TexturePacker format with multiple texture sheets)
-        // Use custom loader that handles multi-texture format from base64
-        this.scene.load.texturePackerAtlas64("textures-atlas", getSkinAssetPath("spritesheets/textures.json"));
+        // Use custom loader that handles multi-texture format from base64. Atlas keys are derived from the JSON (index + image name).
+        this.scene.load.texturePackerAtlas64(getSkinAssetPath("spritesheets/textures.json"));
 
         // All these assets are now loaded from the textures-atlas sprite sheet
         // Individual loads removed - they're in the atlas

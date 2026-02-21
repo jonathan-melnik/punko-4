@@ -5,7 +5,7 @@ export default class TexturePackerAtlas64Plugin extends Phaser.Plugins.BasePlugi
         super(pluginManager);
 
         // Custom loader for TexturePacker multi-texture atlas from base64
-        Phaser.Loader.LoaderPlugin.prototype.texturePackerAtlas64 = function (atlasKey, jsonPath) {
+        Phaser.Loader.LoaderPlugin.prototype.texturePackerAtlas64 = function (jsonPath) {
             const jsonData = JSON.parse(atob(window.assets[jsonPath].data));
             const baseDir = jsonPath.substring(0, jsonPath.lastIndexOf("/") + 1);
 
@@ -41,8 +41,8 @@ export default class TexturePackerAtlas64Plugin extends Phaser.Plugins.BasePlugi
                 const imageDataUri = `data:${window.assets[imagePath].mime};base64,${window.assets[imagePath].data}`;
                 const jsonDataUri = `data:application/json;base64,${jsonBase64}`;
 
-                // Determine the atlas key (first one is the base key, others get -1, -2, etc.)
-                const sheetKey = index === 0 ? atlasKey : `${atlasKey}-${index}`;
+                // Use index + image name as key so AssetManager.getTextureAtlasKeys() can derive the same list from JSON
+                const sheetKey = `${index}-${texture.image}`;
 
                 // Use Phaser's atlas loader with data URIs
                 // Note: Phaser's load.atlas should accept data URIs
