@@ -21,6 +21,8 @@ import { PauseGameUntilCardUsedEvent } from "./events/PauseGameUntilCardUsedEven
 import { RemoveCardCooldownEvent } from "./events/RemoveCardCooldownEvent.js";
 import { EnemiesStreamEvent } from "./events/EnemiesStreamEvent.js";
 import { StopEnemiesStreamEvent } from "./events/StopEnemiesStreamEvent.js";
+import { SetEnemySpawnerRateEvent } from "./events/SetEnemySpawnerRateEvent.js";
+import { StartEnemySpawnerEvent } from "./events/StartEnemySpawnerEvent.js";
 import { BossEnemy } from "../enemies/base/BossEnemy.js";
 
 class Script {
@@ -139,6 +141,11 @@ class Script {
                 );
             } else if (event.type === "stopEnemiesStream") {
                 this._compiledEvents.push(new StopEnemiesStreamEvent(this.scene));
+            } else if (event.type === "setEnemySpawnerRate") {
+                const intervalMs = event.intervalMs ?? (event.intervalSeconds != null ? event.intervalSeconds * 1000 : 2000);
+                this._compiledEvents.push(new SetEnemySpawnerRateEvent(this.scene, intervalMs));
+            } else if (event.type === "startEnemySpawner") {
+                this._compiledEvents.push(new StartEnemySpawnerEvent(this.scene, event.configUrl ?? null));
             } else {
                 console.error("Unknown event type: " + event.type);
             }

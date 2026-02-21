@@ -83,12 +83,6 @@ export class AssetManager {
         this.scene.load.spineJson64("punko-data", getSkinAssetPath("spine/Punko.json"));
         this.scene.load.spineJson64("archer-data", getSkinAssetPath("spine/Archer.json"));
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
-        this.scene.load.spineJson64("fireball-data", getCommonAssetPath("spine/Fireball.json"));
-        this.scene.load.spineAtlas64("fireball-atlas", getCommonAssetPath("spine/Fireball.atlas"), false);
-        this.scene.load.spineJson64("lightning-bolt-data", getCommonAssetPath("spine/LightningBolt.json"));
-        this.scene.load.spineAtlas64("lightning-bolt-atlas", getCommonAssetPath("spine/LightningBolt.atlas"), false);
-        this.scene.load.spineJson64("volley-of-arrows-data", getCommonAssetPath("spine/Volley of arrows.json"));
-        this.scene.load.spineAtlas64("volley-of-arrows-atlas", getCommonAssetPath("spine/Volley of arrows.atlas"), false);
 
         // Load audio assets via sound manager
         soundManager.preload();

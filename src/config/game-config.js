@@ -18,7 +18,7 @@ export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ?
 let gameConfig = {
     // Debug: Select which screen/state to start with (use StartOnIds enum values)
     // Only one can be active at a time. Use StartOnIds.default for normal game start.
-    startOn: { id: StartOnIds.boostersMenu, params: { cardIds: [CardId.Razor, CardId.Punko, CardId.MagicShield] } },
+    startOn: { id: StartOnIds.default, params: { cardIds: [CardId.Razor, CardId.Punko, CardId.MagicShield] } },
     debug: {
         // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
         showPosition: false,
@@ -36,6 +36,7 @@ let gameConfig = {
     cardManaCost: 2,
     // Enemy attack line - Y position in design space where enemies stop walking and start attacking
     enemyAttackLineY: 510,
+    // Enemy spawn initial config is loaded from embedded assets (common/data/enemy-spawn-config.json) for single-HTML playable.
     // Store URL for the game
     storeUrl: "https://punko-io.onelink.me/Ak2p/punko",
     // Sound settings - always on in production builds (npm run build / build:all / build:all-versions)

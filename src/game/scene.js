@@ -16,6 +16,8 @@ import { StartOnIds } from "../config/enums.js";
 import { versionsConfig } from "../config/game-config.js";
 import { CardId } from "../config/card-data.js";
 import { EnemyManager } from "./enemies/EnemyManager.js";
+import { EnemySpawner } from "./enemies/EnemySpawner.js";
+import { EnemyPlacementEditor } from "./editor/EnemyPlacementEditor.js";
 import { Punko } from "./punko/Punko.js";
 import { PlayerHand } from "./ui/PlayerHand.js";
 import { BoostersMenu } from "./ui/BoostersMenu.js";
@@ -54,6 +56,8 @@ export default class GameScene extends Phaser.Scene {
         this.effectsManager = null;
         this.backgroundManager = null;
         this.enemyManager = null;
+        this.enemySpawner = null;
+        this.enemyPlacementEditor = null;
         this.redBorderManager = null;
         this.playerHand = null;
         this.boostersMenu = null;
@@ -131,6 +135,7 @@ export default class GameScene extends Phaser.Scene {
         this.effectsManager = new EffectsManager(this);
         this.backgroundManager = new BackgroundManager(this);
         this.enemyManager = new EnemyManager(this);
+        this.enemySpawner = new EnemySpawner(this);
         this.cardEffectsCoordinator = new CardEffectsCoordinator(this);
         this.towersManager = new TowersManager(this);
         this.redBorderManager = new RedBorderManager(this);
@@ -294,9 +299,11 @@ export default class GameScene extends Phaser.Scene {
                     const showPunkoThunderEvent = new ShowPunkoThunderEvent(this);
                     showPunkoThunderEvent.execute();
                     break;
+                case StartOnIds.enemyPlacement:
+                    this.enemyPlacementEditor = new EnemyPlacementEditor(this);
+                    this.enemyPlacementEditor.start();
+                    break;
             }
-
-            // Skip the initial script
         } else {
             // Show you win and retry screens for testing
             // this.uiManager.showRetryScreen();
@@ -306,6 +313,7 @@ export default class GameScene extends Phaser.Scene {
             await this.enemyManager.preloadPromise;
 
             // Play initial script with completion callback
+            await this.enemySpawner.start();
             await this.scriptedEventsManager.play(gameConfig.startScript);
         }
     }
@@ -471,9 +479,16 @@ export default class GameScene extends Phaser.Scene {
         }
     }
 
-    handlePointerDown(pointer) {}
+    handlePointerDown(pointer) {
+        if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
+            if (this.enemyPlacementEditor.handlePointerDown(pointer)) return;
+        }
+    }
 
     handlePointerMove(pointer) {
+        if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
+            if (this.enemyPlacementEditor.handlePointerMove(pointer)) return;
+        }
         // Delegate card dragging to card drag manager
         if (this.cardDragManager) {
             this.cardDragManager.handlePointerMove(pointer);
@@ -481,6 +496,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     handlePointerUp(pointer) {
+        if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
+            if (this.enemyPlacementEditor.handlePointerUp(pointer)) return;
+        }
         // If a UI element (like the play button) requested to ignore this tap,
         // skip all game tap behavior.
         if (this.ignoreNextTapFromUI) {
@@ -493,6 +511,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     handleTap(pointer) {
+        if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
+            if (this.enemyPlacementEditor.handleTap(pointer)) return;
+        }
         // If a UI element (like the play button) requested to ignore this tap,
         // skip all game tap behavior.
         if (this.ignoreNextTapFromUI) {

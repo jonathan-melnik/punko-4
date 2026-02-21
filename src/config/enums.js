@@ -44,6 +44,7 @@ export const StartOnIds = {
     rewards: "rewards", // Show rewards screen
     grid: "grid", // Show grid overlay
     thunderEvent: "thunderEvent", // Show thunder event
+    enemyPlacement: "enemyPlacement", // Enemy placement editor mode
 };
 
 /** Hand pointer / card selector direction for showCardSelector events */
