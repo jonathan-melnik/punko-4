@@ -38,42 +38,42 @@ export class BackgroundManager {
         });
         if (floor) tempSprites.push(floor);
 
-        this.map_fog_left = this.scene.imageManager.addImageWithConfig({
-            assetKey: "map-fog-left",
-            x: designCenterX - 270,
-            y: designCenterY + 50,
-            origin: { x: 0.5, y: 0.5 },
-            depth: 10,
-            scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
-        });
+        // this.map_fog_left = this.scene.imageManager.addImageWithConfig({
+        //     assetKey: "map-fog-left",
+        //     x: designCenterX - 270,
+        //     y: designCenterY + 50,
+        //     origin: { x: 0.5, y: 0.5 },
+        //     depth: 10,
+        //     scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
+        // });
 
-        if (this.map_fog_left) tempSprites.push(this.map_fog_left);
-        this.map_fog_right = this.scene.imageManager.addImageWithConfig({
-            assetKey: "map-fog-right",
-            x: designCenterX + 260,
-            y: designCenterY + 50,
-            origin: { x: 0.5, y: 0.5 },
-            depth: 10,
-            scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
-        });
-        if (this.map_fog_right) tempSprites.push(this.map_fog_right);
+        // if (this.map_fog_left) tempSprites.push(this.map_fog_left);
+        // this.map_fog_right = this.scene.imageManager.addImageWithConfig({
+        //     assetKey: "map-fog-right",
+        //     x: designCenterX + 260,
+        //     y: designCenterY + 50,
+        //     origin: { x: 0.5, y: 0.5 },
+        //     depth: 10,
+        //     scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
+        // });
+        // if (this.map_fog_right) tempSprites.push(this.map_fog_right);
 
         // Decorations
-        const decorations = getDecorationsForCurrentSkin();
-        for (const decoration of decorations) {
-            for (const position of decoration.positions) {
-                const asset = this.scene.imageManager.addImageWithConfig({
-                    assetKey: decoration.assetKey,
-                    x: position[0],
-                    y: position[1],
-                    origin: { x: 0.5, y: 0.5 },
-                    depth: 0,
-                    scale: decoration.scale ?? 1,
-                    flipX: decoration.flipX ?? false,
-                });
-                if (asset) tempSprites.push(asset);
-            }
-        }
+        // const decorations = getDecorationsForCurrentSkin();
+        // for (const decoration of decorations) {
+        //     for (const position of decoration.positions) {
+        //         const asset = this.scene.imageManager.addImageWithConfig({
+        //             assetKey: decoration.assetKey,
+        //             x: position[0],
+        //             y: position[1],
+        //             origin: { x: 0.5, y: 0.5 },
+        //             depth: 0,
+        //             scale: decoration.scale ?? 1,
+        //             flipX: decoration.flipX ?? false,
+        //         });
+        //         if (asset) tempSprites.push(asset);
+        //     }
+        // }
 
         this.base = this.scene.imageManager.addImageWithConfig({
             assetKey: "base",
