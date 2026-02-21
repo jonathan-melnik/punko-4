@@ -49,24 +49,35 @@ export class FlyingEnemy extends Enemy {
     create() {
         const scale = 0.45;
 
-        this.sprite = this.scene.spineManager.createSpineObject(this.x, this.y, this.getSkeletonKey(), this.getAtlasKey(), "walk", true);
-        this.sprite.setScale(scale);
-        this.sprite.setDepth(0.1);
-        this.sprite.setVisible(true);
-        this.sprite.skeleton.setSkinByName("color");
+        this.spine = this.scene.spineManager.createSpineObject(this.x, this.y, this.getSkeletonKey(), this.getAtlasKey(), "walk", true);
+        this.spine.setScale(scale);
+        this.spine.setDepth(0.1);
+        this.spine.setVisible(true);
+        this.spine.skeleton.setSkinByName("color");
+    }
+
+    /** For compatibility with code that uses enemy.sprite (e.g. scene pause/resume, shooters). */
+    get sprite() {
+        return this.spine;
+    }
+
+    syncSpritePosition() {
+        if (this.spine) {
+            this.spine.setPosition(this.x, this.y);
+        }
     }
 
     playAnimation(animationName, loop = false) {
         if (!this.isActive) {
             return;
         }
-        if (this.sprite && this.sprite.animationState) {
-            this.sprite.animationState.setAnimation(0, animationName, loop);
+        if (this.spine && this.spine.animationState) {
+            this.spine.animationState.setAnimation(0, animationName, loop);
         }
     }
 
     applyStun() {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
@@ -75,7 +86,7 @@ export class FlyingEnemy extends Enemy {
     }
 
     onHit(damage) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return 0;
         }
 
@@ -95,15 +106,15 @@ export class FlyingEnemy extends Enemy {
 
         this.showDamageEffects(damage, actualDamage, !wouldDie);
 
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return actualDamage;
         }
 
-        this.sprite.skeleton.setSkinByName("white");
+        this.spine.skeleton.setSkinByName("white");
 
         this.hitFlashTimer = this.scene.time.delayedCall(300, () => {
-            if (this.isActive && this.sprite) {
-                this.sprite.skeleton.setSkinByName("color");
+            if (this.isActive && this.spine) {
+                this.spine.skeleton.setSkinByName("color");
             }
             this.hitFlashTimer = null;
         });
@@ -115,7 +126,7 @@ export class FlyingEnemy extends Enemy {
      * Start a death animation: mark dead, stop movement, play animation, destroy on complete.
      */
     startDeathAnimation(cause, animationName) {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -124,8 +135,8 @@ export class FlyingEnemy extends Enemy {
         this.isAttacking = false;
         this._deathAnimationName = animationName;
 
-        if (this.sprite.animationState) {
-            const trackEntry = this.sprite.animationState.setAnimation(0, animationName, false);
+        if (this.spine.animationState) {
+            const trackEntry = this.spine.animationState.setAnimation(0, animationName, false);
             if (trackEntry) {
                 trackEntry.listener = {
                     complete: () => {
@@ -139,7 +150,7 @@ export class FlyingEnemy extends Enemy {
     }
 
     dieFromFire() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -148,15 +159,15 @@ export class FlyingEnemy extends Enemy {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
+        if (this.spine) {
+            this.spine.setVisible(true);
         }
 
         this.startDeathAnimation("fire", "die_fire");
     }
 
     dieNormally() {
-        if (!this.isActive || !this.sprite || this.isDying()) {
+        if (!this.isActive || !this.spine || this.isDying()) {
             return;
         }
 
@@ -165,8 +176,8 @@ export class FlyingEnemy extends Enemy {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.setVisible(true);
+        if (this.spine) {
+            this.spine.setVisible(true);
         }
 
         this.startDeathAnimation("normal", "die_normal");
@@ -177,13 +188,13 @@ export class FlyingEnemy extends Enemy {
     }
 
     update(delta) {
-        if (!this.isActive || !this.sprite) {
+        if (!this.isActive || !this.spine) {
             return;
         }
 
         if (this.isDying()) {
-            if (this.sprite && this.sprite.animationState && this._deathAnimationName) {
-                const currentTrack = this.sprite.animationState.getCurrent(0);
+            if (this.spine && this.spine.animationState && this._deathAnimationName) {
+                const currentTrack = this.spine.animationState.getCurrent(0);
                 if (
                     currentTrack &&
                     currentTrack.animation &&
@@ -256,9 +267,9 @@ export class FlyingEnemy extends Enemy {
             this.hitFlashTimer = null;
         }
 
-        if (this.sprite) {
-            this.sprite.destroy();
-            this.sprite = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
 
         this.isActive = false;

@@ -13,13 +13,14 @@ export class Punko {
         // Position in design coordinates (180, 537)
         const punkoX = 180;
         const punkoY = 537;
-        const punkoSpine = scene.spineManager.createSpineObject(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
-        punkoSpine.setScale(this.scale);
-        punkoSpine.setDepth(12);
 
         this.scene = scene;
-        this.spineObject = punkoSpine;
         this.enemyManager = enemyManager;
+
+        this.spine = scene.spineManager.createSpineObject(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
+        this.spine.setScale(this.scale);
+        this.spine.setDepth(12);
+
         this.shootingEnabled = true;
         this.isDead = false;
 
@@ -38,13 +39,13 @@ export class Punko {
      * Called by shooters when they want to fire: set facing and play attack animation.
      */
     onRequestShoot({ facingRight, playAttackAnimation }) {
-        if (!this.spineObject) return;
+        if (!this.spine) return;
         const scale = this.scale;
-        this.spineObject.setScale(facingRight ? -scale : scale, scale);
-        if (playAttackAnimation && this.spineObject.animationState) {
+        this.spine.setScale(facingRight ? -scale : scale, scale);
+        if (playAttackAnimation && this.spine.animationState) {
             const attackName = "attack_" + (versionsConfig.punkoWeapon === "normal" ? "crystal_staff" : versionsConfig.punkoWeapon);
-            this.spineObject.animationState.setAnimation(0, attackName, false);
-            this.spineObject.animationState.addAnimation(0, "idle", true, 0);
+            this.spine.animationState.setAnimation(0, attackName, false);
+            this.spine.animationState.addAnimation(0, "idle", true, 0);
         }
     }
 
@@ -52,10 +53,10 @@ export class Punko {
      * Apply the normal skin on top of the default skin
      */
     applyPunkoWeaponSkin() {
-        if (!this.spineObject || !this.spineObject.skeleton) return;
+        if (!this.spine || !this.spine.skeleton) return;
 
         try {
-            const skeleton = this.spineObject.skeleton;
+            const skeleton = this.spine.skeleton;
             const skeletonData = skeleton.data;
             const punkoWeaponSkin = skeletonData.findSkin(versionsConfig.punkoWeapon);
 
@@ -69,7 +70,7 @@ export class Punko {
         } catch (error) {
             console.warn("Failed to apply " + versionsConfig.punkoWeapon + " skin:", error);
             try {
-                this.spineObject.skeleton.setSkinByName("normal");
+                this.spine.skeleton.setSkinByName("normal");
             } catch (fallbackError) {
                 console.warn("Fallback skin application also failed:", fallbackError);
             }
@@ -77,27 +78,27 @@ export class Punko {
     }
 
     getPosition() {
-        if (!this.spineObject) return { x: 0, y: 0 };
-        return { x: this.spineObject.x, y: this.spineObject.y };
+        if (!this.spine) return { x: 0, y: 0 };
+        return { x: this.spine.x, y: this.spine.y };
     }
 
     playDieAnimation() {
         this.shootingEnabled = false;
-        if (this.spineObject?.animationState) {
-            this.spineObject.animationState.setAnimation(0, "die", false);
+        if (this.spine?.animationState) {
+            this.spine.animationState.setAnimation(0, "die", false);
         }
     }
 
     playDamagedAnimation() {
-        if (!this.spineObject?.animationState || this.isDead) return;
-        this.spineObject.animationState.setAnimation(0, "damaged", false);
-        this.spineObject.animationState.addAnimation(0, "idle", true, 0);
+        if (!this.spine?.animationState || this.isDead) return;
+        this.spine.animationState.setAnimation(0, "damaged", false);
+        this.spine.animationState.addAnimation(0, "idle", true, 0);
     }
 
     playLevelUpAnimation() {
-        if (!this.spineObject?.animationState || this.isDead) return;
-        this.spineObject.animationState.setAnimation(0, "level_up", false);
-        this.spineObject.animationState.addAnimation(0, "idle", true, 0);
+        if (!this.spine?.animationState || this.isDead) return;
+        this.spine.animationState.setAnimation(0, "level_up", false);
+        this.spine.animationState.addAnimation(0, "idle", true, 0);
     }
 
     update(delta) {

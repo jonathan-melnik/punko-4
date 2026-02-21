@@ -548,8 +548,8 @@ export default class GameScene extends Phaser.Scene {
         }
 
         // Pause Punko's spine animation
-        if (this.punko && this.punko.spineObject && this.punko.spineObject.animationState) {
-            this.punko.spineObject.animationState.timeScale = 0;
+        if (this.punko && this.punko.spine && this.punko.spine.animationState) {
+            this.punko.spine.animationState.timeScale = 0;
         }
 
         // Pause all card effect spine animations
@@ -582,8 +582,8 @@ export default class GameScene extends Phaser.Scene {
         }
 
         // Resume Punko's spine animation
-        if (this.punko && this.punko.spineObject && this.punko.spineObject.animationState) {
-            this.punko.spineObject.animationState.timeScale = 1;
+        if (this.punko && this.punko.spine && this.punko.spine.animationState) {
+            this.punko.spine.animationState.timeScale = 1;
         }
 
         // Resume all card effect spine animations
