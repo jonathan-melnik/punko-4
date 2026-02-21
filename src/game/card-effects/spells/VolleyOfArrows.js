@@ -37,7 +37,7 @@ export class VolleyOfArrows {
      */
     create() {
         // Create Spine object at position
-        this.sprite = this.scene.spineManager.createSpineObject(
+        this.sprite = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             "volley-of-arrows-data",

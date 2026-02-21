@@ -17,9 +17,10 @@ export class Punko {
         this.scene = scene;
         this.enemyManager = enemyManager;
 
-        this.spine = scene.spineManager.createSpineObject(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
+        this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
+        this.spine.skeleton.setSkinByName(versionsConfig.punkoWeapon);
 
         this.shootingEnabled = true;
         this.isDead = false;
@@ -32,7 +33,6 @@ export class Punko {
         });
         this.activeShooter = versionsConfig.useCollisionShooting ? this.collisionShooter : this.targetedShooter;
 
-        this.applyPunkoWeaponSkin();
     }
 
     /**
@@ -46,34 +46,6 @@ export class Punko {
             const attackName = "attack_" + (versionsConfig.punkoWeapon === "normal" ? "crystal_staff" : versionsConfig.punkoWeapon);
             this.spine.animationState.setAnimation(0, attackName, false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
-        }
-    }
-
-    /**
-     * Apply the normal skin on top of the default skin
-     */
-    applyPunkoWeaponSkin() {
-        if (!this.spine || !this.spine.skeleton) return;
-
-        try {
-            const skeleton = this.spine.skeleton;
-            const skeletonData = skeleton.data;
-            const punkoWeaponSkin = skeletonData.findSkin(versionsConfig.punkoWeapon);
-
-            if (!punkoWeaponSkin) {
-                console.warn(versionsConfig.punkoWeapon + " skin not found in skeleton data");
-                return;
-            }
-
-            skeleton.setSkinByName(versionsConfig.punkoWeapon);
-            skeleton.setSlotsToSetupPose();
-        } catch (error) {
-            console.warn("Failed to apply " + versionsConfig.punkoWeapon + " skin:", error);
-            try {
-                this.spine.skeleton.setSkinByName("normal");
-            } catch (fallbackError) {
-                console.warn("Fallback skin application also failed:", fallbackError);
-            }
         }
     }
 

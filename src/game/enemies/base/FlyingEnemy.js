@@ -49,7 +49,7 @@ export class FlyingEnemy extends Enemy {
     create() {
         const scale = 0.45;
 
-        this.spine = this.scene.spineManager.createSpineObject(this.x, this.y, this.getSkeletonKey(), this.getAtlasKey(), "walk", true);
+        this.spine = this.scene.spineManager.createSpine(this.x, this.y, this.getSkeletonKey(), this.getAtlasKey(), "walk", true);
         this.spine.setScale(scale);
         this.spine.setDepth(0.1);
         this.spine.setVisible(true);

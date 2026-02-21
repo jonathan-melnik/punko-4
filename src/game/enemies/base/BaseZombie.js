@@ -54,7 +54,7 @@ export class BaseZombie extends Enemy {
     create() {
         // this.x, this.y are in design coordinates
         // Create Spine object for zombie using abstract methods
-        this.sprite = this.scene.spineManager.createSpineObject(
+        this.sprite = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),

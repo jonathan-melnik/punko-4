@@ -2,7 +2,6 @@ import { eventBus, events } from "../game/eventBus.js";
 export class SpineManager {
     constructor(scene) {
         this.scene = scene;
-        this.spineObjects = [];
     }
 
     /**
@@ -15,15 +14,15 @@ export class SpineManager {
      * @param {boolean} loop - Whether to loop the animation
      * @returns {Phaser.GameObjects.Spine} The created Spine GameObject
      */
-    createSpineObject(x, y, skeletonKey, atlasKey, animationName = null, loop = false) {
-        const spineObject = this.scene.add.spine(x, y, skeletonKey, atlasKey);
+    createSpine(x, y, skeletonKey, atlasKey, animationName = null, loop = false) {
+        const spine = this.scene.add.spine(x, y, skeletonKey, atlasKey);
 
         if (animationName) {
-            spineObject.animationState.setAnimation(0, animationName, loop);
+            spine.animationState.setAnimation(0, animationName, loop);
         }
 
-        eventBus.emit(events.gameObject.created, spineObject, false);
+        eventBus.emit(events.gameObject.created, spine, false);
 
-        return spineObject;
+        return spine;
     }
 }

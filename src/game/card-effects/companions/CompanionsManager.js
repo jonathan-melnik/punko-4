@@ -45,16 +45,16 @@ export class CompanionsManager {
 
     pauseSpineAnimations() {
         [...this.razors, ...this.snipers].forEach(companion => {
-            if (companion.spineObject?.animationState) {
-                companion.spineObject.animationState.timeScale = 0;
+            if (companion.spine?.animationState) {
+                companion.spine.animationState.timeScale = 0;
             }
         });
     }
 
     resumeSpineAnimations() {
         [...this.razors, ...this.snipers].forEach(companion => {
-            if (companion.spineObject?.animationState) {
-                companion.spineObject.animationState.timeScale = 1;
+            if (companion.spine?.animationState) {
+                companion.spine.animationState.timeScale = 1;
             }
         });
     }

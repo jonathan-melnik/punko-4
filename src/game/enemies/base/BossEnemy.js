@@ -73,7 +73,7 @@ export class BossEnemy extends BaseZombie {
         const scale = 0.45;
 
         // Create main sprite
-        this.sprite = this.scene.spineManager.createSpineObject(
+        this.sprite = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
@@ -86,7 +86,7 @@ export class BossEnemy extends BaseZombie {
         this.sprite.setVisible(true);
 
         // Create white sprite for hit flash
-        this.whiteSprite = this.scene.spineManager.createSpineObject(
+        this.whiteSprite = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),

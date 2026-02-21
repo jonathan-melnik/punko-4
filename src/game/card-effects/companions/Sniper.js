@@ -7,9 +7,9 @@ export class Sniper {
         this.scene = scene;
         this._x = x;
         this._y = y;
-        this.scale = 1;
+        this.scale = 0.6;
 
-        this.spineObject = this.scene.spineManager.createSpineObject(
+        this.spine = this.scene.spineManager.createSpine(
             this._x,
             this._y,
             "sniper-data",
@@ -17,14 +17,15 @@ export class Sniper {
             "idle",
             true
         );
-        this.spineObject.setScale(this.scale);
-        this.spineObject.setDepth(12);
+        this.spine.setScale(this.scale);
+        this.spine.setDepth(12);
+        this.spine.skeleton.setSkinByName("base");
     }
 
     destroy() {
-        if (this.spineObject) {
-            this.spineObject.destroy();
-            this.spineObject = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
     }
 }

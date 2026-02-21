@@ -155,7 +155,7 @@ export class DebugOverlay {
 
             // Count specific object types
             const enemies = this.scene.enemyManager?.getEnemies?.()?.length ?? 0;
-            const spineCount = this._countSpineObjects();
+            const spineCount = this._countSpines();
 
             // Build subsystem breakdown string
             let subsystemStr = "";
@@ -202,7 +202,7 @@ export class DebugOverlay {
                     gameObjectCount: this.scene.children?.length ?? -1,
                     textureCount: this.scene.textures?.list ? Object.keys(this.scene.textures.list).length : -1,
                     enemyCount: this.scene.enemyManager?.getEnemies?.()?.length ?? 0,
-                    spineCount: this._countSpineObjects(),
+                    spineCount: this._countSpines(),
                     subsystems: { ...this.subsystemTimings },
                 });
             }
@@ -236,7 +236,7 @@ export class DebugOverlay {
         if (gl.drawArraysInstanced) gl.drawArraysInstanced = wrapDraw(gl.drawArraysInstanced, "drawArraysInstanced");
     }
 
-    _countSpineObjects() {
+    _countSpines() {
         let count = 0;
         if (this.scene.children?.list) {
             for (const child of this.scene.children.list) {

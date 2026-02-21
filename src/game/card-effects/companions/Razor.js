@@ -7,9 +7,9 @@ export class Razor {
         this.scene = scene;
         this._x = x;
         this._y = y;
-        this.scale = 0.4;
+        this.scale = 0.1;
 
-        this.spineObject = this.scene.spineManager.createSpineObject(
+        this.spine = this.scene.spineManager.createSpine(
             this._x,
             this._y,
             "razor-data",
@@ -17,15 +17,15 @@ export class Razor {
             "idle",
             true
         );
-        console.log("Razor spineObject", this.spineObject);
-        this.spineObject.setScale(this.scale);
-        this.spineObject.setDepth(12);
+        this.spine.setScale(this.scale);
+        this.spine.setDepth(12);
+        this.spine.skeleton.setSkinByName("bazooka");
     }
 
     destroy() {
-        if (this.spineObject) {
-            this.spineObject.destroy();
-            this.spineObject = null;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
         }
     }
 }

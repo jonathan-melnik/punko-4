@@ -74,7 +74,7 @@ export class HatEnemy extends BaseZombieMinion {
     create() {
         const scale = 0.45;
 
-        this.sprite = this.scene.spineManager.createSpineObject(
+        this.sprite = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
