@@ -61,8 +61,8 @@ export class BaseZombie extends Enemy {
 
         this.spine.setScale(0.45);
 
-        // Set depth so zombies appear above background but below UI
-        this.spine.setDepth(this.spineDepth);
+        // Add to enemy layer for y-axis depth sorting (layer controls draw order)
+        this.scene.enemyLayer.add(this.spine);
     }
 
     /**

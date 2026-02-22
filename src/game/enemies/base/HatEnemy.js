@@ -83,7 +83,7 @@ export class HatEnemy extends BaseZombieMinion {
             true
         );
         this.spine.setScale(scale);
-        this.spine.setDepth(0);
+        this.scene.enemyLayer.add(this.spine);
         this.spine.setVisible(true);
 
         if (this.equipHatOnSpawn) {

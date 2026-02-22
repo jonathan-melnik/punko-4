@@ -152,6 +152,10 @@ export default class GameScene extends Phaser.Scene {
         // Create backgrounds (base, fog, and misc fillers)
         this.backgroundManager.create();
 
+        // Layer for enemies: y-sorted so lower-on-screen enemies render on top
+        this.enemyLayer = this.add.layer();
+        this.enemyLayer.setDepth(50);
+
         // Setup UI
         this.uiManager.create();
         this.uiManager.updateTapCount(gameState.TAP_GOAL);

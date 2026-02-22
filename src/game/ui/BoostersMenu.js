@@ -161,7 +161,6 @@ export class BoostersMenu {
 
             for (let i = 0; i < cardsToShow.length; i++) {
                 const cardConfig = cardsToShow[i];
-                console.log("cardConfig", cardConfig.id, "starCount", gameState.getCardLevel(cardConfig.id), gameState.cardLevels);
                 const button = new CardSelectButton({
                     scene: this.scene,
                     text: cardConfig.text,

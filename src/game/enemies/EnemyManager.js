@@ -329,6 +329,9 @@ export class EnemyManager {
             }
         });
 
+        // Sort enemy layer by y so lower-on-screen enemies render on top
+        this.scene.enemyLayer.sort("y");
+
         // Remove destroyed enemies and detect zombie death
         this.enemies = this.enemies.filter(enemy => {
             if (enemy.shouldRemove()) {

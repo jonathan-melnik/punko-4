@@ -5,7 +5,7 @@
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
 
-const DEFAULT_SPAWN_RATE_MS = 2000;
+const DEFAULT_SPAWN_RATE_MS = 500;
 const SPAWN_TOP_Y = 50;
 const SPAWN_PADDING_X = 40;
 
