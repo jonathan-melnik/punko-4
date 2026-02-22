@@ -26,7 +26,7 @@ export class Punko {
 
         this.punkoShooter = new PunkoShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
-            getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.level)?.cooldownMs ?? 1000,
+            getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000,
         });
     }
 

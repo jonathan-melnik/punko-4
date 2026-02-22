@@ -76,6 +76,10 @@ export default class GameScene extends Phaser.Scene {
         this.ATTACK_DAMAGE_INTERVAL = 1000; // 1 second between damage ticks
         this.DAMAGE_PER_HIT = 1; // Damage per attacking enemy per interval
 
+        // Boosters menu: show every 10s when eligible (not when all 3 inventory cards are maxed)
+        this.boostersMenuTimerMs = 0;
+        this.BOOSTERS_MENU_INTERVAL_MS = 10000;
+
         this.debugOverlay = null;
     }
 
@@ -195,7 +199,7 @@ export default class GameScene extends Phaser.Scene {
             switch (startOn.id) {
                 case StartOnIds.cardMenu:
                 case StartOnIds.boostersMenu:
-                    this.boostersMenu.show(startOn.params.cardIds || [CardId.Razor, CardId.Punko, CardId.MagicShield]);
+                    this.boostersMenu.show(startOn.params?.cardIds ?? null);
                     break;
                 case StartOnIds.youWin:
                     if (this.uiManager) this.uiManager.showYouWinScreen();
@@ -374,6 +378,24 @@ export default class GameScene extends Phaser.Scene {
             const endEffects = this.debugOverlay?.beginSubsystem("cardEffects");
             this.cardEffectsCoordinator.update(delta);
             endEffects?.();
+        }
+
+        // Boosters menu: every 10s show menu (random inventory-aware) unless all 3 inventory cards are maxed
+        if (
+            !this.isGameOver &&
+            this.boostersMenu &&
+            !this.boostersMenu.isVisible
+        ) {
+            this.boostersMenuTimerMs += delta;
+            if (this.boostersMenuTimerMs >= this.BOOSTERS_MENU_INTERVAL_MS) {
+                const allThreeMaxed =
+                    gameState.inventoryCardIds.length === 3 &&
+                    gameState.inventoryCardIds.every(id => gameState.isCardAtMaxLevel(id));
+                if (!allThreeMaxed) {
+                    this.boostersMenuTimerMs = 0;
+                    this.boostersMenu.show(null);
+                }
+            }
         }
 
         // End profiling the update() call

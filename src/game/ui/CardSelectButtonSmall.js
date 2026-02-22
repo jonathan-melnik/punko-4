@@ -8,6 +8,7 @@ export class CardSelectButtonSmall {
     constructor(config) {
         this.scene = config.scene || null;
         this.cardId = config.cardId || null; // CardId value
+        this.starCount = config.starCount ?? 1; // Card level for star display (1-based)
         this.onPointerDown = config.onPointerDown || (() => {});
         this.scaleFactor = config.scaleFactor ?? 1;
 
@@ -37,6 +38,8 @@ export class CardSelectButtonSmall {
                 scale: 0.5375 * this.scaleFactor,
                 depth: depth,
                 showBorder: true,
+                showStar: true,
+                starCount: this.starCount,
             });
 
             // Make card interactive and set up event handlers

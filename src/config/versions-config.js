@@ -30,7 +30,7 @@ export const defaultConfig = {
     // initial mana count at game start (default 6)
     initialMana: 6,
     // mana regen: duration in ms for one mana to fill (default 2000)
-    manaAutoFillDurationMs: 3000,
+    manaAutoFillDurationMs: 2000,
     // show card border behind hand pointer in card selector hint
     handPointerWithCardBorder: true,
     // show hand pointer pointing at first card in boosters menu (bobbing only)

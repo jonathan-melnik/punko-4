@@ -23,7 +23,7 @@ export class UIManager {
         this.congratsOverlay = null;
         this.congratsTitle = null;
         this.congratsSubtitle = null;
-        this.baseDepth = 12;
+        this.baseDepth = 14;
         this.topContainer = null;
         this.bottomContainer = null;
         this.surviveTheZombies = null;
@@ -47,7 +47,7 @@ export class UIManager {
         this.topContainer = new TopContainer(this.scene, this.baseDepth);
         this.topContainer.create();
 
-        this.bottomContainer = new BottomContainer(this.scene, this.baseDepth + 2);
+        this.bottomContainer = new BottomContainer(this.scene, this.baseDepth);
         this.bottomContainer.create(centerX, centerY);
 
         // this.coinsMeter = new CoinsMeter(this.scene, centerX + 120, centerY - 330, this.baseDepth);

@@ -1,3 +1,5 @@
+import { getMaxCardLevel } from "../config/card-data.js";
+
 export class GameState {
     constructor() {
         this.TAP_GOAL = 3;
@@ -13,6 +15,11 @@ export class GameState {
         // Player health tracking
         this.health = 5;
         this.maxHealth = 5;
+
+        // Booster inventory: up to 3 cards the player has chosen
+        this.inventoryCardIds = [];
+        /** @type {Object<string, number>} cardId -> level (1-based) */
+        this.cardLevels = {};
     }
 
     incrementTap() {
@@ -110,6 +117,58 @@ export class GameState {
             return 0;
         }
         return Math.max(0, Math.min(1, this.health / this.maxHealth));
+    }
+
+    /**
+     * Get level for a card (for cards in inventory). Returns 1 if not set.
+     * @param {string} cardId - The card ID
+     * @returns {number} Card level (1-based)
+     */
+    getCardLevel(cardId) {
+        return this.cardLevels[cardId] ?? 1;
+    }
+
+    getNextCardLevel(cardId) {
+        return this.cardLevels[cardId] ? this.cardLevels[cardId] + 1 : 1;
+    }
+
+    /**
+     * Add a card to inventory if not already present and inventory has room.
+     * @param {string} cardId - The card ID
+     * @returns {boolean} True if added
+     */
+    addCardToInventory(cardId) {
+        if (this.inventoryCardIds.includes(cardId)) return false;
+        if (this.inventoryCardIds.length >= 3) return false;
+        this.inventoryCardIds.push(cardId);
+        this.cardLevels[cardId] = 1;
+        return true;
+    }
+
+    /**
+     * Level up a card in inventory if not at max level.
+     * @param {string} cardId - The card ID
+     * @returns {boolean} True if leveled up
+     */
+    levelUpCard(cardId) {
+        if (!this.inventoryCardIds.includes(cardId)) return false;
+        const maxLevel = getMaxCardLevel(cardId);
+        if (maxLevel === 0) return false;
+        const current = this.getCardLevel(cardId);
+        if (current >= maxLevel) return false;
+        this.cardLevels[cardId] = current + 1;
+        return true;
+    }
+
+    /**
+     * Whether a card is at its max level.
+     * @param {string} cardId - The card ID
+     * @returns {boolean}
+     */
+    isCardAtMaxLevel(cardId) {
+        const maxLevel = getMaxCardLevel(cardId);
+        if (maxLevel === 0) return true;
+        return this.getCardLevel(cardId) >= maxLevel;
     }
 }
 

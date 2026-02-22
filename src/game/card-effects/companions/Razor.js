@@ -33,8 +33,8 @@ export class Razor {
             onRequestShoot: opts => this.onRequestShoot(opts),
             getProjectileOrigin: (pos, facingRight) => this.getMuzzlePosition(pos, facingRight),
             volleyCount: 2,
-            getVolleyCount: () => getCardLevelConfig(CardId.Razor, gameState.level)?.volleyCount ?? 2,
-            getCooldownMs: () => getCardLevelConfig(CardId.Razor, gameState.level)?.cooldownMs ?? 1000,
+            getVolleyCount: () => getCardLevelConfig(CardId.Razor, gameState.getCardLevel(CardId.Razor))?.volleyCount ?? 2,
+            getCooldownMs: () => getCardLevelConfig(CardId.Razor, gameState.getCardLevel(CardId.Razor))?.cooldownMs ?? 1000,
         });
     }
 

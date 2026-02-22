@@ -13,6 +13,7 @@ export class CardSelectButton {
         this.text = config.text;
         this.description = config.description || "";
         this.cardId = config.cardId || null; // CardId value
+        this.starCount = config.starCount ?? 1; // Card level for star display (1-based)
         this.onPointerDown = config.onPointerDown || (() => { });
         this.depth = config.depth || 0;
         this.textDepth = config.textDepth || 1;
@@ -44,7 +45,7 @@ export class CardSelectButton {
             });
         }
 
-        // Create card image
+        // Create card image (stars = card level)
         this.card = new Card({
             scene: this.scene,
             cardId: this.cardId,
@@ -52,6 +53,7 @@ export class CardSelectButton {
             depth: this.depth + 1,
             showBorder: false,
             showStar: true,
+            starCount: this.starCount,
         });
 
         // Create button title text

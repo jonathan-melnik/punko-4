@@ -26,7 +26,7 @@ export class MagicShieldManager {
         if (this.shield != null && this.shield.isActive()) {
             return;
         }
-        const health = getCardLevelConfig(CardId.MagicShield, gameState.level)?.health ?? 1000;
+        const health = getCardLevelConfig(CardId.MagicShield, gameState.getCardLevel(CardId.MagicShield))?.health ?? 1000;
         this.shield = new MagicShield(this.scene, health);
     }
 

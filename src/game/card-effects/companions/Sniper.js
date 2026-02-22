@@ -43,8 +43,8 @@ export class Sniper {
             onAimUpdate: (facingRight, from, to) => this.onAimUpdate(facingRight, from, to),
             onClearLockLine: () => this.clearLockLine(),
             getMuzzlePosition: (from, facingRight) => this.getMuzzlePosition(from, facingRight),
-            getIdleDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.level)?.idleDurationMs ?? 2000,
-            getLockDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.level)?.lockDurationMs ?? 3000,
+            getIdleDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.getCardLevel(CardId.Sniper))?.idleDurationMs ?? 2000,
+            getLockDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.getCardLevel(CardId.Sniper))?.lockDurationMs ?? 3000,
         });
     }
 

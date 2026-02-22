@@ -28,6 +28,12 @@ export class CompanionsManager {
         if (cardId !== CardId.Razor && cardId !== CardId.Sniper) {
             return;
         }
+        // One companion per type: if we already have one, this is a level-up only — do not spawn another
+        if (cardId === CardId.Razor) {
+            if (this.razors.length > 0) return;
+        } else {
+            if (this.snipers.length > 0) return;
+        }
         if (this.nextSlotIndex >= SLOT_POSITIONS.length) {
             this.scene.errorMessageManager?.showCantBuildHere?.();
             return;

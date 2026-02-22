@@ -5,11 +5,12 @@
 import { screenUtils } from "../../utils/screen-utils.js";
 import { CardSelectButtonSmall } from "./CardSelectButtonSmall.js";
 import { CardSelectButton } from "./CardSelectButton.js";
-import { BoostersMenuMode, CardId } from "../../config/enums.js";
+import { BoostersMenuMode } from "../../config/enums.js";
 import { versionsConfig } from "../../config/game-config.js";
 import { cardData, getCardData, getCardManaCost } from "../../config/card-data.js";
 import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
+import { gameState } from "../game-state.js";
 
 export class BoostersMenu {
     constructor(scene) {
@@ -29,18 +30,66 @@ export class BoostersMenu {
 
         // Promise resolver for card selection
         this.resolveSelection = null;
+    }
 
-        // Track cards that have been acquired from boosters (persists even after use)
-        this.acquiredCardIds = [];
+    /**
+     * Build pool of card IDs that can appear (not at max level). When inventory is full, only inventory cards.
+     * @returns {string[]}
+     */
+    _getEligibleCardIds() {
+        if (gameState.inventoryCardIds.length === 3) {
+            return gameState.inventoryCardIds.filter(id => !gameState.isCardAtMaxLevel(id));
+        }
+        return Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
+    }
+
+    /**
+     * Pick up to count random cards from the pool (Fisher–Yates shuffle slice).
+     * @param {string[]} pool
+     * @param {number} count
+     * @returns {string[]}
+     */
+    _pickRandomCardIds(pool, count = 3) {
+        if (pool.length === 0) return [];
+        const shuffled = [...pool];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, Math.min(count, shuffled.length));
     }
 
     /**
      * Show the boosters menu and wait for selection
-     * @param {string[]} cardIds - Array of card IDs to show as options
-     * @returns {Promise<string>} - Resolves with the selected card ID
+     * @param {string[]|null} cardIds - Array of card IDs to show, or null for random inventory-aware selection
+     * @returns {Promise<string|null>} - Resolves with the selected card ID, or null if menu not shown
      */
     show(cardIds = null) {
         if (this.isVisible) {
+            return Promise.resolve(null);
+        }
+
+        let idsToShow;
+        if (cardIds === null) {
+            const pool = this._getEligibleCardIds();
+            if (pool.length === 0) {
+                return Promise.resolve(null);
+            }
+            idsToShow = this._pickRandomCardIds(pool, 3);
+        } else {
+            // Explicit list from script: filter out cards already at max level
+            idsToShow = cardIds.filter(id => !gameState.isCardAtMaxLevel(id));
+        }
+
+        let cardsToShow = idsToShow
+            .map(cardId => {
+                const data = getCardData(cardId);
+                if (!data) return null;
+                return { id: cardId, text: data.name, description: data.description };
+            })
+            .filter(Boolean);
+
+        if (cardsToShow.length === 0) {
             return Promise.resolve(null);
         }
 
@@ -81,19 +130,6 @@ export class BoostersMenu {
             this.labelImage.setVisible(true);
         }
 
-        // Build cards to show: order from cardIds when provided, else from cardData keys
-        const idsToShow = cardIds ?? Object.keys(cardData);
-        let cardsToShow = idsToShow
-            .map(cardId => {
-                const data = getCardData(cardId);
-                if (!data) return null;
-                return { id: cardId, text: data.name, description: data.description };
-            })
-            .filter(Boolean);
-
-        // Remove cards that have already been acquired from boosters
-        cardsToShow = cardsToShow.filter(card => !this.acquiredCardIds.includes(card.id));
-
         // Create card buttons
         this.createCardButtons(cardsToShow, centerX, centerY);
 
@@ -125,11 +161,13 @@ export class BoostersMenu {
 
             for (let i = 0; i < cardsToShow.length; i++) {
                 const cardConfig = cardsToShow[i];
+                console.log("cardConfig", cardConfig.id, "starCount", gameState.getCardLevel(cardConfig.id), gameState.cardLevels);
                 const button = new CardSelectButton({
                     scene: this.scene,
                     text: cardConfig.text,
                     description: cardConfig.description || "",
                     cardId: cardConfig.id,
+                    starCount: gameState.getNextCardLevel(cardConfig.id),
                     onPointerDown: () => this.selectCard(cardConfig.id),
                     depth: this.menuDepth,
                     textDepth: this.menuDepth + 1,
@@ -159,6 +197,7 @@ export class BoostersMenu {
                 const button = new CardSelectButtonSmall({
                     scene: this.scene,
                     cardId: cardConfig.id,
+                    starCount: gameState.getCardLevel(cardConfig.id),
                     onPointerDown: () => this.selectCard(cardConfig.id),
                 });
                 button.create(this.menuDepth);
@@ -222,12 +261,13 @@ export class BoostersMenu {
     }
 
     /**
-     * Handle card selection. Consumes mana, emits cardUsed so companions/spells/towers react, then resolves.
+     * Handle card selection. Add to inventory or level up, consume mana, emit cardUsed, then resolve.
      */
     selectCard(cardId) {
-        // Track that this card has been acquired
-        if (!this.acquiredCardIds.includes(cardId)) {
-            this.acquiredCardIds.push(cardId);
+        if (!gameState.inventoryCardIds.includes(cardId)) {
+            gameState.addCardToInventory(cardId);
+        } else {
+            gameState.levelUpCard(cardId);
         }
 
         const manaCost = getCardManaCost(cardId);

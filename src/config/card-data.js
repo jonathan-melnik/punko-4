@@ -83,6 +83,17 @@ cardData[CardId.MagicShield] = {
 export { cardData };
 
 /**
+ * Get max level for a card (length of levels array).
+ * @param {string} cardId - The card ID
+ * @returns {number} Max level (0 if card has no levels)
+ */
+export function getMaxCardLevel(cardId) {
+    const data = cardData[cardId];
+    const levels = data?.levels;
+    return levels?.length ?? 0;
+}
+
+/**
  * Get level config for a card. Level 1 = index 0; level is clamped to valid range.
  * @param {string} cardId - The card ID
  * @param {number} level - Player level (1-based)
