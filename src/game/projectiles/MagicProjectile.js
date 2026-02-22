@@ -21,6 +21,7 @@ export class MagicProjectile extends Projectile {
             fixedXTargetPosition: false,
             arcEasing: "Quad.easeOut",
         });
+        this.damage = options.damage || 1000;
     }
 
     create() {

@@ -1,11 +1,8 @@
 // -------------------------------------------------
-// Punko - Player character that shoots at zombies
-// Delegates shooting to TargetedShooter or CollisionShooter based on config.
+// Punko - Player character that shoots at zombies (PunkoShooter / shotgun).
 // -------------------------------------------------
 
-import { versionsConfig } from "../../config/game-config.js";
-import { TargetedShooter } from "../projectiles/TargetedShooter.js";
-import { CollisionShooter } from "../projectiles/CollisionShooter.js";
+import { PunkoShooter } from "../projectiles/PunkoShooter.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
@@ -20,18 +17,14 @@ export class Punko {
         this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
-        this.spine.skeleton.setSkinByName(versionsConfig.punkoWeapon);
+        this.spine.skeleton.setSkinByName("shotgun");
 
         this.shootingEnabled = true;
         this.isDead = false;
 
-        this.targetedShooter = new TargetedShooter(scene, enemyManager, {
+        this.punkoShooter = new PunkoShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
         });
-        this.collisionShooter = new CollisionShooter(scene, enemyManager, {
-            onRequestShoot: opts => this.onRequestShoot(opts),
-        });
-        this.activeShooter = versionsConfig.useCollisionShooting ? this.collisionShooter : this.targetedShooter;
     }
 
     /**
@@ -42,7 +35,7 @@ export class Punko {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
-            const attackName = "attack_" + (versionsConfig.punkoWeapon === "normal" ? "crystal_staff" : versionsConfig.punkoWeapon);
+            const attackName = "attack_shotgun";
             this.spine.animationState.setAnimation(0, attackName, false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
         }
@@ -77,11 +70,10 @@ export class Punko {
             return;
         }
         const punkoPosition = this.getPosition();
-        this.activeShooter.update(delta, punkoPosition, this.shootingEnabled);
+        this.punkoShooter.update(delta, punkoPosition, this.shootingEnabled);
     }
 
     destroy() {
-        this.targetedShooter.destroy();
-        this.collisionShooter.destroy();
+        this.punkoShooter.destroy();
     }
 }
