@@ -6,7 +6,7 @@ import { RazorShooter } from "../../projectiles/RazorShooter.js";
 import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 
-const MUZZLE_OFFSET_X = 5;
+const MUZZLE_OFFSET_X = 8;
 const MUZZLE_OFFSET_Y = -25;
 
 export class Razor {
