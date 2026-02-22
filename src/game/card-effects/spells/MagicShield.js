@@ -5,13 +5,13 @@
 import { screenUtils } from "../../../utils/screen-utils.js";
 import { gameConfig } from "../../../config/game-config.js";
 
-const SHIELD_HEALTH = 1000;
+const SHIELD_HEALTH_DEFAULT = 1000;
 const SHIELD_DEPTH = 12;
 
 export class MagicShield {
-    constructor(scene) {
+    constructor(scene, health = SHIELD_HEALTH_DEFAULT) {
         this.scene = scene;
-        this.health = SHIELD_HEALTH;
+        this.health = health;
         this.destroyed = false;
 
         const x = screenUtils.getDesignCenterX();

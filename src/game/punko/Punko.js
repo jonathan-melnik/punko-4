@@ -3,6 +3,8 @@
 // -------------------------------------------------
 
 import { PunkoShooter } from "../projectiles/PunkoShooter.js";
+import { gameState } from "../game-state.js";
+import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
@@ -24,6 +26,7 @@ export class Punko {
 
         this.punkoShooter = new PunkoShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
+            getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.level)?.cooldownMs ?? 1000,
         });
     }
 

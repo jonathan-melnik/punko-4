@@ -31,6 +31,12 @@ cardData[CardId.Sniper] = {
     cooldownMs: 5000,
     description: "Sniperoni".toUpperCase(),
     assetKey: "sniper-card",
+    levels: [
+        { idleDurationMs: 1000, lockDurationMs: 3000 },
+        { idleDurationMs: 2200, lockDurationMs: 3300 },
+        { idleDurationMs: 2400, lockDurationMs: 3600 },
+        { idleDurationMs: 2600, lockDurationMs: 3900 },
+    ],
 };
 cardData[CardId.Punko] = {
     id: CardId.Punko,
@@ -39,6 +45,12 @@ cardData[CardId.Punko] = {
     cooldownMs: 5000,
     description: "Shoots arrows".toUpperCase(),
     assetKey: "punko-card",
+    levels: [
+        { cooldownMs: 1000 },
+        { cooldownMs: 800 },
+        { cooldownMs: 650 },
+        { cooldownMs: 500 },
+    ],
 };
 cardData[CardId.Razor] = {
     id: CardId.Razor,
@@ -47,6 +59,12 @@ cardData[CardId.Razor] = {
     cooldownMs: 5000,
     description: "Misilazos\npara todos\ny todas".toUpperCase(),
     assetKey: "razor-card",
+    levels: [
+        { volleyCount: 2, cooldownMs: 1000 },
+        { volleyCount: 3, cooldownMs: 900 },
+        { volleyCount: 4, cooldownMs: 800 },
+        { volleyCount: 4, cooldownMs: 700 },
+    ],
 };
 cardData[CardId.MagicShield] = {
     id: CardId.MagicShield,
@@ -55,8 +73,28 @@ cardData[CardId.MagicShield] = {
     cooldownMs: 5000,
     description: "Blocks damage".toUpperCase(),
     assetKey: "magic-shield-card",
+    levels: [
+        { health: 1000 },
+        { health: 1200 },
+        { health: 1500 },
+        { health: 1800 },
+    ],
 };
 export { cardData };
+
+/**
+ * Get level config for a card. Level 1 = index 0; level is clamped to valid range.
+ * @param {string} cardId - The card ID
+ * @param {number} level - Player level (1-based)
+ * @returns {Object|null} Level config object or null if card has no levels
+ */
+export function getCardLevelConfig(cardId, level) {
+    const data = cardData[cardId];
+    const levels = data?.levels;
+    if (!levels || levels.length === 0) return null;
+    const index = Math.max(0, Math.min(level - 1, levels.length - 1));
+    return levels[index];
+}
 
 /**
  * Get card data by card ID

@@ -9,13 +9,14 @@ import { versionsConfig } from "../../config/game-config.js";
 const SHOTGUN_OFFSET_X = 2;
 const SHOTGUN_OFFSET_Y = -35;
 const PROJECTILE_ANIMATION_DELAY_MS = 105;
-const COOLDOWN_MS = versionsConfig.values?.punko?.cooldowns?.shotgun || 1000;
+const COOLDOWN_MS_DEFAULT = versionsConfig.values?.punko?.cooldowns?.shotgun || 1000;
 
 export class PunkoShooter {
     constructor(scene, enemyManager, callbacks = {}) {
         this.scene = scene;
         this.enemyManager = enemyManager;
         this.onRequestShoot = callbacks.onRequestShoot || (() => {});
+        this.getCooldownMs = callbacks.getCooldownMs || (() => COOLDOWN_MS_DEFAULT);
 
         this.currentTarget = null;
         this.shootTimer = 0;
@@ -91,7 +92,7 @@ export class PunkoShooter {
             const enemies = this.enemyManager.getEnemies();
             if (enemies.length > 0) {
                 this.shootTimer += delta;
-                if (this.shootTimer >= COOLDOWN_MS) {
+                if (this.shootTimer >= this.getCooldownMs()) {
                     this.tryShoot(punkoPosition);
                     this.shootTimer = 0;
                 }

@@ -7,7 +7,7 @@ import { MagicProjectile } from "./MagicProjectile.js";
 import { versionsConfig } from "../../config/game-config.js";
 
 const PROJECTILE_ANIMATION_DELAY_MS = 50;
-const COOLDOWN_MS = versionsConfig.values?.punko?.cooldowns?.normal || 1000;
+const COOLDOWN_MS_DEFAULT = versionsConfig.values?.punko?.cooldowns?.normal || 1000;
 
 export class RazorShooter {
     constructor(scene, enemyManager, callbacks = {}) {
@@ -16,8 +16,10 @@ export class RazorShooter {
         this.onRequestShoot = callbacks.onRequestShoot || (() => {});
         /** Optional. When set, projectiles spawn at this position instead of shooter position. */
         this.getProjectileOrigin = callbacks.getProjectileOrigin || null;
-        /** Number of shots per volley (1–4). Each shot gets a symmetric arc. */
+        /** Number of shots per volley (1–4). When getVolleyCount is not provided, uses volleyCount. */
         this.volleyCount = Math.max(1, Math.min(4, callbacks.volleyCount ?? 1));
+        this.getVolleyCount = callbacks.getVolleyCount || (() => this.volleyCount);
+        this.getCooldownMs = callbacks.getCooldownMs || (() => COOLDOWN_MS_DEFAULT);
 
         this.shootTimer = 0;
         this.projectiles = [];
@@ -39,7 +41,8 @@ export class RazorShooter {
             const db = Math.hypot(b.spine.x - shooterPosition.x, b.spine.y - shooterPosition.y);
             return da - db;
         });
-        const targets = byDistance.slice(0, this.volleyCount);
+        const volleyCount = Math.max(1, Math.min(4, this.getVolleyCount()));
+        const targets = byDistance.slice(0, volleyCount);
         const firstTarget = targets[0];
         if (!firstTarget?.spine) return false;
 
@@ -50,7 +53,7 @@ export class RazorShooter {
 
         setTimeout(() => {
             if (this._destroyed) return;
-            this.createVolley(shooterPosition, facingRight, targets);
+            this.createVolley(shooterPosition, facingRight, targets, volleyCount);
         }, PROJECTILE_ANIMATION_DELAY_MS);
 
         return true;
@@ -60,8 +63,9 @@ export class RazorShooter {
      * @param {{ x: number, y: number }} shooterPosition
      * @param {boolean} facingRight
      * @param {object[]} targets - One target per volley shot
+     * @param {number} volleyCount - Number of shots in this volley
      */
-    createVolley(shooterPosition, facingRight, targets) {
+    createVolley(shooterPosition, facingRight, targets, volleyCount) {
         let startX, startY;
         if (this.getProjectileOrigin) {
             const origin = this.getProjectileOrigin(shooterPosition, facingRight);
@@ -72,7 +76,7 @@ export class RazorShooter {
             startY = shooterPosition.y;
         }
 
-        const arcLaterals = this.getSymmetricArcLaterals(this.volleyCount);
+        const arcLaterals = this.getSymmetricArcLaterals(volleyCount);
         const shotCount = Math.min(arcLaterals.length, targets.length);
         for (let i = 0; i < shotCount; i++) {
             const target = targets[i];
@@ -116,7 +120,7 @@ export class RazorShooter {
             const enemies = this.enemyManager.getEnemies();
             if (enemies.length > 0) {
                 this.shootTimer += delta;
-                if (this.shootTimer >= COOLDOWN_MS) {
+                if (this.shootTimer >= this.getCooldownMs()) {
                     this.tryShoot(shooterPosition);
                     this.shootTimer = 0;
                 }

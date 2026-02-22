@@ -6,8 +6,8 @@
 
 import { CollisionProjectile } from "./CollisionProjectile.js";
 
-const IDLE_DURATION_MS = 2000;
-const LOCK_DURATION_MS = 3000;
+const IDLE_DURATION_MS_DEFAULT = 2000;
+const LOCK_DURATION_MS_DEFAULT = 3000;
 
 export class SniperShooter {
     constructor(scene, enemyManager, callbacks = {}) {
@@ -18,6 +18,8 @@ export class SniperShooter {
         this.onAimUpdate = callbacks.onAimUpdate || (() => { });
         this.onClearLockLine = callbacks.onClearLockLine || (() => { });
         this.getMuzzlePosition = callbacks.getMuzzlePosition || ((from) => ({ x: from.x, y: from.y }));
+        this.getIdleDurationMs = callbacks.getIdleDurationMs || (() => IDLE_DURATION_MS_DEFAULT);
+        this.getLockDurationMs = callbacks.getLockDurationMs || (() => LOCK_DURATION_MS_DEFAULT);
 
         this.state = "idle";
         this.idleTimer = 0;
@@ -83,7 +85,7 @@ export class SniperShooter {
         if (this.state === "idle") {
             this.onClearLockLine();
             this.idleTimer += delta;
-            if (this.idleTimer >= IDLE_DURATION_MS) {
+            if (this.idleTimer >= this.getIdleDurationMs()) {
                 const target = this.pickClosestEnemy(sniperPosition);
                 if (target) {
                     this.currentTarget = target;
@@ -114,7 +116,7 @@ export class SniperShooter {
             const facingRight = this.currentTarget.spine.x >= sniperPosition.x;
             this.onAimUpdate(facingRight, { x: sniperPosition.x, y: sniperPosition.y }, { x: this.currentTarget.spine.x, y: this.currentTarget.spine.y });
 
-            if (this.lockTimer >= LOCK_DURATION_MS) {
+            if (this.lockTimer >= this.getLockDurationMs()) {
                 this.fire(sniperPosition);
                 this.onAimStateChange(false);
                 this.onClearLockLine();

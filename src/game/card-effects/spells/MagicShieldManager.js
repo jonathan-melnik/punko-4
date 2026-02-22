@@ -3,7 +3,8 @@
 // -------------------------------------------------
 
 import { eventBus, events } from "../../eventBus.js";
-import { CardId } from "../../../config/card-data.js";
+import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
+import { gameState } from "../../game-state.js";
 import { screenUtils } from "../../../utils/screen-utils.js";
 import { MagicShield } from "./MagicShield.js";
 
@@ -25,7 +26,8 @@ export class MagicShieldManager {
         if (this.shield != null && this.shield.isActive()) {
             return;
         }
-        this.shield = new MagicShield(this.scene);
+        const health = getCardLevelConfig(CardId.MagicShield, gameState.level)?.health ?? 1000;
+        this.shield = new MagicShield(this.scene, health);
     }
 
     update(delta) {

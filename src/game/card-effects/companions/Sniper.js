@@ -4,6 +4,8 @@
 
 import { SniperShooter } from "../../projectiles/SniperShooter.js";
 import { eventBus, events } from "../../eventBus.js";
+import { gameState } from "../../game-state.js";
+import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 
 const LINE_WIDTH = 2;
 const LINE_COLOR = 0xff0000;
@@ -41,6 +43,8 @@ export class Sniper {
             onAimUpdate: (facingRight, from, to) => this.onAimUpdate(facingRight, from, to),
             onClearLockLine: () => this.clearLockLine(),
             getMuzzlePosition: (from, facingRight) => this.getMuzzlePosition(from, facingRight),
+            getIdleDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.level)?.idleDurationMs ?? 2000,
+            getLockDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.level)?.lockDurationMs ?? 3000,
         });
     }
 

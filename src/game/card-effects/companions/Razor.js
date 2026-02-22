@@ -3,6 +3,8 @@
 // -------------------------------------------------
 
 import { RazorShooter } from "../../projectiles/RazorShooter.js";
+import { gameState } from "../../game-state.js";
+import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 
 const MUZZLE_OFFSET_X = 5;
 const MUZZLE_OFFSET_Y = -25;
@@ -30,7 +32,9 @@ export class Razor {
         this.razorShooter = new RazorShooter(this.scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
             getProjectileOrigin: (pos, facingRight) => this.getMuzzlePosition(pos, facingRight),
-            volleyCount: 3,
+            volleyCount: 2,
+            getVolleyCount: () => getCardLevelConfig(CardId.Razor, gameState.level)?.volleyCount ?? 2,
+            getCooldownMs: () => getCardLevelConfig(CardId.Razor, gameState.level)?.cooldownMs ?? 1000,
         });
     }
 
