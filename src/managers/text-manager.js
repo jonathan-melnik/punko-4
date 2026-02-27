@@ -2,7 +2,7 @@
 // Text Manager - Handles text creation and layout updates from config
 // -------------------------------------------------
 
-import TextObject from "../objects/textObject.js";
+import TextObject from "../objects/TextObject.js";
 
 export class TextManager {
     constructor(scene) {
