@@ -5,7 +5,7 @@
 import { eventBus, events } from "../../eventBus.js";
 import { CardId } from "../../../config/card-data.js";
 import { Razor } from "./Razor.js";
-import { Sniper } from "./Sniper.js";
+import { Jack } from "./Jack.js";
 
 /** Design-space slot positions on the base next to Punko (Punko at 180, 537) */
 const SLOT_POSITIONS = [
@@ -44,7 +44,7 @@ export class CompanionsManager {
             const razor = new Razor(this.scene, slot.x, slot.y);
             this.razors.push(razor);
         } else {
-            const sniper = new Sniper(this.scene, slot.x, slot.y);
+            const sniper = new Jack(this.scene, slot.x, slot.y);
             this.snipers.push(sniper);
         }
     }

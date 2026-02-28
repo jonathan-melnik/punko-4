@@ -9,9 +9,6 @@ import { ShowRedBorderEvent } from "./events/ShowRedBorderEvent.js";
 import { HideRedBorderEvent } from "./events/HideRedBorderEvent.js";
 import { ShowSurviveTheZombiesEvent } from "./events/ShowSurviveTheZombiesEvent.js";
 import { HideSurviveTheZombiesEvent } from "./events/HideSurviveTheZombiesEvent.js";
-import { ShowPunkoWithCardsEvent } from "./events/ShowPunkoWithCardsEvent.js";
-import { ShowPunkoAngryEvent } from "./events/ShowPunkoAngryEvent.js";
-import { ShowPunkoThunderEvent } from "./events/ShowPunkoThunderEvent.js";
 import { StopEnemiesUntilCardUsedEvent } from "./events/StopEnemiesUntilCardUsedEvent.js";
 import { StopShootingUntilCardUsedEvent } from "./events/StopShootingUntilCardUsedEvent.js";
 import { ShowBoostersMenuEvent } from "./events/ShowBoostersMenuEvent.js";
@@ -92,12 +89,6 @@ class Script {
                 this._compiledEvents.push(new ShowSurviveTheZombiesEvent(this.scene, event.fadeDuration));
             } else if (event.type === EventType.hideSurviveTheZombies) {
                 this._compiledEvents.push(new HideSurviveTheZombiesEvent(this.scene, event.fadeDuration));
-            } else if (event.type === EventType.showPunkoWithCards) {
-                this._compiledEvents.push(new ShowPunkoWithCardsEvent(this.scene, event.text, event.dontWait));
-            } else if (event.type === EventType.showPunkoAngry) {
-                this._compiledEvents.push(new ShowPunkoAngryEvent(this.scene, event.dontWait, event.dialogBubble));
-            } else if (event.type === EventType.showPunkoThunder) {
-                this._compiledEvents.push(new ShowPunkoThunderEvent(this.scene, event.dontWait));
             } else if (event.type === EventType.stopEnemiesUntilCardUsed) {
                 this._compiledEvents.push(new StopEnemiesUntilCardUsedEvent(this.scene, event.dontWait));
             } else if (event.type === EventType.stopShootingUntilCardUsed) {

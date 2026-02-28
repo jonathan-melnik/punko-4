@@ -14,7 +14,6 @@ import { soundManager } from "../managers/sound-manager.js";
 import { gameConfig } from "../config/game-config.js";
 import { StartOnIds } from "../config/enums.js";
 import { versionsConfig } from "../config/game-config.js";
-import { CardId } from "../config/card-data.js";
 import { EnemyManager } from "./enemies/EnemyManager.js";
 import { EnemySpawner } from "./enemies/EnemySpawner.js";
 import { EnemyPlacementEditor } from "./editor/EnemyPlacementEditor.js";
@@ -31,7 +30,6 @@ import { SpineManager } from "../managers/spine-manager.js";
 import { eventBus, events } from "./eventBus.js";
 import { ErrorMessageManager } from "./ui/ErrorMessageManager.js";
 import { initRemoteLogger, remoteLog } from "../utils/remote-logger.js";
-import { ShowPunkoThunderEvent } from "./scripted-events/events/ShowPunkoThunderEvent.js";
 
 // -------------------------------------------------
 // Game Scene - Orchestrates all managers
@@ -158,7 +156,6 @@ export default class GameScene extends Phaser.Scene {
 
         // Setup UI
         this.uiManager.create();
-        this.uiManager.updateTapCount(gameState.TAP_GOAL);
 
         // Initialize remote logger (for mobile debugging over WiFi)
         if (gameConfig.remoteLogUrl) {
@@ -205,28 +202,11 @@ export default class GameScene extends Phaser.Scene {
                 case StartOnIds.boostersMenu:
                     this.boostersMenu.show(startOn.params?.cardIds ?? null);
                     break;
-                case StartOnIds.youWin:
-                    if (this.uiManager) this.uiManager.showYouWinScreen();
-                    break;
-                case StartOnIds.win:
-                    if (this.uiManager) this.uiManager.showWinScreen();
-                    break;
-                case StartOnIds.retry:
-                    if (this.uiManager) this.uiManager.showRetryScreen();
-                    break;
                 case StartOnIds.fail:
                     if (this.uiManager) this.uiManager.showFailScreen();
                     break;
-                case StartOnIds.rewards:
-                    if (this.uiManager) this.uiManager.showRewardsScreen();
-                    break;
                 case StartOnIds.paused:
-                case StartOnIds.grid:
                     // Just stay paused, grid is already drawn above if needed
-                    break;
-                case StartOnIds.thunderEvent:
-                    const showPunkoThunderEvent = new ShowPunkoThunderEvent(this);
-                    showPunkoThunderEvent.execute();
                     break;
                 case StartOnIds.enemyPlacement:
                     this.enemyPlacementEditor = new EnemyPlacementEditor(this);
@@ -234,10 +214,6 @@ export default class GameScene extends Phaser.Scene {
                     break;
             }
         } else {
-            // Show you win and retry screens for testing
-            // this.uiManager.showRetryScreen();
-            // this.uiManager.showYouWinScreen();
-
             // Wait for enemy classes to be pre-loaded before starting script
             await this.enemyManager.preloadPromise;
 
@@ -338,16 +314,6 @@ export default class GameScene extends Phaser.Scene {
                                 // Show FAIL screen
                                 if (this.uiManager) {
                                     this.uiManager.showFailScreen();
-                                }
-
-                                // Show retry screen after 1 second (only if play now button is not enabled)
-                                if (!versionsConfig.showPlayNowInFailScreen && !versionsConfig.showRetryInFailScreen) {
-                                    this.time.delayedCall(2300, () => {
-                                        if (this.uiManager) {
-                                            this.uiManager.hideFailScreen();
-                                            this.uiManager.showRetryScreen();
-                                        }
-                                    });
                                 }
                             }
 
@@ -472,22 +438,6 @@ export default class GameScene extends Phaser.Scene {
 
         // Spawn visual effect
         this.effectsManager.spawnRipple(pointer.worldX ?? pointer.x, pointer.worldY ?? pointer.y);
-
-        // Update game state
-        if (!gameState.incrementTap()) {
-            return; // Already complete
-        }
-
-        const remaining = gameState.getRemainingTaps();
-
-        if (remaining > 0) {
-            this.uiManager.updateTapCount(remaining);
-        } else {
-            gameState.markComplete();
-            this.uiManager.showWinMessage();
-            this.uiManager.showCongratulations();
-            this.uiManager.showVictoryMessage();
-        }
     }
 
     /**

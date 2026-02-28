@@ -31,13 +31,7 @@ export const StartOnIds = {
     paused: "paused", // Start paused
     cardMenu: "cardMenu", // Show card select menu
     boostersMenu: "boostersMenu", // Show boosters menu (same cards as cardMenu)
-    youWin: "youWin", // Show you win screen
-    win: "win", // Show win screen
-    retry: "retry", // Show retry screen
     fail: "fail", // Show fail screen
-    rewards: "rewards", // Show rewards screen
-    grid: "grid", // Show grid overlay
-    thunderEvent: "thunderEvent", // Show thunder event
     enemyPlacement: "enemyPlacement", // Enemy placement editor mode
 };
 
@@ -87,9 +81,6 @@ export const EventType = {
     hideRedBorder: "hideRedBorder",
     showSurviveTheZombies: "showSurviveTheZombies",
     hideSurviveTheZombies: "hideSurviveTheZombies",
-    showPunkoWithCards: "showPunkoWithCards",
-    showPunkoAngry: "showPunkoAngry",
-    showPunkoThunder: "showPunkoThunder",
     stopEnemiesUntilCardUsed: "stopEnemiesUntilCardUsed",
     stopShootingUntilCardUsed: "stopShootingUntilCardUsed",
     showBoostersMenu: "showBoostersMenu",

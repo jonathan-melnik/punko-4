@@ -8,21 +8,12 @@ import { BottomContainer } from "./ui/BottomContainer.js";
 import { SurviveTheZombies } from "./ui/SurviveTheZombies.js";
 import { Logo } from "./ui/Logo.js";
 import { PlayButton } from "./ui/PlayButton.js";
-import { RetryScreen } from "./ui/RetryScreen.js";
-import { YouWinScreen } from "./ui/YouWinScreen.js";
 import { FailScreen } from "./ui/FailScreen.js";
-import { WinScreen } from "./ui/WinScreen.js";
-import { RewardsScreen } from "./ui/RewardsScreen.js";
 
 export class UIManager {
     constructor(scene) {
         this.scene = scene;
         this.instructionsText = null;
-        this.tapCountText = null;
-        this.congratsContainer = null;
-        this.congratsOverlay = null;
-        this.congratsTitle = null;
-        this.congratsSubtitle = null;
         this.baseDepth = 14;
         this.topContainer = null;
         this.bottomContainer = null;
@@ -33,11 +24,8 @@ export class UIManager {
         this.logo = null;
         this.playButton = null;
         this.timeMeter = null;
-        this.retryScreen = null;
-        this.youWinScreen = null;
         this.failScreen = null;
         this.winScreen = null;
-        this.rewardsScreen = null;
     }
 
     create() {
@@ -50,21 +38,9 @@ export class UIManager {
         this.bottomContainer = new BottomContainer(this.scene, this.baseDepth);
         this.bottomContainer.create(centerX, centerY);
 
-        // this.coinsMeter = new CoinsMeter(this.scene, centerX + 120, centerY - 330, this.baseDepth);
-        // this.coinsMeter.create();
-
-        // this.killsMeter = new KillsMeter(this.scene, centerX - 120, centerY - 329, this.baseDepth);
-        // this.killsMeter.create();
-
-        // this.timeMeter = new TimeMeter(this.scene, centerX, centerY - 340, this.baseDepth, 240);
-        // this.timeMeter.create();
-
         this.healthMeter = new HealthMeter(this.scene, centerX, centerY + 320, this.baseDepth);
 
         this.manaMeter = new ManaMeter(this.scene, centerX, centerY + 347, this.baseDepth);
-
-        // this.levelMeter = new LevelMeter(this.scene, centerX - 42, centerY - 294, this.baseDepth);
-        // this.levelMeter.create();
 
         this.setHealth(1.0, false);
 
@@ -79,25 +55,14 @@ export class UIManager {
         this.surviveTheZombies = new SurviveTheZombies(this.scene);
         this.surviveTheZombies.create();
 
-        this.retryScreen = new RetryScreen(this.scene);
-
-        this.youWinScreen = new YouWinScreen(this.scene);
-
         this.failScreen = new FailScreen(this.scene);
         this.failScreen.create();
-
-        this.winScreen = new WinScreen(this.scene);
-        this.winScreen.create();
-
-        this.rewardsScreen = new RewardsScreen(this.scene);
-        this.rewardsScreen.create();
 
         if (!isProductionBuild) {
             this.pauseButton = new PauseButton(this.scene, this.baseDepth);
             this.pauseButton.create();
         }
 
-        this.updateTapCount(0);
     }
 
     incrementKills() {
@@ -115,36 +80,6 @@ export class UIManager {
     hideSurviveTheZombies(fadeDuration = 500) {
         if (this.surviveTheZombies) {
             this.surviveTheZombies.hide(fadeDuration);
-        }
-    }
-
-    showYouWinScreen(fadeDuration = 500) {
-        if (this.youWinScreen) {
-            if (!this.youWinScreen.created) {
-                this.youWinScreen.create();
-            }
-            this.youWinScreen.show(fadeDuration);
-        }
-    }
-
-    hideYouWinScreen(fadeDuration = 500) {
-        if (this.youWinScreen) {
-            this.youWinScreen.hide(fadeDuration);
-        }
-    }
-
-    showRetryScreen(fadeDuration = 500) {
-        if (this.retryScreen) {
-            if (!this.retryScreen.created) {
-                this.retryScreen.create();
-            }
-            this.retryScreen.show(fadeDuration);
-        }
-    }
-
-    hideRetryScreen(fadeDuration = 500) {
-        if (this.retryScreen) {
-            this.retryScreen.hide(fadeDuration);
         }
     }
 
@@ -172,66 +107,7 @@ export class UIManager {
         }
     }
 
-    showRewardsScreen(fadeDuration = 300) {
-        if (this.rewardsScreen) {
-            this.rewardsScreen.show(fadeDuration);
-        }
-    }
 
-    hideRewardsScreen(fadeDuration = 300) {
-        if (this.rewardsScreen) {
-            this.rewardsScreen.hide(fadeDuration);
-        }
-    }
-
-    setRewardsScreenOnContinueCallback(callback) {
-        if (this.rewardsScreen) {
-            this.rewardsScreen.setOnContinueCallback(callback);
-        }
-    }
-
-    updateTapCount(remaining) {
-        if (this.tapCountText) {
-            this.tapCountText.setText(`Taps left: ${remaining}`);
-        }
-    }
-
-    showWinMessage() {
-        if (this.tapCountText) {
-            this.tapCountText.setText("All taps complete!");
-        }
-    }
-
-    showVictoryMessage() {
-        if (this.tapCountText) {
-            this.tapCountText.setText("Enjoy your victory taps!");
-        }
-    }
-
-    showCongratulations() {
-        if (!this.congratsContainer) return;
-
-        this.congratsContainer.setVisible(true);
-        this.congratsContainer.setAlpha(0);
-
-        this.scene.tweens.add({
-            targets: this.congratsContainer,
-            alpha: 1,
-            duration: 200,
-        });
-
-        const tweenable = { scale: 1 };
-        this.scene.tweens.add({
-            targets: tweenable,
-            scale: 1.1,
-            duration: 240,
-            yoyo: true,
-            repeat: 2,
-            onUpdate: (tween, target, key, current, previous, param) => {
-                this.congratsTitle.setScale(current);
-            },
-        });
-    }
 
     setHealth(percentage, animate = true) {
         if (this.healthMeter) {
@@ -248,12 +124,6 @@ export class UIManager {
     hideHealthMeter() {
         if (this.healthMeter) {
             this.healthMeter.hide();
-        }
-    }
-
-    setLevel(percentage, animate = true) {
-        if (this.levelMeter) {
-            this.levelMeter.setFill(percentage, animate);
         }
     }
 
@@ -288,14 +158,6 @@ export class UIManager {
 
         if (this.playButton) {
             this.playButton.layout();
-        }
-
-        if (this.youWinScreen) {
-            this.youWinScreen.layout();
-        }
-
-        if (this.retryScreen) {
-            this.retryScreen.layout();
         }
 
         if (this.pauseButton) {

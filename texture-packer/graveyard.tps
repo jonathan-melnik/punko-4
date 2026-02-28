@@ -233,6 +233,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">common/cards/jack-card.png</key>
             <key type="filename">common/cards/magic-shield-card.png</key>
             <key type="filename">common/cards/punko-card.png</key>
             <key type="filename">common/cards/razor-card.png</key>
@@ -248,156 +249,6 @@
                 <rect>43,54,85,109</rect>
                 <key>scale9Paddings</key>
                 <rect>43,54,85,109</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/more-archers-dialog-bubble.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>108,53,215,105</rect>
-                <key>scale9Paddings</key>
-                <rect>108,53,215,105</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/now-finish-it-dialog-bubble.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>89,39,178,79</rect>
-                <key>scale9Paddings</key>
-                <rect>89,39,178,79</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/punko-angry.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>248,247,496,493</rect>
-                <key>scale9Paddings</key>
-                <rect>248,247,496,493</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/punko-thunder.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>220,244,441,487</rect>
-                <key>scale9Paddings</key>
-                <rect>220,244,441,487</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/punko-with-cards.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>191,250,381,501</rect>
-                <key>scale9Paddings</key>
-                <rect>191,250,381,501</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/stop-them-dialog-bubble.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>104,53,208,105</rect>
-                <key>scale9Paddings</key>
-                <rect>104,53,208,105</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/thunder-behind-punko.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>322,176,643,353</rect>
-                <key>scale9Paddings</key>
-                <rect>322,176,643,353</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/dialogue/wipe-out-the-zombies-dialog-bubble.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>104,73,208,147</rect>
-                <key>scale9Paddings</key>
-                <rect>104,73,208,147</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/enemy-elements/archer-arrow.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>27,9,55,18</rect>
-                <key>scale9Paddings</key>
-                <rect>27,9,55,18</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/map-elements/tower.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>32,40,65,80</rect>
-                <key>scale9Paddings</key>
-                <rect>32,40,65,80</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -464,217 +315,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/rewards panel/RewardsPanel.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>285,318,569,635</rect>
-                <key>scale9Paddings</key>
-                <rect>285,318,569,635</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward1.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,54,106,107</rect>
-                <key>scale9Paddings</key>
-                <rect>53,54,106,107</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward10.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,54,105,108</rect>
-                <key>scale9Paddings</key>
-                <rect>53,54,105,108</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward11.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>48,48,97,97</rect>
-                <key>scale9Paddings</key>
-                <rect>48,48,97,97</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward12.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>49,49,97,97</rect>
-                <key>scale9Paddings</key>
-                <rect>49,49,97,97</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward13.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>49,49,98,97</rect>
-                <key>scale9Paddings</key>
-                <rect>49,49,98,97</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward14.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>49,49,97,98</rect>
-                <key>scale9Paddings</key>
-                <rect>49,49,97,98</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward2.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,53,105,107</rect>
-                <key>scale9Paddings</key>
-                <rect>53,53,105,107</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward3.png</key>
-            <key type="filename">common/rewards panel/rewards/Reward8.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,55,105,109</rect>
-                <key>scale9Paddings</key>
-                <rect>53,55,105,109</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward4.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,54,106,108</rect>
-                <key>scale9Paddings</key>
-                <rect>53,54,106,108</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward5.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,58,106,115</rect>
-                <key>scale9Paddings</key>
-                <rect>53,58,106,115</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward6.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,58,107,115</rect>
-                <key>scale9Paddings</key>
-                <rect>53,58,107,115</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward7.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>54,58,107,115</rect>
-                <key>scale9Paddings</key>
-                <rect>54,58,107,115</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/rewards panel/rewards/Reward9.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>53,51,106,103</rect>
-                <key>scale9Paddings</key>
-                <rect>53,51,106,103</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">common/screen-fx/red-border.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -687,36 +327,6 @@
                 <rect>149,316,297,633</rect>
                 <key>scale9Paddings</key>
                 <rect>149,316,297,633</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/tower-elements/tower-health-empty.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>21,9,43,19</rect>
-                <key>scale9Paddings</key>
-                <rect>21,9,43,19</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/tower-elements/tower-health-full.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>21,9,43,18</rect>
-                <key>scale9Paddings</key>
-                <rect>21,9,43,18</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -1007,51 +617,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/you-win/you-win-background.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.25</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>333,285,667,569</rect>
-                <key>scale9Paddings</key>
-                <rect>333,285,667,569</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/you-win/you-win-label.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.25</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>226,65,451,130</rect>
-                <key>scale9Paddings</key>
-                <rect>226,65,451,130</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/you-win/you-win-rays.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.5</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>224,185,447,370</rect>
-                <key>scale9Paddings</key>
-                <rect>224,185,447,370</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">graveyard-assets/base.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -1127,36 +692,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">graveyard-assets/map-fog-left.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.3</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>169,784,337,1569</rect>
-                <key>scale9Paddings</key>
-                <rect>169,784,337,1569</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">graveyard-assets/map-fog-right.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.3</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>170,784,341,1569</rect>
-                <key>scale9Paddings</key>
-                <rect>170,784,341,1569</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">graveyard-assets/map-fog-top.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -1205,32 +740,14 @@
         </map>
         <key>fileLists</key>
         <map type="SpriteSheetMap">
-            <key>Rewards</key>
-            <struct type="SpriteSheet">
-                <key>files</key>
-                <array>
-                    <filename>common/rewards panel</filename>
-                </array>
-            </struct>
-            <key>YouWin</key>
-            <struct type="SpriteSheet">
-                <key>files</key>
-                <array>
-                    <filename>common/you-win</filename>
-                </array>
-            </struct>
             <key>default</key>
             <struct type="SpriteSheet">
                 <key>files</key>
                 <array>
-                    <filename>common/dialogue</filename>
                     <filename>graveyard-assets</filename>
                     <filename>common/misc</filename>
                     <filename>common/punko-elements</filename>
                     <filename>common/screen-fx</filename>
-                    <filename>common/map-elements</filename>
-                    <filename>common/enemy-elements</filename>
-                    <filename>common/tower-elements</filename>
                     <filename>common/ui</filename>
                     <filename>common/cards</filename>
                 </array>

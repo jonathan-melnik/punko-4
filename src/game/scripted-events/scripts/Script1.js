@@ -29,17 +29,6 @@ class Script1 extends Script {
 
         // script.events.push("jump");
 
-        if (versionsConfig.showPunkoInBoostersMenu?.punkoWithCards) {
-            this.events.push({
-                type: "showPunkoWithCards",
-                dontWait: true,
-            });
-
-            this.events.push({
-                type: "wait",
-                duration: 1000,
-            });
-        }
         this.events.push({
             type: "showBoostersMenu",
             cardIds: versionsConfig.values?.script1?.cardIds || [CardId.MagicShield, CardId.Fireball],
