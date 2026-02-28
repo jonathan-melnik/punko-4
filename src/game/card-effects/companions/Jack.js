@@ -18,7 +18,7 @@ export class Jack {
         this.scene = scene;
         this._x = x;
         this._y = y;
-        this.scale = 0.6;
+        this.scale = 0.1;
 
         this.lineGraphics = this.scene.add.graphics();
         this.lineGraphics.setDepth(12);
@@ -34,7 +34,7 @@ export class Jack {
         );
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
-        this.spine.skeleton.setSkinByName("jack");
+        this.spine.skeleton.setSkinByName("shotgun");
 
         const enemyManager = this.scene.enemyManager;
         this.shooter = new SniperShooter(this.scene, enemyManager, {
@@ -43,8 +43,8 @@ export class Jack {
             onAimUpdate: (facingRight, from, to) => this.onAimUpdate(facingRight, from, to),
             onClearLockLine: () => this.clearLockLine(),
             getMuzzlePosition: (from, facingRight) => this.getMuzzlePosition(from, facingRight),
-            getIdleDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.getCardLevel(CardId.Sniper))?.idleDurationMs ?? 2000,
-            getLockDurationMs: () => getCardLevelConfig(CardId.Sniper, gameState.getCardLevel(CardId.Sniper))?.lockDurationMs ?? 3000,
+            getIdleDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.idleDurationMs ?? 2000,
+            getLockDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.lockDurationMs ?? 3000,
         });
     }
 

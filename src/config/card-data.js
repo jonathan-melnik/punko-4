@@ -9,7 +9,7 @@ export { CardId };
 /** Card IDs that use placement/drag mode (ability cards) */
 export const SpellCardIds = [CardId.MagicShield];
 /** Card IDs that use placement mode (tower cards) */
-export const TowerCardIds = [CardId.Sniper, CardId.Punko, CardId.Razor];
+export const TowerCardIds = [CardId.Jack, CardId.Punko, CardId.Razor];
 /** Default card cooldown: 2 minutes (ms) */
 const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
 
@@ -24,13 +24,13 @@ const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
  * - name: Display name of the card
  */
 const cardData = {};
-cardData[CardId.Sniper] = {
-    id: CardId.Sniper,
-    name: "Sniper".toUpperCase(),
+cardData[CardId.Jack] = {
+    id: CardId.Jack,
+    name: "Jack".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
     description: "Sniperoni".toUpperCase(),
-    assetKey: "sniper-card",
+    assetKey: "jack-card",
     levels: [
         { idleDurationMs: 1000, lockDurationMs: 3000 },
         { idleDurationMs: 2200, lockDurationMs: 3300 },
