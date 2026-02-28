@@ -10,9 +10,9 @@ import { MagicShield } from "./MagicShield.js";
 
 const SHIELD_PUSH_CENTER_Y = 900;
 const SHIELD_PUSH_RADIUS = 600;
-const SHIELD_ATTACK_RING_WIDTH = 25;
+const SHIELD_ATTACK_RING_WIDTH = 15;
 const PUSH_OUTSIDE_PADDING = 8;
-const PUSH_SPEED = 100;
+const PUSH_SPEED = 300;
 
 export class MagicShieldManager {
     constructor(scene) {
@@ -30,7 +30,8 @@ export class MagicShieldManager {
             return;
         }
         const health = getCardLevelConfig(CardId.MagicShield, gameState.getCardLevel(CardId.MagicShield))?.health ?? 1000;
-        this.shield = new MagicShield(this.scene, health);
+        const y = SHIELD_PUSH_CENTER_Y - SHIELD_PUSH_RADIUS + 60; // a little offset for the asset 
+        this.shield = new MagicShield(this.scene, y, health);
     }
 
     update(delta) {

@@ -1,5 +1,14 @@
 {
-"skeleton": { "hash": "q08I89m2wSk", "spine": "4.2.43", "images": "../Magic Shield/", "audio": "../Magic Shield/" },
+"skeleton": {
+	"hash": "q08I89m2wSk",
+	"spine": "4.2.43",
+	"x": -409.5,
+	"y": -100,
+	"width": 819,
+	"height": 200,
+	"images": "../Magic Shield/",
+	"audio": "../Magic Shield/"
+},
 "bones": [
 	{ "name": "root" },
 	{ "name": "Master", "parent": "root", "x": 0.01, "y": 0.89 },

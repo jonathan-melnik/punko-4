@@ -288,7 +288,13 @@ export default class GameScene extends Phaser.Scene {
                     if (totalPlayerDamage > 0) {
                         const shield = this.cardEffectsCoordinator?.getActiveMagicShield?.() ?? null;
                         if (shield) {
-                            shield.takeDamage(totalPlayerDamage);
+                            for (const enemy of attackingPlayer) {
+                                const hitDamage = enemy.damagePerHit || 1;
+                                shield.takeDamage(hitDamage, enemy.x, enemy.y);
+                                if (!shield.isActive()) {
+                                    break;
+                                }
+                            }
                         } else {
                             gameState.takeDamage(totalPlayerDamage);
 
