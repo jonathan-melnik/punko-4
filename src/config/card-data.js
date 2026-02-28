@@ -74,10 +74,10 @@ cardData[CardId.MagicShield] = {
     description: "Blocks damage".toUpperCase(),
     assetKey: "magic-shield-card",
     levels: [
-        { health: 1000 },
-        { health: 1200 },
-        { health: 1500 },
-        { health: 1800 },
+        { health: 100 },
+        { health: 120 },
+        { health: 150 },
+        { health: 180 },
     ],
 };
 export { cardData };

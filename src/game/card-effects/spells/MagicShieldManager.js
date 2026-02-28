@@ -8,7 +8,10 @@ import { gameState } from "../../game-state.js";
 import { screenUtils } from "../../../utils/screen-utils.js";
 import { MagicShield } from "./MagicShield.js";
 
-const PUSH_RADIUS = 350;
+const SHIELD_PUSH_CENTER_Y = 900;
+const SHIELD_PUSH_RADIUS = 600;
+const SHIELD_ATTACK_RING_WIDTH = 25;
+const PUSH_OUTSIDE_PADDING = 8;
 const PUSH_SPEED = 100;
 
 export class MagicShieldManager {
@@ -32,31 +35,78 @@ export class MagicShieldManager {
 
     update(delta) {
         if (this.shield != null && !this.shield.isActive()) {
+            this.releaseShieldAttackers();
             this.shield = null;
         }
         if (this.shield == null || !this.scene.enemyManager) {
             return;
         }
-        const baseX = screenUtils.getDesignCenterX();
-        const baseY = 800;
+        const shieldCenterX = screenUtils.getDesignCenterX();
+        const shieldCenterY = SHIELD_PUSH_CENTER_Y;
         const deltaSeconds = delta / 1000;
         const pushDistance = PUSH_SPEED * deltaSeconds;
 
         const enemies = this.scene.enemyManager.getEnemies();
         for (const enemy of enemies) {
-            if (!enemy.isActive || !enemy.canWalk) {
+            if (!enemy.isActive || enemy.isDying?.()) {
                 continue;
             }
-            const dx = enemy.x - baseX;
-            const dy = enemy.y - baseY;
+            const dx = enemy.x - shieldCenterX;
+            const dy = enemy.y - shieldCenterY;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist <= 0 || dist > PUSH_RADIUS) {
+            const isInAttackRing = dist >= SHIELD_PUSH_RADIUS && dist <= SHIELD_PUSH_RADIUS + SHIELD_ATTACK_RING_WIDTH;
+
+            if (isInAttackRing) {
+                enemy.isAttackingShield = true;
+                enemy.canWalk = false;
+                if (!enemy.isAttacking) {
+                    enemy.isAttacking = true;
+                    enemy.playAnimation?.("attack", true);
+                }
                 continue;
             }
-            const nx = dx / dist;
-            const ny = dy / dist;
-            enemy.x += nx * pushDistance;
-            enemy.y += ny * pushDistance;
+
+            // Enemy left the shield ring, restore normal walking state.
+            if (enemy.isAttackingShield) {
+                enemy.isAttackingShield = false;
+                enemy.isAttacking = false;
+                enemy.canWalk = true;
+                enemy.playAnimation?.("walk", true);
+            }
+
+            // Only push enemies that are currently inside the shield circle.
+            if (dist >= SHIELD_PUSH_RADIUS) {
+                continue;
+            }
+
+            // Radial push away from the shield center; if exactly at center, push upward.
+            const nx = dist > 0 ? dx / dist : 0;
+            const ny = dist > 0 ? dy / dist : -1;
+
+            // Move outward while clamping to just outside the circle edge.
+            const nextDist = Math.min(SHIELD_PUSH_RADIUS + PUSH_OUTSIDE_PADDING, dist + pushDistance);
+            enemy.x = shieldCenterX + nx * nextDist;
+            enemy.y = shieldCenterY + ny * nextDist;
+
+            if (enemy.spine) {
+                enemy.spine.setPosition(enemy.x, enemy.y);
+            }
+        }
+    }
+
+    releaseShieldAttackers() {
+        if (!this.scene.enemyManager) {
+            return;
+        }
+        const enemies = this.scene.enemyManager.getEnemies();
+        for (const enemy of enemies) {
+            if (!enemy.isActive || enemy.isDying?.() || !enemy.isAttackingShield) {
+                continue;
+            }
+            enemy.isAttackingShield = false;
+            enemy.isAttacking = false;
+            enemy.canWalk = true;
+            enemy.playAnimation?.("walk", true);
         }
     }
 
@@ -84,6 +134,7 @@ export class MagicShieldManager {
             this.shield.destroy();
             this.shield = null;
         }
+        this.releaseShieldAttackers();
     }
 
     destroy() {
