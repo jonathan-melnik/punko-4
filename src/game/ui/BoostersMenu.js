@@ -5,7 +5,7 @@
 import { screenUtils } from "../../utils/screen-utils.js";
 import { CardSelectButtonSmall } from "./CardSelectButtonSmall.js";
 import { CardSelectButton } from "./CardSelectButton.js";
-import { BoostersMenuMode } from "../../config/enums.js";
+import { BoostersMenuMode, CardId } from "../../config/enums.js";
 import { versionsConfig } from "../../config/game-config.js";
 import { cardData, getCardData, getCardManaCost } from "../../config/card-data.js";
 import { eventBus, events } from "../eventBus.js";

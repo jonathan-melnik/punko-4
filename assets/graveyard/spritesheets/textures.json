@@ -760,7 +760,7 @@
 					}
 				},
 				{
-					"filename": "jack-card.png",
+					"filename": "alien-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -835,7 +835,7 @@
 					}
 				},
 				{
-					"filename": "magic-shield-card.png",
+					"filename": "jack-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -885,7 +885,7 @@
 					}
 				},
 				{
-					"filename": "punko-card.png",
+					"filename": "magic-shield-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -935,7 +935,7 @@
 					}
 				},
 				{
-					"filename": "razor-card.png",
+					"filename": "punko-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1085,7 +1085,7 @@
 					}
 				},
 				{
-					"filename": "sniper-card.png",
+					"filename": "razor-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1100,6 +1100,31 @@
 					},
 					"frame": {
 						"x": 4,
+						"y": 1369,
+						"w": 136,
+						"h": 174
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "sniper-card.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 136,
+						"h": 174
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 136,
+						"h": 174
+					},
+					"frame": {
+						"x": 148,
 						"y": 1369,
 						"w": 136,
 						"h": 174
@@ -1165,6 +1190,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:b79628d7183bd6b94a203a5bee3c63b8:fdc8945fe2c3022679c8cd325c34483f:ec9e78938c11793d4f4d7c54db86b20a$"
+		"smartupdate": "$TexturePacker:SmartUpdate:a78eb8c37560de54681afedacc8e9320:8453fd5d11f6ad02a9a1295ae4d0857f:ec9e78938c11793d4f4d7c54db86b20a$"
 	}
 }

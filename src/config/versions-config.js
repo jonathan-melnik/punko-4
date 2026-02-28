@@ -85,7 +85,7 @@ export const defaultConfig = {
             },
         },
         script1: {
-            cardIds: [CardId.Jack, CardId.MagicShield, CardId.Razor],
+            cardIds: [CardId.Jack, CardId.MagicShield, CardId.Alien],
         },
         script2: {
             cardIds: [CardId.Fireball],

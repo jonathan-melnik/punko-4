@@ -9,7 +9,7 @@ export { CardId };
 /** Card IDs that use placement/drag mode (ability cards) */
 export const SpellCardIds = [CardId.MagicShield];
 /** Card IDs that use placement mode (tower cards) */
-export const TowerCardIds = [CardId.Jack, CardId.Punko, CardId.Razor];
+export const TowerCardIds = [CardId.Jack, CardId.Alien, CardId.Punko, CardId.Razor];
 /** Default card cooldown: 2 minutes (ms) */
 const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
 
@@ -31,6 +31,20 @@ cardData[CardId.Jack] = {
     cooldownMs: 5000,
     description: "Sniperoni".toUpperCase(),
     assetKey: "jack-card",
+    levels: [
+        { idleDurationMs: 1000, lockDurationMs: 3000 },
+        { idleDurationMs: 2200, lockDurationMs: 3300 },
+        { idleDurationMs: 2400, lockDurationMs: 3600 },
+        { idleDurationMs: 2600, lockDurationMs: 3900 },
+    ],
+};
+cardData[CardId.Alien] = {
+    id: CardId.Alien,
+    name: "Alien".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Sniperoni".toUpperCase(),
+    assetKey: "alien-card",
     levels: [
         { idleDurationMs: 1000, lockDurationMs: 3000 },
         { idleDurationMs: 2200, lockDurationMs: 3300 },

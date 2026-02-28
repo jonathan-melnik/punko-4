@@ -31,7 +31,7 @@ class Script1 extends Script {
 
         this.events.push({
             type: "showBoostersMenu",
-            cardIds: versionsConfig.values?.script1?.cardIds || [CardId.MagicShield, CardId.Fireball],
+            cardIds: versionsConfig.values?.script1?.cardIds,
         });
 
         // find "jump", and remove everything up to it

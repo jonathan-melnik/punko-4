@@ -98,6 +98,7 @@ export class AssetManager {
         this.scene.load.spineJson64("punko-data", getSkinAssetPath("spine/Punko.json"));
         this.scene.load.spineJson64("razor-data", getSkinAssetPath("spine/Razor.json"));
         this.scene.load.spineJson64("jack-data", getSkinAssetPath("spine/Jack.json"));
+        this.scene.load.spineJson64("alien-data", getSkinAssetPath("spine/Alien.json"));
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
         this.scene.load.spineJson64("magic-shield-data", getSkinAssetPath("spine/Magic Shield.json"));
 
