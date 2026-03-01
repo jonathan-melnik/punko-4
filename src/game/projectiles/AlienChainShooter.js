@@ -29,17 +29,31 @@ export class AlienChainShooter {
         this._destroyed = false;
     }
 
+    syncTargetReservation() {
+        if (!this.enemyManager?.setShooterTargets) return;
+        const targets = [this.primaryTarget, ...this.extraTargets].filter((target) => this.isTargetValid(target));
+        if (targets.length === 0) {
+            this.enemyManager.clearShooterTargets(this);
+            return;
+        }
+        this.enemyManager.setShooterTargets(this, targets);
+    }
+
     getValidEnemies() {
         const enemies = this.enemyManager.getEnemies();
         return enemies.filter((enemy) => this.isTargetValid(enemy));
     }
 
     pickClosestEnemy(originPosition, excluded = new Set()) {
-        const valid = this.getValidEnemies();
+        const valid = this.getValidEnemies().filter((enemy) => !excluded.has(enemy));
+        if (valid.length === 0) return null;
+        if (this.enemyManager?.pickPreferredTarget) {
+            return this.enemyManager.pickPreferredTarget(originPosition, valid, this, 0.75);
+        }
+
         let closest = null;
         let closestDist = Infinity;
         for (const enemy of valid) {
-            if (excluded.has(enemy)) continue;
             const dx = enemy.spine.x - originPosition.x;
             const dy = enemy.spine.y - originPosition.y;
             const d = Math.sqrt(dx * dx + dy * dy);
@@ -54,6 +68,10 @@ export class AlienChainShooter {
     pickClosestEnemies(originPosition, count, excluded = new Set()) {
         if (count <= 0) return [];
         const valid = this.getValidEnemies().filter((enemy) => !excluded.has(enemy));
+        if (valid.length === 0) return [];
+        if (this.enemyManager?.pickPreferredTargets) {
+            return this.enemyManager.pickPreferredTargets(originPosition, valid, count, this, 0.75, excluded);
+        }
         return valid
             .sort((a, b) => {
                 const da = Math.hypot(a.spine.x - originPosition.x, a.spine.y - originPosition.y);
@@ -83,6 +101,7 @@ export class AlienChainShooter {
         if (!primary) {
             this.primaryTarget = null;
             this.extraTargets = [];
+            this.enemyManager.clearShooterTargets(this);
             return false;
         }
 
@@ -96,6 +115,7 @@ export class AlienChainShooter {
 
         this.primaryTarget = primary;
         this.extraTargets = extras;
+        this.syncTargetReservation();
         return true;
     }
 
@@ -107,6 +127,7 @@ export class AlienChainShooter {
             this.state = "idle";
             this.idleTimer = 0;
             this.onAimStateChange(false);
+            this.enemyManager.clearShooterTargets(this);
         }
     }
 
@@ -120,7 +141,11 @@ export class AlienChainShooter {
     }
 
     update(delta, shooterPosition, shootingEnabled) {
-        if (this._destroyed || !shootingEnabled) return;
+        if (this._destroyed) return;
+        if (!shootingEnabled) {
+            this.enemyManager.clearShooterTargets(this);
+            return;
+        }
 
         if (this.state === "idle") {
             this.onClearLockLine();
@@ -162,6 +187,7 @@ export class AlienChainShooter {
         this.onClearLockLine();
         this.primaryTarget = null;
         this.extraTargets = [];
+        this.enemyManager.clearShooterTargets(this);
         this.state = "idle";
         this.idleTimer = 0;
         this.lockTimer = 0;
@@ -169,6 +195,7 @@ export class AlienChainShooter {
 
     destroy() {
         this._destroyed = true;
+        this.enemyManager.clearShooterTargets(this);
         this.onClearLockLine();
         this.primaryTarget = null;
         this.extraTargets = [];

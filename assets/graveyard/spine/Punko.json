@@ -1,10 +1,10 @@
 {
 "skeleton": {
-	"hash": "wWZMGtwqldQ",
+	"hash": "+klm6FJ1riA",
 	"spine": "4.2.43",
-	"x": -77.31,
+	"x": -56.85,
 	"y": -5.1,
-	"width": 108.12,
+	"width": 87.66,
 	"height": 118.36,
 	"images": "../../../source-assets/spines/common/Punko/",
 	"audio": "../../../source-assets/spines/common/Punko/"
@@ -608,6 +608,27 @@
 			"Confetti_B4": {
 				"Fx/confetti2Punko": { "width": 43, "height": 44 }
 			},
+			"F1_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"F2_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"F3_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"F4_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"Fx-fx_BasePunto": {
+				"Fx/fx_BasePunto": { "y": 55.34, "width": 276, "height": 190 }
+			},
+			"Fx-fx_Circle1Punko": {
+				"Fx/fx_Circle1Punko": { "width": 308, "height": 308 }
+			},
+			"Fx-fx_Circle2Punko": {
+				"Fx/fx_Circle2Punko": { "width": 308, "height": 307 }
+			},
 			"Fx-fx_dustPunko": {
 				"Fx/fx_dustPunko": { "width": 23, "height": 77 }
 			},
@@ -638,6 +659,20 @@
 			"Fx-fx_RayPunko3": {
 				"Fx/fx_RayPunko": { "width": 52, "height": 114 }
 			},
+			"Fx-L_fxHalfCirclePunko": {
+				"Fx/fxHalfCirclePunko": {
+					"x": -40.93,
+					"y": -15.96,
+					"scaleX": -1,
+					"scaleY": -1,
+					"rotation": -20,
+					"width": 167,
+					"height": 294
+				}
+			},
+			"Fx-R_fxHalfCirclePunko": {
+				"Fx/fxHalfCirclePunko": { "x": 39.39, "width": 167, "height": 294 }
+			},
 			"Fx-starConfettiPunko": {
 				"Fx/starConfettiPunko": { "width": 108, "height": 107 }
 			},
@@ -662,6 +697,18 @@
 			"Fx_Confettit4": {
 				"Fx/fx_ConfettitPunko": { "width": 28, "height": 64 }
 			},
+			"M1_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"M2_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"M3_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
+			"M4_Star": {
+				"Fx/starPunko": { "width": 49, "height": 50 }
+			},
 			"MaskPunko": {
 				"MaskPunko": {
 					"type": "clipping",
@@ -670,6 +717,33 @@
 					"vertices": [ 183.53, 1049.88, 135.6, 1094.06, 65.88, 1117.65, 12.21, 1122.87, -15.72, 1123.63, -74.11, 1118.63, -134.81, 1094.39, -176.67, 1053.2, -483.66, 1053.58, -478.35, 1.01, -152.59, -45.92, 150.74, -46.37, 449.02, 3.13, 452.01, 1051.46 ],
 					"color": "ce3a3aff"
 				}
+			},
+			"Portal-D_lineInPortal": {
+				"Portal/linePortal": { "x": 32.13, "y": -212.36, "scaleX": 0.95, "rotation": -174.6, "width": 402, "height": 92 }
+			},
+			"Portal-electricPortal": {
+				"Portal/electricPortal": { "width": 440, "height": 418 }
+			},
+			"Portal-lightPortal": {
+				"Portal/lightPortal": { "scaleX": 2, "scaleY": 2, "width": 249, "height": 249 }
+			},
+			"Portal-L_lineInPortal": {
+				"Portal/linePortal": { "x": -211.91, "y": 57.38, "scaleX": 0.92, "rotation": 74.3, "width": 402, "height": 92 }
+			},
+			"Portal-L_lineOutPortal": {
+				"Portal/linePortal": { "x": -178.13, "y": -183.09, "scaleX": 0.98, "rotation": 135, "width": 402, "height": 92 }
+			},
+			"Portal-R_lineInPortal": {
+				"Portal/linePortal": { "x": 175.82, "y": 143.06, "scaleX": 0.9212, "rotation": -52, "width": 402, "height": 92 }
+			},
+			"Portal-R_lineOutPortal": {
+				"Portal/linePortal": { "x": 209.92, "y": -138.14, "rotation": -122, "width": 402, "height": 92 }
+			},
+			"Portal-spitalPortal": {
+				"Portal/spitalPortal": { "x": -33.31, "y": -21.32, "width": 335, "height": 383 }
+			},
+			"Portal-U_lineOutPortal": {
+				"Portal/linePortal": { "x": -42.91, "y": 241.12, "rotation": 9, "width": 402, "height": 92 }
 			},
 			"Punko-bighappy_MouthPunko": {
 				"Punko/bighappy_MouthPunko": { "x": -14.57, "y": -2.47, "rotation": -90, "width": 75, "height": 56 }
@@ -838,26 +912,38 @@
 		}
 	},
 	{
-		"name": "shotgun",
+		"name": "normal",
 		"attachments": {
-			"Punko-Shotgun-attack0ShotgunPunko": {
-				"Attack0_Shotgun": { "name": "Punko/Shotgun/attack0ShotgunPunko", "x": -25.91, "y": 4.82, "width": 150, "height": 153 },
-				"Attack1_Shotgun": { "name": "Punko/Shotgun/attack1ShotgunPunko", "x": -58.63, "y": 4.36, "width": 119, "height": 60 }
+			"Fx-fx_WeaponPunko": {
+				"Fx_Weapon": { "name": "Fx/fx_WeaponPunko", "x": 140.54, "y": 60.46, "rotation": 60, "width": 337, "height": 255 }
 			},
-			"Punko-Shotgun-shotgunPunko": {
-				"wEAPON_sHOTGUN": { "name": "Punko/Shotgun/shotgunPunko", "x": -46.27, "y": 32.73, "width": 304, "height": 149 }
+			"LightWeaponOut": {
+				"LightMagenta_Weapon": { "name": "Punko/magenta_LightPunko", "rotation": 180, "width": 226, "height": 238 }
 			},
-			"Punko1-l_ArmPunkoFireS": {
-				"L_Arm_Fire_Shotgun": { "name": "Punko/armPunko", "width": 58, "height": 58 }
+			"Punko1-cyan_CrystalPunko": {
+				"Cyan_Crystal_Normal": { "name": "Punko/cyan_CrystalPunko", "width": 69, "height": 69 },
+				"Magenta_Crystal_Normal": { "name": "Punko/magenta_CrystalPunko", "width": 69, "height": 69 }
 			},
-			"Punko1-l_ArmPunkoLevelUpFire": {
-				"L_Arm_Level_up": { "name": "Punko/armPunko", "width": 58, "height": 58 }
+			"Punko1-l_ArmPunko": {
+				"L_Arm_White": { "name": "Punko/armPunko", "width": 58, "height": 58 }
 			},
-			"Punko1-r_ArmPunkoFireS2": {
-				"R_Arm_Fire_Shotgun": { "name": "Punko/armPunko", "x": -100.59, "y": 27.73, "width": 58, "height": 58 }
+			"Punko1-magenta_LightPunko": {
+				"MagentaLight_Normal": { "name": "Punko/magenta_LightPunko", "rotation": 90, "width": 226, "height": 238 }
 			},
-			"R_ArmShotgun_Fire": {
-				"R_Arm_Fire_Shotgun": { "name": "Punko/armPunko", "width": 58, "height": 58 }
+			"Punko1-r_ArmPunko": {
+				"R_Arm_White": { "name": "Punko/armPunko", "width": 58, "height": 58 }
+			},
+			"Punko1-weaponPunko": {
+				"Weapon_Normal": { "name": "Punko/weaponPunko", "x": 15.14, "y": -0.26, "rotation": -137.55, "width": 99, "height": 94 }
+			},
+			"Weapon_Star1": {
+				"Weapon_Star1_Normal": { "name": "Fx/starPunko", "width": 49, "height": 50 }
+			},
+			"Weapon_Star2": {
+				"Weapon_Star2_Normal": { "name": "Fx/starPunko", "width": 49, "height": 50 }
+			},
+			"Weapon_Star3": {
+				"Weapon_Star3_Normal": { "name": "Fx/starPunko", "width": 49, "height": 50 }
 			}
 		}
 	}
@@ -867,7 +953,7 @@
 		"slots": {
 			"Fx-fx_BasePunto": {
 				"attachment": [
-					{ "time": 0.6333 },
+					{ "time": 0.6333, "name": "Fx/fx_BasePunto" },
 					{ "time": 1.1667 }
 				]
 			},
@@ -877,7 +963,7 @@
 					{ "time": 2.6667, "color": "ffffff00" }
 				],
 				"attachment": [
-					{ "time": 2.1667 },
+					{ "time": 2.1667, "name": "Fx/fx_Circle2Punko" },
 					{ "time": 2.6667 }
 				]
 			},
@@ -935,13 +1021,13 @@
 			},
 			"Fx-L_fxHalfCirclePunko": {
 				"attachment": [
-					{ "time": 2.1667 },
+					{ "time": 2.1667, "name": "Fx/fxHalfCirclePunko" },
 					{ "time": 2.3667 }
 				]
 			},
 			"Fx-R_fxHalfCirclePunko": {
 				"attachment": [
-					{ "time": 2.1667 },
+					{ "time": 2.1667, "name": "Fx/fxHalfCirclePunko" },
 					{ "time": 2.3667 }
 				]
 			},
@@ -959,7 +1045,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{},
+					{ "name": "Portal/linePortal" },
 					{ "time": 1.8667 }
 				]
 			},
@@ -971,7 +1057,7 @@
 					{ "time": 1.5, "color": "ffffff00" }
 				],
 				"attachment": [
-					{}
+					{ "name": "Portal/electricPortal" }
 				]
 			},
 			"Portal-lightPortal": {
@@ -986,7 +1072,7 @@
 					{ "time": 2, "color": "ffffff00" }
 				],
 				"attachment": [
-					{}
+					{ "name": "Portal/lightPortal" }
 				]
 			},
 			"Portal-L_lineInPortal": {
@@ -997,7 +1083,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{},
+					{ "name": "Portal/linePortal" },
 					{ "time": 1.8667 }
 				]
 			},
@@ -1009,7 +1095,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{},
+					{ "name": "Portal/linePortal" },
 					{ "time": 1.8667 }
 				]
 			},
@@ -1021,7 +1107,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{},
+					{ "name": "Portal/linePortal" },
 					{ "time": 1.8667 }
 				]
 			},
@@ -1033,7 +1119,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{},
+					{ "name": "Portal/linePortal" },
 					{ "time": 1.8667 }
 				]
 			},
@@ -1045,7 +1131,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{}
+					{ "name": "Portal/spitalPortal" }
 				]
 			},
 			"Portal-U_lineOutPortal": {
@@ -1056,7 +1142,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{},
+					{ "name": "Portal/linePortal" },
 					{ "time": 1.8667 }
 				]
 			},
@@ -2820,26 +2906,68 @@
 			}
 		}
 	},
-	"attack_shotgun": {
+	"attack_crystal_staff": {
 		"slots": {
-			"Punko-Shotgun-attack0ShotgunPunko": {
+			"Punko-Bazooka-attack0BazookaPunko": {
 				"attachment": [
-					{ "time": 0.0333, "name": "Attack0_Shotgun" },
-					{ "time": 0.1, "name": "Attack1_Shotgun" },
-					{ "time": 0.1667 }
+					{ "time": 0.7667, "name": "Attack1_Bazooka" }
+				]
+			},
+			"Punko-CrystalStaff-fx_CircleCrystalStaffPunko": {
+				"rgba": [
+					{ "time": 0.1667, "color": "ffffff96", "curve": "stepped" },
+					{ "time": 0.2667, "color": "ffffff96" },
+					{ "time": 0.4, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.1667, "name": "Fx_Circle_CrystalStaff" },
+					{ "time": 0.4333 }
+				]
+			},
+			"Punko-CrystalStaff-particleCrystalStaffPunko": {
+				"attachment": [
+					{ "time": 0.1667, "name": "ParticleSnow1_CrystalStaff" },
+					{ "time": 0.4 }
+				]
+			},
+			"Punko-CrystalStaff-particleCrystalStaffPunko2": {
+				"attachment": [
+					{ "time": 0.2667, "name": "ParticleSnow2_CrystalStaff" },
+					{ "time": 0.5 }
+				]
+			},
+			"Punko-CrystalStaff-particleCrystalStaffPunko3": {
+				"attachment": [
+					{ "time": 0.2333, "name": "ParticleSnow3_CrystalStaff" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Punko-CrystalStaff-smokeCrystalStaffPunko": {
+				"rgba": [
+					{ "time": 0.1667, "color": "ffffff00" },
+					{ "time": 0.3, "color": "ffffff50" },
+					{ "time": 0.6, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.1667, "name": "Smoke_CrystalStaff" },
+					{ "time": 0.6333 }
+				]
+			},
+			"Punko1-angry_MouthPunko": {
+				"attachment": [
+					{ "time": 0.1333, "name": "Punko/angry_MouthPunko" },
+					{ "time": 0.5667 }
 				]
 			},
 			"Punko1-l_AngryEyePunko": {
 				"attachment": [
-					{ "name": "Punko/l_AngryEyePunko" },
-					{ "time": 0.0333 },
-					{ "time": 0.7667, "name": "Punko/l_AngryEyePunko" }
+					{ "time": 0.1667, "name": "Punko/l_AngryEyePunko" }
 				]
 			},
 			"Punko1-l_close_EyePunto": {
 				"attachment": [
-					{ "time": 0.0333, "name": "Punko/close_EyePunto" },
-					{ "time": 0.7667 }
+					{ "name": "Punko/close_EyePunto" },
+					{ "time": 0.1667 }
 				]
 			},
 			"Punko1-l_eye_Punko": {
@@ -2849,23 +2977,18 @@
 			},
 			"Punko1-mouthPunko": {
 				"attachment": [
-					{},
-					{ "time": 0.6, "name": "Punko/mouthPunko" }
+					{}
 				]
 			},
 			"Punko1-r_AngryEyePunko": {
 				"attachment": [
-					{ "time": 0.7667, "name": "Punko/r_AngryEyePunko" }
-				]
-			},
-			"Punko1-r_ArmPunkoFireS2": {
-				"attachment": [
-					{ "name": "R_Arm_Fire_Shotgun" }
+					{ "time": 0.1667, "name": "Punko/r_AngryEyePunko" }
 				]
 			},
 			"Punko1-r_close_EyePunto": {
 				"attachment": [
-					{ "name": "Punko/close_EyePunto" }
+					{ "name": "Punko/close_EyePunto" },
+					{ "time": 0.1667 }
 				]
 			},
 			"Punko1-r_eye_Punko": {
@@ -2873,309 +2996,406 @@
 					{}
 				]
 			},
-			"Punko1-smile_MouthPunko": {
+			"Punko1-sad_MouthPunko": {
 				"attachment": [
-					{ "name": "Punko/smile_MouthPunko" },
-					{ "time": 0.0333 }
-				]
-			},
-			"Punko1-teethPunko": {
-				"attachment": [
-					{ "time": 0.0333, "name": "Punko/teethPunko" },
-					{ "time": 0.6 }
-				]
-			},
-			"R_ArmShotgun_Fire": {
-				"attachment": [
-					{}
+					{ "name": "Punko/sad_MouthPunko" },
+					{ "time": 0.1333 },
+					{ "time": 0.5667, "name": "Punko/sad_MouthPunko" }
 				]
 			}
 		},
 		"bones": {
-			"BODY": {
+			"R_ARM_White": {
 				"rotate": [
-					{ "value": -11.4, "curve": "stepped" },
-					{ "time": 0.0333, "value": -25.8, "curve": "stepped" },
-					{ "time": 0.0667, "value": -33.9 },
-					{ "time": 0.2333, "value": -4.2 },
-					{ "time": 0.3667, "value": -11.4 }
+					{
+						"value": -97.8,
+						"curve": [ 0.044, -97.8, 0.167, -43.36 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -7.1,
+						"curve": [ 0.189, -7.1, 0.224, -38.23 ]
+					},
+					{ "time": 0.2333, "value": -43.58 },
+					{ "time": 0.3667, "value": -3 },
+					{
+						"time": 0.4667,
+						"value": -12.6,
+						"curve": [ 0.522, -12.6, 0.578, 0 ]
+					},
+					{ "time": 0.6333 }
 				],
 				"translate": [
-					{ "x": -9.17, "y": 19.65, "curve": "stepped" },
-					{ "time": 0.0333, "x": 2.81, "y": 3.99 },
-					{ "time": 0.1667, "x": -5.48, "y": 50.97 },
-					{ "time": 0.3, "x": -9.17, "y": 19.65, "curve": "stepped" },
-					{ "time": 0.9667, "x": -9.17, "y": 19.65 }
+					{
+						"x": 70.93,
+						"y": -40.01,
+						"curve": [ 0.091, 180.9, 0.103, 49.23, 0.044, -40.01, 0.131, 167.34 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -28.74,
+						"y": 180.3,
+						"curve": [ 0.164, -109.86, 0.21, -97.58, 0.184, 431.62, 0.18, 251.01 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -35.84,
+						"curve": [ 0.316, -35.84, 0.384, -14.04, 0.316, 0, 0.384, 30.41 ]
+					},
+					{
+						"time": 0.4333,
+						"x": -14.04,
+						"y": 30.41,
+						"curve": [ 0.489, -14.04, 0.544, 0, 0.489, 30.41, 0.544, 0 ]
+					},
+					{ "time": 0.6 }
+				]
+			},
+			"BODY": {
+				"rotate": [
+					{
+						"value": -15.3,
+						"curve": [ 0.056, -15.3, 0.167, -1.31 ]
+					},
+					{
+						"time": 0.1667,
+						"value": 6.9,
+						"curve": [ 0.222, 6.9, 0.278, 2.3 ]
+					},
+					{ "time": 0.3333 }
+				],
+				"translate": [
+					{
+						"x": 29.84,
+						"y": -7.54,
+						"curve": [ 0.044, 29.84, 0.095, 1.21, 0.044, -7.54, 0.104, -3.76 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -32.48,
+						"y": 45.47,
+						"curve": [ 0.179, -72.16, 0.256, -10.87, 0.16, 90.01, 0.256, 16.45 ]
+					},
+					{ "time": 0.3, "y": -8.18 },
+					{ "time": 0.4333 }
 				]
 			},
 			"HEAD": {
 				"rotate": [
-					{ "value": -24, "curve": "stepped" },
 					{
-						"time": 0.0333,
-						"value": 20.7,
-						"curve": [ 0.111, 20.7, 0.095, -32.1 ]
+						"value": 15,
+						"curve": [ 0.067, 15, 0.133, -14.4 ]
 					},
-					{ "time": 0.1333, "value": -32.1 },
-					{ "time": 0.2667, "value": -2.7 },
-					{ "time": 0.4, "value": -29.4 },
-					{ "time": 0.5667, "value": -24 }
+					{
+						"time": 0.2,
+						"value": -14.4,
+						"curve": [ 0.244, -14.4, 0.289, 9 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 9,
+						"curve": [ 0.378, 9, 0.422, 0 ]
+					},
+					{ "time": 0.4667 }
 				],
 				"translate": [
-					{ "x": 7.77, "y": 5.17, "curve": "stepped" },
-					{ "time": 0.0333, "x": -7.15, "y": -4.2, "curve": "stepped" },
-					{ "time": 0.0667, "x": -5.09, "y": -17.35 },
-					{ "time": 0.2333, "x": 39.79, "y": -1.92 },
-					{ "time": 0.3667, "x": -9.03, "y": 6.42 },
-					{ "time": 0.5, "x": 7.77, "y": 5.17 }
+					{
+						"x": -34.08,
+						"y": -7.16,
+						"curve": [ 0.056, -34.08, 0.111, 25.26, 0.056, -7.16, 0.111, -19.57 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 25.26,
+						"y": -19.57,
+						"curve": [ 0.211, 25.26, 0.256, -21.01, 0.211, -19.57, 0.256, 8.42 ]
+					},
+					{
+						"time": 0.3,
+						"x": -21.01,
+						"y": 8.42,
+						"curve": [ 0.344, -21.01, 0.389, 12.59, 0.344, 8.42, 0.389, 0 ]
+					},
+					{
+						"time": 0.4333,
+						"x": 12.59,
+						"curve": [ 0.489, 12.59, 0.544, 0, 0.489, 0, 0.544, 0 ]
+					},
+					{ "time": 0.6 }
+				]
+			},
+			"L_ARM_White": {
+				"translate": [
+					{
+						"x": -77.39,
+						"y": 43.62,
+						"curve": [ 0.067, -77.39, 0.133, 130, 0.067, 43.62, 0.133, 52.21 ]
+					},
+					{
+						"time": 0.2,
+						"x": 130,
+						"y": 52.21,
+						"curve": [ 0.256, 130, 0.311, 18.41, 0.256, 52.21, 0.311, -8.28 ]
+					},
+					{
+						"time": 0.3667,
+						"x": 18.41,
+						"y": -8.28,
+						"curve": [ 0.4, 18.41, 0.433, 5.52, 0.4, -8.28, 0.433, 13.81 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 5.52,
+						"y": 13.81,
+						"curve": [ 0.522, 5.52, 0.578, 0, 0.522, 13.81, 0.578, 0 ]
+					},
+					{ "time": 0.6333 }
 				]
 			},
 			"SHR": {
 				"rotate": [
-					{ "value": -24.9 }
-				]
-			},
-			"MOUTH": {
-				"scale": [
-					{ "time": 0.0667, "x": 0.51 },
-					{ "time": 0.1333 }
-				]
-			},
-			"L_LEG": {
-				"rotate": [
-					{ "value": 22.5, "curve": "stepped" },
-					{ "time": 0.0333, "value": -3.6 },
-					{ "time": 0.1333, "value": 11.4 },
-					{ "time": 0.3333, "value": 22.5 }
-				],
-				"translate": [
-					{},
-					{ "time": 0.0333, "x": 23.66 },
-					{ "time": 0.1333, "x": 7.2, "y": 23.66 },
-					{ "time": 0.3333 }
-				],
-				"scale": [
-					{ "time": 0.0333 },
-					{ "time": 0.1333, "x": 1.425 },
-					{ "time": 0.3333 }
-				]
-			},
-			"R_LEG": {
-				"rotate": [
-					{ "curve": "stepped" },
-					{ "time": 0.0333, "value": -29.1 },
-					{ "time": 0.1667 }
-				],
-				"translate": [
-					{ "y": 13.1, "curve": "stepped" },
-					{ "time": 0.0333, "x": 28.81, "y": 4.87 },
-					{ "time": 0.1667, "y": 44.99 },
-					{ "time": 0.3, "y": 13.1 }
-				],
-				"scale": [
-					{ "x": 1.195, "curve": "stepped" },
-					{ "time": 0.0333, "x": 1.195 },
-					{ "time": 0.1667, "x": 1.69 },
-					{ "time": 0.3, "x": 1.195 }
+					{
+						"curve": [ 0.056, 0, 0.111, -26.7 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -26.7,
+						"curve": [ 0.233, -26.7, 0.3, 0 ]
+					},
+					{ "time": 0.3667 }
 				]
 			},
 			"FACE": {
 				"translate": [
-					{ "x": -3.79, "y": 5.34 },
-					{ "time": 0.0667, "x": -35.91, "y": 5.34 },
 					{
-						"time": 0.2,
-						"x": 32.54,
-						"y": 5.34,
-						"curve": [ 0.244, 32.54, 0.289, -20.55, 0.244, 5.34, 0.289, 5.34 ]
+						"x": -34.82,
+						"y": -21.08,
+						"curve": [ 0.056, -34.82, 0.111, 12.01, 0.056, -21.08, 0.111, 10.03 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 12.01,
+						"y": 10.03,
+						"curve": [ 0.222, 12.01, 0.278, -24.47, 0.222, 10.03, 0.278, -14.18 ]
 					},
 					{
 						"time": 0.3333,
-						"x": -20.55,
-						"y": 5.34,
-						"curve": [ 0.378, -20.55, 0.422, -3.79, 0.378, 5.34, 0.422, 5.34 ]
+						"x": -24.47,
+						"y": -14.18,
+						"curve": [ 0.378, -24.47, 0.422, 13.21, 0.378, -14.18, 0.422, 0 ]
 					},
-					{ "time": 0.4667, "x": -3.79, "y": 5.34 }
+					{
+						"time": 0.4667,
+						"x": 13.21,
+						"curve": [ 0.522, 13.21, 0.578, 4.4, 0.522, 0, 0.578, 0 ]
+					},
+					{ "time": 0.6333 }
 				]
 			},
-			"Link_LARM_Fire_S": {
+			"R_LEG": {
 				"rotate": [
-					{ "value": -57 }
+					{ "value": -30.6 },
+					{ "time": 0.1667, "value": 6.3 },
+					{ "time": 0.3 }
 				],
 				"translate": [
-					{ "x": -13.1, "y": 184.7 }
-				]
-			},
-			"L_ARM_Fire_S": {
-				"rotate": [
-					{
-						"time": 0.1333,
-						"curve": [ 0.178, 0, 0.222, -28.2 ]
-					},
-					{
-						"time": 0.2667,
-						"value": -28.2,
-						"curve": [ 0.322, -28.2, 0.378, 53.94 ]
-					},
-					{
-						"time": 0.4333,
-						"value": 53.94,
-						"curve": [ 0.489, 53.94, 0.544, 41.34 ]
-					},
-					{ "time": 0.6, "value": 41.34 }
+					{ "x": 20.38, "y": -6.27 },
+					{ "time": 0.1667, "x": -39, "y": 49.31 },
+					{ "time": 0.3 }
 				],
-				"translate": [
-					{
-						"curve": [ 0.033, 0, 0.067, 140.17, 0.033, 0, 0.067, -26.56 ]
-					},
-					{
-						"time": 0.1,
-						"x": 140.17,
-						"y": -26.56,
-						"curve": [ 0.144, 140.17, 0.189, -28.73, 0.144, -26.56, 0.189, 11.16 ]
-					},
-					{
-						"time": 0.2333,
-						"x": -28.73,
-						"y": 11.16,
-						"curve": [ 0.278, -28.73, 0.315, 84.67, 0.278, 11.16, 0.302, -33.93 ]
-					},
-					{
-						"time": 0.3667,
-						"x": 102.93,
-						"y": -53.44,
-						"curve": [ 0.41, 112.06, 0.478, 124.47, 0.422, -69.29, 0.478, -25.36 ]
-					},
-					{
-						"time": 0.5333,
-						"x": 124.47,
-						"y": -25.36,
-						"curve": [ 0.589, 124.47, 0.644, 115.82, 0.589, -25.36, 0.644, -31.74 ]
-					},
-					{ "time": 0.7, "x": 115.82, "y": -31.74 }
-				]
-			},
-			"MASTER": {
 				"scale": [
-					{ "curve": "stepped" },
-					{
-						"time": 0.0333,
-						"x": 1.056,
-						"y": 0.885,
-						"curve": [ 0.067, 1.004, 0.1, 0.9, 0.067, 0.957, 0.1, 1.1 ]
-					},
-					{
-						"time": 0.1333,
-						"x": 0.9,
-						"y": 1.1,
-						"curve": [ 0.178, 0.9, 0.222, 0.967, 0.178, 1.1, 0.222, 1.033 ]
-					},
-					{ "time": 0.2667 }
+					{},
+					{ "time": 0.1667, "x": 1.9 },
+					{ "time": 0.3 }
 				]
 			},
-			"AttackShotgun": {
+			"L_LEG": {
+				"rotate": [
+					{},
+					{ "time": 0.1333, "value": 22.8 },
+					{ "time": 0.3 }
+				],
 				"translate": [
-					{ "time": 0.0333, "x": -83.81 },
-					{ "time": 0.1 }
+					{ "x": 9.41 },
+					{ "time": 0.1333, "x": -33.95, "y": 57.7 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 2.202 },
+					{ "time": 0.3 }
+				]
+			},
+			"L_Ear": {
+				"translate": [
+					{
+						"y": -11.06,
+						"curve": [ 0.056, 0, 0.111, 0, 0.056, -11.06, 0.111, 12.13 ]
+					},
+					{
+						"time": 0.1667,
+						"y": 12.13,
+						"curve": [ 0.211, 0, 0.256, 0, 0.211, 12.13, 0.256, -11.06 ]
+					},
+					{
+						"time": 0.3,
+						"y": -11.06,
+						"curve": [ 0.344, 0, 0.389, 0, 0.344, -11.06, 0.389, 0 ]
+					},
+					{ "time": 0.4333 }
+				]
+			},
+			"R_Ear": {
+				"translate": [
+					{
+						"y": 12.53,
+						"curve": [ 0.056, 0, 0.111, 0, 0.056, 12.53, 0.111, -13.83 ]
+					},
+					{
+						"time": 0.1667,
+						"y": -13.83,
+						"curve": [ 0.211, 0, 0.256, 0, 0.211, -13.83, 0.256, 8.54 ]
+					},
+					{
+						"time": 0.3,
+						"y": 8.54,
+						"curve": [ 0.344, 0, 0.389, 0, 0.344, 8.54, 0.389, 0 ]
+					},
+					{ "time": 0.4333 }
+				]
+			},
+			"Fx_CircleCrystalStaff": {
+				"translate": [
+					{ "time": 0.1667, "x": -143.58, "y": 244.16 }
+				],
+				"scale": [
+					{
+						"time": 0.1667,
+						"x": 0.423,
+						"y": 0.423,
+						"curve": [ 0.167, 0.833, 0.256, 1.373, 0.167, 0.833, 0.239, 1.289 ]
+					},
+					{ "time": 0.3, "x": 1.373, "y": 1.373 },
+					{ "time": 0.4, "x": 1.423, "y": 1.423 }
+				]
+			},
+			"ParticleSnow2": {
+				"translate": [
+					{ "time": 0.2667, "x": -220.87, "y": 285.36 },
+					{ "time": 0.4667, "x": -239.02, "y": 364.81 }
+				],
+				"scale": [
+					{ "time": 0.2667 },
+					{ "time": 0.4667, "x": 0.5, "y": 0.5 }
+				]
+			},
+			"ParticleSnow3": {
+				"translate": [
+					{ "time": 0.2333, "x": -93.37, "y": 232.45 },
+					{ "time": 0.4333, "x": -16.12, "y": 186.76 }
+				],
+				"scale": [
+					{ "time": 0.2333 },
+					{ "time": 0.4333, "x": 0.5, "y": 0.5 }
+				]
+			},
+			"ParticleSnow1": {
+				"translate": [
+					{ "time": 0.1667, "x": -118.22, "y": 223.65 },
+					{ "time": 0.3667, "x": -245.78, "y": 146.57 }
+				],
+				"scale": [
+					{ "time": 0.1667, "x": 0.7, "y": 0.7 },
+					{ "time": 0.3667, "x": 0.2, "y": 0.2 }
+				]
+			},
+			"SmokeCrystalStaff": {
+				"translate": [
+					{
+						"time": 0.1667,
+						"x": -143.95,
+						"y": 147.36,
+						"curve": [ 0.311, -149.23, 0.456, -143.95, 0.277, 194.6, 0.446, 229.85 ]
+					},
+					{ "time": 0.6, "x": -143.95, "y": 229.85 }
+				],
+				"scale": [
+					{
+						"time": 0.1667,
+						"curve": [ 0.211, 1, 0.281, 1.167, 0.211, 1, 0.281, 1.167 ]
+					},
+					{ "time": 0.3, "x": 1.3, "y": 1.3 },
+					{ "time": 0.6, "x": 1.7, "y": 1.7 }
+				]
+			},
+			"MOUTH": {
+				"scale": [
+					{ "time": 0.5, "x": 0.385, "y": 0.562, "curve": "stepped" },
+					{ "time": 0.5667 }
 				]
 			},
 			"H2": {
 				"rotate": [
-					{},
 					{
-						"time": 0.0333,
-						"value": -51.9,
-						"curve": [ 0.067, -19.4, 0.1, 45.6 ]
+						"curve": [ 0.044, 0, 0.089, -37.2 ]
 					},
 					{
 						"time": 0.1333,
-						"value": 45.6,
-						"curve": [ 0.167, 45.6, 0.2, -52.2 ]
+						"value": -37.2,
+						"curve": [ 0.167, -37.2, 0.2, 30 ]
 					},
 					{
 						"time": 0.2333,
-						"value": -52.2,
-						"curve": [ 0.278, -52.2, 0.322, 24.6 ]
+						"value": 30,
+						"curve": [ 0.278, 30, 0.322, -37.2 ]
 					},
 					{
 						"time": 0.3667,
-						"value": 24.6,
-						"curve": [ 0.411, 24.6, 0.456, -29.1 ]
+						"value": -37.2,
+						"curve": [ 0.411, -37.2, 0.456, 27 ]
 					},
 					{
 						"time": 0.5,
-						"value": -29.1,
-						"curve": [ 0.544, -29.1, 0.589, 18.9 ]
+						"value": 27,
+						"curve": [ 0.544, 27, 0.589, -14.4 ]
 					},
 					{
 						"time": 0.6333,
-						"value": 18.9,
-						"curve": [ 0.689, 18.9, 0.744, 0 ]
+						"value": -14.4,
+						"curve": [ 0.689, -14.4, 0.744, 0 ]
 					},
 					{ "time": 0.8 }
-				]
-			},
-			"H1": {
-				"rotate": [
-					{
-						"curve": [ 0.033, 0, 0.067, 9.6 ]
-					},
-					{
-						"time": 0.1,
-						"value": 9.6,
-						"curve": [ 0.133, 9.6, 0.167, -12.6 ]
-					},
-					{
-						"time": 0.2,
-						"value": -12.6,
-						"curve": [ 0.244, -12.6, 0.289, 6.6 ]
-					},
-					{
-						"time": 0.3333,
-						"value": 6.6,
-						"curve": [ 0.378, 6.6, 0.422, 0 ]
-					},
-					{ "time": 0.4667 }
 				]
 			},
 			"H3": {
 				"rotate": [
 					{
-						"curve": [ 0.044, 0, 0.089, 17.1 ]
-					},
-					{
 						"time": 0.1333,
-						"value": 17.1,
-						"curve": [ 0.178, 17.1, 0.222, -13.8 ]
+						"curve": [ 0.156, 0, 0.178, -12.6 ]
 					},
 					{
-						"time": 0.2667,
-						"value": -13.8,
-						"curve": [ 0.311, -13.8, 0.356, 11.7 ]
+						"time": 0.2,
+						"value": -12.6,
+						"curve": [ 0.244, -12.6, 0.289, 7.2 ]
 					},
 					{
-						"time": 0.4,
-						"value": 11.7,
-						"curve": [ 0.449, 11.7, 0.484, -13.87 ]
+						"time": 0.3333,
+						"value": 7.2,
+						"curve": [ 0.389, 7.2, 0.444, -10.5 ]
 					},
 					{
-						"time": 0.5333,
-						"value": -13.87,
-						"curve": [ 0.589, -13.87, 0.644, 6.6 ]
+						"time": 0.5,
+						"value": -10.5,
+						"curve": [ 0.544, -10.5, 0.589, 6.9 ]
 					},
 					{
-						"time": 0.7,
-						"value": 6.6,
-						"curve": [ 0.744, 6.6, 0.789, 0 ]
+						"time": 0.6333,
+						"value": 6.9,
+						"curve": [ 0.689, 6.9, 0.744, 0 ]
 					},
-					{ "time": 0.8333 }
+					{ "time": 0.8 }
 				]
 			}
-		},
-		"transform": {
-			"L_ARM_LINK_Fire_S": [
-				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
-			]
 		}
 	},
 	"damaged": {

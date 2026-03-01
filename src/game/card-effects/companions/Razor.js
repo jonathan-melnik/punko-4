@@ -1,5 +1,5 @@
 // -------------------------------------------------
-// Razor - Companion on the base next to Punko; shoots at enemies via RazorShooter (MagicProjectile volleys)
+// Razor - Companion on the base next to Punko; shoots at enemies via RazorShooter (MissileProjectile volleys)
 // -------------------------------------------------
 
 import { RazorShooter } from "../../projectiles/RazorShooter.js";

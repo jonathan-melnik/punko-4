@@ -5,6 +5,7 @@
 // -------------------------------------------------
 
 import { CollisionProjectile } from "./CollisionProjectile.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 
 const IDLE_DURATION_MS_DEFAULT = 2000;
 const LOCK_DURATION_MS_DEFAULT = 3000;
@@ -29,12 +30,26 @@ export class SniperShooter {
         this._destroyed = false;
     }
 
+    reserveCurrentTarget() {
+        if (!this.enemyManager?.setShooterTargets) return;
+        if (this.currentTarget && this.isTargetValid(this.currentTarget)) {
+            this.enemyManager.setShooterTargets(this, [this.currentTarget]);
+        } else {
+            this.enemyManager.clearShooterTargets(this);
+        }
+    }
+
     pickClosestEnemy(sniperPosition) {
         const enemies = this.enemyManager.getEnemies();
+        const valid = enemies.filter((enemy) => enemy?.spine && !enemy.isDead && enemy.isActive);
+        if (valid.length === 0) return null;
+        if (this.enemyManager?.pickPreferredTarget) {
+            return this.enemyManager.pickPreferredTarget(sniperPosition, valid, this, 0.75);
+        }
+
         let closest = null;
         let closestDist = Infinity;
-        for (const enemy of enemies) {
-            if (!enemy?.spine || enemy.isDead || !enemy.isActive) continue;
+        for (const enemy of valid) {
             const dx = enemy.spine.x - sniperPosition.x;
             const dy = enemy.spine.y - sniperPosition.y;
             const d = Math.sqrt(dx * dx + dy * dy);
@@ -47,6 +62,9 @@ export class SniperShooter {
     }
 
     isTargetValid(target) {
+        const xInsideScreen = target.spine.x > 0 && target.spine.x < screenUtils.getViewportRightInDesign();
+        const yInsideScreen = target.spine.y > 0 && target.spine.y < screenUtils.getViewportBottomInDesign();
+        if (!xInsideScreen || !yInsideScreen) return false;
         return target && target.isActive && !target.isDead && target.spine;
     }
 
@@ -80,7 +98,10 @@ export class SniperShooter {
         });
         this.projectiles = this.projectiles.filter((p) => !p.shouldRemove());
 
-        if (!shootingEnabled) return;
+        if (!shootingEnabled) {
+            this.enemyManager.clearShooterTargets(this);
+            return;
+        }
 
         if (this.state === "idle") {
             this.onClearLockLine();
@@ -89,6 +110,7 @@ export class SniperShooter {
                 const target = this.pickClosestEnemy(sniperPosition);
                 if (target) {
                     this.currentTarget = target;
+                    this.reserveCurrentTarget();
                     this.state = "locking";
                     this.lockTimer = 0;
                     this.onAimStateChange(true);
@@ -105,8 +127,11 @@ export class SniperShooter {
                 this.onClearLockLine();
                 if (!this.currentTarget) {
                     this.onAimStateChange(false);
+                    this.enemyManager.clearShooterTargets(this);
                     this.state = "idle";
                     this.idleTimer = 0;
+                } else {
+                    this.reserveCurrentTarget();
                 }
                 return;
             }
@@ -121,6 +146,7 @@ export class SniperShooter {
                 this.onAimStateChange(false);
                 this.onClearLockLine();
                 this.currentTarget = null;
+                this.enemyManager.clearShooterTargets(this);
                 this.state = "idle";
                 this.idleTimer = 0;
             }
@@ -129,6 +155,7 @@ export class SniperShooter {
 
     destroy() {
         this._destroyed = true;
+        this.enemyManager.clearShooterTargets(this);
         this.onClearLockLine();
         this.projectiles.forEach((p) => p.destroy());
         this.projectiles = [];

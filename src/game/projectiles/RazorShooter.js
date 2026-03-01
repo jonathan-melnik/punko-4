@@ -3,7 +3,7 @@
 // Picks up to volleyCount closest enemies; optional projectile origin (e.g. muzzle).
 // -------------------------------------------------
 
-import { MagicProjectile } from "./MagicProjectile.js";
+import { MissileProjectile } from "./MissileProjectile.js";
 import { versionsConfig } from "../../config/game-config.js";
 
 const PROJECTILE_ANIMATION_DELAY_MS = 50;
@@ -13,7 +13,7 @@ export class RazorShooter {
     constructor(scene, enemyManager, callbacks = {}) {
         this.scene = scene;
         this.enemyManager = enemyManager;
-        this.onRequestShoot = callbacks.onRequestShoot || (() => {});
+        this.onRequestShoot = callbacks.onRequestShoot || (() => { });
         /** Optional. When set, projectiles spawn at this position instead of shooter position. */
         this.getProjectileOrigin = callbacks.getProjectileOrigin || null;
         /** Number of shots per volley (1–4). When getVolleyCount is not provided, uses volleyCount. */
@@ -22,8 +22,19 @@ export class RazorShooter {
         this.getCooldownMs = callbacks.getCooldownMs || (() => COOLDOWN_MS_DEFAULT);
 
         this.shootTimer = 0;
+        this.currentTargets = [];
         this.projectiles = [];
         this._destroyed = false;
+    }
+
+    setCurrentTargets(targets = []) {
+        this.currentTargets = targets.filter((target) => target?.spine && !target.isDead && target.isActive);
+        if (!this.enemyManager?.setShooterTargets) return;
+        if (this.currentTargets.length === 0) {
+            this.enemyManager.clearShooterTargets(this);
+            return;
+        }
+        this.enemyManager.setShooterTargets(this, this.currentTargets);
     }
 
     /**
@@ -34,17 +45,30 @@ export class RazorShooter {
     tryShoot(shooterPosition) {
         const enemies = this.enemyManager.getEnemies();
         const valid = enemies.filter(e => e && e.spine && !e.isDead && e.isActive);
-        if (valid.length === 0) return false;
+        if (valid.length === 0) {
+            this.setCurrentTargets([]);
+            return false;
+        }
 
-        const byDistance = [...valid].sort((a, b) => {
-            const da = Math.hypot(a.spine.x - shooterPosition.x, a.spine.y - shooterPosition.y);
-            const db = Math.hypot(b.spine.x - shooterPosition.x, b.spine.y - shooterPosition.y);
-            return da - db;
-        });
         const volleyCount = Math.max(1, Math.min(4, this.getVolleyCount()));
-        const targets = byDistance.slice(0, volleyCount);
+        let targets = [];
+        if (this.enemyManager?.pickPreferredTargets) {
+            targets = this.enemyManager.pickPreferredTargets(shooterPosition, valid, volleyCount, this, 0.75);
+        } else {
+            const byDistance = [...valid].sort((a, b) => {
+                const da = Math.hypot(a.spine.x - shooterPosition.x, a.spine.y - shooterPosition.y);
+                const db = Math.hypot(b.spine.x - shooterPosition.x, b.spine.y - shooterPosition.y);
+                return da - db;
+            });
+            targets = byDistance.slice(0, volleyCount);
+        }
+        this.setCurrentTargets(targets);
+
         const firstTarget = targets[0];
-        if (!firstTarget?.spine) return false;
+        if (!firstTarget?.spine) {
+            this.setCurrentTargets([]);
+            return false;
+        }
 
         const shotDx = firstTarget.spine.x - shooterPosition.x;
         const facingRight = shotDx >= 0;
@@ -81,7 +105,7 @@ export class RazorShooter {
         for (let i = 0; i < shotCount; i++) {
             const target = targets[i];
             if (!target?.spine) continue;
-            const projectile = new MagicProjectile(this.scene, startX, startY, target, {
+            const projectile = new MissileProjectile(this.scene, startX, startY, target, {
                 arcLateral: arcLaterals[i],
                 arcLateralRandomness: 0,
             });
@@ -125,8 +149,11 @@ export class RazorShooter {
                     this.shootTimer = 0;
                 }
             } else {
+                this.setCurrentTargets([]);
                 this.shootTimer = 0;
             }
+        } else {
+            this.setCurrentTargets([]);
         }
 
         this.projectiles.forEach((p) => {
@@ -137,7 +164,9 @@ export class RazorShooter {
 
     destroy() {
         this._destroyed = true;
+        this.enemyManager.clearShooterTargets(this);
         this.projectiles.forEach((p) => p.destroy());
         this.projectiles = [];
+        this.currentTargets = [];
     }
 }

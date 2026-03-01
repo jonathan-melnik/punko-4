@@ -1,8 +1,8 @@
 // -------------------------------------------------
-// Punko - Player character that shoots at zombies (PunkoShooter / shotgun).
+// Punko - Player character that shoots at zombies (TargetedShooter).
 // -------------------------------------------------
 
-import { PunkoShooter } from "../projectiles/PunkoShooter.js";
+import { TargetedShooter } from "../projectiles/TargetedShooter.js";
 import { gameState } from "../game-state.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 
@@ -19,12 +19,12 @@ export class Punko {
         this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
-        this.spine.skeleton.setSkinByName("shotgun");
+        this.spine.skeleton.setSkinByName("normal");
 
         this.shootingEnabled = true;
         this.isDead = false;
 
-        this.punkoShooter = new PunkoShooter(scene, enemyManager, {
+        this.punkoShooter = new TargetedShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
             getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000,
         });
@@ -38,7 +38,7 @@ export class Punko {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
-            const attackName = "attack_shotgun";
+            const attackName = "attack_crystal_staff";
             this.spine.animationState.setAnimation(0, attackName, false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
         }

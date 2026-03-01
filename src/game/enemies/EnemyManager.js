@@ -21,9 +21,103 @@ export class EnemyManager {
         this.processedEvents = new Set(); // Track which special events have been triggered
         this.gravestoneSpawnEnabled = true; // Whether zombies should use gravestone animation on spawn
         this.activeEnemiesStream = null; // Currently active scripted enemies stream (EnemiesStreamEvent), if any
+        this.shooterTargetReservations = new Map(); // Map<shooterObject, Set<enemyObject>>
 
         // Pre-load enemy classes for current skin
         this.preloadPromise = this.preloadEnemyClasses();
+    }
+
+    isTargetReservable(enemy) {
+        return !!(enemy && enemy.spine && enemy.isActive && !enemy.isDead);
+    }
+
+    sanitizeReservedTargets(targets = []) {
+        const uniqueValidTargets = [];
+        const seen = new Set();
+        for (const target of targets) {
+            if (!this.isTargetReservable(target) || seen.has(target)) continue;
+            uniqueValidTargets.push(target);
+            seen.add(target);
+        }
+        return uniqueValidTargets;
+    }
+
+    cleanupTargetReservations() {
+        for (const [shooter, targetsSet] of this.shooterTargetReservations.entries()) {
+            const validTargets = this.sanitizeReservedTargets(Array.from(targetsSet || []));
+            if (!shooter || validTargets.length === 0) {
+                this.shooterTargetReservations.delete(shooter);
+                continue;
+            }
+            this.shooterTargetReservations.set(shooter, new Set(validTargets));
+        }
+    }
+
+    setShooterTargets(shooter, targets = []) {
+        if (!shooter) return;
+        const validTargets = this.sanitizeReservedTargets(targets);
+        if (validTargets.length === 0) {
+            this.shooterTargetReservations.delete(shooter);
+            return;
+        }
+        this.shooterTargetReservations.set(shooter, new Set(validTargets));
+    }
+
+    clearShooterTargets(shooter) {
+        if (!shooter) return;
+        this.shooterTargetReservations.delete(shooter);
+    }
+
+    isEnemyTargetedByOtherShooter(enemy, shooterToIgnore = null) {
+        if (!enemy) return false;
+        this.cleanupTargetReservations();
+        for (const [shooter, targetsSet] of this.shooterTargetReservations.entries()) {
+            if (shooterToIgnore && shooter === shooterToIgnore) continue;
+            if (targetsSet.has(enemy)) return true;
+        }
+        return false;
+    }
+
+    getClosestEnemyOrder(originPosition, candidates = []) {
+        return [...candidates].sort((a, b) => {
+            const da = Math.hypot(a.spine.x - originPosition.x, a.spine.y - originPosition.y);
+            const db = Math.hypot(b.spine.x - originPosition.x, b.spine.y - originPosition.y);
+            return da - db;
+        });
+    }
+
+    getPreferredEnemyOrder(originPosition, candidates = [], shooterToIgnore = null, preferUntargetedChance = 0.75) {
+        const validCandidates = this.sanitizeReservedTargets(candidates);
+        if (validCandidates.length === 0) return [];
+
+        const byDistance = this.getClosestEnemyOrder(originPosition, validCandidates);
+        const untargeted = byDistance.filter((enemy) => !this.isEnemyTargetedByOtherShooter(enemy, shooterToIgnore));
+        const alreadyTargeted = byDistance.filter((enemy) => this.isEnemyTargetedByOtherShooter(enemy, shooterToIgnore));
+        const shouldPreferUntargeted = untargeted.length > 0 && Math.random() < preferUntargetedChance;
+
+        if (shouldPreferUntargeted) {
+            return [...untargeted, ...alreadyTargeted];
+        }
+        return byDistance;
+    }
+
+    pickPreferredTarget(originPosition, candidates = [], shooterToIgnore = null, preferUntargetedChance = 0.75) {
+        const ordered = this.getPreferredEnemyOrder(originPosition, candidates, shooterToIgnore, preferUntargetedChance);
+        return ordered[0] || null;
+    }
+
+    pickPreferredTargets(
+        originPosition,
+        candidates = [],
+        count = 1,
+        shooterToIgnore = null,
+        preferUntargetedChance = 0.75,
+        excludedTargets = new Set()
+    ) {
+        if (count <= 0) return [];
+        const filtered = this.sanitizeReservedTargets(candidates).filter((enemy) => !excludedTargets.has(enemy));
+        const ordered = this.getPreferredEnemyOrder(originPosition, filtered, shooterToIgnore, preferUntargetedChance);
+        return ordered.slice(0, count);
     }
 
     /**
@@ -378,6 +472,7 @@ export class EnemyManager {
     clear() {
         this.enemies.forEach(enemy => enemy.destroy());
         this.enemies = [];
+        this.shooterTargetReservations.clear();
     }
 
     /**

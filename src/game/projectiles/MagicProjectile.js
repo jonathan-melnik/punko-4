@@ -7,21 +7,20 @@ import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { ProjectileMovementArc } from "../projectile-movement/ProjectileMovementArc.js";
 
 export class MagicProjectile extends Projectile {
-    constructor(scene, startX, startY, targetEnemy, options = {}) {
+    constructor(scene, startX, startY, targetEnemy) {
         super(scene, startX, startY, targetEnemy);
 
         this.movement = new ProjectileMovementArc(this, {
-            arcHeight: options.arcHeight ?? 1,
-            arcHeightRandomness: options.arcHeightRandomness ?? 0.5,
-            arcLateral: options.arcLateral ?? 0,
-            arcLateralRandomness: options.arcLateralRandomness ?? 30,
+            arcHeight: 1,
+            arcHeightRandomness: 0.5,
+            arcLateral: 0,
+            arcLateralRandomness: 30,
             isFixedArcLateral: true,
             durationMin: 200,
             durationMax: 1000,
             fixedXTargetPosition: false,
             arcEasing: "Quad.easeOut",
         });
-        this.damage = options.damage || 1000;
     }
 
     create() {
