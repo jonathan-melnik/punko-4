@@ -452,6 +452,9 @@ export default class GameScene extends Phaser.Scene {
         if (this.uiManager && this.uiManager.incrementKills) {
             this.uiManager.incrementKills();
         }
+        if (this.punko && this.punko.onZombieKilled) {
+            this.punko.onZombieKilled();
+        }
 
         if (!this.addXpOnEnemyKilled) {
             return;

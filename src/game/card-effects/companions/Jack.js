@@ -18,7 +18,7 @@ const WEAPON_PIVOT_OFFSET_X = 10;
 const WEAPON_PIVOT_OFFSET_Y = -22;
 const WEAPON_LOCAL_X = 8;
 const WEAPON_LOCAL_Y = 0;
-const WEAPON_CONTAINER_SCALE = 0.5;
+const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "jack-weapon-aim.png";
 
 export class Jack {

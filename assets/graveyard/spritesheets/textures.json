@@ -360,6 +360,31 @@
 					}
 				},
 				{
+					"filename": "white-circle.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 22,
+						"h": 22
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 22,
+						"h": 22
+					},
+					"frame": {
+						"x": 968,
+						"y": 327,
+						"w": 22,
+						"h": 22
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
 					"filename": "health-meter-empty-bar.png",
 					"rotated": false,
 					"trimmed": false,
@@ -1265,6 +1290,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:7a91f9e8f7e391306509406ae6d64ef2:94a00e1a2b08055e40e107fae13ce1e3:ec9e78938c11793d4f4d7c54db86b20a$"
+		"smartupdate": "$TexturePacker:SmartUpdate:ae8f27ebb100fbb511f711143b5cd8f1:713cffa92c0d632db22c128fa9e6c7cd:ec9e78938c11793d4f4d7c54db86b20a$"
 	}
 }
