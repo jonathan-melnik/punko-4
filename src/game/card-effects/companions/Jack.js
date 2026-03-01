@@ -76,6 +76,7 @@ export class Jack {
     onAimStateChange(aiming) {
         if (!this.spine?.animationState) return;
         this.spine.animationState.setAnimation(0, aiming ? "attack_laser_gun_1" : "idle", aiming);
+        this.spine.skeleton.setSkinByName(aiming ? "default" : "shotgun");
     }
 
     onAimUpdate(facingRight, from, to) {

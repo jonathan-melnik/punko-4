@@ -46,10 +46,10 @@ cardData[CardId.Alien] = {
     description: "Sniperoni".toUpperCase(),
     assetKey: "alien-card",
     levels: [
-        { idleDurationMs: 1000, lockDurationMs: 3000 },
-        { idleDurationMs: 2200, lockDurationMs: 3300 },
-        { idleDurationMs: 2400, lockDurationMs: 3600 },
-        { idleDurationMs: 2600, lockDurationMs: 3900 },
+        { idleDurationMs: 1000, lockDurationMs: 3000, extraTargets: 0 },
+        { idleDurationMs: 2200, lockDurationMs: 3300, extraTargets: 2 },
+        { idleDurationMs: 2400, lockDurationMs: 3600, extraTargets: 5 },
+        { idleDurationMs: 2600, lockDurationMs: 3900, extraTargets: 7 },
     ],
 };
 cardData[CardId.Punko] = {
