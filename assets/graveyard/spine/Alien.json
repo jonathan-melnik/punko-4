@@ -2,10 +2,10 @@
 "skeleton": {
 	"hash": "aQ87g6hNxOc",
 	"spine": "4.2.43",
-	"x": -446.87,
-	"y": -82.76,
-	"width": 603.57,
-	"height": 495.83,
+	"x": -275.13,
+	"y": -19.51,
+	"width": 431.83,
+	"height": 428.54,
 	"images": "../Alien/",
 	"audio": "../Alien/"
 },
