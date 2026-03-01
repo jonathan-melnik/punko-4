@@ -13,6 +13,13 @@ const LINE_COLOR = 0xff0000;
 const MUZZLE_OFFSET_X = 5;
 const MUZZLE_OFFSET_Y = -20;
 const TARGET_OFFSET_Y = -10;
+const WEAPON_CONTAINER_DEPTH = 13;
+const WEAPON_PIVOT_OFFSET_X = 10;
+const WEAPON_PIVOT_OFFSET_Y = -22;
+const WEAPON_LOCAL_X = 8;
+const WEAPON_LOCAL_Y = 0;
+const WEAPON_CONTAINER_SCALE = 0.5;
+const WEAPON_ASSET_KEY = "jack-weapon-aim.png";
 
 export class Jack {
     constructor(scene, x, y) {
@@ -38,6 +45,9 @@ export class Jack {
         this.spine.skeleton.setSkinByName("shotgun");
         this.isInAppearanceAnimation = false;
         this.appearanceTimerMs = 0;
+        this.weaponContainer = null;
+        this.weaponSprite = null;
+        this.isAiming = false;
 
         const enemyManager = this.scene.enemyManager;
         this.shooter = new SniperShooter(this.scene, enemyManager, {
@@ -50,7 +60,31 @@ export class Jack {
             getLockDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.lockDurationMs ?? 3000,
         });
 
+        this.createAimingWeaponRig();
         this.playAppearanceAnimationIfEnabled();
+    }
+
+    createAimingWeaponRig() {
+        const weaponFrame = this.scene.assets.findAtlasFrame(WEAPON_ASSET_KEY);
+        if (!weaponFrame) {
+            console.warn(`[Jack] Weapon frame not found: ${WEAPON_ASSET_KEY}`);
+            return;
+        }
+
+        this.weaponContainer = this.scene.add.container(this._x, this._y);
+        this.weaponContainer.setDepth(WEAPON_CONTAINER_DEPTH);
+        this.weaponContainer.setScale(WEAPON_CONTAINER_SCALE);
+        this.weaponContainer.setVisible(false);
+        eventBus.emit(events.gameObject.created, this.weaponContainer, false);
+
+        this.weaponSprite = this.scene.add.image(
+            WEAPON_LOCAL_X,
+            WEAPON_LOCAL_Y,
+            weaponFrame.atlasKey,
+            weaponFrame.frameName
+        );
+        this.weaponSprite.setOrigin(0.3, 0.5);
+        this.weaponContainer.add(this.weaponSprite);
     }
 
     playAppearanceAnimationIfEnabled() {
@@ -105,8 +139,12 @@ export class Jack {
 
     onAimStateChange(aiming) {
         if (!this.spine?.animationState || this.isInAppearanceAnimation) return;
+        this.isAiming = aiming;
         this.spine.animationState.setAnimation(0, aiming ? "attack_laser_gun_1" : "idle", aiming);
-        this.spine.skeleton.setSkinByName(aiming ? "default" : "shotgun");
+        this.spine.skeleton.setSkinByName(aiming ? "no_weapon" : "shotgun");
+        if (this.weaponContainer) {
+            this.weaponContainer.setVisible(aiming);
+        }
     }
 
     onAimUpdate(facingRight, from, to) {
@@ -114,6 +152,17 @@ export class Jack {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         this.drawLockLine(facingRight, from, to);
+
+        if (!this.weaponContainer || !this.isAiming) return;
+        const muzzle = this.getMuzzlePosition(from, facingRight);
+        const directionAngle = Math.atan2((to.y + TARGET_OFFSET_Y) - muzzle.y, to.x - muzzle.x);
+        const pivotOffsetX = facingRight ? WEAPON_PIVOT_OFFSET_X : -WEAPON_PIVOT_OFFSET_X;
+        this.weaponContainer.setScale(
+            facingRight ? -WEAPON_CONTAINER_SCALE : WEAPON_CONTAINER_SCALE,
+            WEAPON_CONTAINER_SCALE
+        );
+        this.weaponContainer.setPosition(from.x + pivotOffsetX, from.y + WEAPON_PIVOT_OFFSET_Y);
+        this.weaponContainer.setRotation(facingRight ? directionAngle : directionAngle + Math.PI);
     }
 
     getMuzzlePosition(from, facingRight) {
@@ -146,6 +195,11 @@ export class Jack {
         if (this.spine) {
             this.spine.destroy();
             this.spine = null;
+        }
+        if (this.weaponContainer) {
+            this.weaponContainer.destroy(true);
+            this.weaponContainer = null;
+            this.weaponSprite = null;
         }
     }
 }

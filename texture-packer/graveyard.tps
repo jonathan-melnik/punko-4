@@ -618,6 +618,51 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">common/weapons-aim/alien-weapon-aim.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>42,23,83,46</rect>
+                <key>scale9Paddings</key>
+                <rect>42,23,83,46</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/weapons-aim/jack-weapon-aim.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>38,19,76,39</rect>
+                <key>scale9Paddings</key>
+                <rect>38,19,76,39</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/weapons-aim/razor-weapon-aim.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>40,22,79,43</rect>
+                <key>scale9Paddings</key>
+                <rect>40,22,79,43</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">graveyard-assets/base.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -751,6 +796,7 @@
                     <filename>common/screen-fx</filename>
                     <filename>common/ui</filename>
                     <filename>common/cards</filename>
+                    <filename>common/weapons-aim</filename>
                 </array>
             </struct>
         </map>

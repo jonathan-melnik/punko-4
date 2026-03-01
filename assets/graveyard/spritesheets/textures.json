@@ -235,6 +235,31 @@
 					}
 				},
 				{
+					"filename": "razor-weapon-aim.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 159,
+						"h": 87
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 159,
+						"h": 87
+					},
+					"frame": {
+						"x": 745,
+						"y": 282,
+						"w": 159,
+						"h": 87
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
 					"filename": "next-level-button.png",
 					"rotated": false,
 					"trimmed": false,
@@ -250,7 +275,7 @@
 					},
 					"frame": {
 						"x": 745,
-						"y": 327,
+						"y": 377,
 						"w": 267,
 						"h": 117
 					},
@@ -274,8 +299,8 @@
 						"h": 34
 					},
 					"frame": {
-						"x": 745,
-						"y": 282,
+						"x": 912,
+						"y": 327,
 						"w": 18,
 						"h": 34
 					},
@@ -300,7 +325,7 @@
 					},
 					"frame": {
 						"x": 745,
-						"y": 452,
+						"y": 502,
 						"w": 267,
 						"h": 117
 					},
@@ -324,8 +349,8 @@
 						"h": 22
 					},
 					"frame": {
-						"x": 771,
-						"y": 282,
+						"x": 938,
+						"y": 327,
 						"w": 22,
 						"h": 22
 					},
@@ -350,7 +375,7 @@
 					},
 					"frame": {
 						"x": 745,
-						"y": 577,
+						"y": 627,
 						"w": 223,
 						"h": 32
 					},
@@ -375,7 +400,7 @@
 					},
 					"frame": {
 						"x": 976,
-						"y": 577,
+						"y": 627,
 						"w": 39,
 						"h": 76
 					},
@@ -400,7 +425,7 @@
 					},
 					"frame": {
 						"x": 745,
-						"y": 617,
+						"y": 667,
 						"w": 206,
 						"h": 119
 					},
@@ -425,7 +450,7 @@
 					},
 					"frame": {
 						"x": 959,
-						"y": 661,
+						"y": 711,
 						"w": 61,
 						"h": 62
 					},
@@ -450,7 +475,7 @@
 					},
 					"frame": {
 						"x": 959,
-						"y": 731,
+						"y": 781,
 						"w": 55,
 						"h": 64
 					},
@@ -475,7 +500,7 @@
 					},
 					"frame": {
 						"x": 745,
-						"y": 744,
+						"y": 794,
 						"w": 198,
 						"h": 52
 					},
@@ -500,7 +525,7 @@
 					},
 					"frame": {
 						"x": 951,
-						"y": 803,
+						"y": 853,
 						"w": 68,
 						"h": 103
 					},
@@ -525,7 +550,7 @@
 					},
 					"frame": {
 						"x": 745,
-						"y": 804,
+						"y": 854,
 						"w": 183,
 						"h": 382
 					},
@@ -550,7 +575,7 @@
 					},
 					"frame": {
 						"x": 936,
-						"y": 914,
+						"y": 964,
 						"w": 82,
 						"h": 106
 					},
@@ -575,7 +600,7 @@
 					},
 					"frame": {
 						"x": 936,
-						"y": 1028,
+						"y": 1078,
 						"w": 79,
 						"h": 102
 					},
@@ -600,7 +625,7 @@
 					},
 					"frame": {
 						"x": 936,
-						"y": 1138,
+						"y": 1188,
 						"w": 79,
 						"h": 102
 					},
@@ -653,6 +678,106 @@
 						"y": 959,
 						"w": 178,
 						"h": 380
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "alien-weapon-aim.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 166,
+						"h": 92
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 166,
+						"h": 92
+					},
+					"frame": {
+						"x": 728,
+						"y": 1244,
+						"w": 166,
+						"h": 92
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "skull.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 115,
+						"h": 89
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 115,
+						"h": 89
+					},
+					"frame": {
+						"x": 902,
+						"y": 1298,
+						"w": 115,
+						"h": 89
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "jack-weapon-aim.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 152,
+						"h": 77
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 152,
+						"h": 77
+					},
+					"frame": {
+						"x": 728,
+						"y": 1344,
+						"w": 152,
+						"h": 77
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "hand-pointer.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 85,
+						"h": 115
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 85,
+						"h": 115
+					},
+					"frame": {
+						"x": 888,
+						"y": 1395,
+						"w": 85,
+						"h": 115
 					},
 					"anchor": {
 						"x": 0.5,
@@ -760,106 +885,6 @@
 					}
 				},
 				{
-					"filename": "alien-card.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 136,
-						"h": 174
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 136,
-						"h": 174
-					},
-					"frame": {
-						"x": 728,
-						"y": 1194,
-						"w": 136,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "gravestone-2.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 49,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 49,
-						"h": 86
-					},
-					"frame": {
-						"x": 872,
-						"y": 1194,
-						"w": 49,
-						"h": 86
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "hand-pointer.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 85,
-						"h": 115
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 85,
-						"h": 115
-					},
-					"frame": {
-						"x": 929,
-						"y": 1248,
-						"w": 85,
-						"h": 115
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "jack-card.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 136,
-						"h": 174
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 136,
-						"h": 174
-					},
-					"frame": {
-						"x": 872,
-						"y": 1371,
-						"w": 136,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
 					"filename": "under-attack.png",
 					"rotated": false,
 					"trimmed": true,
@@ -885,7 +910,57 @@
 					}
 				},
 				{
-					"filename": "magic-shield-card.png",
+					"filename": "gravestone-2.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 49,
+						"h": 86
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 49,
+						"h": 86
+					},
+					"frame": {
+						"x": 474,
+						"y": 1291,
+						"w": 49,
+						"h": 86
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "message-back.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 586,
+						"h": 70
+					},
+					"spriteSourceSize": {
+						"x": 84,
+						"y": 0,
+						"w": 419,
+						"h": 70
+					},
+					"frame": {
+						"x": 4,
+						"y": 1369,
+						"w": 419,
+						"h": 70
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "alien-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -899,7 +974,7 @@
 						"h": 174
 					},
 					"frame": {
-						"x": 474,
+						"x": 531,
 						"y": 1347,
 						"w": 136,
 						"h": 174
@@ -924,10 +999,110 @@
 						"h": 109
 					},
 					"frame": {
-						"x": 618,
-						"y": 1347,
+						"x": 431,
+						"y": 1385,
 						"w": 85,
 						"h": 109
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "fail.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 320,
+						"h": 319
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 320,
+						"h": 319
+					},
+					"frame": {
+						"x": 675,
+						"y": 1518,
+						"w": 320,
+						"h": 319
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "ShotgunProjectile.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 121,
+						"h": 157
+					},
+					"spriteSourceSize": {
+						"x": 23,
+						"y": 41,
+						"w": 74,
+						"h": 74
+					},
+					"frame": {
+						"x": 675,
+						"y": 1429,
+						"w": 74,
+						"h": 74
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "jack-card.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 136,
+						"h": 174
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 136,
+						"h": 174
+					},
+					"frame": {
+						"x": 4,
+						"y": 1845,
+						"w": 136,
+						"h": 174
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "magic-shield-card.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 136,
+						"h": 174
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 136,
+						"h": 174
+					},
+					"frame": {
+						"x": 148,
+						"y": 1845,
+						"w": 136,
+						"h": 174
 					},
 					"anchor": {
 						"x": 0.5,
@@ -949,8 +1124,8 @@
 						"h": 174
 					},
 					"frame": {
-						"x": 711,
-						"y": 1376,
+						"x": 292,
+						"y": 1845,
 						"w": 136,
 						"h": 174
 					},
@@ -974,110 +1149,10 @@
 						"h": 101
 					},
 					"frame": {
-						"x": 618,
-						"y": 1464,
+						"x": 436,
+						"y": 1502,
 						"w": 79,
 						"h": 101
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "play-now-button.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 296,
-						"h": 120
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 296,
-						"h": 120
-					},
-					"frame": {
-						"x": 705,
-						"y": 1558,
-						"w": 296,
-						"h": 120
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "fail.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 320,
-						"h": 319
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 320,
-						"h": 319
-					},
-					"frame": {
-						"x": 4,
-						"y": 1686,
-						"w": 320,
-						"h": 319
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "tree-1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 64,
-						"h": 103
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 64,
-						"h": 103
-					},
-					"frame": {
-						"x": 4,
-						"y": 1573,
-						"w": 64,
-						"h": 103
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "skull.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 115,
-						"h": 89
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 115,
-						"h": 89
-					},
-					"frame": {
-						"x": 76,
-						"y": 1573,
-						"w": 115,
-						"h": 89
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1099,10 +1174,60 @@
 						"h": 174
 					},
 					"frame": {
-						"x": 4,
-						"y": 1369,
+						"x": 523,
+						"y": 1529,
 						"w": 136,
 						"h": 174
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "play-now-button.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 296,
+						"h": 120
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 296,
+						"h": 120
+					},
+					"frame": {
+						"x": 4,
+						"y": 1711,
+						"w": 296,
+						"h": 120
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "tree-1.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 64,
+						"h": 103
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 64,
+						"h": 103
+					},
+					"frame": {
+						"x": 436,
+						"y": 1611,
+						"w": 64,
+						"h": 103
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1124,60 +1249,10 @@
 						"h": 174
 					},
 					"frame": {
-						"x": 148,
-						"y": 1369,
+						"x": 508,
+						"y": 1711,
 						"w": 136,
 						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "ShotgunProjectile.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 121,
-						"h": 157
-					},
-					"spriteSourceSize": {
-						"x": 23,
-						"y": 41,
-						"w": 74,
-						"h": 74
-					},
-					"frame": {
-						"x": 199,
-						"y": 1573,
-						"w": 74,
-						"h": 74
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "message-back.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 586,
-						"h": 70
-					},
-					"spriteSourceSize": {
-						"x": 84,
-						"y": 0,
-						"w": 419,
-						"h": 70
-					},
-					"frame": {
-						"x": 332,
-						"y": 1686,
-						"w": 419,
-						"h": 70
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1190,6 +1265,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:a78eb8c37560de54681afedacc8e9320:8453fd5d11f6ad02a9a1295ae4d0857f:ec9e78938c11793d4f4d7c54db86b20a$"
+		"smartupdate": "$TexturePacker:SmartUpdate:7a91f9e8f7e391306509406ae6d64ef2:94a00e1a2b08055e40e107fae13ce1e3:ec9e78938c11793d4f4d7c54db86b20a$"
 	}
 }

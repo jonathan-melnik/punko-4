@@ -7,8 +7,8 @@
 import { CollisionProjectile } from "./CollisionProjectile.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 
-const IDLE_DURATION_MS_DEFAULT = 2000;
-const LOCK_DURATION_MS_DEFAULT = 3000;
+const IDLE_DURATION_MS_DEFAULT = 500;
+const LOCK_DURATION_MS_DEFAULT = 500;
 
 export class SniperShooter {
     constructor(scene, enemyManager, callbacks = {}) {
