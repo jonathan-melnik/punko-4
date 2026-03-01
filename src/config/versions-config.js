@@ -25,6 +25,8 @@ export const defaultConfig = {
     showPlayNowInFailScreen: true,
     // keep used cards visible in hand with reduced alpha (instead of removing them)
     keepUsedCardsInHand: true,
+    // play appearance animation for Punko + companions before they can act
+    playCharacterAppearanceAnimation: true,
     // enable/disable card cooldown
     cardCooldown: true,
     // initial mana count at game start (default 6)

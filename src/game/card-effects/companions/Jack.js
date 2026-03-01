@@ -6,6 +6,7 @@ import { SniperShooter } from "../../projectiles/SniperShooter.js";
 import { eventBus, events } from "../../eventBus.js";
 import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
+import { versionsConfig } from "../../../config/game-config.js";
 
 const LINE_WIDTH = 2;
 const LINE_COLOR = 0xff0000;
@@ -35,6 +36,8 @@ export class Jack {
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
         this.spine.skeleton.setSkinByName("shotgun");
+        this.isInAppearanceAnimation = false;
+        this.appearanceTimerMs = 0;
 
         const enemyManager = this.scene.enemyManager;
         this.shooter = new SniperShooter(this.scene, enemyManager, {
@@ -46,6 +49,33 @@ export class Jack {
             getIdleDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.idleDurationMs ?? 2000,
             getLockDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.lockDurationMs ?? 3000,
         });
+
+        this.playAppearanceAnimationIfEnabled();
+    }
+
+    playAppearanceAnimationIfEnabled() {
+        if (!versionsConfig.playCharacterAppearanceAnimation) return;
+        if (!this.spine?.animationState) return;
+        const durationMs = this.getAnimationDurationMs("appearance");
+        if (durationMs <= 0) return;
+        this.isInAppearanceAnimation = true;
+        this.appearanceTimerMs = durationMs - 3000;
+        this.spine.animationState.setAnimation(0, "appearance", false);
+        this.spine.animationState.addAnimation(0, "idle", true, 0);
+    }
+
+    getAnimationDurationMs(animationName) {
+        const animation = this.spine?.skeleton?.data?.findAnimation?.(animationName);
+        if (!animation) return 0;
+        return Math.max(0, animation.duration * 1000);
+    }
+
+    updateAppearanceState(delta) {
+        if (!this.isInAppearanceAnimation) return;
+        this.appearanceTimerMs -= delta;
+        if (this.appearanceTimerMs > 0) return;
+        this.appearanceTimerMs = 0;
+        this.isInAppearanceAnimation = false;
     }
 
     drawLockLine(facingRight, from, to) {
@@ -64,7 +94,7 @@ export class Jack {
     }
 
     onRequestShoot({ facingRight, playAttackAnimation }) {
-        if (!this.spine) return;
+        if (!this.spine || this.isInAppearanceAnimation) return;
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
@@ -74,13 +104,13 @@ export class Jack {
     }
 
     onAimStateChange(aiming) {
-        if (!this.spine?.animationState) return;
+        if (!this.spine?.animationState || this.isInAppearanceAnimation) return;
         this.spine.animationState.setAnimation(0, aiming ? "attack_laser_gun_1" : "idle", aiming);
         this.spine.skeleton.setSkinByName(aiming ? "default" : "shotgun");
     }
 
     onAimUpdate(facingRight, from, to) {
-        if (!this.spine) return;
+        if (!this.spine || this.isInAppearanceAnimation) return;
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         this.drawLockLine(facingRight, from, to);
@@ -99,7 +129,8 @@ export class Jack {
     }
 
     update(delta) {
-        this.shooter.update(delta, this.getPosition(), true);
+        this.updateAppearanceState(delta);
+        this.shooter.update(delta, this.getPosition(), !this.isInAppearanceAnimation);
     }
 
     destroy() {

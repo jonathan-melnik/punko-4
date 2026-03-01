@@ -5,6 +5,7 @@
 import { RazorShooter } from "../../projectiles/RazorShooter.js";
 import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
+import { versionsConfig } from "../../../config/game-config.js";
 
 const MUZZLE_OFFSET_X = 8;
 const MUZZLE_OFFSET_Y = -25;
@@ -27,6 +28,8 @@ export class Razor {
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
         this.spine.skeleton.setSkinByName("bazooka");
+        this.isInAppearanceAnimation = false;
+        this.appearanceTimerMs = 0;
 
         const enemyManager = this.scene.enemyManager;
         this.razorShooter = new RazorShooter(this.scene, enemyManager, {
@@ -36,6 +39,33 @@ export class Razor {
             getVolleyCount: () => getCardLevelConfig(CardId.Razor, gameState.getCardLevel(CardId.Razor))?.volleyCount ?? 2,
             getCooldownMs: () => getCardLevelConfig(CardId.Razor, gameState.getCardLevel(CardId.Razor))?.cooldownMs ?? 1000,
         });
+
+        this.playAppearanceAnimationIfEnabled();
+    }
+
+    playAppearanceAnimationIfEnabled() {
+        if (!versionsConfig.playCharacterAppearanceAnimation) return;
+        if (!this.spine?.animationState) return;
+        const durationMs = this.getAnimationDurationMs("appearance");
+        if (durationMs <= 0) return;
+        this.isInAppearanceAnimation = true;
+        this.appearanceTimerMs = durationMs;
+        this.spine.animationState.setAnimation(0, "appearance", false);
+        this.spine.animationState.addAnimation(0, "idle", true, 0);
+    }
+
+    getAnimationDurationMs(animationName) {
+        const animation = this.spine?.skeleton?.data?.findAnimation?.(animationName);
+        if (!animation) return 0;
+        return Math.max(0, animation.duration * 1000);
+    }
+
+    updateAppearanceState(delta) {
+        if (!this.isInAppearanceAnimation) return;
+        this.appearanceTimerMs -= delta;
+        if (this.appearanceTimerMs > 0) return;
+        this.appearanceTimerMs = 0;
+        this.isInAppearanceAnimation = false;
     }
 
     getMuzzlePosition(from, facingRight) {
@@ -46,7 +76,7 @@ export class Razor {
     }
 
     onRequestShoot({ facingRight, playAttackAnimation }) {
-        if (!this.spine) return;
+        if (!this.spine || this.isInAppearanceAnimation) return;
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
@@ -61,7 +91,8 @@ export class Razor {
     }
 
     update(delta) {
-        this.razorShooter.update(delta, this.getPosition(), true);
+        this.updateAppearanceState(delta);
+        this.razorShooter.update(delta, this.getPosition(), !this.isInAppearanceAnimation);
     }
 
     destroy() {

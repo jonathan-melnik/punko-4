@@ -5,6 +5,7 @@
 import { TargetedShooter } from "../projectiles/TargetedShooter.js";
 import { gameState } from "../game-state.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
+import { versionsConfig } from "../../config/game-config.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
@@ -22,19 +23,48 @@ export class Punko {
         this.spine.skeleton.setSkinByName("normal");
 
         this.shootingEnabled = true;
+        this.isInAppearanceAnimation = false;
+        this.appearanceTimerMs = 0;
         this.isDead = false;
 
         this.punkoShooter = new TargetedShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
             getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000,
         });
+
+        this.playAppearanceAnimationIfEnabled();
+    }
+
+    playAppearanceAnimationIfEnabled() {
+        if (!versionsConfig.playPunkoAppearanceAnimation) return;
+        if (!this.spine?.animationState) return;
+        const durationMs = this.getAnimationDurationMs("appearance");
+        if (durationMs <= 0) return;
+        this.isInAppearanceAnimation = true;
+        this.appearanceTimerMs = durationMs;
+        this.spine.animationState.setAnimation(0, "appearance", false);
+        this.spine.animationState.addAnimation(0, "idle", true, 0);
+    }
+
+    getAnimationDurationMs(animationName) {
+        const animation = this.spine?.skeleton?.data?.findAnimation?.(animationName);
+        if (!animation) return 0;
+        return Math.max(0, animation.duration * 1000);
+    }
+
+    updateAppearanceState(delta) {
+        if (!this.isInAppearanceAnimation) return;
+        this.appearanceTimerMs -= delta;
+        if (this.appearanceTimerMs > 0) return;
+        this.appearanceTimerMs = 0;
+        this.isInAppearanceAnimation = false;
     }
 
     /**
      * Called by shooters when they want to fire: set facing and play attack animation.
      */
     onRequestShoot({ facingRight, playAttackAnimation }) {
-        if (!this.spine) return;
+        if (!this.spine || this.isInAppearanceAnimation) return;
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
@@ -57,13 +87,13 @@ export class Punko {
     }
 
     playDamagedAnimation() {
-        if (!this.spine?.animationState || this.isDead) return;
+        if (!this.spine?.animationState || this.isDead || this.isInAppearanceAnimation) return;
         this.spine.animationState.setAnimation(0, "damaged", false);
         this.spine.animationState.addAnimation(0, "idle", true, 0);
     }
 
     playLevelUpAnimation() {
-        if (!this.spine?.animationState || this.isDead) return;
+        if (!this.spine?.animationState || this.isDead || this.isInAppearanceAnimation) return;
         this.spine.animationState.setAnimation(0, "level_up", false);
         this.spine.animationState.addAnimation(0, "idle", true, 0);
     }
@@ -72,8 +102,9 @@ export class Punko {
         if (this.isDead) {
             return;
         }
+        this.updateAppearanceState(delta);
         const punkoPosition = this.getPosition();
-        this.punkoShooter.update(delta, punkoPosition, this.shootingEnabled);
+        this.punkoShooter.update(delta, punkoPosition, this.shootingEnabled && !this.isInAppearanceAnimation);
     }
 
     destroy() {
