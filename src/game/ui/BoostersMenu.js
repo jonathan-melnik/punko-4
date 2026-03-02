@@ -27,6 +27,8 @@ export class BoostersMenu {
         this.handPointer = null;
         this.handPointerTween = null;
         this.cardButtonPopTweens = [];
+        this.cardButtonsBaseLayout = [];
+        this.cardButtonsGroupPivot = null;
 
         // Depth values
         this.overlayDepth = 1000;
@@ -183,6 +185,8 @@ export class BoostersMenu {
         // Destroy existing buttons first
         this.cardButtons.forEach(button => button.destroy());
         this.cardButtons = [];
+        this.cardButtonsBaseLayout = [];
+        this.cardButtonsGroupPivot = null;
 
         const useBigButtons = versionsConfig.boostersMenu === BoostersMenuMode.bigCards;
 
@@ -252,6 +256,22 @@ export class BoostersMenu {
                 });
             }
         }
+
+        if (this.cardButtons.length > 0) {
+            this.cardButtonsBaseLayout = this.cardButtons.map(button => ({
+                button,
+                x: button.x,
+                y: button.y,
+            }));
+            const sum = this.cardButtonsBaseLayout.reduce(
+                (acc, item) => ({ x: acc.x + item.x, y: acc.y + item.y }),
+                { x: 0, y: 0 }
+            );
+            this.cardButtonsGroupPivot = {
+                x: sum.x / this.cardButtonsBaseLayout.length,
+                y: sum.y / this.cardButtonsBaseLayout.length,
+            };
+        }
     }
 
     /**
@@ -267,46 +287,58 @@ export class BoostersMenu {
 
         this.cleanupCardButtonPopTweens();
 
-        let completedCount = 0;
-        const total = this.cardButtons.length;
+        const hasLayout = this.cardButtonsBaseLayout.length > 0 && this.cardButtonsGroupPivot;
+        if (!hasLayout) {
+            if (onComplete) onComplete();
+            return;
+        }
 
-        this.cardButtons.forEach(button => {
-            if (!button?.setScaleMultiplier) {
-                completedCount += 1;
-                if (completedCount === total && onComplete) onComplete();
-                return;
-            }
+        this.applyCardButtonsGroupScale(0);
 
-            button.setScaleMultiplier(0);
-            const growTween = this.scene.tweens.addCounter({
-                from: 0,
-                to: 1.12,
-                duration: 300,
-                ease: "Cubic.easeOut",
-                onUpdate: t => {
-                    button.setScaleMultiplier(t.getValue());
-                },
-                onComplete: () => {
-                    const settleTween = this.scene.tweens.addCounter({
-                        from: 1.12,
-                        to: 1,
-                        duration: 200,
-                        ease: "Sine.easeOut",
-                        onUpdate: t => {
-                            button.setScaleMultiplier(t.getValue());
-                        },
-                        onComplete: () => {
-                            button.setScaleMultiplier(1);
-                            completedCount += 1;
-                            if (completedCount === total && onComplete) {
-                                onComplete();
-                            }
-                        },
-                    });
-                    this.cardButtonPopTweens.push(settleTween);
-                },
-            });
-            this.cardButtonPopTweens.push(growTween);
+        const scaleUpFactor = 1.3;
+
+        const growTween = this.scene.tweens.addCounter({
+            from: 1,
+            to: scaleUpFactor,
+            duration: 500,
+            ease: "Cubic.easeOut",
+            onUpdate: t => {
+                this.applyCardButtonsGroupScale(t.getValue());
+            },
+            onComplete: () => {
+                const settleTween = this.scene.tweens.addCounter({
+                    from: scaleUpFactor,
+                    to: 1,
+                    duration: 200,
+                    ease: "Sine.easeOut",
+                    onUpdate: t => {
+                        this.applyCardButtonsGroupScale(t.getValue());
+                    },
+                    onComplete: () => {
+                        this.applyCardButtonsGroupScale(1);
+                        if (onComplete) onComplete();
+                    },
+                });
+                this.cardButtonPopTweens.push(settleTween);
+            },
+        });
+        this.cardButtonPopTweens.push(growTween);
+    }
+
+    /**
+     * Scale card buttons as a single group from a shared pivot.
+     * @param {number} scale
+     */
+    applyCardButtonsGroupScale(scale) {
+        if (!this.cardButtonsGroupPivot || this.cardButtonsBaseLayout.length === 0) return;
+        const pivot = this.cardButtonsGroupPivot;
+
+        this.cardButtonsBaseLayout.forEach(({ button, x, y }) => {
+            if (!button?.setScaleMultiplier || !button?.updatePosition) return;
+            const scaledX = pivot.x + (x - pivot.x) * scale;
+            const scaledY = pivot.y + (y - pivot.y) * scale;
+            button.updatePosition(scaledX, scaledY);
+            button.setScaleMultiplier(scale);
         });
     }
 
