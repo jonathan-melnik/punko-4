@@ -40,11 +40,6 @@ export class BoostersMenu {
      * @returns {string[]}
      */
     _getEligibleCardIds() {
-        if (gameState.inventoryCardIds.length === 3) {
-            return this._filterUnavailableCardIds(
-                gameState.inventoryCardIds.filter(id => !gameState.isCardAtMaxLevel(id))
-            );
-        }
         return this._filterUnavailableCardIds(Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id)));
     }
 

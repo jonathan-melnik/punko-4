@@ -49,15 +49,16 @@ export class MagicShieldManager {
 
         const enemies = this.scene.enemyManager.getEnemies();
         for (const enemy of enemies) {
-            if (!enemy.isActive || enemy.isDying?.()) {
+            if (!enemy.isActive) {
                 continue;
             }
+            const isDying = enemy.isDying?.();
             const dx = enemy.x - shieldCenterX;
             const dy = enemy.y - shieldCenterY;
             const dist = Math.sqrt(dx * dx + dy * dy);
             const isInAttackRing = dist >= SHIELD_PUSH_RADIUS && dist <= SHIELD_PUSH_RADIUS + SHIELD_ATTACK_RING_WIDTH;
 
-            if (isInAttackRing) {
+            if (!isDying && isInAttackRing) {
                 enemy.isAttackingShield = true;
                 enemy.canWalk = false;
                 if (!enemy.isAttacking) {
@@ -68,7 +69,7 @@ export class MagicShieldManager {
             }
 
             // Enemy left the shield ring, restore normal walking state.
-            if (enemy.isAttackingShield) {
+            if (!isDying && enemy.isAttackingShield) {
                 enemy.isAttackingShield = false;
                 enemy.isAttacking = false;
                 enemy.canWalk = true;
