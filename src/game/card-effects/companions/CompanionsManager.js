@@ -45,14 +45,15 @@ export class CompanionsManager {
         }
         const slot = SLOT_POSITIONS[this.nextSlotIndex];
         this.nextSlotIndex++;
+        const initialFacingRight = slot.x < centerX;
         if (cardId === CardId.Razor) {
-            const razor = new Razor(this.scene, slot.x, slot.y);
+            const razor = new Razor(this.scene, slot.x, slot.y, { initialFacingRight });
             this.razors.push(razor);
         } else if (cardId === CardId.Jack) {
-            const jack = new Jack(this.scene, slot.x, slot.y);
+            const jack = new Jack(this.scene, slot.x, slot.y, { initialFacingRight });
             this.jacks.push(jack);
         } else {
-            const alien = new Alien(this.scene, slot.x, slot.y);
+            const alien = new Alien(this.scene, slot.x, slot.y, { initialFacingRight });
             this.aliens.push(alien);
         }
     }

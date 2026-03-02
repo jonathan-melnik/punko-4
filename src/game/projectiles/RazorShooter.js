@@ -22,6 +22,7 @@ export class RazorShooter {
         this.getCooldownMs = callbacks.getCooldownMs || (() => COOLDOWN_MS_DEFAULT);
 
         this.shootTimer = 0;
+        this.firstShotPending = true;
         this.currentTargets = [];
         this.projectiles = [];
         this._destroyed = false;
@@ -143,10 +144,18 @@ export class RazorShooter {
         if (shootingEnabled) {
             const enemies = this.enemyManager.getEnemies();
             if (enemies.length > 0) {
+                if (this.firstShotPending) {
+                    const fired = this.tryShoot(shooterPosition);
+                    if (fired) {
+                        this.firstShotPending = false;
+                        this.shootTimer = 0;
+                    }
+                } else {
                 this.shootTimer += delta;
                 if (this.shootTimer >= this.getCooldownMs()) {
                     this.tryShoot(shooterPosition);
                     this.shootTimer = 0;
+                }
                 }
             } else {
                 this.setCurrentTargets([]);

@@ -25,11 +25,12 @@ const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "alien-weapon-aim.png";
 
 export class Alien {
-    constructor(scene, x, y) {
+    constructor(scene, x, y, options = {}) {
         this.scene = scene;
         this._x = x;
         this._y = y;
         this.scale = 0.1;
+        this.initialFacingRight = options.initialFacingRight ?? false;
 
         this.lineGraphics = this.scene.add.graphics();
         this.lineGraphics.setDepth(12);
@@ -43,7 +44,7 @@ export class Alien {
             "idle",
             true
         );
-        this.spine.setScale(this.scale);
+        this.spine.setScale(this.initialFacingRight ? -this.scale : this.scale, this.scale);
         this.spine.setDepth(12);
         this.spine.skeleton.setSkinByName("laser_gun");
         this.isInAppearanceAnimation = false;

@@ -9,13 +9,15 @@ import { versionsConfig } from "../../../config/game-config.js";
 
 const MUZZLE_OFFSET_X = 8;
 const MUZZLE_OFFSET_Y = -25;
+const ATTACK_BAZOOKA_CUT_MS = 1000;
 
 export class Razor {
-    constructor(scene, x, y) {
+    constructor(scene, x, y, options = {}) {
         this.scene = scene;
         this._x = x;
         this._y = y;
         this.scale = 0.1;
+        this.initialFacingRight = options.initialFacingRight ?? false;
 
         this.spine = this.scene.spineManager.createSpine(
             this._x,
@@ -25,11 +27,12 @@ export class Razor {
             "idle",
             true
         );
-        this.spine.setScale(this.scale);
+        this.spine.setScale(this.initialFacingRight ? -this.scale : this.scale, this.scale);
         this.spine.setDepth(12);
         this.spine.skeleton.setSkinByName("bazooka");
         this.isInAppearanceAnimation = false;
         this.appearanceTimerMs = 0;
+        this.attackToIdleTimer = null;
 
         const enemyManager = this.scene.enemyManager;
         this.razorShooter = new RazorShooter(this.scene, enemyManager, {
@@ -80,8 +83,22 @@ export class Razor {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
+            if (this.attackToIdleTimer) {
+                this.scene.time.removeEvent(this.attackToIdleTimer);
+                this.attackToIdleTimer = null;
+            }
             this.spine.animationState.setAnimation(0, "attack_bazooka", false);
-            this.spine.animationState.addAnimation(0, "idle", true, 0);
+            const attackDurationMs = this.getAnimationDurationMs("attack_bazooka");
+            if (attackDurationMs > 0) {
+                const idleDelayMs = Math.max(0, attackDurationMs - ATTACK_BAZOOKA_CUT_MS);
+                this.attackToIdleTimer = this.scene.time.delayedCall(idleDelayMs, () => {
+                    this.attackToIdleTimer = null;
+                    if (!this.spine || this.isInAppearanceAnimation || !this.spine.animationState) return;
+                    this.spine.animationState.setAnimation(0, "idle", true);
+                });
+            } else {
+                this.spine.animationState.addAnimation(0, "idle", true, 0);
+            }
         }
     }
 
@@ -99,6 +116,10 @@ export class Razor {
         if (this.razorShooter) {
             this.razorShooter.destroy();
             this.razorShooter = null;
+        }
+        if (this.attackToIdleTimer) {
+            this.scene.time.removeEvent(this.attackToIdleTimer);
+            this.attackToIdleTimer = null;
         }
         if (this.spine) {
             this.spine.destroy();

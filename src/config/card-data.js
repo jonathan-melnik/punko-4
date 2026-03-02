@@ -74,10 +74,10 @@ cardData[CardId.Razor] = {
     description: "Misilazos\npara todos\ny todas".toUpperCase(),
     assetKey: "razor-card",
     levels: [
-        { volleyCount: 2, cooldownMs: 2000 },
-        { volleyCount: 3, cooldownMs: 2000 },
+        { volleyCount: 2, cooldownMs: 4000 },
+        { volleyCount: 3, cooldownMs: 3000 },
+        { volleyCount: 4, cooldownMs: 3000 },
         { volleyCount: 4, cooldownMs: 2000 },
-        { volleyCount: 4, cooldownMs: 1000 },
     ],
 };
 cardData[CardId.MagicShield] = {

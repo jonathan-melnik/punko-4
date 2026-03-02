@@ -23,11 +23,12 @@ const WEAPON_ASSET_KEY = "jack-weapon-aim.png";
 const DEBUG_JACK_LOGS = true;
 
 export class Jack {
-    constructor(scene, x, y) {
+    constructor(scene, x, y, options = {}) {
         this.scene = scene;
         this._x = x;
         this._y = y;
         this.scale = 0.1;
+        this.initialFacingRight = options.initialFacingRight ?? false;
 
         this.lineGraphics = this.scene.add.graphics();
         this.lineGraphics.setDepth(12);
@@ -41,7 +42,7 @@ export class Jack {
             "idle",
             true
         );
-        this.spine.setScale(this.scale);
+        this.spine.setScale(this.initialFacingRight ? -this.scale : this.scale, this.scale);
         this.spine.setDepth(12);
         this.spine.skeleton.setSkinByName("shotgun");
         this.isInAppearanceAnimation = false;
