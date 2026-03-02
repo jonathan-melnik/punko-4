@@ -294,24 +294,28 @@ export class BoostersMenu {
      * Handle card selection. Add to inventory or level up, consume mana, emit cardUsed, then resolve.
      */
     selectCard(cardId) {
+        let leveledUp = false;
         if (!gameState.inventoryCardIds.includes(cardId)) {
-            gameState.addCardToInventory(cardId);
+            const addedToInventory = gameState.addCardToInventory(cardId);
+            // Punko is already present in scene from startup, so first pick should
+            // still play the level-up effect on him.
+            leveledUp = addedToInventory && cardId === CardId.Punko;
         } else {
-            gameState.levelUpCard(cardId);
+            leveledUp = gameState.levelUpCard(cardId);
         }
 
         const manaCost = getCardManaCost(cardId);
         const manaMeter = this.scene.uiManager?.manaMeter;
-        if (manaMeter && manaMeter.manaCount < manaCost) {
-            this.scene.errorMessageManager?.showInsufficientMana?.();
-            return;
-        }
         if (manaMeter) {
             manaMeter.consumeMana(manaCost);
         }
 
         // Hide the menu
         this.hide();
+
+        if (leveledUp) {
+            this.playCharacterLevelUpEffect(cardId);
+        }
 
         // Resolve the promise with the selected card ID
         if (this.resolveSelection) {
@@ -321,6 +325,30 @@ export class BoostersMenu {
 
         eventBus.emit(events.boostersMenu.cardSelected, cardId);
         eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
+    }
+
+    getCharacterSpineForCard(cardId) {
+        if (cardId === CardId.Punko) {
+            return this.scene.punko?.spine ?? null;
+        }
+        if (cardId === CardId.Razor) {
+            return this.scene.companionsManager?.razors?.[0]?.spine ?? null;
+        }
+        if (cardId === CardId.Jack) {
+            return this.scene.companionsManager?.jacks?.[0]?.spine ?? null;
+        }
+        if (cardId === CardId.Alien) {
+            return this.scene.companionsManager?.aliens?.[0]?.spine ?? null;
+        }
+        return null;
+    }
+
+    playCharacterLevelUpEffect(cardId) {
+        const targetSpine = this.getCharacterSpineForCard(cardId);
+        if (!targetSpine) {
+            return;
+        }
+        this.scene.effectsManager?.showCharacterLevelUpEffect(targetSpine);
     }
 
     /**
