@@ -63,7 +63,7 @@ export class SniperShooter {
 
     isTargetValid(target) {
         const xInsideScreen = target.spine.x > 0 && target.spine.x < screenUtils.getViewportRightInDesign();
-        const yInsideScreen = target.spine.y > 0 && target.spine.y < screenUtils.getViewportBottomInDesign();
+        const yInsideScreen = target.spine.y > 100 && target.spine.y < screenUtils.getViewportBottomInDesign();
         if (!xInsideScreen || !yInsideScreen) return false;
         return target && target.isActive && !target.isDead && target.spine;
     }

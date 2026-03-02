@@ -12,6 +12,9 @@ import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 import { gameState } from "../game-state.js";
 
+const COMPANION_CARD_IDS = new Set([CardId.Razor, CardId.Jack, CardId.Alien]);
+const MAX_COMPANIONS = 2;
+
 export class BoostersMenu {
     constructor(scene) {
         this.scene = scene;
@@ -38,9 +41,38 @@ export class BoostersMenu {
      */
     _getEligibleCardIds() {
         if (gameState.inventoryCardIds.length === 3) {
-            return gameState.inventoryCardIds.filter(id => !gameState.isCardAtMaxLevel(id));
+            return this._filterUnavailableCardIds(
+                gameState.inventoryCardIds.filter(id => !gameState.isCardAtMaxLevel(id))
+            );
         }
-        return Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
+        return this._filterUnavailableCardIds(Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id)));
+    }
+
+    /**
+     * Remove cards that cannot currently be offered in boosters menu:
+     * - new companion cards when 2 companions are already active
+     * - magic shield card when a shield is currently active
+     * @param {string[]} cardIds
+     * @returns {string[]}
+     */
+    _filterUnavailableCardIds(cardIds) {
+        const companionCount =
+            (this.scene.companionsManager?.razors?.length ?? 0) +
+            (this.scene.companionsManager?.jacks?.length ?? 0) +
+            (this.scene.companionsManager?.aliens?.length ?? 0);
+        const hasMaxCompanions = companionCount >= MAX_COMPANIONS;
+        const hasActiveMagicShield = Boolean(this.scene.cardEffectsCoordinator?.getActiveMagicShield?.());
+
+        return cardIds.filter(cardId => {
+            const isOwnedCompanion = COMPANION_CARD_IDS.has(cardId) && gameState.inventoryCardIds.includes(cardId);
+            if (hasMaxCompanions && COMPANION_CARD_IDS.has(cardId) && !isOwnedCompanion) {
+                return false;
+            }
+            if (hasActiveMagicShield && cardId === CardId.MagicShield) {
+                return false;
+            }
+            return true;
+        });
     }
 
     /**
@@ -78,7 +110,7 @@ export class BoostersMenu {
             idsToShow = this._pickRandomCardIds(pool, 3);
         } else {
             // Explicit list from script: filter out cards already at max level
-            idsToShow = cardIds.filter(id => !gameState.isCardAtMaxLevel(id));
+            idsToShow = this._filterUnavailableCardIds(cardIds.filter(id => !gameState.isCardAtMaxLevel(id)));
         }
 
         let cardsToShow = idsToShow

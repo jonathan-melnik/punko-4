@@ -5,6 +5,7 @@
 
 import { MagicProjectile } from "./MagicProjectile.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 
 const PROJECTILE_OFFSET = { x: 0, y: 0 };
 const PROJECTILE_ANIMATION_DELAY_MS = 50;
@@ -14,7 +15,7 @@ export class TargetedShooter {
     constructor(scene, enemyManager, callbacks = {}) {
         this.scene = scene;
         this.enemyManager = enemyManager;
-        this.onRequestShoot = callbacks.onRequestShoot || (() => {});
+        this.onRequestShoot = callbacks.onRequestShoot || (() => { });
         this.getCooldownMs = callbacks.getCooldownMs || (() => null);
 
         this.currentTarget = null;
@@ -24,12 +25,15 @@ export class TargetedShooter {
     }
 
     isTargetValid(target) {
+        const xInsideScreen = target.spine.x > 0 && target.spine.x < screenUtils.getViewportRightInDesign();
+        const yInsideScreen = target.spine.y > 100 && target.spine.y < screenUtils.getViewportBottomInDesign();
+        if (!xInsideScreen || !yInsideScreen) return false;
         return !!(target && target.spine && !target.isDead && target.isActive);
     }
 
     reserveCurrentTarget() {
         if (!this.enemyManager?.setShooterTargets) return;
-        if (this.isTargetValid(this.currentTarget)) {
+        if (this.currentTarget && this.isTargetValid(this.currentTarget)) {
             this.enemyManager.setShooterTargets(this, [this.currentTarget]);
         } else {
             this.enemyManager.clearShooterTargets(this);
@@ -51,7 +55,7 @@ export class TargetedShooter {
         }
 
         let targetEnemy = null;
-        if (this.isTargetValid(this.currentTarget)) {
+        if (this.currentTarget && this.isTargetValid(this.currentTarget)) {
             targetEnemy = this.currentTarget;
         } else {
             this.currentTarget = null;

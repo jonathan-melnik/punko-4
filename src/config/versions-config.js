@@ -78,7 +78,7 @@ export const defaultConfig = {
     },
     values: {
         boss: { speed: 16 },
-        enemies: { speed: 18 },
+        enemies: { speed: 10 },
         punko: {
             damage: 50,
             cooldowns: {
