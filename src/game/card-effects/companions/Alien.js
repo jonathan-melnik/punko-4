@@ -7,15 +7,17 @@ import { eventBus, events } from "../../eventBus.js";
 import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { versionsConfig } from "../../../config/game-config.js";
+import { AlienLockLineRenderer } from "./AlienLockLineRenderer.js";
 
-const LINE_WIDTH = 2;
-const LINE_COLOR = 0xff0000;
-const MUZZLE_OFFSET_X = 5;
-const MUZZLE_OFFSET_Y = -20;
+const LINE_WIDTH = 5;
+const LINE_COLOR = 0x60ff00;
+const MUZZLE_OFFSET_X = 8;
+const MUZZLE_OFFSET_Y = -28;
 const TARGET_OFFSET_Y = -10;
 const ARC_CONTROL_BASE_OFFSET_Y = 20;
 const ARC_CONTROL_SCALE_BY_DISTANCE = 0.15;
 const ARC_SEGMENTS = 16;
+const LOCK_LINE_DEPTH = 15;
 const WEAPON_CONTAINER_DEPTH = 13;
 const WEAPON_PIVOT_OFFSET_X = 10;
 const WEAPON_PIVOT_OFFSET_Y = -22;
@@ -23,6 +25,15 @@ const WEAPON_LOCAL_X = 8;
 const WEAPON_LOCAL_Y = 0;
 const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "alien-weapon-aim.png";
+const TARGET_EFFECT_DEPTH = 14;
+const TARGET_EFFECT_OFFSET_Y = -10;
+const TARGET_EFFECT_PRESET = "fullCombo";
+// Available presets: "starPulse", "starCirclePulse", "fullCombo"
+const TARGET_EFFECT_FRAMES = {
+    circle: "circleEffectiveEffect.png",
+    star: "flashEffectiveEffect.png",
+    light: "lightEffectiveEffect.png",
+};
 
 export class Alien {
     constructor(scene, x, y, options = {}) {
@@ -32,9 +43,6 @@ export class Alien {
         this.scale = 0.1;
         this.initialFacingRight = options.initialFacingRight ?? false;
 
-        this.lineGraphics = this.scene.add.graphics();
-        this.lineGraphics.setDepth(12);
-        eventBus.emit(events.gameObject.created, this.lineGraphics, false);
 
         this.spine = this.scene.spineManager.createSpine(
             this._x,
@@ -52,6 +60,17 @@ export class Alien {
         this.weaponContainer = null;
         this.weaponSprite = null;
         this.isAiming = false;
+        this.targetEffectFrameMap = this.loadTargetEffectFrames();
+        this.targetEffects = [];
+        this.lockLineRenderer = new AlienLockLineRenderer(this.scene, {
+            lineWidth: LINE_WIDTH,
+            baseColor: LINE_COLOR,
+            depth: LOCK_LINE_DEPTH,
+            arcSegments: ARC_SEGMENTS,
+            arcControlBaseOffsetY: ARC_CONTROL_BASE_OFFSET_Y,
+            arcControlScaleByDistance: ARC_CONTROL_SCALE_BY_DISTANCE,
+            targetOffsetY: TARGET_OFFSET_Y,
+        });
 
         const enemyManager = this.scene.enemyManager;
         this.shooter = new AlienChainShooter(this.scene, enemyManager, {
@@ -91,6 +110,274 @@ export class Alien {
         this.weaponContainer.add(this.weaponSprite);
     }
 
+    loadTargetEffectFrames() {
+        const frameMap = {};
+        for (const [name, key] of Object.entries(TARGET_EFFECT_FRAMES)) {
+            const frame = this.scene.assets.findAtlasFrame(key);
+            if (!frame) {
+                console.warn(`[Alien] Target effect frame not found: ${key}`);
+                continue;
+            }
+            frameMap[name] = frame;
+        }
+        return frameMap;
+    }
+
+    createTargetEffectSlot() {
+        const slot = {
+            container: this.scene.add.container(0, 0),
+            star: null,
+            circle: null,
+            light: null,
+            tweens: [],
+            active: false,
+        };
+        slot.container.setDepth(TARGET_EFFECT_DEPTH);
+        slot.container.setVisible(false);
+        eventBus.emit(events.gameObject.created, slot.container, false);
+
+        if (this.targetEffectFrameMap.light) {
+            slot.light = this.scene.add.image(
+                0,
+                0,
+                this.targetEffectFrameMap.light.atlasKey,
+                this.targetEffectFrameMap.light.frameName
+            );
+            slot.container.add(slot.light);
+        }
+        if (this.targetEffectFrameMap.circle) {
+            slot.circle = this.scene.add.image(
+                0,
+                0,
+                this.targetEffectFrameMap.circle.atlasKey,
+                this.targetEffectFrameMap.circle.frameName
+            );
+            slot.container.add(slot.circle);
+        }
+        if (this.targetEffectFrameMap.star) {
+            slot.star = this.scene.add.image(
+                0,
+                0,
+                this.targetEffectFrameMap.star.atlasKey,
+                this.targetEffectFrameMap.star.frameName
+            );
+            slot.container.add(slot.star);
+        }
+
+        this.resetTargetEffectVisual(slot);
+        return slot;
+    }
+
+    ensureTargetEffectSlots(requiredCount) {
+        while (this.targetEffects.length < requiredCount) {
+            this.targetEffects.push(this.createTargetEffectSlot());
+        }
+    }
+
+    resetTargetEffectVisual(slot) {
+        if (slot.light) {
+            slot.light.setVisible(false);
+            slot.light.setAlpha(0);
+            slot.light.setScale(0.01);
+            slot.light.setRotation(0);
+        }
+        if (slot.circle) {
+            slot.circle.setVisible(false);
+            slot.circle.setAlpha(0);
+            slot.circle.setScale(0.01);
+            slot.circle.setRotation(0);
+        }
+        if (slot.star) {
+            slot.star.setVisible(false);
+            slot.star.setAlpha(0);
+            slot.star.setScale(0.01);
+            slot.star.setRotation(0);
+        }
+    }
+
+    startTargetEffectAnimation(slot) {
+        if (slot.active) return;
+        slot.active = true;
+        this.resetTargetEffectVisual(slot);
+
+        if (TARGET_EFFECT_PRESET === "starPulse") {
+            if (!slot.star) return;
+            slot.star.setVisible(true);
+            slot.star.setAlpha(0.85);
+            slot.star.setScale(0.24);
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.star,
+                alpha: { from: 1, to: 0.35 },
+                duration: 220,
+                yoyo: true,
+                repeat: -1,
+                ease: "Sine.easeInOut",
+            }));
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.star,
+                scale: { from: 0.2, to: 0.3 },
+                duration: 300,
+                yoyo: true,
+                repeat: -1,
+                ease: "Quad.easeInOut",
+            }));
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.star,
+                angle: { from: 0, to: 45 },
+                duration: 900,
+                yoyo: true,
+                repeat: -1,
+                ease: "Sine.easeInOut",
+            }));
+            return;
+        }
+
+        if (TARGET_EFFECT_PRESET === "starCirclePulse") {
+            if (slot.circle) {
+                slot.circle.setVisible(true);
+                slot.circle.setAlpha(0.5);
+                slot.circle.setScale(0.36);
+                slot.tweens.push(this.scene.tweens.add({
+                    targets: slot.circle,
+                    scale: { from: 0.32, to: 0.4 },
+                    duration: 380,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "Sine.easeInOut",
+                }));
+                slot.tweens.push(this.scene.tweens.add({
+                    targets: slot.circle,
+                    alpha: { from: 0.65, to: 0.25 },
+                    duration: 340,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "Sine.easeInOut",
+                }));
+            }
+            if (slot.star) {
+                slot.star.setVisible(true);
+                slot.star.setAlpha(0.95);
+                slot.star.setScale(0.23);
+                slot.tweens.push(this.scene.tweens.add({
+                    targets: slot.star,
+                    alpha: { from: 1, to: 0.5 },
+                    duration: 200,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "Quad.easeInOut",
+                }));
+                slot.tweens.push(this.scene.tweens.add({
+                    targets: slot.star,
+                    angle: { from: 0, to: 90 },
+                    duration: 1000,
+                    repeat: -1,
+                    ease: "Linear",
+                }));
+            }
+            return;
+        }
+
+        if (slot.light) {
+            slot.light.setVisible(true);
+            slot.light.setAlpha(0.15);
+            slot.light.setScale(1);
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.light,
+                alpha: { from: 0.08, to: 0.25 },
+                duration: 300,
+                yoyo: true,
+                repeat: -1,
+                ease: "Sine.easeInOut",
+            }));
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.light,
+                scale: { from: 0.52, to: 0.7 },
+                duration: 420,
+                yoyo: true,
+                repeat: -1,
+                ease: "Sine.easeInOut",
+            }));
+        }
+        if (slot.circle) {
+            slot.circle.setVisible(true);
+            slot.circle.setAlpha(0.65);
+            slot.circle.setScale(0.4);
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.circle,
+                angle: { from: 0, to: 360 },
+                duration: 500,
+                repeat: -1,
+                ease: "Linear",
+            }));
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.circle,
+                alpha: { from: 0.55, to: 0.2 },
+                duration: 350,
+                yoyo: true,
+                repeat: -1,
+                ease: "Sine.easeInOut",
+            }));
+        }
+        if (slot.star) {
+            slot.star.setVisible(true);
+            slot.star.setAlpha(1);
+            slot.star.setTint(LINE_COLOR);
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.star,
+                alpha: { from: 1, to: 0.75 },
+                duration: 180,
+                yoyo: true,
+                repeat: -1,
+                ease: "Quad.easeOut",
+            }));
+            slot.tweens.push(this.scene.tweens.add({
+                targets: slot.star,
+                scale: { from: 0.7, to: 0.9 },
+                duration: 100,
+                yoyo: true,
+                repeat: -1,
+                ease: "Back.easeOut",
+            }));
+        }
+    }
+
+    stopTargetEffectAnimation(slot) {
+        if (!slot.active && !slot.container.visible) return;
+        for (const tween of slot.tweens) {
+            tween?.remove();
+        }
+        slot.tweens.length = 0;
+        slot.active = false;
+        slot.container.setVisible(false);
+        this.resetTargetEffectVisual(slot);
+    }
+
+    updateTargetEffects(primary, extras = []) {
+        const targets = [primary, ...extras];
+        this.ensureTargetEffectSlots(targets.length);
+        for (let i = 0; i < this.targetEffects.length; i++) {
+            const slot = this.targetEffects[i];
+            if (i >= targets.length) {
+                this.stopTargetEffectAnimation(slot);
+                continue;
+            }
+            const targetPoint = targets[i];
+            if (!targetPoint) {
+                this.stopTargetEffectAnimation(slot);
+                continue;
+            }
+            slot.container.setPosition(targetPoint.x, targetPoint.y + TARGET_EFFECT_OFFSET_Y);
+            slot.container.setVisible(true);
+            this.startTargetEffectAnimation(slot);
+        }
+    }
+
+    clearTargetEffects() {
+        for (const slot of this.targetEffects) {
+            this.stopTargetEffectAnimation(slot);
+        }
+    }
+
     playAppearanceAnimationIfEnabled() {
         if (!versionsConfig.playCharacterAppearanceAnimation) return;
         if (!this.spine?.animationState) return;
@@ -117,47 +404,19 @@ export class Alien {
     }
 
     drawLockLine(facingRight, from, primary, extras = []) {
-        if (!this.lineGraphics) return;
-        this.lineGraphics.clear();
-        this.lineGraphics.lineStyle(LINE_WIDTH, LINE_COLOR, 1);
-
-        const muzzle = this.getMuzzlePosition(from, facingRight);
-        const primaryPoint = { x: primary.x, y: primary.y + TARGET_OFFSET_Y };
-        const control = this.getArcControlPoint(muzzle, primaryPoint);
-
-        this.lineGraphics.beginPath();
-        this.lineGraphics.moveTo(muzzle.x, muzzle.y);
-        this.drawQuadraticArc(muzzle, control, primaryPoint);
-
-        for (const extra of extras) {
-            const extraPoint = { x: extra.x, y: extra.y + TARGET_OFFSET_Y };
-            this.lineGraphics.moveTo(primaryPoint.x, primaryPoint.y);
-            this.lineGraphics.lineTo(extraPoint.x, extraPoint.y);
-        }
-
-        this.lineGraphics.strokePath();
-    }
-
-    drawQuadraticArc(start, control, end) {
-        for (let i = 1; i <= ARC_SEGMENTS; i++) {
-            const t = i / ARC_SEGMENTS;
-            const inv = 1 - t;
-            const x = (inv * inv * start.x) + (2 * inv * t * control.x) + (t * t * end.x);
-            const y = (inv * inv * start.y) + (2 * inv * t * control.y) + (t * t * end.y);
-            this.lineGraphics.lineTo(x, y);
-        }
-    }
-
-    getArcControlPoint(start, end) {
-        const midX = (start.x + end.x) * 0.5;
-        const midY = (start.y + end.y) * 0.5;
-        const distance = Math.hypot(end.x - start.x, end.y - start.y);
-        const lift = ARC_CONTROL_BASE_OFFSET_Y + (distance * ARC_CONTROL_SCALE_BY_DISTANCE);
-        return { x: midX, y: midY - lift };
+        if (!this.lockLineRenderer) return;
+        this.lockLineRenderer.draw({
+            from,
+            facingRight,
+            primary,
+            extras,
+            getMuzzlePosition: (origin, isFacingRight) => this.getMuzzlePosition(origin, isFacingRight),
+        });
     }
 
     clearLockLine() {
-        if (this.lineGraphics) this.lineGraphics.clear();
+        this.lockLineRenderer?.clear();
+        this.clearTargetEffects();
     }
 
     onRequestShoot({ facingRight, playAttackAnimation }) {
@@ -178,6 +437,9 @@ export class Alien {
         if (this.weaponContainer) {
             this.weaponContainer.setVisible(aiming);
         }
+        if (!aiming) {
+            this.clearTargetEffects();
+        }
     }
 
     onAimUpdate(aimData) {
@@ -186,6 +448,7 @@ export class Alien {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         this.drawLockLine(facingRight, from, primary, extras);
+        this.updateTargetEffects(primary, extras);
 
         if (!this.weaponContainer || !this.isAiming) return;
         const muzzle = this.getMuzzlePosition(from, facingRight);
@@ -222,9 +485,9 @@ export class Alien {
             this.shooter = null;
         }
         this.clearLockLine();
-        if (this.lineGraphics) {
-            this.lineGraphics.destroy();
-            this.lineGraphics = null;
+        if (this.lockLineRenderer) {
+            this.lockLineRenderer.destroy();
+            this.lockLineRenderer = null;
         }
         if (this.spine) {
             this.spine.destroy();
@@ -235,5 +498,10 @@ export class Alien {
             this.weaponContainer = null;
             this.weaponSprite = null;
         }
+        for (const slot of this.targetEffects) {
+            this.stopTargetEffectAnimation(slot);
+            slot.container?.destroy(true);
+        }
+        this.targetEffects.length = 0;
     }
 }
