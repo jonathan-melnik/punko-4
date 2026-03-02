@@ -16,7 +16,7 @@ export const defaultConfig = {
     // enable/disable enemies static until action
     enemiesStaticUntilAction: false,
     // boosters menu mode: BoostersMenuMode enum values
-    boostersMenu: BoostersMenuMode.bigCards,
+    boostersMenu: BoostersMenuMode.smallCards,
     // display the rewards at the end of the game
     showRewardsAtEnd: true,
     // enable/disable auto redirect to store on success

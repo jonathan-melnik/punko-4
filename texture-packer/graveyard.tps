@@ -346,6 +346,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">common/ui/CardSelectContainerSmall.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>0.5</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>92,116,183,233</rect>
+                <key>scale9Paddings</key>
+                <rect>92,116,183,233</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">common/ui/SelectCardForDeckRibbon.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>

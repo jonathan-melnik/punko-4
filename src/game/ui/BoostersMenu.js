@@ -148,7 +148,7 @@ export class BoostersMenu {
             this.labelImage = this.scene.imageManager.addImageWithConfig({
                 assetKey: "SelectCardForDeckRibbon",
                 x: centerX,
-                y: useBigButtons ? centerY - 200 : centerY - 80,
+                y: useBigButtons ? centerY - 200 : centerY - 125,
                 origin: { x: 0.5, y: 0.5 },
                 depth: this.menuDepth,
                 scale: 0.6,
@@ -214,19 +214,23 @@ export class BoostersMenu {
                 });
             }
         } else {
-            const gapBetweenButtons = 20;
-            const buttonY = centerY + 15;
+            const scaleFactor = cardsToShow.length === 3 ? 0.9 : 1;
+            const gapBetweenButtons = cardsToShow.length === 3 ? 12 : 20;
+            const buttonY = centerY - 20;
 
-            // Use CardSelectButtonSmall (small buttons)
             for (let i = 0; i < cardsToShow.length; i++) {
                 const cardConfig = cardsToShow[i];
                 const button = new CardSelectButtonSmall({
                     scene: this.scene,
+                    text: cardConfig.text,
+                    description: cardConfig.description || "",
                     cardId: cardConfig.id,
-                    starCount: gameState.getCardLevel(cardConfig.id),
+                    starCount: gameState.getNextCardLevel(cardConfig.id),
                     onPointerDown: () => this.selectCard(cardConfig.id),
+                    depth: this.menuDepth,
+                    textDepth: this.menuDepth + 1,
+                    scaleFactor: scaleFactor,
                 });
-                button.create(this.menuDepth);
                 this.cardButtons.push(button);
             }
 
@@ -250,9 +254,8 @@ export class BoostersMenu {
     startHandPointer() {
         if (this.cardButtons.length === 0) return;
         const firstCard = this.cardButtons[0];
-        const offsetX = 40;
-        const cardX = firstCard.x + offsetX;
-        const cardY = firstCard.y + 115;
+        const cardX = firstCard.x + 40;
+        const cardY = firstCard.y + 85;
 
         this.handPointer = this.scene.imageManager.addImageWithConfig({
             assetKey: "ui/hand-pointer",
@@ -260,12 +263,13 @@ export class BoostersMenu {
             y: cardY,
             origin: { x: 0.5, y: 0.5 },
             depth: this.menuDepth + 2,
-            scale: 0.8,
+            scale: 0.7,
         });
         if (!this.handPointer) return;
 
         this.handPointerTween = this.scene.tweens.add({
             targets: this.handPointer,
+            x: cardX - 5,
             y: cardY - 20,
             duration: 600,
             yoyo: true,
