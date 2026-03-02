@@ -74,10 +74,6 @@ export default class GameScene extends Phaser.Scene {
         this.ATTACK_DAMAGE_INTERVAL = 1000; // 1 second between damage ticks
         this.DAMAGE_PER_HIT = 1; // Damage per attacking enemy per interval
 
-        // Boosters menu: show every 10s when eligible (not when all 3 inventory cards are maxed)
-        this.boostersMenuTimerMs = 0;
-        this.BOOSTERS_MENU_INTERVAL_MS = 10000;
-
         this.debugOverlay = null;
     }
 
@@ -96,6 +92,9 @@ export default class GameScene extends Phaser.Scene {
         eventBus.on(events.game.gameUnpaused, () => {
             this.isPaused = false;
             this.resumeSpineAnimations();
+        });
+        eventBus.on(events.boostersMenu.closed, () => {
+            this.punko?.onBoostersMenuClosed?.();
         });
 
         // Reset game state flags to ensure clean start
@@ -356,24 +355,6 @@ export default class GameScene extends Phaser.Scene {
             endEffects?.();
         }
 
-        // Boosters menu: every 10s show menu (random inventory-aware) unless all 3 inventory cards are maxed
-        if (
-            !this.isGameOver &&
-            this.boostersMenu &&
-            !this.boostersMenu.isVisible
-        ) {
-            this.boostersMenuTimerMs += delta;
-            if (this.boostersMenuTimerMs >= this.BOOSTERS_MENU_INTERVAL_MS) {
-                const allThreeMaxed =
-                    gameState.inventoryCardIds.length === 3 &&
-                    gameState.inventoryCardIds.every(id => gameState.isCardAtMaxLevel(id));
-                if (!allThreeMaxed) {
-                    this.boostersMenuTimerMs = 0;
-                    this.boostersMenu.show(null);
-                }
-            }
-        }
-
         // End profiling the update() call
         if (this.debugOverlay) {
             this.debugOverlay.endUpdateProfile();
@@ -453,7 +434,14 @@ export default class GameScene extends Phaser.Scene {
             this.uiManager.incrementKills();
         }
         if (this.punko && this.punko.onZombieKilled) {
-            this.punko.onZombieKilled();
+            const progressCompleted = this.punko.onZombieKilled();
+            if (progressCompleted) {
+                const opened = this.showBoostersMenuIfEligible();
+                if (!opened) {
+                    // If boosters cannot open (e.g. all cards maxed), do not leave bar stuck at full.
+                    this.punko?.onBoostersMenuClosed?.();
+                }
+            }
         }
 
         if (!this.addXpOnEnemyKilled) {
@@ -478,6 +466,20 @@ export default class GameScene extends Phaser.Scene {
                 );
             }
         }
+    }
+
+    showBoostersMenuIfEligible() {
+        if (this.isGameOver || !this.boostersMenu || this.boostersMenu.isVisible) {
+            return false;
+        }
+        const allThreeMaxed =
+            gameState.inventoryCardIds.length === 3 &&
+            gameState.inventoryCardIds.every(id => gameState.isCardAtMaxLevel(id));
+        if (!allThreeMaxed) {
+            this.boostersMenu.show(null);
+            return true;
+        }
+        return false;
     }
 
     onViewportSizeChanged(width, height) {

@@ -25,6 +25,7 @@ export const events = {
     },
     boostersMenu: {
         cardSelected: "boostersMenu.cardSelected",
+        closed: "boostersMenu.closed",
     },
     manaMeter: {
         newValue: "manaMeter.newValue",

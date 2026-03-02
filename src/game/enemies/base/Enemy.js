@@ -12,6 +12,7 @@ export class Enemy {
         this.speed = 0;
         this.isActive = true;
         this.isDead = false; // Track if enemy is dead (may still be animating)
+        this.deathReported = false; // True once scene has been notified about this death
         this.health = 500;
         this.xpValue = 10;
         this.damagePerHit = 1;

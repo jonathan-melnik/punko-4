@@ -17,10 +17,10 @@ class Script1 extends Script {
         //     duration: 1000,
         // });
 
-        this.events.push({
-            type: "wait",
-            duration: 1000,
-        });
+        // this.events.push({
+        //     type: "wait",
+        //     duration: 1000,
+        // });
 
         this.events.push({
             type: "hideSurviveTheZombies",
