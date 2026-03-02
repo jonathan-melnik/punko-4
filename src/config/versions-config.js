@@ -30,7 +30,7 @@ export const defaultConfig = {
     // enable/disable card cooldown
     cardCooldown: true,
     // initial mana count at game start (default 6)
-    initialMana: 6,
+    initialMana: 22,
     // mana regen: duration in ms for one mana to fill (default 2000)
     manaAutoFillDurationMs: 2000,
     // show card border behind hand pointer in card selector hint
