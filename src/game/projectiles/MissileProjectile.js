@@ -1,27 +1,33 @@
 // -------------------------------------------------
-// MissileProjectile - Arc-moving magic shot (default weapon)
+// MissileProjectile - Homing missile projectile
 // -------------------------------------------------
 
 import { Projectile } from "./Projectile.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
-import { ProjectileMovementArc } from "../projectile-movement/ProjectileMovementArc.js";
+import { ProjectileMovementHomingMissile } from "../projectile-movement/ProjectileMovementHomingMissile.js";
 
 export class MissileProjectile extends Projectile {
     constructor(scene, startX, startY, targetEnemy, options = {}) {
         super(scene, startX, startY, targetEnemy);
 
-        this.movement = new ProjectileMovementArc(this, {
-            arcHeight: options.arcHeight ?? 1,
-            arcHeightRandomness: options.arcHeightRandomness ?? 0.5,
-            arcLateral: options.arcLateral ?? 0,
-            arcLateralRandomness: options.arcLateralRandomness ?? 30,
-            isFixedArcLateral: true,
-            durationMin: 200,
-            durationMax: 1000,
-            fixedXTargetPosition: false,
-            arcEasing: "Quad.easeOut",
+        const arcLateral = options.arcLateral ?? 0;
+        const initialHeadingOffsetRad = options.initialHeadingOffsetRad ?? this.getHeadingOffsetFromArcLateral(arcLateral);
+        this.movement = new ProjectileMovementHomingMissile(this, {
+            speed: options.speed ?? 150,
+            turnRate: options.turnRate ?? 3,
+            homingDelayMs: options.homingDelayMs ?? 300,
+            maxLifetimeMs: options.maxLifetimeMs ?? 5000,
+            initialHeadingOffsetRad,
+            spriteAngleOffset: options.spriteAngleOffset ?? Math.PI / 2,
         });
         this.damage = options.damage || 1000;
+    }
+
+    getHeadingOffsetFromArcLateral(arcLateral) {
+        const maxArcLateral = 45;
+        const maxOffsetRad = 0.35;
+        const normalized = Math.max(-1, Math.min(1, arcLateral / maxArcLateral));
+        return normalized * maxOffsetRad;
     }
 
     create() {
@@ -44,6 +50,12 @@ export class MissileProjectile extends Projectile {
     }
 
     getHitCheckTargetPosition() {
-        return this.movement?.endPos ?? null;
+        if (this.targetEnemy?.spine) {
+            return {
+                x: this.targetEnemy.spine.x,
+                y: this.targetEnemy.spine.y,
+            };
+        }
+        return null;
     }
 }

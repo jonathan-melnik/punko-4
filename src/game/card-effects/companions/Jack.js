@@ -9,7 +9,7 @@ import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { versionsConfig } from "../../../config/game-config.js";
 
 const LINE_WIDTH = 2;
-const LINE_COLOR = 0xff0000;
+const LINE_COLOR = 0xffff00;
 const MUZZLE_OFFSET_X = 5;
 const MUZZLE_OFFSET_Y = -20;
 const TARGET_OFFSET_Y = -10;
