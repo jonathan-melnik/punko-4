@@ -19,10 +19,16 @@ export class CardSelectButtonSmall {
         this.scaleFactor = config.scaleFactor ?? 1;
         this.textYOffset = -62; // Vertical offset for text relative to button
         this.cardYOffset = 8; // Vertical offset for card relative to button
+        this.baseButtonScale = 0.6 * this.scaleFactor;
+        this.baseCardScale = 0.55 * this.scaleFactor;
+        this.baseTitleScale = 0.5;
+        this.scaleMultiplier = 1;
 
         this.buttonImage = null;
         this.titleText = null;
         this.card = null;
+        this.container = this.scene.add.container(this.x, this.y);
+        this.container.setDepth(this.depth);
 
         this.buttonImage = this.scene.imageManager.addImageWithConfig({
             assetKey: "CardSelectContainerSmall",
@@ -30,7 +36,7 @@ export class CardSelectButtonSmall {
             y: this.y,
             origin: { x: 0.5, y: 0.5 },
             depth: this.depth,
-            scale: 0.6 * this.scaleFactor,
+            scale: this.baseButtonScale,
         });
 
         // Make button interactive
@@ -39,18 +45,20 @@ export class CardSelectButtonSmall {
             this.buttonImage.on("pointerdown", pointer => {
                 this.onPointerDown(pointer);
             });
+            this.container.add(this.buttonImage);
         }
 
         // Create card image (stars = card level)
         this.card = new Card({
             scene: this.scene,
             cardId: this.cardId,
-            scale: 0.55 * this.scaleFactor,
+            scale: this.baseCardScale,
             depth: this.depth + 1,
             showBorder: false,
             showStar: true,
             starCount: this.starCount,
         });
+        this.container.add(this.card.container);
 
         // Create button title text
         this.titleText = this.scene.textManager.addText({
@@ -62,21 +70,21 @@ export class CardSelectButtonSmall {
             strokeThickness: 6,
             origin: { x: 0.5, y: 0.5 },
             depth: this.textDepth,
-            scale: 0.5,
+            scale: this.baseTitleScale,
         });
+        this.container.add(this.titleText);
 
-        // Create description text
-        this.descriptionText = this.scene.textManager.addText({
-            text: this.description,
-            fontSize: 10 * 2 * this.scaleFactor,
-            fill: "#ffffff",
-            align: "left",
-            strokeColor: "#000000",
-            strokeThickness: 5,
-            origin: { x: 0, y: 0 },
-            depth: this.textDepth,
-            scale: 0.5,
-        });
+        this.updatePosition(this.x, this.y);
+    }
+
+    /**
+     * Apply a shared scale multiplier to all visual parts of this button.
+     */
+    setScaleMultiplier(multiplier = 1) {
+        this.scaleMultiplier = multiplier;
+        if (this.container) {
+            this.container.setScale(multiplier);
+        }
     }
 
     /**
@@ -150,14 +158,17 @@ export class CardSelectButtonSmall {
         this.x = x;
         this.y = y;
 
+        if (this.container) {
+            this.container.setPosition(x, y);
+        }
         if (this.buttonImage) {
-            this.buttonImage.setPosition(x, y);
+            this.buttonImage.setPosition(0, 0);
         }
         if (this.card) {
-            this.card.updatePosition(x, y + this.cardYOffset * this.scaleFactor);
+            this.card.updatePosition(0, this.cardYOffset * this.scaleFactor);
         }
         if (this.titleText) {
-            this.titleText.setPosition(x, y + this.textYOffset * this.scaleFactor);
+            this.titleText.setPosition(0, this.textYOffset * this.scaleFactor);
         }
     }
 
@@ -165,14 +176,8 @@ export class CardSelectButtonSmall {
      * Show the button
      */
     show() {
-        if (this.buttonImage) {
-            this.buttonImage.setVisible(true);
-        }
-        if (this.card) {
-            this.card.show();
-        }
-        if (this.titleText) {
-            this.titleText.setVisible(true);
+        if (this.container) {
+            this.container.setVisible(true);
         }
     }
 
@@ -180,14 +185,8 @@ export class CardSelectButtonSmall {
      * Hide the button
      */
     hide() {
-        if (this.buttonImage) {
-            this.buttonImage.setVisible(false);
-        }
-        if (this.card) {
-            this.card.hide();
-        }
-        if (this.titleText) {
-            this.titleText.setVisible(false);
+        if (this.container) {
+            this.container.setVisible(false);
         }
     }
 
@@ -195,6 +194,9 @@ export class CardSelectButtonSmall {
      * Destroy the button
      */
     destroy() {
+        if (this.container) {
+            this.container.removeAll(false);
+        }
         if (this.buttonImage) {
             this.scene.imageManager.destroyImage(this.buttonImage);
             this.buttonImage = null;
@@ -206,6 +208,10 @@ export class CardSelectButtonSmall {
         if (this.titleText) {
             this.titleText.destroy();
             this.titleText = null;
+        }
+        if (this.container) {
+            this.container.destroy();
+            this.container = null;
         }
     }
 }

@@ -26,6 +26,7 @@ export class BoostersMenu {
         this.cardButtons = [];
         this.handPointer = null;
         this.handPointerTween = null;
+        this.cardButtonPopTweens = [];
 
         // Depth values
         this.overlayDepth = 1000;
@@ -160,9 +161,12 @@ export class BoostersMenu {
         // Create card buttons
         this.createCardButtons(cardsToShow, centerX, centerY);
 
-        if (versionsConfig.pointToCardInBoostersMenu && this.cardButtons.length > 0) {
-            this.startHandPointer();
-        }
+        this.playCardButtonsPopAnimation(() => {
+            if (!this.isVisible) return;
+            if (versionsConfig.pointToCardInBoostersMenu && this.cardButtons.length > 0) {
+                this.startHandPointer();
+            }
+        });
 
         // Return promise that resolves when a card is selected
         return new Promise(resolve => {
@@ -174,6 +178,8 @@ export class BoostersMenu {
      * Create card buttons for selection
      */
     createCardButtons(cardsToShow, centerX, centerY) {
+        this.cleanupCardButtonPopTweens();
+
         // Destroy existing buttons first
         this.cardButtons.forEach(button => button.destroy());
         this.cardButtons = [];
@@ -246,6 +252,71 @@ export class BoostersMenu {
                 });
             }
         }
+    }
+
+    /**
+     * Pop each card button in with a short overshoot, then settle to normal scale.
+     * Calls onComplete once all button tweens are done.
+     * @param {Function} [onComplete]
+     */
+    playCardButtonsPopAnimation(onComplete) {
+        if (this.cardButtons.length === 0) {
+            if (onComplete) onComplete();
+            return;
+        }
+
+        this.cleanupCardButtonPopTweens();
+
+        let completedCount = 0;
+        const total = this.cardButtons.length;
+
+        this.cardButtons.forEach(button => {
+            if (!button?.setScaleMultiplier) {
+                completedCount += 1;
+                if (completedCount === total && onComplete) onComplete();
+                return;
+            }
+
+            button.setScaleMultiplier(0);
+            const growTween = this.scene.tweens.addCounter({
+                from: 0,
+                to: 1.12,
+                duration: 300,
+                ease: "Cubic.easeOut",
+                onUpdate: t => {
+                    button.setScaleMultiplier(t.getValue());
+                },
+                onComplete: () => {
+                    const settleTween = this.scene.tweens.addCounter({
+                        from: 1.12,
+                        to: 1,
+                        duration: 200,
+                        ease: "Sine.easeOut",
+                        onUpdate: t => {
+                            button.setScaleMultiplier(t.getValue());
+                        },
+                        onComplete: () => {
+                            button.setScaleMultiplier(1);
+                            completedCount += 1;
+                            if (completedCount === total && onComplete) {
+                                onComplete();
+                            }
+                        },
+                    });
+                    this.cardButtonPopTweens.push(settleTween);
+                },
+            });
+            this.cardButtonPopTweens.push(growTween);
+        });
+    }
+
+    cleanupCardButtonPopTweens() {
+        this.cardButtonPopTweens.forEach(tween => {
+            if (tween?.isPlaying()) {
+                tween.stop();
+            }
+        });
+        this.cardButtonPopTweens = [];
     }
 
     /**
@@ -366,6 +437,7 @@ export class BoostersMenu {
         eventBus.emit(events.game.gameUnpaused);
 
         this.cleanupHandPointer();
+        this.cleanupCardButtonPopTweens();
 
         // Hide all elements
         if (this.darkOverlay) {
