@@ -20,6 +20,7 @@ const WEAPON_LOCAL_X = 8;
 const WEAPON_LOCAL_Y = 0;
 const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "jack-weapon-aim.png";
+const DEBUG_JACK_LOGS = true;
 
 export class Jack {
     constructor(scene, x, y) {
@@ -48,6 +49,7 @@ export class Jack {
         this.weaponContainer = null;
         this.weaponSprite = null;
         this.isAiming = false;
+        this._appearanceEndedLogged = false;
 
         const enemyManager = this.scene.enemyManager;
         this.shooter = new SniperShooter(this.scene, enemyManager, {
@@ -110,6 +112,7 @@ export class Jack {
         if (this.appearanceTimerMs > 0) return;
         this.appearanceTimerMs = 0;
         this.isInAppearanceAnimation = false;
+        this._appearanceEndedLogged = true;
     }
 
     drawLockLine(facingRight, from, to) {
@@ -179,6 +182,9 @@ export class Jack {
 
     update(delta) {
         this.updateAppearanceState(delta);
+        if (!this.isInAppearanceAnimation && !this._appearanceEndedLogged) {
+            this._appearanceEndedLogged = true;
+        }
         this.shooter.update(delta, this.getPosition(), !this.isInAppearanceAnimation);
     }
 

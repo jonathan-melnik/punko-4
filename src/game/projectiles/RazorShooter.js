@@ -108,7 +108,6 @@ export class RazorShooter {
             const projectile = new MissileProjectile(this.scene, startX, startY, target, {
                 arcLateral: arcLaterals[i],
                 arcLateralRandomness: 0,
-                speed: 150
             });
             projectile.create();
             this.projectiles.push(projectile);

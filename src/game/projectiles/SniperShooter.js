@@ -9,6 +9,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 
 const IDLE_DURATION_MS_DEFAULT = 500;
 const LOCK_DURATION_MS_DEFAULT = 500;
+const DEBUG_SNIPER_SHOOTER_LOGS = true;
 
 export class SniperShooter {
     constructor(scene, enemyManager, callbacks = {}) {
@@ -28,6 +29,8 @@ export class SniperShooter {
         this.currentTarget = null;
         this.projectiles = [];
         this._destroyed = false;
+        this._wasShootingEnabled = false;
+        this._shootingEnabledSinceMs = null;
     }
 
     reserveCurrentTarget() {
@@ -41,7 +44,11 @@ export class SniperShooter {
 
     pickClosestEnemy(sniperPosition) {
         const enemies = this.enemyManager.getEnemies();
-        const valid = enemies.filter((enemy) => enemy?.spine && !enemy.isDead && enemy.isActive);
+        const valid = enemies.filter((enemy) => {
+            if (!(enemy?.spine && !enemy.isDead && enemy.isActive)) return false;
+            const targetValid = this.isTargetValid(enemy);
+            return targetValid;
+        });
         if (valid.length === 0) return null;
         if (this.enemyManager?.pickPreferredTarget) {
             return this.enemyManager.pickPreferredTarget(sniperPosition, valid, this, 0.75);
@@ -69,7 +76,9 @@ export class SniperShooter {
     }
 
     fire(sniperPosition) {
-        if (!this.currentTarget || !this.isTargetValid(this.currentTarget)) return;
+        if (!this.currentTarget || !this.isTargetValid(this.currentTarget)) {
+            return;
+        }
         const tx = this.currentTarget.spine.x;
         const ty = this.currentTarget.spine.y;
         const facingRight = tx >= sniperPosition.x;
@@ -92,6 +101,13 @@ export class SniperShooter {
 
     update(delta, sniperPosition, shootingEnabled) {
         if (this._destroyed) return;
+
+        if (shootingEnabled && !this._wasShootingEnabled) {
+            this._shootingEnabledSinceMs = this.scene?.time?.now ?? null;
+        } else if (!shootingEnabled && this._wasShootingEnabled) {
+            this._shootingEnabledSinceMs = null;
+        }
+        this._wasShootingEnabled = shootingEnabled;
 
         this.projectiles.forEach((proj) => {
             if (proj.isActive) proj.update(delta);
