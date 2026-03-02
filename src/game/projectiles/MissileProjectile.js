@@ -26,18 +26,18 @@ export class MissileProjectile extends Projectile {
 
     create() {
         this.sprite = this.scene.imageManager.addImageWithConfig({
-            assetKey: "shot",
+            assetKey: "missile",
             x: this.startX,
             y: this.startY,
             origin: { x: 0.5, y: 0.5 },
             depth: 1,
-            scale: 0.18,
+            scale: 0.3,
         });
 
         this.trail = new ProjectileTrail({
             scene: this.scene,
             depth: 1.5,
-            color: 0xe15fb2,
+            color: 0xff080c,
         });
 
         this.movement.setup();
