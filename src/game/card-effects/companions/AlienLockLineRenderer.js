@@ -15,7 +15,7 @@ export class AlienLockLineRenderer {
 
         this.layers = options.layers ?? [
             { widthMultiplier: 1.7, color: 0x1f5f00, alpha: 0.3 },
-            { widthMultiplier: 1.15, color: 0x4ed400, alpha: 0.55 },
+            // { widthMultiplier: 1.15, color: 0x4ed400, alpha: 0.55 },
             { widthMultiplier: 0.7, color: this.baseColor, alpha: 0.9 },
             { widthMultiplier: 0.3, color: 0xffffff, alpha: 1 },
         ];

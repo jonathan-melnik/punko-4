@@ -8,16 +8,17 @@ import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { versionsConfig } from "../../../config/game-config.js";
 import { AlienLockLineRenderer } from "./AlienLockLineRenderer.js";
+import { AlienLaserHitTargetEffect } from "./AlienLaserHitTargetEffect.js";
 
 const LINE_WIDTH = 5;
 const LINE_COLOR = 0x60ff00;
-const MUZZLE_OFFSET_X = 8;
-const MUZZLE_OFFSET_Y = -28;
+const MUZZLE_LOCAL_X = -40;
+const MUZZLE_LOCAL_Y = -8;
 const TARGET_OFFSET_Y = -10;
 const ARC_CONTROL_BASE_OFFSET_Y = 20;
 const ARC_CONTROL_SCALE_BY_DISTANCE = 0.15;
 const ARC_SEGMENTS = 16;
-const LOCK_LINE_DEPTH = 15;
+const LOCK_LINE_DEPTH = 13;
 const WEAPON_CONTAINER_DEPTH = 13;
 const WEAPON_PIVOT_OFFSET_X = 10;
 const WEAPON_PIVOT_OFFSET_Y = -22;
@@ -27,13 +28,7 @@ const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "alien-weapon-aim.png";
 const TARGET_EFFECT_DEPTH = 14;
 const TARGET_EFFECT_OFFSET_Y = -10;
-const TARGET_EFFECT_PRESET = "fullCombo";
-// Available presets: "starPulse", "starCirclePulse", "fullCombo"
-const TARGET_EFFECT_FRAMES = {
-    circle: "circleEffectiveEffect.png",
-    star: "flashEffectiveEffect.png",
-    light: "lightEffectiveEffect.png",
-};
+const TARGET_EFFECT_RANDOMIZE_FRAMES = true;
 
 export class Alien {
     constructor(scene, x, y, options = {}) {
@@ -60,8 +55,19 @@ export class Alien {
         this.weaponContainer = null;
         this.weaponSprite = null;
         this.isAiming = false;
-        this.targetEffectFrameMap = this.loadTargetEffectFrames();
-        this.targetEffects = [];
+        this.lockedTargets = [];
+        this.whitenedLockTargets = new Set();
+        this.targetEffectRenderer = new AlienLaserHitTargetEffect(this.scene, {
+            depth: TARGET_EFFECT_DEPTH,
+            offsetY: TARGET_EFFECT_OFFSET_Y,
+            randomizeFrames: options.targetEffectRandomizeFrames ?? TARGET_EFFECT_RANDOMIZE_FRAMES,
+        });
+        this.muzzleEffectRenderer = new AlienLaserHitTargetEffect(this.scene, {
+            depth: TARGET_EFFECT_DEPTH,
+            offsetY: 0,
+            scale: 0.35,
+            randomizeFrames: options.targetEffectRandomizeFrames ?? TARGET_EFFECT_RANDOMIZE_FRAMES,
+        });
         this.lockLineRenderer = new AlienLockLineRenderer(this.scene, {
             lineWidth: LINE_WIDTH,
             baseColor: LINE_COLOR,
@@ -78,6 +84,7 @@ export class Alien {
             onAimStateChange: aiming => this.onAimStateChange(aiming),
             onAimUpdate: aimData => this.onAimUpdate(aimData),
             onClearLockLine: () => this.clearLockLine(),
+            onLockingTargetsUpdate: targets => this.onLockingTargetsUpdate(targets),
             getIdleDurationMs: () => getCardLevelConfig(CardId.Alien, gameState.getCardLevel(CardId.Alien))?.idleDurationMs ?? 2000,
             getLockDurationMs: () => 3000,
             getExtraTargetCount: () => getCardLevelConfig(CardId.Alien, gameState.getCardLevel(CardId.Alien))?.extraTargets ?? 0,
@@ -110,272 +117,22 @@ export class Alien {
         this.weaponContainer.add(this.weaponSprite);
     }
 
-    loadTargetEffectFrames() {
-        const frameMap = {};
-        for (const [name, key] of Object.entries(TARGET_EFFECT_FRAMES)) {
-            const frame = this.scene.assets.findAtlasFrame(key);
-            if (!frame) {
-                console.warn(`[Alien] Target effect frame not found: ${key}`);
-                continue;
-            }
-            frameMap[name] = frame;
-        }
-        return frameMap;
-    }
-
-    createTargetEffectSlot() {
-        const slot = {
-            container: this.scene.add.container(0, 0),
-            star: null,
-            circle: null,
-            light: null,
-            tweens: [],
-            active: false,
-        };
-        slot.container.setDepth(TARGET_EFFECT_DEPTH);
-        slot.container.setVisible(false);
-        eventBus.emit(events.gameObject.created, slot.container, false);
-
-        if (this.targetEffectFrameMap.light) {
-            slot.light = this.scene.add.image(
-                0,
-                0,
-                this.targetEffectFrameMap.light.atlasKey,
-                this.targetEffectFrameMap.light.frameName
-            );
-            slot.container.add(slot.light);
-        }
-        if (this.targetEffectFrameMap.circle) {
-            slot.circle = this.scene.add.image(
-                0,
-                0,
-                this.targetEffectFrameMap.circle.atlasKey,
-                this.targetEffectFrameMap.circle.frameName
-            );
-            slot.container.add(slot.circle);
-        }
-        if (this.targetEffectFrameMap.star) {
-            slot.star = this.scene.add.image(
-                0,
-                0,
-                this.targetEffectFrameMap.star.atlasKey,
-                this.targetEffectFrameMap.star.frameName
-            );
-            slot.container.add(slot.star);
-        }
-
-        this.resetTargetEffectVisual(slot);
-        return slot;
-    }
-
-    ensureTargetEffectSlots(requiredCount) {
-        while (this.targetEffects.length < requiredCount) {
-            this.targetEffects.push(this.createTargetEffectSlot());
-        }
-    }
-
-    resetTargetEffectVisual(slot) {
-        if (slot.light) {
-            slot.light.setVisible(false);
-            slot.light.setAlpha(0);
-            slot.light.setScale(0.01);
-            slot.light.setRotation(0);
-        }
-        if (slot.circle) {
-            slot.circle.setVisible(false);
-            slot.circle.setAlpha(0);
-            slot.circle.setScale(0.01);
-            slot.circle.setRotation(0);
-        }
-        if (slot.star) {
-            slot.star.setVisible(false);
-            slot.star.setAlpha(0);
-            slot.star.setScale(0.01);
-            slot.star.setRotation(0);
-        }
-    }
-
-    startTargetEffectAnimation(slot) {
-        if (slot.active) return;
-        slot.active = true;
-        this.resetTargetEffectVisual(slot);
-
-        if (TARGET_EFFECT_PRESET === "starPulse") {
-            if (!slot.star) return;
-            slot.star.setVisible(true);
-            slot.star.setAlpha(0.85);
-            slot.star.setScale(0.24);
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.star,
-                alpha: { from: 1, to: 0.35 },
-                duration: 220,
-                yoyo: true,
-                repeat: -1,
-                ease: "Sine.easeInOut",
-            }));
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.star,
-                scale: { from: 0.2, to: 0.3 },
-                duration: 300,
-                yoyo: true,
-                repeat: -1,
-                ease: "Quad.easeInOut",
-            }));
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.star,
-                angle: { from: 0, to: 45 },
-                duration: 900,
-                yoyo: true,
-                repeat: -1,
-                ease: "Sine.easeInOut",
-            }));
-            return;
-        }
-
-        if (TARGET_EFFECT_PRESET === "starCirclePulse") {
-            if (slot.circle) {
-                slot.circle.setVisible(true);
-                slot.circle.setAlpha(0.5);
-                slot.circle.setScale(0.36);
-                slot.tweens.push(this.scene.tweens.add({
-                    targets: slot.circle,
-                    scale: { from: 0.32, to: 0.4 },
-                    duration: 380,
-                    yoyo: true,
-                    repeat: -1,
-                    ease: "Sine.easeInOut",
-                }));
-                slot.tweens.push(this.scene.tweens.add({
-                    targets: slot.circle,
-                    alpha: { from: 0.65, to: 0.25 },
-                    duration: 340,
-                    yoyo: true,
-                    repeat: -1,
-                    ease: "Sine.easeInOut",
-                }));
-            }
-            if (slot.star) {
-                slot.star.setVisible(true);
-                slot.star.setAlpha(0.95);
-                slot.star.setScale(0.23);
-                slot.tweens.push(this.scene.tweens.add({
-                    targets: slot.star,
-                    alpha: { from: 1, to: 0.5 },
-                    duration: 200,
-                    yoyo: true,
-                    repeat: -1,
-                    ease: "Quad.easeInOut",
-                }));
-                slot.tweens.push(this.scene.tweens.add({
-                    targets: slot.star,
-                    angle: { from: 0, to: 90 },
-                    duration: 1000,
-                    repeat: -1,
-                    ease: "Linear",
-                }));
-            }
-            return;
-        }
-
-        if (slot.light) {
-            slot.light.setVisible(true);
-            slot.light.setAlpha(0.15);
-            slot.light.setScale(1);
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.light,
-                alpha: { from: 0.08, to: 0.25 },
-                duration: 300,
-                yoyo: true,
-                repeat: -1,
-                ease: "Sine.easeInOut",
-            }));
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.light,
-                scale: { from: 0.52, to: 0.7 },
-                duration: 420,
-                yoyo: true,
-                repeat: -1,
-                ease: "Sine.easeInOut",
-            }));
-        }
-        if (slot.circle) {
-            slot.circle.setVisible(true);
-            slot.circle.setAlpha(0.65);
-            slot.circle.setScale(0.4);
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.circle,
-                angle: { from: 0, to: 360 },
-                duration: 500,
-                repeat: -1,
-                ease: "Linear",
-            }));
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.circle,
-                alpha: { from: 0.55, to: 0.2 },
-                duration: 350,
-                yoyo: true,
-                repeat: -1,
-                ease: "Sine.easeInOut",
-            }));
-        }
-        if (slot.star) {
-            slot.star.setVisible(true);
-            slot.star.setAlpha(1);
-            slot.star.setTint(LINE_COLOR);
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.star,
-                alpha: { from: 1, to: 0.75 },
-                duration: 180,
-                yoyo: true,
-                repeat: -1,
-                ease: "Quad.easeOut",
-            }));
-            slot.tweens.push(this.scene.tweens.add({
-                targets: slot.star,
-                scale: { from: 0.7, to: 0.9 },
-                duration: 100,
-                yoyo: true,
-                repeat: -1,
-                ease: "Back.easeOut",
-            }));
-        }
-    }
-
-    stopTargetEffectAnimation(slot) {
-        if (!slot.active && !slot.container.visible) return;
-        for (const tween of slot.tweens) {
-            tween?.remove();
-        }
-        slot.tweens.length = 0;
-        slot.active = false;
-        slot.container.setVisible(false);
-        this.resetTargetEffectVisual(slot);
-    }
-
     updateTargetEffects(primary, extras = []) {
-        const targets = [primary, ...extras];
-        this.ensureTargetEffectSlots(targets.length);
-        for (let i = 0; i < this.targetEffects.length; i++) {
-            const slot = this.targetEffects[i];
-            if (i >= targets.length) {
-                this.stopTargetEffectAnimation(slot);
-                continue;
-            }
-            const targetPoint = targets[i];
-            if (!targetPoint) {
-                this.stopTargetEffectAnimation(slot);
-                continue;
-            }
-            slot.container.setPosition(targetPoint.x, targetPoint.y + TARGET_EFFECT_OFFSET_Y);
-            slot.container.setVisible(true);
-            this.startTargetEffectAnimation(slot);
-        }
+        this.targetEffectRenderer?.showTargets(primary, extras);
+    }
+
+    updateMuzzleEffect(muzzlePosition) {
+        this.muzzleEffectRenderer?.showTargets(muzzlePosition);
     }
 
     clearTargetEffects() {
-        for (const slot of this.targetEffects) {
-            this.stopTargetEffectAnimation(slot);
-        }
+        this.targetEffectRenderer?.clear();
+        this.muzzleEffectRenderer?.clear();
+    }
+
+    setTargetEffectRandomizeFrames(enabled) {
+        this.targetEffectRenderer?.setRandomizeFrames(enabled);
+        this.muzzleEffectRenderer?.setRandomizeFrames(enabled);
     }
 
     playAppearanceAnimationIfEnabled() {
@@ -384,7 +141,7 @@ export class Alien {
         const durationMs = this.getAnimationDurationMs("appearance");
         if (durationMs <= 0) return;
         this.isInAppearanceAnimation = true;
-        this.appearanceTimerMs = durationMs - 3000;
+        this.appearanceTimerMs = durationMs - 4500;
         const track = this.spine.animationState.setAnimation(0, "appearance", false);
         track.timeScale = 1.25;
         this.spine.animationState.addAnimation(0, "idle", true, 0);
@@ -420,6 +177,57 @@ export class Alien {
         this.clearTargetEffects();
     }
 
+    onLockingTargetsUpdate(targets = []) {
+        this.lockedTargets = targets.filter((target) => target?.isActive && !target?.isDead && target?.spine);
+        this.updateWhitenedLockTargets(this.lockedTargets);
+    }
+
+    updateWhitenedLockTargets(targets = []) {
+        const nextTargets = new Set(targets);
+        for (const target of this.whitenedLockTargets) {
+            if (nextTargets.has(target)) continue;
+            this.setTargetLockWhitened(target, false);
+            this.whitenedLockTargets.delete(target);
+        }
+        for (const target of nextTargets) {
+            if (this.whitenedLockTargets.has(target)) continue;
+            this.setTargetLockWhitened(target, true);
+            this.whitenedLockTargets.add(target);
+        }
+    }
+
+    clearWhitenedLockTargets() {
+        for (const target of this.whitenedLockTargets) {
+            this.setTargetLockWhitened(target, false);
+        }
+        this.whitenedLockTargets.clear();
+    }
+
+    setTargetLockWhitened(target, enabled) {
+        const skeleton = target?.spine?.skeleton;
+        if (!skeleton) return;
+        if (enabled) {
+            if (typeof target.setWhiteSkin === "function") {
+                target.setWhiteSkin();
+                return;
+            }
+            const whiteSkinName = target.hasHat ? "HatWhite" : "white";
+            if (skeleton?.data?.findSkin?.(whiteSkinName)) {
+                skeleton.setSkinByName(whiteSkinName);
+            }
+            return;
+        }
+
+        if (typeof target.setColorSkin === "function") {
+            target.setColorSkin();
+            return;
+        }
+        const colorSkinName = target.hasHat ? "Hat" : "color";
+        if (skeleton?.data?.findSkin?.(colorSkinName)) {
+            skeleton.setSkinByName(colorSkinName);
+        }
+    }
+
     onRequestShoot({ facingRight, playAttackAnimation }) {
         if (!this.spine || this.isInAppearanceAnimation) return;
         const scale = this.scale;
@@ -440,6 +248,8 @@ export class Alien {
         }
         if (!aiming) {
             this.clearTargetEffects();
+            this.onLockingTargetsUpdate([]);
+            this.clearWhitenedLockTargets();
         }
     }
 
@@ -448,26 +258,39 @@ export class Alien {
         const { facingRight, from, primary, extras } = aimData;
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
+        if (this.weaponContainer && this.isAiming) {
+            this.updateWeaponRigTransform(from, primary, facingRight);
+        }
+        const muzzle = this.getMuzzlePosition(from, facingRight);
         this.drawLockLine(facingRight, from, primary, extras);
         this.updateTargetEffects(primary, extras);
+        this.updateMuzzleEffect(muzzle);
+    }
 
-        if (!this.weaponContainer || !this.isAiming) return;
-        const muzzle = this.getMuzzlePosition(from, facingRight);
-        const directionAngle = Math.atan2((primary.y + TARGET_OFFSET_Y) - muzzle.y, primary.x - muzzle.x);
+    updateWeaponRigTransform(from, primary, facingRight) {
+        if (!this.weaponContainer) return;
         const pivotOffsetX = facingRight ? WEAPON_PIVOT_OFFSET_X : -WEAPON_PIVOT_OFFSET_X;
+        const pivotX = from.x + pivotOffsetX;
+        const pivotY = from.y + WEAPON_PIVOT_OFFSET_Y;
+        const directionAngle = Math.atan2((primary.y + TARGET_OFFSET_Y) - pivotY, primary.x - pivotX);
         this.weaponContainer.setScale(
             facingRight ? -WEAPON_CONTAINER_SCALE : WEAPON_CONTAINER_SCALE,
             WEAPON_CONTAINER_SCALE
         );
-        this.weaponContainer.setPosition(from.x + pivotOffsetX, from.y + WEAPON_PIVOT_OFFSET_Y);
+        this.weaponContainer.setPosition(pivotX, pivotY);
         this.weaponContainer.setRotation(facingRight ? directionAngle : directionAngle + Math.PI);
     }
 
     getMuzzlePosition(from, facingRight) {
-        return {
-            x: from.x + (facingRight ? MUZZLE_OFFSET_X : -MUZZLE_OFFSET_X),
-            y: from.y + MUZZLE_OFFSET_Y,
-        };
+        if (!this.weaponContainer) return null;
+        const worldMatrix = this.weaponContainer.getWorldTransformMatrix();
+        const worldPoint = worldMatrix.transformPoint(MUZZLE_LOCAL_X, MUZZLE_LOCAL_Y);
+        if (Number.isFinite(worldPoint?.x) && Number.isFinite(worldPoint?.y)) {
+            return {
+                x: worldPoint.x,
+                y: worldPoint.y,
+            };
+        }
     }
 
     getPosition() {
@@ -485,6 +308,7 @@ export class Alien {
             this.shooter.destroy();
             this.shooter = null;
         }
+        this.clearWhitenedLockTargets();
         this.clearLockLine();
         if (this.lockLineRenderer) {
             this.lockLineRenderer.destroy();
@@ -499,10 +323,13 @@ export class Alien {
             this.weaponContainer = null;
             this.weaponSprite = null;
         }
-        for (const slot of this.targetEffects) {
-            this.stopTargetEffectAnimation(slot);
-            slot.container?.destroy(true);
+        if (this.targetEffectRenderer) {
+            this.targetEffectRenderer.destroy();
+            this.targetEffectRenderer = null;
         }
-        this.targetEffects.length = 0;
+        if (this.muzzleEffectRenderer) {
+            this.muzzleEffectRenderer.destroy();
+            this.muzzleEffectRenderer = null;
+        }
     }
 }

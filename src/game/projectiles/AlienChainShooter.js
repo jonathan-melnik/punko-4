@@ -17,6 +17,7 @@ export class AlienChainShooter {
         this.onAimStateChange = callbacks.onAimStateChange || (() => { });
         this.onAimUpdate = callbacks.onAimUpdate || (() => { });
         this.onClearLockLine = callbacks.onClearLockLine || (() => { });
+        this.onLockingTargetsUpdate = callbacks.onLockingTargetsUpdate || (() => { });
         this.getIdleDurationMs = callbacks.getIdleDurationMs || (() => IDLE_DURATION_MS_DEFAULT);
         this.getLockDurationMs = callbacks.getLockDurationMs || (() => LOCK_DURATION_MS_DEFAULT);
         this.getExtraTargetCount = callbacks.getExtraTargetCount || (() => 0);
@@ -122,6 +123,7 @@ export class AlienChainShooter {
     resetOrExitLock(shooterPosition) {
         this.lockTimer = 0;
         this.onClearLockLine();
+        this.onLockingTargetsUpdate([]);
         const hasTargets = this.acquireTargetSet(shooterPosition);
         if (!hasTargets) {
             this.state = "idle";
@@ -144,11 +146,13 @@ export class AlienChainShooter {
         if (this._destroyed) return;
         if (!shootingEnabled) {
             this.enemyManager.clearShooterTargets(this);
+            this.onLockingTargetsUpdate([]);
             return;
         }
 
         if (this.state === "idle") {
             this.onClearLockLine();
+            this.onLockingTargetsUpdate([]);
             this.idleTimer += delta;
             if (this.idleTimer >= this.getIdleDurationMs()) {
                 const hasTargets = this.acquireTargetSet(shooterPosition);
@@ -178,6 +182,7 @@ export class AlienChainShooter {
             primary: { x: this.primaryTarget.spine.x, y: this.primaryTarget.spine.y },
             extras: this.extraTargets.map((target) => ({ x: target.spine.x, y: target.spine.y })),
         });
+        this.onLockingTargetsUpdate([this.primaryTarget, ...this.extraTargets]);
 
         if (this.lockTimer < this.getLockDurationMs()) return;
 
@@ -185,6 +190,7 @@ export class AlienChainShooter {
         this.killLockedTargets();
         this.onAimStateChange(false);
         this.onClearLockLine();
+        this.onLockingTargetsUpdate([]);
         this.primaryTarget = null;
         this.extraTargets = [];
         this.enemyManager.clearShooterTargets(this);
@@ -197,6 +203,7 @@ export class AlienChainShooter {
         this._destroyed = true;
         this.enemyManager.clearShooterTargets(this);
         this.onClearLockLine();
+        this.onLockingTargetsUpdate([]);
         this.primaryTarget = null;
         this.extraTargets = [];
     }

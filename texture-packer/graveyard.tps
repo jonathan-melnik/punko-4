@@ -253,6 +253,156 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">common/laser-hit/laser-hit-1.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.465347,0.560748</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>25,27,51,53</rect>
+                <key>scale9Paddings</key>
+                <rect>25,27,51,53</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-10.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>27,24,54,48</rect>
+                <key>scale9Paddings</key>
+                <rect>27,24,54,48</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-2.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.53913,0.446281</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>29,30,57,61</rect>
+                <key>scale9Paddings</key>
+                <rect>29,30,57,61</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-3.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.505882,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>21,24,43,48</rect>
+                <key>scale9Paddings</key>
+                <rect>21,24,43,48</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-4.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.449153,0.477876</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>30,28,59,57</rect>
+                <key>scale9Paddings</key>
+                <rect>30,28,59,57</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-5.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.493827,0.544304</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>20,20,41,39</rect>
+                <key>scale9Paddings</key>
+                <rect>20,20,41,39</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-6.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.465347,0.515464</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>25,24,51,49</rect>
+                <key>scale9Paddings</key>
+                <rect>25,24,51,49</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-7.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.495495,0.535088</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>28,29,55,57</rect>
+                <key>scale9Paddings</key>
+                <rect>28,29,55,57</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-8.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.488372,0.550388</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>32,32,65,65</rect>
+                <key>scale9Paddings</key>
+                <rect>32,32,65,65</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/laser-hit/laser-hit-9.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.539683,0.513274</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>32,28,63,57</rect>
+                <key>scale9Paddings</key>
+                <rect>32,28,63,57</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">common/misc/Hit.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -328,21 +478,6 @@
                 <rect>8,13,15,27</rect>
                 <key>scale9Paddings</key>
                 <rect>8,13,15,27</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/screen-fx/red-border.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.3</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>149,316,297,633</rect>
-                <key>scale9Paddings</key>
-                <rect>149,316,297,633</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -883,10 +1018,10 @@
                     <filename>graveyard-assets</filename>
                     <filename>common/misc</filename>
                     <filename>common/punko-elements</filename>
-                    <filename>common/screen-fx</filename>
                     <filename>common/ui</filename>
                     <filename>common/cards</filename>
                     <filename>common/weapons-aim</filename>
+                    <filename>common/laser-hit</filename>
                 </array>
             </struct>
         </map>
