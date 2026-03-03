@@ -61,6 +61,7 @@ export class Jack {
             getMuzzlePosition: (from, facingRight) => this.getMuzzlePosition(from, facingRight),
             getIdleDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.idleDurationMs ?? 2000,
             getLockDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.lockDurationMs ?? 3000,
+            getShotCount: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.shotCount ?? 1,
         });
 
         this.createAimingWeaponRig();

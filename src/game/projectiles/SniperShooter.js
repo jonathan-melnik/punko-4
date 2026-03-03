@@ -9,6 +9,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 
 const IDLE_DURATION_MS_DEFAULT = 500;
 const LOCK_DURATION_MS_DEFAULT = 500;
+const SHOT_COUNT_DEFAULT = 1;
 const DEBUG_SNIPER_SHOOTER_LOGS = true;
 
 export class SniperShooter {
@@ -22,6 +23,7 @@ export class SniperShooter {
         this.getMuzzlePosition = callbacks.getMuzzlePosition || ((from) => ({ x: from.x, y: from.y }));
         this.getIdleDurationMs = callbacks.getIdleDurationMs || (() => IDLE_DURATION_MS_DEFAULT);
         this.getLockDurationMs = callbacks.getLockDurationMs || (() => LOCK_DURATION_MS_DEFAULT);
+        this.getShotCount = callbacks.getShotCount || (() => SHOT_COUNT_DEFAULT);
 
         this.state = "idle";
         this.idleTimer = 0;
@@ -84,19 +86,45 @@ export class SniperShooter {
         const facingRight = tx >= sniperPosition.x;
         const muzzle = this.getMuzzlePosition({ x: sniperPosition.x, y: sniperPosition.y }, facingRight);
         const directionAngle = Math.atan2(ty - muzzle.y, tx - muzzle.x);
+        const shotCount = this.getValidShotCount(this.getShotCount());
+        const angleOffsetsDeg = this.getSymmetricAngleOffsetsDeg(shotCount);
 
         this.onRequestShoot({ facingRight, playAttackAnimation: true });
 
-        const p = new CollisionProjectile(
-            this.scene,
-            muzzle.x,
-            muzzle.y,
-            directionAngle,
-            this.enemyManager,
-            { damage: 1000, speed: 1350, trail: { color: 0xffff00, pointLifetime: 3.5 } }
-        );
-        p.create();
-        this.projectiles.push(p);
+        for (const offsetDeg of angleOffsetsDeg) {
+            const p = new CollisionProjectile(
+                this.scene,
+                muzzle.x,
+                muzzle.y,
+                directionAngle + this.degToRad(offsetDeg),
+                this.enemyManager,
+                { damage: 1000, speed: 1350, trail: { color: 0xffff00, pointLifetime: 3.5 } }
+            );
+            p.create();
+            this.projectiles.push(p);
+        }
+    }
+
+    getValidShotCount(count) {
+        const parsed = Number.isFinite(count) ? Math.round(count) : SHOT_COUNT_DEFAULT;
+        if (parsed === 1 || parsed === 3 || parsed === 5) return parsed;
+        return SHOT_COUNT_DEFAULT;
+    }
+
+    getSymmetricAngleOffsetsDeg(count) {
+        switch (count) {
+            case 3:
+                return [-15, 0, 15];
+            case 5:
+                return [-30, -15, 0, 15, 30];
+            case 1:
+            default:
+                return [0];
+        }
+    }
+
+    degToRad(degrees) {
+        return (degrees * Math.PI) / 180;
     }
 
     update(delta, sniperPosition, shootingEnabled) {

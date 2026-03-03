@@ -32,9 +32,9 @@ cardData[CardId.Jack] = {
     description: "Sniperoni".toUpperCase(),
     assetKey: "jack-card",
     levels: [
-        { idleDurationMs: 1000, lockDurationMs: 3000 },
-        { idleDurationMs: 2200, lockDurationMs: 3300 },
-        { idleDurationMs: 2400, lockDurationMs: 3600 },
+        { idleDurationMs: 1000, lockDurationMs: 2000, shotCount: 1 },
+        { idleDurationMs: 1000, lockDurationMs: 2000, shotCount: 3 },
+        { idleDurationMs: 500, lockDurationMs: 1500, shotCount: 5 },
     ],
 };
 cardData[CardId.Alien] = {
