@@ -362,22 +362,32 @@ export class BoostersMenu {
 
         this.handPointer = this.scene.imageManager.addImageWithConfig({
             assetKey: "ui/hand-pointer",
-            x: cardX,
-            y: cardY,
+            x: cardX - 10,
+            y: cardY - 40,
             origin: { x: 0.5, y: 0.5 },
             depth: this.menuDepth + 2,
             scale: 0.7,
         });
         if (!this.handPointer) return;
 
-        this.handPointerTween = this.scene.tweens.add({
+        // First move to card position, then start yoyo bobbing
+        this.scene.tweens.add({
             targets: this.handPointer,
-            x: cardX - 5,
-            y: cardY - 20,
-            duration: 600,
-            yoyo: true,
-            repeat: -1,
-            ease: "Sine.easeInOut",
+            x: cardX,
+            y: cardY,
+            duration: 400,
+            ease: "Sine.easeOut",
+            onComplete: () => {
+                this.handPointerTween = this.scene.tweens.add({
+                    targets: this.handPointer,
+                    x: cardX - 5,
+                    y: cardY - 20,
+                    duration: 500,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "Sine.easeInOut",
+                });
+            },
         });
     }
 

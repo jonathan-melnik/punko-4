@@ -35,7 +35,6 @@ cardData[CardId.Jack] = {
         { idleDurationMs: 1000, lockDurationMs: 3000 },
         { idleDurationMs: 2200, lockDurationMs: 3300 },
         { idleDurationMs: 2400, lockDurationMs: 3600 },
-        { idleDurationMs: 2600, lockDurationMs: 3900 },
     ],
 };
 cardData[CardId.Alien] = {
@@ -49,7 +48,6 @@ cardData[CardId.Alien] = {
         { idleDurationMs: 1000, lockDurationMs: 3000, extraTargets: 0 },
         { idleDurationMs: 2200, lockDurationMs: 3300, extraTargets: 2 },
         { idleDurationMs: 2400, lockDurationMs: 3600, extraTargets: 5 },
-        { idleDurationMs: 2600, lockDurationMs: 3900, extraTargets: 7 },
     ],
 };
 cardData[CardId.Punko] = {
@@ -63,7 +61,6 @@ cardData[CardId.Punko] = {
         { cooldownMs: 1000 },
         { cooldownMs: 800 },
         { cooldownMs: 650 },
-        { cooldownMs: 400 },
     ],
 };
 cardData[CardId.Razor] = {
@@ -77,7 +74,6 @@ cardData[CardId.Razor] = {
         { volleyCount: 2, cooldownMs: 4000 },
         { volleyCount: 3, cooldownMs: 3000 },
         { volleyCount: 4, cooldownMs: 3000 },
-        { volleyCount: 4, cooldownMs: 2000 },
     ],
 };
 cardData[CardId.MagicShield] = {
@@ -91,7 +87,6 @@ cardData[CardId.MagicShield] = {
         { health: 100 },
         { health: 120 },
         { health: 150 },
-        { health: 180 },
     ],
 };
 export { cardData };
