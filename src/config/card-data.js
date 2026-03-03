@@ -54,11 +54,10 @@ cardData[CardId.Punko] = {
     id: CardId.Punko,
     name: "Punko".toUpperCase(),
     manaCost: 4,
-    cooldownMs: 5000,
     description: "Shoots arrows".toUpperCase(),
     assetKey: "punko-card",
     levels: [
-        { cooldownMs: 1000 },
+        { cooldownMs: 500 },
         { cooldownMs: 800 },
         { cooldownMs: 650 },
     ],

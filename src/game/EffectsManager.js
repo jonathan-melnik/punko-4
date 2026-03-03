@@ -39,7 +39,7 @@ export class EffectsManager {
             x: x,
             y: y,
             depth: 1.5,
-            scale: 0.5,
+            scale: 0.4,
         });
 
         this.scene.time.delayedCall(300, () => {

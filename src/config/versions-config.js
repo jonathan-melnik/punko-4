@@ -42,6 +42,8 @@ export const defaultConfig = {
     showRetryInFailScreen: false,
     // open store link when retry button is clicked
     retryButtonOpenStoreLike: true,
+    // show damage numbers on enemies
+    showDamageNumbers: false,
     // enemies walk faster after using card - null to disable, or config object to enable
     enemiesWalkFasterAfterCardUsed: {
         speedMultiplier: 6,
@@ -80,7 +82,7 @@ export const defaultConfig = {
         boss: { speed: 16 },
         enemies: { speed: 10 },
         punko: {
-            damage: 50,
+            damage: 200,
             cooldowns: {
                 normal: 1000,
                 shotgun: 300,

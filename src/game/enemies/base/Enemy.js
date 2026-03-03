@@ -2,6 +2,8 @@
 // Enemy - Base class for all enemies
 // -------------------------------------------------
 
+import { versionsConfig } from "../../../config/game-config.js";
+
 let id = 0;
 export class Enemy {
     constructor(scene, x, y) {
@@ -67,7 +69,9 @@ export class Enemy {
 
     showDamageEffects(damage, actualDamage, showHitEffect = true) {
         if (this.scene.effectsManager && actualDamage > 0) {
-            this.scene.effectsManager.showDamageNumber(this.x, this.y, damage);
+            if (versionsConfig.showDamageNumbers) {
+                this.scene.effectsManager.showDamageNumber(this.x, this.y, damage);
+            }
             // Only show hit effect if enemy survives the hit
             if (showHitEffect) {
                 this.scene.effectsManager.showHitEffect(this.x, this.y);
