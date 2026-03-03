@@ -29,6 +29,7 @@ export class BoostersMenu {
         this.cardButtonPopTweens = [];
         this.cardButtonsBaseLayout = [];
         this.cardButtonsGroupPivot = null;
+        this.exitTweens = [];
 
         // Depth values
         this.overlayDepth = 1000;
@@ -351,6 +352,79 @@ export class BoostersMenu {
         this.cardButtonPopTweens = [];
     }
 
+    cleanupExitTweens() {
+        this.exitTweens.forEach(tween => {
+            if (tween?.isPlaying()) {
+                tween.stop();
+            }
+        });
+        this.exitTweens = [];
+    }
+
+    /**
+     * Play exit animation: scale up, then shrink card group and fade overlay/label, then call onComplete.
+     * @param {Function} onComplete
+     */
+    _playExitAnimation(onComplete) {
+        this.cleanupExitTweens();
+
+        const scaleUpDuration = 200;
+        const scaleDownDuration = 220;
+        const totalDuration = scaleUpDuration + scaleDownDuration;
+        const scaleUpFactor = 1.5;
+        const hasLayout = this.cardButtonsBaseLayout.length > 0 && this.cardButtonsGroupPivot;
+
+        if (hasLayout) {
+            const scaleUpTween = this.scene.tweens.addCounter({
+                from: 1,
+                to: scaleUpFactor,
+                duration: scaleUpDuration,
+                ease: "Cubic.easeOut",
+                onUpdate: t => {
+                    this.applyCardButtonsGroupScale(t.getValue());
+                },
+                onComplete: () => {
+                    const shrinkTween = this.scene.tweens.addCounter({
+                        from: scaleUpFactor,
+                        to: 0,
+                        duration: scaleDownDuration,
+                        ease: "Cubic.easeIn",
+                        onUpdate: t => {
+                            this.applyCardButtonsGroupScale(t.getValue());
+                        },
+                    });
+                    this.exitTweens.push(shrinkTween);
+                },
+            });
+            this.exitTweens.push(scaleUpTween);
+        }
+
+        if (this.darkOverlay) {
+            const overlayTween = this.scene.tweens.add({
+                targets: this.darkOverlay,
+                alpha: 0,
+                duration: totalDuration,
+                ease: "Cubic.easeIn",
+            });
+            this.exitTweens.push(overlayTween);
+        }
+
+        if (this.labelImage) {
+            const labelTween = this.scene.tweens.add({
+                targets: this.labelImage,
+                alpha: 0,
+                duration: totalDuration,
+                ease: "Cubic.easeIn",
+            });
+            this.exitTweens.push(labelTween);
+        }
+
+        this.scene.time.delayedCall(totalDuration, () => {
+            this.cleanupExitTweens();
+            if (onComplete) onComplete();
+        });
+    }
+
     /**
      * Show hand pointer pointing at first card with up/down bobbing animation (when pointToCardInBoostersMenu is true)
      */
@@ -465,43 +539,48 @@ export class BoostersMenu {
     }
 
     /**
-     * Hide the boosters menu
+     * Hide the boosters menu (with exit animation unless immediate)
+     * @param {Object} [options]
+     * @param {boolean} [options.immediate] - If true, skip animation and hide at once (e.g. for destroy)
      */
-    hide() {
+    hide(options = {}) {
         if (!this.isVisible) {
             return;
         }
 
         this.isVisible = false;
 
-        // Resume the game
-        this.scene.isPaused = false;
-        eventBus.emit(events.game.gameUnpaused);
-
         this.cleanupHandPointer();
         this.cleanupCardButtonPopTweens();
 
-        // Hide all elements
-        if (this.darkOverlay) {
-            this.darkOverlay.setVisible(false);
-        }
-        if (this.labelImage) {
-            this.labelImage.setVisible(false);
-        }
+        const doCleanup = () => {
+            if (this.darkOverlay) {
+                this.darkOverlay.setAlpha(0.7);
+                this.darkOverlay.setVisible(false);
+            }
+            if (this.labelImage) {
+                this.labelImage.setAlpha(1);
+                this.labelImage.setVisible(false);
+            }
+            this.cardButtons.forEach(button => button.hide());
+            this.scene.isPaused = false;
+            eventBus.emit(events.game.gameUnpaused);
+            eventBus.emit(events.boostersMenu.closed);
+        };
 
-        // Hide all card buttons
-        this.cardButtons.forEach(button => {
-            button.hide();
-        });
-
-        eventBus.emit(events.boostersMenu.closed);
+        if (options.immediate) {
+            this.cleanupExitTweens();
+            doCleanup();
+        } else {
+            this._playExitAnimation(doCleanup);
+        }
     }
 
     /**
      * Destroy the menu and clean up
      */
     destroy() {
-        this.hide();
+        this.hide({ immediate: true });
         this.cleanupHandPointer();
 
         // Clean up elements
