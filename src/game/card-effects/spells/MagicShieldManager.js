@@ -10,6 +10,7 @@ import { MagicShield } from "./MagicShield.js";
 
 const SHIELD_PUSH_CENTER_Y = 900;
 const SHIELD_PUSH_RADIUS = 600;
+const SHIELD_ENEMY_APPROACH_INSET = 5;
 const SHIELD_ATTACK_RING_WIDTH = 15;
 const PUSH_OUTSIDE_PADDING = 8;
 const PUSH_SPEED = 300;
@@ -30,8 +31,11 @@ export class MagicShieldManager {
             return;
         }
         const health = getCardLevelConfig(CardId.MagicShield, gameState.getCardLevel(CardId.MagicShield))?.health ?? 1000;
+        const shieldCenterX = screenUtils.getDesignCenterX();
+        const shieldCenterY = SHIELD_PUSH_CENTER_Y;
+        const enemyContactRadius = SHIELD_PUSH_RADIUS - SHIELD_ENEMY_APPROACH_INSET;
         const y = SHIELD_PUSH_CENTER_Y - SHIELD_PUSH_RADIUS + 60; // a little offset for the asset 
-        this.shield = new MagicShield(this.scene, y, health);
+        this.shield = new MagicShield(this.scene, y, health, shieldCenterX, shieldCenterY, enemyContactRadius);
     }
 
     update(delta) {
@@ -44,6 +48,7 @@ export class MagicShieldManager {
         }
         const shieldCenterX = screenUtils.getDesignCenterX();
         const shieldCenterY = SHIELD_PUSH_CENTER_Y;
+        const enemyContactRadius = SHIELD_PUSH_RADIUS - SHIELD_ENEMY_APPROACH_INSET;
         const deltaSeconds = delta / 1000;
         const pushDistance = PUSH_SPEED * deltaSeconds;
 
@@ -56,7 +61,7 @@ export class MagicShieldManager {
             const dx = enemy.x - shieldCenterX;
             const dy = enemy.y - shieldCenterY;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            const isInAttackRing = dist >= SHIELD_PUSH_RADIUS && dist <= SHIELD_PUSH_RADIUS + SHIELD_ATTACK_RING_WIDTH;
+            const isInAttackRing = dist >= enemyContactRadius && dist <= enemyContactRadius + SHIELD_ATTACK_RING_WIDTH;
 
             if (!isDying && isInAttackRing) {
                 enemy.isAttackingShield = true;
@@ -77,7 +82,7 @@ export class MagicShieldManager {
             }
 
             // Only push enemies that are currently inside the shield circle.
-            if (dist >= SHIELD_PUSH_RADIUS) {
+            if (dist >= enemyContactRadius) {
                 continue;
             }
 
@@ -86,7 +91,7 @@ export class MagicShieldManager {
             const ny = dist > 0 ? dy / dist : -1;
 
             // Move outward while clamping to just outside the circle edge.
-            const nextDist = Math.min(SHIELD_PUSH_RADIUS + PUSH_OUTSIDE_PADDING, dist + pushDistance);
+            const nextDist = Math.min(enemyContactRadius + PUSH_OUTSIDE_PADDING, dist + pushDistance);
             enemy.x = shieldCenterX + nx * nextDist;
             enemy.y = shieldCenterY + ny * nextDist;
 
