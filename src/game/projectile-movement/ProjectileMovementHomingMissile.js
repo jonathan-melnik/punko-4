@@ -13,6 +13,8 @@ export class ProjectileMovementHomingMissile extends ProjectileMovement {
         this.maxLifetimeMs = config.maxLifetimeMs != null ? config.maxLifetimeMs : 1800;
         this.initialHeadingOffsetRad = config.initialHeadingOffsetRad != null ? config.initialHeadingOffsetRad : 0;
         this.spriteAngleOffset = config.spriteAngleOffset != null ? config.spriteAngleOffset : -Math.PI / 2;
+        this.speedRampStartPct = config.speedRampStartPct != null ? config.speedRampStartPct : 1;
+        this.speedRampDurationMs = config.speedRampDurationMs != null ? config.speedRampDurationMs : 0;
 
         this.directionX = 1;
         this.directionY = 0;
@@ -65,7 +67,12 @@ export class ProjectileMovementHomingMissile extends ProjectileMovement {
             this.directionY = Math.sin(newAngle);
         }
 
-        const moveDistance = this.speed * deltaSeconds;
+        let effectiveSpeed = this.speed;
+        if (this.speedRampDurationMs > 0) {
+            const t = Math.min(1, this.elapsedMs / this.speedRampDurationMs);
+            effectiveSpeed = this.speed * (this.speedRampStartPct + (1 - this.speedRampStartPct) * t);
+        }
+        const moveDistance = effectiveSpeed * deltaSeconds;
         p.x += this.directionX * moveDistance;
         p.y += this.directionY * moveDistance;
         p.syncSpritePosition();

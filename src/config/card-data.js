@@ -58,8 +58,8 @@ cardData[CardId.Punko] = {
     assetKey: "punko-card",
     levels: [
         { cooldownMs: 500 },
-        { cooldownMs: 800 },
-        { cooldownMs: 650 },
+        { cooldownMs: 300 },
+        { cooldownMs: 200 },
     ],
 };
 cardData[CardId.Razor] = {

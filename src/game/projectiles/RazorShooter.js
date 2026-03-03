@@ -17,7 +17,7 @@ export class RazorShooter {
         /** Optional. When set, projectiles spawn at this position instead of shooter position. */
         this.getProjectileOrigin = callbacks.getProjectileOrigin || null;
         /** Number of shots per volley (1–4). When getVolleyCount is not provided, uses volleyCount. */
-        this.volleyCount = Math.max(1, Math.min(4, callbacks.volleyCount ?? 1));
+        this.volleyCount = Math.max(1, Math.min(5, callbacks.volleyCount ?? 1));
         this.getVolleyCount = callbacks.getVolleyCount || (() => this.volleyCount);
         this.getCooldownMs = callbacks.getCooldownMs || (() => COOLDOWN_MS_DEFAULT);
 
@@ -51,7 +51,7 @@ export class RazorShooter {
             return false;
         }
 
-        const volleyCount = Math.max(1, Math.min(4, this.getVolleyCount()));
+        const volleyCount = Math.max(1, Math.min(5, this.getVolleyCount()));
         let targets = [];
         if (this.enemyManager?.pickPreferredTargets) {
             targets = this.enemyManager.pickPreferredTargets(shooterPosition, valid, volleyCount, this, 0.75);
@@ -130,6 +130,8 @@ export class RazorShooter {
                 return [-40, 0, 40];
             case 4:
                 return [-45, -15, 15, 45];
+            case 5:
+                return [-45, -20, 0, 20, 45];
             default:
                 return [0];
         }
@@ -151,11 +153,11 @@ export class RazorShooter {
                         this.shootTimer = 0;
                     }
                 } else {
-                this.shootTimer += delta;
-                if (this.shootTimer >= this.getCooldownMs()) {
-                    this.tryShoot(shooterPosition);
-                    this.shootTimer = 0;
-                }
+                    this.shootTimer += delta;
+                    if (this.shootTimer >= this.getCooldownMs()) {
+                        this.tryShoot(shooterPosition);
+                        this.shootTimer = 0;
+                    }
                 }
             } else {
                 this.setCurrentTargets([]);

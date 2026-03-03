@@ -13,12 +13,14 @@ export class MissileProjectile extends Projectile {
         const arcLateral = options.arcLateral ?? 0;
         const initialHeadingOffsetRad = options.initialHeadingOffsetRad ?? this.getHeadingOffsetFromArcLateral(arcLateral);
         this.movement = new ProjectileMovementHomingMissile(this, {
-            speed: options.speed ?? 150,
+            speed: options.speed ?? 300,
             turnRate: options.turnRate ?? 3,
             homingDelayMs: options.homingDelayMs ?? 300,
             maxLifetimeMs: options.maxLifetimeMs ?? 5000,
             initialHeadingOffsetRad,
             spriteAngleOffset: options.spriteAngleOffset ?? Math.PI / 2,
+            speedRampStartPct: options.speedRampStartPct ?? 0.5,
+            speedRampDurationMs: options.speedRampDurationMs ?? 2500,
         });
         this.damage = options.damage || 1000;
     }
