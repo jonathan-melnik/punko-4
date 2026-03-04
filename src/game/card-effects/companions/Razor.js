@@ -11,7 +11,6 @@ const MUZZLE_OFFSET_X = 8;
 const MUZZLE_OFFSET_Y = -25;
 const ATTACK_BAZOOKA_CUT_MS = 1000;
 const RAZOR_HIT_EFFECT_DEPTH = 2;
-const RAZOR_HIT_EFFECT_SCALE = 0.5;
 
 export class Razor {
     constructor(scene, x, y, options = {}) {

@@ -21,6 +21,8 @@ export class TargetedShooter {
         this.currentTarget = null;
         this.shootTimer = 0;
         this.projectiles = [];
+        this.pendingDamageReservations = new Map();
+        this.pendingShotTimeouts = new Set();
         this._destroyed = false;
     }
 
@@ -40,6 +42,83 @@ export class TargetedShooter {
         }
     }
 
+    getProjectileDamage() {
+        return versionsConfig.values?.punko?.damage || 100;
+    }
+
+    addIncomingDamage(damageByEnemy, enemy, damage) {
+        if (!enemy || !Number.isFinite(damage) || damage <= 0) return;
+        const current = damageByEnemy.get(enemy) || 0;
+        damageByEnemy.set(enemy, current + damage);
+    }
+
+    getIncomingDamageByEnemy() {
+        const damageByEnemy = new Map();
+
+        for (const projectile of this.projectiles) {
+            if (!projectile?.isActive || projectile.hasHit) continue;
+            const enemy = projectile.targetEnemy;
+            if (!this.isTargetValid(enemy)) continue;
+            this.addIncomingDamage(damageByEnemy, enemy, projectile.damage ?? this.getProjectileDamage());
+        }
+
+        for (const [enemy, pendingDamage] of this.pendingDamageReservations.entries()) {
+            if (!this.isTargetValid(enemy)) continue;
+            this.addIncomingDamage(damageByEnemy, enemy, pendingDamage);
+        }
+
+        return damageByEnemy;
+    }
+
+    isEnemyExpectedToDie(enemy, incomingDamageByEnemy) {
+        if (!enemy) return false;
+        const health = Number(enemy.health);
+        if (!Number.isFinite(health)) return false;
+        const incomingDamage = incomingDamageByEnemy.get(enemy) || 0;
+        return incomingDamage >= health;
+    }
+
+    reservePendingDamage(enemy, damage) {
+        if (!this.isTargetValid(enemy) || !Number.isFinite(damage) || damage <= 0) return;
+        const current = this.pendingDamageReservations.get(enemy) || 0;
+        this.pendingDamageReservations.set(enemy, current + damage);
+    }
+
+    releasePendingDamage(enemy, damage) {
+        if (!enemy || !Number.isFinite(damage) || damage <= 0) return;
+        const current = this.pendingDamageReservations.get(enemy) || 0;
+        const next = current - damage;
+        if (next > 0) {
+            this.pendingDamageReservations.set(enemy, next);
+            return;
+        }
+        this.pendingDamageReservations.delete(enemy);
+    }
+
+    pickFallbackClosest(originPosition, candidates) {
+        let closest = null;
+        let closestDistance = Infinity;
+        candidates.forEach(enemy => {
+            const distance = Math.hypot(enemy.spine.x - originPosition.x, enemy.spine.y - originPosition.y);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closest = enemy;
+            }
+        });
+        return closest;
+    }
+
+    pickTargetThatNeedsDamage(originPosition, validCandidates, incomingDamageByEnemy) {
+        const needsDamage = validCandidates.filter((enemy) => !this.isEnemyExpectedToDie(enemy, incomingDamageByEnemy));
+        if (needsDamage.length === 0) return null;
+
+        if (this.enemyManager?.pickPreferredTarget) {
+            return this.enemyManager.pickPreferredTarget(originPosition, needsDamage, this, 0.75);
+        }
+
+        return this.pickFallbackClosest(originPosition, needsDamage);
+    }
+
     /**
      * Try to shoot at the current/locked target or closest enemy.
      * @param {{ x: number, y: number }} punkoPosition
@@ -54,38 +133,40 @@ export class TargetedShooter {
             return false;
         }
 
+        const incomingDamageByEnemy = this.getIncomingDamageByEnemy();
         let targetEnemy = null;
-        if (this.currentTarget && this.isTargetValid(this.currentTarget)) {
+        if (
+            this.currentTarget &&
+            this.isTargetValid(this.currentTarget) &&
+            !this.isEnemyExpectedToDie(this.currentTarget, incomingDamageByEnemy)
+        ) {
             targetEnemy = this.currentTarget;
         } else {
             this.currentTarget = null;
-            if (this.enemyManager?.pickPreferredTarget) {
-                targetEnemy = this.enemyManager.pickPreferredTarget(punkoPosition, valid, this, 0.75);
-            } else {
-                let closestDistance = Infinity;
-                valid.forEach(enemy => {
-                    const distance = Math.hypot(enemy.spine.x - punkoPosition.x, enemy.spine.y - punkoPosition.y);
-                    if (distance < closestDistance) {
-                        closestDistance = distance;
-                        targetEnemy = enemy;
-                    }
-                });
-            }
+            targetEnemy = this.pickTargetThatNeedsDamage(punkoPosition, valid, incomingDamageByEnemy);
             if (targetEnemy) this.currentTarget = targetEnemy;
         }
 
-        if (!targetEnemy?.spine) return false;
+        if (!targetEnemy?.spine) {
+            this.enemyManager.clearShooterTargets(this);
+            return false;
+        }
         this.reserveCurrentTarget();
 
         const shotDx = targetEnemy.spine.x - punkoPosition.x;
         const facingRight = shotDx >= 0;
+        const shotDamage = this.getProjectileDamage();
+        this.reservePendingDamage(targetEnemy, shotDamage);
 
         this.onRequestShoot({ facingRight, playAttackAnimation: true });
 
-        setTimeout(() => {
+        const timeoutId = setTimeout(() => {
+            this.pendingShotTimeouts.delete(timeoutId);
+            this.releasePendingDamage(targetEnemy, shotDamage);
             if (this._destroyed) return;
             this.createProjectile(punkoPosition, targetEnemy);
         }, PROJECTILE_ANIMATION_DELAY_MS);
+        this.pendingShotTimeouts.add(timeoutId);
 
         return true;
     }
@@ -141,6 +222,9 @@ export class TargetedShooter {
 
     destroy() {
         this._destroyed = true;
+        this.pendingShotTimeouts.forEach((timeoutId) => clearTimeout(timeoutId));
+        this.pendingShotTimeouts.clear();
+        this.pendingDamageReservations.clear();
         this.enemyManager.clearShooterTargets(this);
         this.projectiles.forEach((p) => p.destroy());
         this.projectiles = [];

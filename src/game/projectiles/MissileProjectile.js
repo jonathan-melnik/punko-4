@@ -65,13 +65,13 @@ export class MissileProjectile extends Projectile {
             x: this.startX,
             y: this.startY,
             origin: { x: 0.5, y: 0.5 },
-            depth: 1,
+            depth: 1.5,
             scale: 0.3,
         });
 
         this.trail = new ProjectileTrail({
             scene: this.scene,
-            depth: 1.5,
+            depth: 1.0,
             color: 0xff080c,
         });
 

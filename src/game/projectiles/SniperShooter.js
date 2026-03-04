@@ -113,9 +113,9 @@ export class SniperShooter {
     getSymmetricAngleOffsetsDeg(count) {
         switch (count) {
             case 3:
-                return [-15, 0, 15];
+                return [-10, 0, 10];
             case 5:
-                return [-17, -10, 0, 10, 17];
+                return [-15, -10, 0, 10, 15];
             case 1:
             default:
                 return [0];

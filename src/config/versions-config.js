@@ -34,7 +34,7 @@ const baseConfig = {
             speedVarianceMax: 1.0,
         },
         punko: {
-            damage: 300,
+            damage: 200,
             cooldowns: {
                 normal: 1000,
                 shotgun: 300,
@@ -43,6 +43,7 @@ const baseConfig = {
     },
     // vertical offset for all base-related anchors (Punko, companions, base art, shield, enemy anchor)
     baseAreaOffsetY: 100,
+    playCharacterAppearanceAnimation: true,
 };
 
 export const offset100WithoutMetersConfig = {

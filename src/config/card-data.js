@@ -46,8 +46,8 @@ cardData[CardId.Alien] = {
     assetKey: "alien-card",
     levels: [
         { idleDurationMs: 1000, lockDurationMs: 2200, extraTargets: 0 },
-        { idleDurationMs: 2200, lockDurationMs: 2200, extraTargets: 2 },
-        { idleDurationMs: 2400, lockDurationMs: 2200, extraTargets: 5 },
+        { idleDurationMs: 900, lockDurationMs: 2200, extraTargets: 2 },
+        { idleDurationMs: 800, lockDurationMs: 2200, extraTargets: 5 },
     ],
 };
 cardData[CardId.Punko] = {
@@ -84,8 +84,8 @@ cardData[CardId.MagicShield] = {
     assetKey: "magic-shield-card",
     levels: [
         { health: 100 },
-        { health: 120 },
-        { health: 150 },
+        { health: 250 },
+        { health: 400 },
     ],
 };
 export { cardData };

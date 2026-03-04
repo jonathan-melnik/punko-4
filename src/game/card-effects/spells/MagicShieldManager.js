@@ -9,12 +9,13 @@ import { gameConfig } from "../../../config/game-config.js";
 import { screenUtils } from "../../../utils/screen-utils.js";
 import { MagicShield } from "./MagicShield.js";
 
-const SHIELD_PUSH_CENTER_Y = 900;
+const SHIELD_PUSH_CENTER_Y = 850;
 const SHIELD_PUSH_RADIUS = 600;
 const SHIELD_ENEMY_APPROACH_INSET = 5;
 const SHIELD_ATTACK_RING_WIDTH = 15;
 const PUSH_OUTSIDE_PADDING = 8;
 const PUSH_SPEED = 300;
+const SHIELD_WALK_RESUME_DELAY_MAX_MS = 2000;
 const getShieldPushCenterY = () => SHIELD_PUSH_CENTER_Y + gameConfig.baseAreaOffsetY;
 
 export class MagicShieldManager {
@@ -114,8 +115,22 @@ export class MagicShieldManager {
             }
             enemy.isAttackingShield = false;
             enemy.isAttacking = false;
-            enemy.canWalk = true;
-            enemy.playAnimation?.("walk", true);
+            enemy.canWalk = false;
+
+            if (enemy.shieldWalkResumeTimer) {
+                this.scene.time.removeEvent(enemy.shieldWalkResumeTimer);
+                enemy.shieldWalkResumeTimer = null;
+            }
+
+            const delayMs = Math.random() * SHIELD_WALK_RESUME_DELAY_MAX_MS;
+            enemy.shieldWalkResumeTimer = this.scene.time.delayedCall(delayMs, () => {
+                enemy.shieldWalkResumeTimer = null;
+                if (!enemy.isActive || enemy.isDying?.() || enemy.isAttackingShield) {
+                    return;
+                }
+                enemy.canWalk = true;
+                enemy.playAnimation?.("walk", true);
+            });
         }
     }
 
