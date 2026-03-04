@@ -34,7 +34,7 @@ const baseConfig = {
             speedVarianceMax: 1.0,
         },
         punko: {
-            damage: 200,
+            damage: 300,
             cooldowns: {
                 normal: 1000,
                 shotgun: 300,

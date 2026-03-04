@@ -303,6 +303,11 @@ export class Alien {
         this.shooter.update(delta, this.getPosition(), !this.isInAppearanceAnimation);
     }
 
+    restartTargetingImmediatelyIfLocking() {
+        if (!this.shooter) return false;
+        return this.shooter.restartLockImmediately(this.getPosition());
+    }
+
     destroy() {
         if (this.shooter) {
             this.shooter.destroy();

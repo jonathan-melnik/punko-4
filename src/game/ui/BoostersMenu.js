@@ -498,6 +498,7 @@ export class BoostersMenu {
         this.hide();
 
         if (leveledUp) {
+            this.applyLevelUpImmediateGameplayUpdates(cardId);
             this.playCharacterLevelUpEffect(cardId);
         }
 
@@ -509,6 +510,12 @@ export class BoostersMenu {
 
         eventBus.emit(events.boostersMenu.cardSelected, cardId);
         eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
+    }
+
+    applyLevelUpImmediateGameplayUpdates(cardId) {
+        if (cardId !== CardId.Alien) return;
+        const aliens = this.scene.companionsManager?.aliens ?? [];
+        aliens.forEach(alien => alien?.restartTargetingImmediatelyIfLocking?.());
     }
 
     getCharacterSpineForCard(cardId) {

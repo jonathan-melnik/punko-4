@@ -30,6 +30,37 @@ export class AlienChainShooter {
         this._destroyed = false;
     }
 
+    clearCurrentLock() {
+        this.onAimStateChange(false);
+        this.onClearLockLine();
+        this.onLockingTargetsUpdate([]);
+        this.primaryTarget = null;
+        this.extraTargets = [];
+        this.lockTimer = 0;
+        this.enemyManager.clearShooterTargets(this);
+    }
+
+    restartLockImmediately(shooterPosition) {
+        const isActivelyLockingTarget = this.state === "locking" && (this.primaryTarget || this.extraTargets.length > 0);
+        if (!isActivelyLockingTarget || this._destroyed) {
+            return false;
+        }
+
+        this.clearCurrentLock();
+        const hasTargets = this.acquireTargetSet(shooterPosition);
+        if (hasTargets) {
+            this.state = "locking";
+            this.lockTimer = 0;
+            this.idleTimer = 0;
+            this.onAimStateChange(true);
+            return true;
+        }
+
+        this.state = "idle";
+        this.idleTimer = 0;
+        return true;
+    }
+
     syncTargetReservation() {
         if (!this.enemyManager?.setShooterTargets) return;
         const targets = [this.primaryTarget, ...this.extraTargets].filter((target) => this.isTargetValid(target));
@@ -201,10 +232,6 @@ export class AlienChainShooter {
 
     destroy() {
         this._destroyed = true;
-        this.enemyManager.clearShooterTargets(this);
-        this.onClearLockLine();
-        this.onLockingTargetsUpdate([]);
-        this.primaryTarget = null;
-        this.extraTargets = [];
+        this.clearCurrentLock();
     }
 }
