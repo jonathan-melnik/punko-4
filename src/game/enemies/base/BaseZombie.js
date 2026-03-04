@@ -11,7 +11,14 @@ export class BaseZombie extends Enemy {
     constructor(scene, x, y, depth = 0) {
         super(scene, x, y);
         // Speed in design-space pixels per second
-        this.speed = versionsConfig.values?.enemies?.speed || 20; // Slow walk speed
+        const baseSpeed = versionsConfig.values?.enemies?.speed || 20; // Slow walk speed
+        const varianceMin = versionsConfig.values?.enemies?.speedVarianceMin ?? 1;
+        const varianceMax = versionsConfig.values?.enemies?.speedVarianceMax ?? 1;
+        const minMultiplier = Math.min(varianceMin, varianceMax);
+        const maxMultiplier = Math.max(varianceMin, varianceMax);
+        const speedMultiplier = minMultiplier + Math.random() * (maxMultiplier - minMultiplier);
+
+        this.speed = baseSpeed * speedMultiplier;
         this.canWalk = true;
         this.isAttacking = false;
         this.spineDepth = depth;
@@ -50,19 +57,47 @@ export class BaseZombie extends Enemy {
     create() {
         // this.x, this.y are in design coordinates
         // Create Spine object for zombie using abstract methods
+        const defaultAnimation = this.getDefaultAnimation();
         this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
             this.getAtlasKey(),
-            this.getDefaultAnimation(),
+            defaultAnimation,
             true // Loop animation
         );
+
+        this.randomizeAnimationPhase(defaultAnimation);
 
         this.spine.setScale(0.45);
 
         // Add to enemy layer for y-axis depth sorting (layer controls draw order)
         this.scene.enemyLayer.add(this.spine);
+    }
+
+    /**
+     * Offset current looping animation to a random point so enemies don't walk in sync.
+     * @param {string} animationName
+     */
+    randomizeAnimationPhase(animationName) {
+        if (!this.spine || !this.spine.animationState || !this.spine.skeleton) {
+            return;
+        }
+
+        const animation = this.spine.skeleton.data?.findAnimation(animationName);
+        const animationDuration = animation?.duration;
+        if (!animationDuration || animationDuration <= 0) {
+            return;
+        }
+
+        const track = this.spine.animationState.getCurrent(0);
+        if (!track) {
+            return;
+        }
+
+        const randomStartTime = Math.random() * animationDuration;
+        track.trackTime = randomStartTime;
+        track.animationLast = randomStartTime;
     }
 
     /**

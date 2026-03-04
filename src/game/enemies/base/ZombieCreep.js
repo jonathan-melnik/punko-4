@@ -36,15 +36,17 @@ export class ZombieCreep extends BaseZombieMinion {
 
     create() {
         const scale = 0.45;
+        const defaultAnimation = this.getDefaultAnimation();
 
         this.spine = this.scene.spineManager.createSpine(
             this.x,
             this.y,
             this.getSkeletonKey(),
             this.getAtlasKey(),
-            this.getDefaultAnimation(),
+            defaultAnimation,
             true
         );
+        this.randomizeAnimationPhase(defaultAnimation);
         this.spine.setScale(scale);
         this.scene.enemyLayer.add(this.spine);
         this.spine.setVisible(true);

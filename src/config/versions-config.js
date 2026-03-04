@@ -2,9 +2,9 @@
 // Versions Config - Per-version feature flags and overrides
 // -------------------------------------------------
 
-import { BoostersMenuMode, CameraZoomMode, CardId, PunkoTalksMode, PunkoWeapon, versionIds } from "./enums.js";
+import { CardId, versionIds } from "./enums.js";
 
-export const defaultConfig = {
+const baseConfig = {
     // enable/disable use retry button at end of the game
     useRetryButtonAtEnd: true,
     // enable/disable enemies static until action
@@ -15,8 +15,6 @@ export const defaultConfig = {
     initialMana: 22,
     // mana regen: duration in ms for one mana to fill (default 2000)
     manaAutoFillDurationMs: 2000,
-    // show card border behind hand pointer in card selector hint
-    handPointerWithCardBorder: true,
     // show hand pointer pointing at first card in boosters menu (bobbing only)
     pointToCardInBoostersMenu: true,
     // show retry button in fail screen
@@ -27,7 +25,13 @@ export const defaultConfig = {
     showDamageNumbers: false,
     debugCardIds: [CardId.Jack, CardId.Razor, CardId.Alien],
     values: {
-        enemies: { speed: 14 },
+        enemies: {
+            speed: 14,
+            // Per-zombie random speed multiplier range to avoid synchronized movement.
+            // 1.0 means base speed, values below/above slow down/speed up individual zombies.
+            speedVarianceMin: 1.0,
+            speedVarianceMax: 1.0,
+        },
         punko: {
             damage: 200,
             cooldowns: {
@@ -36,8 +40,35 @@ export const defaultConfig = {
             },
         },
     },
+    // vertical offset for all base-related anchors (Punko, companions, base art, shield, enemy anchor)
+    baseAreaOffsetY: 100,
 };
+
+export const offset100WithoutMetersConfig = {
+    ...baseConfig,
+    showManaMeter: false,
+    showHealthMeter: false,
+};
+
+export const offset100WithMetersConfig = {
+    ...baseConfig,
+    showManaMeter: true,
+    showHealthMeter: true,
+};
+
+export const offset0WithMetersConfig = {
+    ...baseConfig,
+    baseAreaOffsetY: 0,
+    showManaMeter: true,
+    showHealthMeter: true,
+};
+
+// Keep backward compatibility for consumers that import defaultConfig.
+export const defaultConfig = offset100WithoutMetersConfig;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
 versionConfigMap[versionIds.default] = defaultConfig;
+versionConfigMap[versionIds.offset100WithMeters] = offset100WithMetersConfig;
+versionConfigMap[versionIds.offset100WithoutMeters] = offset100WithoutMetersConfig;
+versionConfigMap[versionIds.offset0WithMeters] = offset0WithMetersConfig;

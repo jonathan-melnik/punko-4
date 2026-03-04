@@ -41,13 +41,13 @@ cardData[CardId.Alien] = {
     id: CardId.Alien,
     name: "Alien".toUpperCase(),
     manaCost: 4,
-    cooldownMs: 5000,
+    cooldownMs: 1000,
     description: "Sniperoni".toUpperCase(),
     assetKey: "alien-card",
     levels: [
-        { idleDurationMs: 1000, lockDurationMs: 3000, extraTargets: 0 },
-        { idleDurationMs: 2200, lockDurationMs: 3300, extraTargets: 2 },
-        { idleDurationMs: 2400, lockDurationMs: 3600, extraTargets: 5 },
+        { idleDurationMs: 1000, lockDurationMs: 2200, extraTargets: 0 },
+        { idleDurationMs: 2200, lockDurationMs: 2200, extraTargets: 2 },
+        { idleDurationMs: 2400, lockDurationMs: 2200, extraTargets: 5 },
     ],
 };
 cardData[CardId.Punko] = {

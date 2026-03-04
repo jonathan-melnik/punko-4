@@ -15,11 +15,15 @@ export class ProjectileMovementHomingMissile extends ProjectileMovement {
         this.spriteAngleOffset = config.spriteAngleOffset != null ? config.spriteAngleOffset : -Math.PI / 2;
         this.speedRampStartPct = config.speedRampStartPct != null ? config.speedRampStartPct : 1;
         this.speedRampDurationMs = config.speedRampDurationMs != null ? config.speedRampDurationMs : 0;
+        this.proximityFuseRadius = config.proximityFuseRadius != null ? config.proximityFuseRadius : 12;
+        this.closeRangePx = config.closeRangePx != null ? config.closeRangePx : 100;
+        this.closeRangeTurnRateMultiplier = config.closeRangeTurnRateMultiplier != null ? config.closeRangeTurnRateMultiplier : 2.5;
 
         this.directionX = 1;
         this.directionY = 0;
         this.elapsedMs = 0;
         this._complete = false;
+        this.initialDistanceToTarget = Infinity;
     }
 
     setup() {
@@ -31,6 +35,7 @@ export class ProjectileMovementHomingMissile extends ProjectileMovement {
 
         const dx = p.targetEnemy.spine.x - p.startX;
         const dy = p.targetEnemy.spine.y - p.startY;
+        this.initialDistanceToTarget = Math.hypot(dx, dy);
         const targetAngle = Math.atan2(dy, dx);
         const startAngle = targetAngle + this.initialHeadingOffsetRad;
         this.directionX = Math.cos(startAngle);
@@ -55,12 +60,15 @@ export class ProjectileMovementHomingMissile extends ProjectileMovement {
         const targetDy = p.targetEnemy.spine.y - p.y;
         const targetDistance = Math.hypot(targetDx, targetDy);
 
-        const canHome = this.elapsedMs >= this.homingDelayMs;
+        const isCloseRangeShot = this.initialDistanceToTarget <= this.closeRangePx;
+        const effectiveHomingDelayMs = isCloseRangeShot ? 0 : this.homingDelayMs;
+        const canHome = this.elapsedMs >= effectiveHomingDelayMs;
         if (canHome && targetDistance > 0) {
             const desiredAngle = Math.atan2(targetDy, targetDx);
             const currentAngle = Math.atan2(this.directionY, this.directionX);
             const angleDelta = this.normalizeAngle(desiredAngle - currentAngle);
-            const maxTurnThisFrame = this.turnRate * deltaSeconds;
+            const closeTargetMultiplier = targetDistance <= this.closeRangePx ? this.closeRangeTurnRateMultiplier : 1;
+            const maxTurnThisFrame = this.turnRate * closeTargetMultiplier * deltaSeconds;
             const turnAmount = this.clamp(angleDelta, -maxTurnThisFrame, maxTurnThisFrame);
             const newAngle = currentAngle + turnAmount;
             this.directionX = Math.cos(newAngle);
@@ -73,6 +81,11 @@ export class ProjectileMovementHomingMissile extends ProjectileMovement {
             effectiveSpeed = this.speed * (this.speedRampStartPct + (1 - this.speedRampStartPct) * t);
         }
         const moveDistance = effectiveSpeed * deltaSeconds;
+        const dynamicFuseRadius = Math.max(this.proximityFuseRadius, moveDistance * 0.9);
+        if (targetDistance <= dynamicFuseRadius) {
+            this._complete = true;
+            return;
+        }
         p.x += this.directionX * moveDistance;
         p.y += this.directionY * moveDistance;
         p.syncSpritePosition();

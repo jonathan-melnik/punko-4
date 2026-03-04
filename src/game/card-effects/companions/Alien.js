@@ -86,7 +86,7 @@ export class Alien {
             onClearLockLine: () => this.clearLockLine(),
             onLockingTargetsUpdate: targets => this.onLockingTargetsUpdate(targets),
             getIdleDurationMs: () => getCardLevelConfig(CardId.Alien, gameState.getCardLevel(CardId.Alien))?.idleDurationMs ?? 2000,
-            getLockDurationMs: () => 3000,
+            getLockDurationMs: () => getCardLevelConfig(CardId.Alien, gameState.getCardLevel(CardId.Alien))?.lockDurationMs ?? 500,
             getExtraTargetCount: () => getCardLevelConfig(CardId.Alien, gameState.getCardLevel(CardId.Alien))?.extraTargets ?? 0,
         });
 

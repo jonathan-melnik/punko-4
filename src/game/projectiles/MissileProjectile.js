@@ -12,7 +12,7 @@ export class MissileProjectile extends Projectile {
         this.onHitCallback = options.onHit || null;
 
         const arcLateral = options.arcLateral ?? 0;
-        const initialHeadingOffsetRad = options.initialHeadingOffsetRad ?? this.getHeadingOffsetFromArcLateral(arcLateral);
+        const initialHeadingOffsetRad = options.initialHeadingOffsetRad ?? this.getAdaptiveHeadingOffsetFromArcLateral(arcLateral);
         this.movement = new ProjectileMovementHomingMissile(this, {
             speed: options.speed ?? 300,
             turnRate: options.turnRate ?? 3,
@@ -22,6 +22,9 @@ export class MissileProjectile extends Projectile {
             spriteAngleOffset: options.spriteAngleOffset ?? Math.PI / 2,
             speedRampStartPct: options.speedRampStartPct ?? 0.5,
             speedRampDurationMs: options.speedRampDurationMs ?? 2500,
+            proximityFuseRadius: options.proximityFuseRadius ?? 14,
+            closeRangePx: options.closeRangePx ?? 100,
+            closeRangeTurnRateMultiplier: options.closeRangeTurnRateMultiplier ?? 2.8,
         });
         this.damage = options.damage || 1000;
     }
@@ -36,6 +39,24 @@ export class MissileProjectile extends Projectile {
         const maxOffsetRad = 0.35;
         const normalized = Math.max(-1, Math.min(1, arcLateral / maxArcLateral));
         return normalized * maxOffsetRad;
+    }
+
+    getAdaptiveHeadingOffsetFromArcLateral(arcLateral) {
+        const baseOffset = this.getHeadingOffsetFromArcLateral(arcLateral);
+        const target = this.targetEnemy?.spine;
+        if (!target) return baseOffset;
+
+        const distanceToTarget = Math.hypot(target.x - this.startX, target.y - this.startY);
+        const closeRangePx = 100;
+        const mediumRangePx = 180;
+
+        if (distanceToTarget <= closeRangePx) {
+            return baseOffset * 0.15;
+        }
+        if (distanceToTarget <= mediumRangePx) {
+            return baseOffset * 0.5;
+        }
+        return baseOffset;
     }
 
     create() {

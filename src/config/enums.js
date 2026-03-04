@@ -54,6 +54,9 @@ export const CardId = {
 /** Version identifiers for version config map */
 export const versionIds = {
     default: "default",
+    offset100WithMeters: "offset100-with-meters",
+    offset100WithoutMeters: "offset100-without-meters",
+    offset0WithMeters: "offset0-with-meters",
 };
 
 export const ScriptIds = {

@@ -12,11 +12,11 @@ export const isProductionBuild = typeof import.meta !== "undefined" && import.me
 const VERSION = typeof __VERSION__ !== "undefined" ? __VERSION__ : "";
 const debugVersion = versionIds.default;
 // Only use debugVersion during development (not during production builds)
-const actualVersion = isProductionBuild ? VERSION : debugVersion || VERSION;
+const actualVersion = isProductionBuild ? VERSION : VERSION || debugVersion;
 export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ? versionConfigMap[actualVersion] : defaultConfig;
 
 // Global vertical offset for the whole base area (Punko, companions, base art, shield, enemy anchor).
-const BASE_AREA_OFFSET_Y = 100;
+const BASE_AREA_OFFSET_Y = versionsConfig.baseAreaOffsetY ?? 100;
 const BASE_ENEMY_ATTACK_LINE_Y = 530;
 const BASE_CENTER_Y_OFFSET = 250;
 

@@ -9,6 +9,7 @@ import { SurviveTheZombies } from "./ui/SurviveTheZombies.js";
 import { Logo } from "./ui/Logo.js";
 import { PlayButton } from "./ui/PlayButton.js";
 import { FailScreen } from "./ui/FailScreen.js";
+import { versionsConfig } from "../config/game-config.js";
 
 export class UIManager {
     constructor(scene) {
@@ -43,6 +44,13 @@ export class UIManager {
         this.manaMeter = new ManaMeter(this.scene, centerX, centerY + 347, this.baseDepth);
 
         this.setHealth(1.0, false);
+
+        if (!versionsConfig.showHealthMeter) {
+            this.hideHealthMeter();
+        }
+        if (!versionsConfig.showManaMeter && this.manaMeter) {
+            this.manaMeter.hide();
+        }
 
         this.setupMeterTestControls();
 
