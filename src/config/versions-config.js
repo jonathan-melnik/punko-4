@@ -21,6 +21,8 @@ const baseConfig = {
     showRetryInFailScreen: false,
     // open store link when retry button is clicked
     retryButtonOpenStoreLike: true,
+    // non-production only: when true, disable auto-open store on 4th boosters card pick
+    disableStoreOpenOnFourthBoosterPick: true,
     // show damage numbers on enemies
     showDamageNumbers: false,
     debugCardIds: [CardId.Jack, CardId.Razor, CardId.Alien],

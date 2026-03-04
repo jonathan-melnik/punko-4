@@ -16,7 +16,7 @@ export class GameState {
         this.health = 5;
         this.maxHealth = 5;
 
-        // Booster inventory: up to 3 cards the player has chosen.
+        // Booster inventory: cards the player has chosen.
         // Punko is always available in gameplay, so treat him as owned from start.
         this.inventoryCardIds = [CardId.Punko];
         /** @type {Object<string, number>} cardId -> level (1-based) */
@@ -134,13 +134,12 @@ export class GameState {
     }
 
     /**
-     * Add a card to inventory if not already present and inventory has room.
+     * Add a card to inventory if not already present.
      * @param {string} cardId - The card ID
      * @returns {boolean} True if added
      */
     addCardToInventory(cardId) {
         if (this.inventoryCardIds.includes(cardId)) return false;
-        if (this.inventoryCardIds.length >= 3) return false;
         this.inventoryCardIds.push(cardId);
         this.cardLevels[cardId] = 1;
         return true;

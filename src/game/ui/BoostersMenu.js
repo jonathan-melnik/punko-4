@@ -6,11 +6,12 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { CardSelectButtonSmall } from "./CardSelectButtonSmall.js";
 import { CardSelectButton } from "./CardSelectButton.js";
 import { BoostersMenuMode, CardId } from "../../config/enums.js";
-import { versionsConfig } from "../../config/game-config.js";
+import { isProductionBuild, versionsConfig } from "../../config/game-config.js";
 import { cardData, getCardData, getCardManaCost } from "../../config/card-data.js";
 import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 import { gameState } from "../game-state.js";
+import { openStoreLink } from "../../utils/browser-utils.js";
 
 const COMPANION_CARD_IDS = new Set([CardId.Razor, CardId.Jack, CardId.Alien]);
 const MAX_COMPANIONS = 2;
@@ -19,6 +20,7 @@ export class BoostersMenu {
     constructor(scene) {
         this.scene = scene;
         this.isVisible = false;
+        this.boosterCardPickCount = 0;
 
         // UI elements
         this.darkOverlay = null;
@@ -39,8 +41,21 @@ export class BoostersMenu {
         this.resolveSelection = null;
     }
 
+    shouldOpenStoreOnFourthBoosterPick() {
+        if (this.boosterCardPickCount !== 4) {
+            return false;
+        }
+
+        // Production builds must always keep this behavior enabled.
+        if (isProductionBuild) {
+            return true;
+        }
+
+        return !versionsConfig.disableStoreOpenOnFourthBoosterPick;
+    }
+
     /**
-     * Build pool of card IDs that can appear (not at max level). When inventory is full, only inventory cards.
+     * Build pool of card IDs that can appear (not at max level).
      * @returns {string[]}
      */
     _getEligibleCardIds() {
@@ -481,6 +496,8 @@ export class BoostersMenu {
      * Handle card selection. Add to inventory or level up, consume mana, emit cardUsed, then resolve.
      */
     selectCard(cardId) {
+        this.boosterCardPickCount += 1;
+
         let leveledUp = false;
         if (!gameState.inventoryCardIds.includes(cardId)) {
             gameState.addCardToInventory(cardId);
@@ -510,6 +527,10 @@ export class BoostersMenu {
 
         eventBus.emit(events.boostersMenu.cardSelected, cardId);
         eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
+
+        if (this.shouldOpenStoreOnFourthBoosterPick()) {
+            openStoreLink();
+        }
     }
 
     applyLevelUpImmediateGameplayUpdates(cardId) {

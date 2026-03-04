@@ -54,7 +54,7 @@ export class Razor {
         const durationMs = this.getAnimationDurationMs("appearance");
         if (durationMs <= 0) return;
         this.isInAppearanceAnimation = true;
-        this.appearanceTimerMs = durationMs;
+        this.appearanceTimerMs = durationMs / 1.25;
         const track = this.spine.animationState.setAnimation(0, "appearance", false);
         track.timeScale = 1.25;
         this.spine.animationState.addAnimation(0, "idle", true, 0);

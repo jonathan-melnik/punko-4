@@ -29,6 +29,7 @@ import { SpineManager } from "../managers/spine-manager.js";
 import { eventBus, events } from "./eventBus.js";
 import { ErrorMessageManager } from "./ui/ErrorMessageManager.js";
 import { initRemoteLogger, remoteLog } from "../utils/remote-logger.js";
+import { cardData } from "../config/card-data.js";
 
 // -------------------------------------------------
 // Game Scene - Orchestrates all managers
@@ -469,10 +470,10 @@ export default class GameScene extends Phaser.Scene {
         if (this.isGameOver || !this.boostersMenu || this.boostersMenu.isVisible) {
             return false;
         }
-        const allThreeMaxed =
-            gameState.inventoryCardIds.length === 3 &&
-            gameState.inventoryCardIds.every(id => gameState.isCardAtMaxLevel(id));
-        if (!allThreeMaxed) {
+        const allCardsOwnedAndMaxed = Object.keys(cardData).every(
+            id => gameState.inventoryCardIds.includes(id) && gameState.isCardAtMaxLevel(id)
+        );
+        if (!allCardsOwnedAndMaxed) {
             this.boostersMenu.show(null);
             return true;
         }
