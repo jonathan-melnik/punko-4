@@ -6,7 +6,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
 
 const DEFAULT_SPAWN_RATE_MS = 500;
-const SPAWN_TOP_Y = 50;
+const SPAWN_TOP_Y = 100;
 const SPAWN_PADDING_X = -100; // at 0, this is left and right of screen, negative values mean zombies spawn outside the screen
 
 /** Asset key for enemy spawn config (embedded like other assets for single-HTML playable). */

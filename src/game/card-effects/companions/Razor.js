@@ -10,6 +10,8 @@ import { versionsConfig } from "../../../config/game-config.js";
 const MUZZLE_OFFSET_X = 8;
 const MUZZLE_OFFSET_Y = -25;
 const ATTACK_BAZOOKA_CUT_MS = 1000;
+const RAZOR_HIT_EFFECT_DEPTH = 2;
+const RAZOR_HIT_EFFECT_SCALE = 0.5;
 
 export class Razor {
     constructor(scene, x, y, options = {}) {
@@ -37,6 +39,7 @@ export class Razor {
         const enemyManager = this.scene.enemyManager;
         this.razorShooter = new RazorShooter(this.scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
+            onProjectileHit: ({ x, y }) => this.spawnMissileHitEffects(x, y),
             getProjectileOrigin: (pos, facingRight) => this.getMuzzlePosition(pos, facingRight),
             volleyCount: 2,
             getVolleyCount: () => getCardLevelConfig(CardId.Razor, gameState.getCardLevel(CardId.Razor))?.volleyCount ?? 2,
@@ -106,6 +109,42 @@ export class Razor {
     getPosition() {
         if (!this.spine) return { x: this._x, y: this._y };
         return { x: this.spine.x, y: this.spine.y };
+    }
+
+    spawnMissileHitEffects(x, y) {
+        this.spawnSingleHitEffect(x, y, "normal_turn_off_effect", 0.5);
+        this.spawnSingleHitEffect(x, y, "mega_effective_effect", 0.25);
+    }
+
+    spawnSingleHitEffect(x, y, animationName, scale) {
+        if (!this.scene?.spineManager) return;
+        const effect = this.scene.spineManager.createSpine(
+            x,
+            y,
+            "effects-data",
+            "all-atlas",
+            null,
+            false
+        );
+        if (!effect?.animationState) return;
+
+        effect.setScale(scale);
+        effect.setDepth(RAZOR_HIT_EFFECT_DEPTH);
+        effect.animationState.setAnimation(0, animationName, false);
+
+        const trackEntry = effect.animationState.getCurrent(0);
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: () => {
+                    if (effect && effect.active) effect.destroy();
+                },
+            };
+            return;
+        }
+
+        this.scene.time.delayedCall(1000, () => {
+            if (effect && effect.active) effect.destroy();
+        });
     }
 
     update(delta) {

@@ -49,11 +49,22 @@ export class Projectile {
      */
     onAnimationComplete() {
         if (!this.hasHit && this.targetEnemy && this.targetEnemy.isActive) {
+            const targetPos = this.getHitCheckTargetPosition();
+            const hitX = targetPos?.x ?? this.x;
+            const hitY = targetPos?.y ?? this.y;
+            this.onTargetHit(hitX, hitY);
             this.hasHit = true;
             this.targetEnemy.onHit(this.damage);
         }
         this.destroy();
     }
+
+    /**
+     * Optional hit hook for subclasses.
+     * @param {number} hitX
+     * @param {number} hitY
+     */
+    onTargetHit(hitX, hitY) { }
 
     /**
      * Update projectile: advance movement, hit check, trail.
@@ -86,6 +97,7 @@ export class Projectile {
             const distanceToTarget = Math.sqrt(dx * dx + dy * dy);
 
             if (distanceToTarget <= this.hitRadius) {
+                this.onTargetHit(this.x, this.y);
                 this.hasHit = true;
                 this.targetEnemy.onHit(this.damage);
                 this.destroy();

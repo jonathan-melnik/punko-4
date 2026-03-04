@@ -5,6 +5,7 @@
 
 import { MissileProjectile } from "./MissileProjectile.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 
 const PROJECTILE_ANIMATION_DELAY_MS = 50;
 const COOLDOWN_MS_DEFAULT = versionsConfig.values?.punko?.cooldowns?.normal || 1000;
@@ -14,6 +15,7 @@ export class RazorShooter {
         this.scene = scene;
         this.enemyManager = enemyManager;
         this.onRequestShoot = callbacks.onRequestShoot || (() => { });
+        this.onProjectileHit = callbacks.onProjectileHit || (() => { });
         /** Optional. When set, projectiles spawn at this position instead of shooter position. */
         this.getProjectileOrigin = callbacks.getProjectileOrigin || null;
         /** Number of shots per volley (1–4). When getVolleyCount is not provided, uses volleyCount. */
@@ -29,13 +31,20 @@ export class RazorShooter {
     }
 
     setCurrentTargets(targets = []) {
-        this.currentTargets = targets.filter((target) => target?.spine && !target.isDead && target.isActive);
+        this.currentTargets = targets.filter((target) => this.isTargetValid(target));
         if (!this.enemyManager?.setShooterTargets) return;
         if (this.currentTargets.length === 0) {
             this.enemyManager.clearShooterTargets(this);
             return;
         }
         this.enemyManager.setShooterTargets(this, this.currentTargets);
+    }
+
+    isTargetValid(target) {
+        if (!(target?.spine && !target.isDead && target.isActive)) return false;
+        const xInsideScreen = target.spine.x > 0 && target.spine.x < screenUtils.getViewportRightInDesign();
+        const yInsideScreen = target.spine.y > 100 && target.spine.y < screenUtils.getViewportBottomInDesign();
+        return xInsideScreen && yInsideScreen;
     }
 
     /**
@@ -45,7 +54,7 @@ export class RazorShooter {
      */
     tryShoot(shooterPosition) {
         const enemies = this.enemyManager.getEnemies();
-        const valid = enemies.filter(e => e && e.spine && !e.isDead && e.isActive);
+        const valid = enemies.filter((enemy) => this.isTargetValid(enemy));
         if (valid.length === 0) {
             this.setCurrentTargets([]);
             return false;
@@ -105,10 +114,11 @@ export class RazorShooter {
         const shotCount = Math.min(arcLaterals.length, targets.length);
         for (let i = 0; i < shotCount; i++) {
             const target = targets[i];
-            if (!target?.spine) continue;
+            if (!this.isTargetValid(target)) continue;
             const projectile = new MissileProjectile(this.scene, startX, startY, target, {
                 arcLateral: arcLaterals[i],
                 arcLateralRandomness: 0,
+                onHit: ({ x, y }) => this.onProjectileHit({ x, y, target }),
             });
             projectile.create();
             this.projectiles.push(projectile);

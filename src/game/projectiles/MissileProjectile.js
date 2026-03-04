@@ -9,6 +9,7 @@ import { ProjectileMovementHomingMissile } from "../projectile-movement/Projecti
 export class MissileProjectile extends Projectile {
     constructor(scene, startX, startY, targetEnemy, options = {}) {
         super(scene, startX, startY, targetEnemy);
+        this.onHitCallback = options.onHit || null;
 
         const arcLateral = options.arcLateral ?? 0;
         const initialHeadingOffsetRad = options.initialHeadingOffsetRad ?? this.getHeadingOffsetFromArcLateral(arcLateral);
@@ -23,6 +24,11 @@ export class MissileProjectile extends Projectile {
             speedRampDurationMs: options.speedRampDurationMs ?? 2500,
         });
         this.damage = options.damage || 1000;
+    }
+
+    onTargetHit(hitX, hitY) {
+        if (!this.onHitCallback) return;
+        this.onHitCallback({ x: hitX, y: hitY, targetEnemy: this.targetEnemy });
     }
 
     getHeadingOffsetFromArcLateral(arcLateral) {

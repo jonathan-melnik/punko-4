@@ -80,7 +80,7 @@ export const defaultConfig = {
     },
     values: {
         boss: { speed: 16 },
-        enemies: { speed: 10 },
+        enemies: { speed: 14 },
         punko: {
             damage: 200,
             cooldowns: {
@@ -89,7 +89,7 @@ export const defaultConfig = {
             },
         },
         script1: {
-            cardIds: [CardId.Jack, CardId.MagicShield, CardId.Alien],
+            cardIds: [CardId.Jack, CardId.Razor, CardId.Alien],
         },
         script2: {
             cardIds: [CardId.Fireball],

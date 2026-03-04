@@ -21,12 +21,6 @@ export class MagicShield {
         this.circleCenterY = circleCenterY ?? y;
         this.circleRadius = circleRadius;
 
-        console.log("[MagicShield] constructor", {
-            circleCenterX,
-            circleCenterY,
-            circleRadius,
-        });
-
         this.spine = this.scene.spineManager.createSpine(
             x,
             y,
