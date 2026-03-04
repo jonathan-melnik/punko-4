@@ -7,14 +7,9 @@ class Script1 extends Script {
     constructor(scene) {
         super(scene, ScriptIds.script1, ["boostersMenuCardSelected"]);
 
-        this.events.push({
-            type: "showSurviveTheZombies",
-            fadeDuration: 500,
-        });
-
         // this.events.push({
-        //     type: "showRedBorder",
-        //     duration: 1000,
+        //     type: "showSurviveTheZombies",
+        //     fadeDuration: 500,
         // });
 
         // this.events.push({
@@ -22,16 +17,16 @@ class Script1 extends Script {
         //     duration: 1000,
         // });
 
-        this.events.push({
-            type: "hideSurviveTheZombies",
-            fadeDuration: 500,
-        });
+        // this.events.push({
+        //     type: "hideSurviveTheZombies",
+        //     fadeDuration: 500,
+        // });
 
         // script.events.push("jump");
 
         this.events.push({
             type: "showBoostersMenu",
-            cardIds: versionsConfig.values?.script1?.cardIds,
+            cardIds: versionsConfig.debugCardIds,
         });
 
         // find "jump", and remove everything up to it

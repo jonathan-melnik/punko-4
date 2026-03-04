@@ -22,7 +22,6 @@ import { BoostersMenu } from "./ui/BoostersMenu.js";
 import { CompanionsManager } from "./card-effects/companions/CompanionsManager.js";
 import { CardEffectsCoordinator } from "./card-effects/CardEffectsCoordinator.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
-import { ScriptManager } from "./scripted-events/ScriptManager.js";
 import { CameraManager } from "./CameraManager.js";
 import { DebugOverlay } from "./debug/DebugOverlay.js";
 import { getBackgroundColor } from "../config/skin-config.js";
@@ -50,7 +49,6 @@ export default class GameScene extends Phaser.Scene {
         this.redBorderManager = null;
         this.boostersMenu = null;
         this.cameraTransitionManager = null;
-        this.scriptedEventsManager = null;
         this.cardEffectsCoordinator = null;
         this.companionsManager = null;
         this.errorMessageManager = null;
@@ -125,10 +123,9 @@ export default class GameScene extends Phaser.Scene {
         this.enemySpawner = new EnemySpawner(this);
         this.cardEffectsCoordinator = new CardEffectsCoordinator(this);
         this.companionsManager = new CompanionsManager(this);
-        this.redBorderManager = new RedBorderManager(this);
+        // this.redBorderManager = new RedBorderManager(this);
         this.errorMessageManager = new ErrorMessageManager(this);
         this.uiManager = new UIManager(this);
-        this.scriptedEventsManager = new ScriptManager(this);
 
         this.boostersMenu = new BoostersMenu(this);
 
@@ -176,7 +173,7 @@ export default class GameScene extends Phaser.Scene {
         this.punko = new Punko(this, this.enemyManager);
 
         // Create red border alert (initially hidden)
-        this.redBorderManager.create();
+        // this.redBorderManager.create();
 
         this.errorMessageManager.create();
 
@@ -213,12 +210,12 @@ export default class GameScene extends Phaser.Scene {
                     break;
             }
         } else {
-            // Wait for enemy classes to be pre-loaded before starting script
+            // Wait for enemy classes to be pre-loaded before game start flow
             await this.enemyManager.preloadPromise;
 
-            // Play initial script with completion callback
+            // Start enemies, then show boosters menu on startup
             await this.enemySpawner.start();
-            await this.scriptedEventsManager.play(gameConfig.startScript);
+            await this.boostersMenu.show(versionsConfig.debugCardIds);
         }
     }
 
@@ -302,8 +299,8 @@ export default class GameScene extends Phaser.Scene {
                                     this.uiManager.hideHealthMeter();
                                 }
 
-                                // Clean up hand pointer if it's showing
-                                this.scriptedEventsManager.cleanupHandPointer();
+                                // Clean up boosters menu hand pointer if it's showing
+                                this.boostersMenu?.cleanupHandPointer();
 
                                 // Play die animation
                                 if (this.punko) {
@@ -503,21 +500,21 @@ export default class GameScene extends Phaser.Scene {
      * Show the red border with fade in and pulsing animation
      * @param {number} duration - Fade in duration in ms (default: 500)
      */
-    showRedBorder() {
-        if (this.redBorderManager) {
-            this.redBorderManager.show();
-        }
-    }
+    // showRedBorder() {
+    //     if (this.redBorderManager) {
+    //         this.redBorderManager.show();
+    //     }
+    // }
 
     /**
      * Hide the red border with fade out
      * @param {number} duration - Fade out duration in ms (default: 500)
      */
-    hideRedBorder(duration = 500) {
-        if (this.redBorderManager) {
-            this.redBorderManager.hide(duration);
-        }
-    }
+    // hideRedBorder(duration = 500) {
+    //     if (this.redBorderManager) {
+    //         this.redBorderManager.hide(duration);
+    //     }
+    // }
 
     hasActiveFireballsOnScreen() {
         if (!this.cardEffectsCoordinator) {
@@ -592,8 +589,8 @@ export default class GameScene extends Phaser.Scene {
             this.uiManager.stopManaRecharging();
         }
 
-        // Clean up hand pointer if it's showing
-        this.scriptedEventsManager.cleanupHandPointer();
+        // Clean up boosters menu hand pointer if it's showing
+        this.boostersMenu?.cleanupHandPointer();
 
         // Play level_up animation on Punko
         if (this.punko) {
