@@ -21,8 +21,10 @@ const baseConfig = {
     showRetryInFailScreen: false,
     // open store link when retry button is clicked
     retryButtonOpenStoreLike: true,
-    // non-production only: when true, disable auto-open store on 4th boosters card pick
-    disableStoreOpenOnFourthBoosterPick: true,
+    // open store link when this boosters card pick count is reached
+    storeOpenOnBoosterPickCount: 4,
+    // non-production only: when true, disable auto-open store on configured boosters card pick
+    disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
     showDamageNumbers: false,
     debugCardIds: [CardId.Jack, CardId.Razor, CardId.Alien],
@@ -54,6 +56,11 @@ export const offset100WithoutMetersConfig = {
     showHealthMeter: false,
 };
 
+export const offset100WithoutMetersStoreOnFifthBoosterPickConfig = {
+    ...offset100WithoutMetersConfig,
+    storeOpenOnBoosterPickCount: 5,
+};
+
 export const offset100WithMetersConfig = {
     ...baseConfig,
     showManaMeter: true,
@@ -65,6 +72,13 @@ export const offset0WithMetersConfig = {
     baseAreaOffsetY: 0,
     showManaMeter: true,
     showHealthMeter: true,
+    values: {
+        enemies: {
+            speed: 10,
+            speedVarianceMin: 1.0,
+            speedVarianceMax: 1.0,
+        },
+    }
 };
 
 // Keep backward compatibility for consumers that import defaultConfig.
@@ -75,4 +89,5 @@ export const versionConfigMap = {};
 versionConfigMap[versionIds.default] = defaultConfig;
 versionConfigMap[versionIds.offset100WithMeters] = offset100WithMetersConfig;
 versionConfigMap[versionIds.offset100WithoutMeters] = offset100WithoutMetersConfig;
+versionConfigMap[versionIds.offset100WithoutMetersStoreOnFifthBoosterPick] = offset100WithoutMetersStoreOnFifthBoosterPickConfig;
 versionConfigMap[versionIds.offset0WithMeters] = offset0WithMetersConfig;

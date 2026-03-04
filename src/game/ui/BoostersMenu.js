@@ -41,8 +41,9 @@ export class BoostersMenu {
         this.resolveSelection = null;
     }
 
-    shouldOpenStoreOnFourthBoosterPick() {
-        if (this.boosterCardPickCount !== 4) {
+    shouldOpenStoreOnConfiguredBoosterPick() {
+        const storeOpenOnBoosterPickCount = versionsConfig.storeOpenOnBoosterPickCount ?? 4;
+        if (this.boosterCardPickCount < storeOpenOnBoosterPickCount) {
             return false;
         }
 
@@ -496,6 +497,11 @@ export class BoostersMenu {
      * Handle card selection. Add to inventory or level up, consume mana, emit cardUsed, then resolve.
      */
     selectCard(cardId) {
+        // Ignore taps after menu has started closing (exit animation still visible).
+        if (!this.isVisible) {
+            return;
+        }
+
         this.boosterCardPickCount += 1;
 
         let leveledUp = false;
@@ -528,7 +534,7 @@ export class BoostersMenu {
         eventBus.emit(events.boostersMenu.cardSelected, cardId);
         eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
 
-        if (this.shouldOpenStoreOnFourthBoosterPick()) {
+        if (this.shouldOpenStoreOnConfiguredBoosterPick()) {
             openStoreLink();
         }
     }

@@ -56,6 +56,7 @@ export const versionIds = {
     default: "default",
     offset100WithMeters: "offset100-with-meters",
     offset100WithoutMeters: "offset100-without-meters",
+    offset100WithoutMetersStoreOnFifthBoosterPick: "offset100-without-meters-store-on-fifth-booster-pick",
     offset0WithMeters: "offset0-with-meters",
 };
 
