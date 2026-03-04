@@ -483,10 +483,7 @@ export class BoostersMenu {
     selectCard(cardId) {
         let leveledUp = false;
         if (!gameState.inventoryCardIds.includes(cardId)) {
-            const addedToInventory = gameState.addCardToInventory(cardId);
-            // Punko is already present in scene from startup, so first pick should
-            // still play the level-up effect on him.
-            leveledUp = addedToInventory && cardId === CardId.Punko;
+            gameState.addCardToInventory(cardId);
         } else {
             leveledUp = gameState.levelUpCard(cardId);
         }

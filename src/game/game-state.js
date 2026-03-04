@@ -1,4 +1,4 @@
-import { getMaxCardLevel } from "../config/card-data.js";
+import { getMaxCardLevel, CardId } from "../config/card-data.js";
 
 export class GameState {
     constructor() {
@@ -16,10 +16,11 @@ export class GameState {
         this.health = 5;
         this.maxHealth = 5;
 
-        // Booster inventory: up to 3 cards the player has chosen
-        this.inventoryCardIds = [];
+        // Booster inventory: up to 3 cards the player has chosen.
+        // Punko is always available in gameplay, so treat him as owned from start.
+        this.inventoryCardIds = [CardId.Punko];
         /** @type {Object<string, number>} cardId -> level (1-based) */
-        this.cardLevels = {};
+        this.cardLevels = { [CardId.Punko]: 1 };
     }
 
     incrementTap() {

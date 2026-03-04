@@ -215,7 +215,7 @@ export default class GameScene extends Phaser.Scene {
 
             // Start enemies, then show boosters menu on startup
             await this.enemySpawner.start();
-            await this.boostersMenu.show(versionsConfig.debugCardIds);
+            await this.boostersMenu.show(versionsConfig.useDebugCardIds ? versionsConfig.debugCardIds : null);
         }
     }
 

@@ -24,6 +24,7 @@ const baseConfig = {
     // show damage numbers on enemies
     showDamageNumbers: false,
     debugCardIds: [CardId.Jack, CardId.Razor, CardId.Alien],
+    useDebugCardIds: false,
     values: {
         enemies: {
             speed: 14,
