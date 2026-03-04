@@ -10,7 +10,6 @@ import { screenUtils } from "../../utils/screen-utils.js";
 const IDLE_DURATION_MS_DEFAULT = 500;
 const LOCK_DURATION_MS_DEFAULT = 500;
 const SHOT_COUNT_DEFAULT = 1;
-const DEBUG_SNIPER_SHOOTER_LOGS = true;
 
 export class SniperShooter {
     constructor(scene, enemyManager, callbacks = {}) {
@@ -116,7 +115,7 @@ export class SniperShooter {
             case 3:
                 return [-15, 0, 15];
             case 5:
-                return [-30, -15, 0, 15, 30];
+                return [-17, -10, 0, 10, 17];
             case 1:
             default:
                 return [0];

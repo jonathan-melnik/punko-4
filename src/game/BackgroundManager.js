@@ -5,6 +5,7 @@
 
 import { screenUtils } from "../utils/screen-utils.js";
 import { getDecorationsForCurrentSkin } from "../config/background-decoration-config.js";
+import { gameConfig } from "../config/game-config.js";
 import { eventBus, events } from "./eventBus.js";
 
 export class BackgroundManager {
@@ -78,7 +79,7 @@ export class BackgroundManager {
         this.base = this.scene.imageManager.addImageWithConfig({
             assetKey: "base",
             x: designCenterX,
-            y: designCenterY + 188,
+            y: designCenterY + 188 + gameConfig.baseAreaOffsetY,
             origin: { x: 0.5, y: 0.5 },
             depth: 11,
             scale: 0.8,

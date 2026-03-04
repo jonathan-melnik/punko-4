@@ -3,6 +3,7 @@
 // -------------------------------------------------
 
 import { screenUtils } from "../../utils/screen-utils.js";
+import { gameConfig } from "../../config/game-config.js";
 
 export class BottomContainer {
     constructor(scene, baseDepth = 14) {
@@ -25,7 +26,7 @@ export class BottomContainer {
         const viewportHeight = this.scene.viewportHeight;
 
         // Main bottom panel: 1x1 white pixel scaled to full width/height, tinted
-        const topY = screenUtils.getDesignHeight() - 160;
+        const topY = screenUtils.getDesignHeight() - 160 + gameConfig.baseAreaOffsetY;
         const rectWidth = screenUtils.screenToDesignValue(viewportWidth * 1.1);
         const rectangleHeight = screenUtils.screenToDesignY(viewportHeight * 1.1) - topY;
         this.bottomRectangle = this.scene.imageManager.addImageWithConfig({
@@ -57,7 +58,7 @@ export class BottomContainer {
         }
 
         const minHeight = 160;
-        const topY = screenUtils.getDesignHeight() - minHeight;
+        const topY = screenUtils.getDesignHeight() - minHeight + gameConfig.baseAreaOffsetY;
 
         // we make it a bit bigger so the rumble doens't show the edges
         const rectangleHeight = screenUtils.screenToDesignY(screenUtils.viewportHeight * 1.1) - topY;

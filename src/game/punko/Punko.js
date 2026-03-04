@@ -5,7 +5,7 @@
 import { TargetedShooter } from "../projectiles/TargetedShooter.js";
 import { gameState } from "../game-state.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
-import { versionsConfig } from "../../config/game-config.js";
+import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import { PunkoKillProgressBar } from "./PunkoKillProgressBar.js";
 
 export class Punko {
@@ -13,7 +13,7 @@ export class Punko {
         this.scale = 0.4;
         // Position in design coordinates (180, 537)
         const punkoX = 180;
-        const punkoY = 537;
+        const punkoY = 537 + gameConfig.baseAreaOffsetY;
 
         this.scene = scene;
         this.enemyManager = enemyManager;

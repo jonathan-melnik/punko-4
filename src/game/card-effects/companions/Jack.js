@@ -20,7 +20,6 @@ const WEAPON_LOCAL_X = 8;
 const WEAPON_LOCAL_Y = 0;
 const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "jack-weapon-aim.png";
-const DEBUG_JACK_LOGS = true;
 
 export class Jack {
     constructor(scene, x, y, options = {}) {
@@ -121,7 +120,7 @@ export class Jack {
     drawLockLine(facingRight, from, to) {
         if (!this.lineGraphics) return;
         this.lineGraphics.clear();
-        this.lineGraphics.lineStyle(LINE_WIDTH, LINE_COLOR, 1);
+        this.lineGraphics.lineStyle(LINE_WIDTH, LINE_COLOR, 0.7);
         this.lineGraphics.beginPath();
         const muzzle = this.getMuzzlePosition(from, facingRight);
         this.lineGraphics.moveTo(muzzle.x, muzzle.y);

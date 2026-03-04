@@ -5,6 +5,7 @@
 import { eventBus, events } from "../../eventBus.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { gameState } from "../../game-state.js";
+import { gameConfig } from "../../../config/game-config.js";
 import { screenUtils } from "../../../utils/screen-utils.js";
 import { MagicShield } from "./MagicShield.js";
 
@@ -14,6 +15,7 @@ const SHIELD_ENEMY_APPROACH_INSET = 5;
 const SHIELD_ATTACK_RING_WIDTH = 15;
 const PUSH_OUTSIDE_PADDING = 8;
 const PUSH_SPEED = 300;
+const getShieldPushCenterY = () => SHIELD_PUSH_CENTER_Y + gameConfig.baseAreaOffsetY;
 
 export class MagicShieldManager {
     constructor(scene) {
@@ -32,9 +34,9 @@ export class MagicShieldManager {
         }
         const health = getCardLevelConfig(CardId.MagicShield, gameState.getCardLevel(CardId.MagicShield))?.health ?? 1000;
         const shieldCenterX = screenUtils.getDesignCenterX();
-        const shieldCenterY = SHIELD_PUSH_CENTER_Y;
+        const shieldCenterY = getShieldPushCenterY();
         const enemyContactRadius = SHIELD_PUSH_RADIUS - SHIELD_ENEMY_APPROACH_INSET;
-        const y = SHIELD_PUSH_CENTER_Y - SHIELD_PUSH_RADIUS + 60; // a little offset for the asset 
+        const y = shieldCenterY - SHIELD_PUSH_RADIUS + 60; // a little offset for the asset
         this.shield = new MagicShield(this.scene, y, health, shieldCenterX, shieldCenterY, enemyContactRadius);
     }
 
@@ -47,7 +49,7 @@ export class MagicShieldManager {
             return;
         }
         const shieldCenterX = screenUtils.getDesignCenterX();
-        const shieldCenterY = SHIELD_PUSH_CENTER_Y;
+        const shieldCenterY = getShieldPushCenterY();
         const enemyContactRadius = SHIELD_PUSH_RADIUS - SHIELD_ENEMY_APPROACH_INSET;
         const deltaSeconds = delta / 1000;
         const pushDistance = PUSH_SPEED * deltaSeconds;

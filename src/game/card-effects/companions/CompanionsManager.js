@@ -7,13 +7,14 @@ import { CardId } from "../../../config/card-data.js";
 import { Razor } from "./Razor.js";
 import { Jack } from "./Jack.js";
 import { Alien } from "./Alien.js";
+import { gameConfig } from "../../../config/game-config.js";
 import { screenUtils } from "../../../utils/screen-utils.js";
 
 // Design-space slot positions on the base next to Punko (Punko at 180, 537)
 const centerX = screenUtils.getDesignCenterX();
 const SLOT_POSITIONS = [
-    { x: centerX - 100, y: 557 },  // left of Punko
-    { x: centerX + 100, y: 557 },  // right of Punko
+    { x: centerX - 100, y: 557 + gameConfig.baseAreaOffsetY },  // left of Punko
+    { x: centerX + 100, y: 557 + gameConfig.baseAreaOffsetY },  // right of Punko
 ].sort(() => Math.random() - 0.5); // random sort
 
 export class CompanionsManager {
