@@ -12,6 +12,7 @@ import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 import { gameState } from "../game-state.js";
 import { openStoreLink } from "../../utils/browser-utils.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const COMPANION_CARD_IDS = new Set([CardId.Razor, CardId.Jack, CardId.Alien]);
 const MAX_COMPANIONS = 2;
@@ -536,6 +537,8 @@ export class BoostersMenu {
 
         if (this.shouldOpenStoreOnConfiguredBoosterPick()) {
             openStoreLink();
+        } else {
+            soundManager.playSound("sfx/click-boosters-menu-1")
         }
     }
 

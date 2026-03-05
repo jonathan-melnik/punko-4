@@ -7,6 +7,7 @@ import { eventBus, events } from "../../eventBus.js";
 import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { versionsConfig } from "../../../config/game-config.js";
+import { soundManager } from "../../../managers/sound-manager.js";
 
 const LINE_WIDTH = 2;
 const LINE_COLOR = 0xffff00;
@@ -20,6 +21,7 @@ const WEAPON_LOCAL_X = 8;
 const WEAPON_LOCAL_Y = 0;
 const WEAPON_CONTAINER_SCALE = 0.2;
 const WEAPON_ASSET_KEY = "jack-weapon-aim.png";
+const FIRST_LOCK_DURATION_MS = 500;
 
 export class Jack {
     constructor(scene, x, y, options = {}) {
@@ -49,6 +51,7 @@ export class Jack {
         this.weaponContainer = null;
         this.weaponSprite = null;
         this.isAiming = false;
+        this.hasCompletedFirstAttackCycle = false;
         this._appearanceEndedLogged = false;
 
         const enemyManager = this.scene.enemyManager;
@@ -59,7 +62,10 @@ export class Jack {
             onClearLockLine: () => this.clearLockLine(),
             getMuzzlePosition: (from, facingRight) => this.getMuzzlePosition(from, facingRight),
             getIdleDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.idleDurationMs ?? 2000,
-            getLockDurationMs: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.lockDurationMs ?? 3000,
+            getLockDurationMs: () => {
+                const normalLockMs = getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.lockDurationMs ?? 3000;
+                return this.hasCompletedFirstAttackCycle ? normalLockMs : Math.min(FIRST_LOCK_DURATION_MS, normalLockMs);
+            },
             getShotCount: () => getCardLevelConfig(CardId.Jack, gameState.getCardLevel(CardId.Jack))?.shotCount ?? 1,
         });
 
@@ -100,6 +106,8 @@ export class Jack {
         const track = this.spine.animationState.setAnimation(0, "appearance", false);
         this.spine.animationState.addAnimation(0, "idle", true, 0);
         track.timeScale = 1.25;
+        setTimeout(() => soundManager.playSound("sfx/razor/appear-1"), 500)
+
     }
 
     getAnimationDurationMs(animationName) {
@@ -137,8 +145,12 @@ export class Jack {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
+            if (!this.hasCompletedFirstAttackCycle) {
+                this.hasCompletedFirstAttackCycle = true;
+            }
             this.spine.animationState.setAnimation(0, "attack_laser_gun_2", false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
+            soundManager.playSound("sfx/jack/shoot-2", { volume: 0.5 });
         }
     }
 

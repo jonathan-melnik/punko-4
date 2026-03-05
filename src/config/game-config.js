@@ -28,10 +28,11 @@ let gameConfig = {
         // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
         showPosition: false,
         // Debug flag: Show FPS meter (top-left corner)
-        showFps: true,
+        showFps: false,
         // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
-        showPerfProfiler: true,
+        showPerfProfiler: false,
     },
+    isSoundEnabled: true,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
@@ -51,7 +52,6 @@ let gameConfig = {
     // Store URL for the game
     storeUrl: "https://punko-io.onelink.me/Ak2p/punko",
     // Sound settings - always on in production builds (npm run build / build:all / build:all-versions)
-    isSoundEnabled: false,
 };
 
 if (isProductionBuild) {

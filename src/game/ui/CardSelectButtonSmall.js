@@ -63,7 +63,7 @@ export class CardSelectButtonSmall {
         // Create button title text
         this.titleText = this.scene.textManager.addText({
             text: this.text,
-            fontSize: 10 * 2 * this.scaleFactor,
+            fontSize: 13 * 2 * this.scaleFactor,
             fill: "#ffffff",
             align: "center",
             strokeColor: "#000000",

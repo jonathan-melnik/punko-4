@@ -9,6 +9,7 @@ import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { versionsConfig } from "../../../config/game-config.js";
 import { AlienLockLineRenderer } from "./AlienLockLineRenderer.js";
 import { AlienLaserHitTargetEffect } from "./AlienLaserHitTargetEffect.js";
+import { soundManager } from "../../../managers/sound-manager.js";
 
 const LINE_WIDTH = 5;
 const LINE_COLOR = 0x60ff00;
@@ -29,6 +30,7 @@ const WEAPON_ASSET_KEY = "alien-weapon-aim.png";
 const TARGET_EFFECT_DEPTH = 14;
 const TARGET_EFFECT_OFFSET_Y = -10;
 const TARGET_EFFECT_RANDOMIZE_FRAMES = true;
+const TARGETING_LOOP_SFX_KEY = "sfx/alien/shoot-1";
 
 export class Alien {
     constructor(scene, x, y, options = {}) {
@@ -145,6 +147,9 @@ export class Alien {
         const track = this.spine.animationState.setAnimation(0, "appearance", false);
         track.timeScale = 1.25;
         this.spine.animationState.addAnimation(0, "idle", true, 0);
+        setTimeout(() => soundManager.playSound("sfx/razor/appear-1"), 500)
+        setTimeout(() => soundManager.playSound("sfx/alien/appear-2"), 2000)
+
     }
 
     getAnimationDurationMs(animationName) {
@@ -243,6 +248,11 @@ export class Alien {
         this.isAiming = aiming;
         this.spine.animationState.setAnimation(0, aiming ? "attack_laser_gun_1" : "idle", aiming);
         this.spine.skeleton.setSkinByName(aiming ? "default" : "laser_gun");
+        if (aiming) {
+            soundManager.playLoopSound(TARGETING_LOOP_SFX_KEY, { volume: 0.2 });
+        } else {
+            soundManager.stopLoopSound(TARGETING_LOOP_SFX_KEY);
+        }
         if (this.weaponContainer) {
             this.weaponContainer.setVisible(aiming);
         }
@@ -309,6 +319,7 @@ export class Alien {
     }
 
     destroy() {
+        soundManager.stopLoopSound(TARGETING_LOOP_SFX_KEY);
         if (this.shooter) {
             this.shooter.destroy();
             this.shooter = null;

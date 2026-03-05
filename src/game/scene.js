@@ -165,8 +165,15 @@ export default class GameScene extends Phaser.Scene {
         // Setup input
         this.inputManager.setup();
 
-        // Unlock sound volume on first tap (keeps all sounds silent until user interacts)
-        this.input.once("pointerdown", () => soundManager.unlockVolume());
+        // Initialize audio on first user gesture to satisfy browser autoplay policy.
+        // This runs regardless of game/UI tap routing so music starts reliably on first touch.
+        this.input.once("pointerdown", () => {
+            soundManager.unlockVolume();
+            if (!soundManager.musicStarted) {
+                soundManager.playCrossfadeMusic("sfx/music-1", { fadeMs: 2000, offsetMs: 2000 * 0.92, volume: 0.2, rate: 0.92 });
+                //soundManager.playCrossfadeMusic("sfx/music-2", { fadeMs: 2000, volume: 0.3, rate: 0.92 });
+            }
+        });
 
         // Layout elements
         this.uiManager.layout();
@@ -393,9 +400,6 @@ export default class GameScene extends Phaser.Scene {
             this.ignoreNextTapFromUI = false;
             return;
         }
-
-        // Start music on first tap (browser autoplay policy requires user gesture)
-        soundManager.playMusic();
 
         // Play tap sound
         soundManager.playSound("sfx/013_tap");

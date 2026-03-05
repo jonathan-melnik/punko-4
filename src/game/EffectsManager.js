@@ -4,6 +4,7 @@
 
 import Phaser from "phaser";
 import { screenUtils } from "../utils/screen-utils.js";
+import { soundManager } from "../managers/sound-manager.js";
 
 export class EffectsManager {
     constructor(scene) {
@@ -106,6 +107,7 @@ export class EffectsManager {
         effect.setScale(0.75);
         effect.setDepth((targetSpine.depth ?? 0) + 1);
         effect.animationState.setAnimation(0, "evo_level_up", false);
+        soundManager.playSound("sfx/evolve-1")
 
         const trackEntry = effect.animationState.getCurrent(0);
         if (trackEntry) {

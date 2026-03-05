@@ -6,6 +6,7 @@ import { RazorShooter } from "../../projectiles/RazorShooter.js";
 import { gameState } from "../../game-state.js";
 import { CardId, getCardLevelConfig } from "../../../config/card-data.js";
 import { versionsConfig } from "../../../config/game-config.js";
+import { soundManager } from "../../../managers/sound-manager.js";
 
 const MUZZLE_OFFSET_X = 8;
 const MUZZLE_OFFSET_Y = -25;
@@ -58,6 +59,9 @@ export class Razor {
         const track = this.spine.animationState.setAnimation(0, "appearance", false);
         track.timeScale = 1.25;
         this.spine.animationState.addAnimation(0, "idle", true, 0);
+        setTimeout(() => soundManager.playSound("sfx/razor/appear-1"), 500)
+        setTimeout(() => soundManager.playSound("sfx/razor/appear-2"), 1300)
+
     }
 
     getAnimationDurationMs(animationName) {
@@ -102,6 +106,7 @@ export class Razor {
             } else {
                 this.spine.animationState.addAnimation(0, "idle", true, 0);
             }
+            soundManager.playSound("sfx/razor/shoot-1")
         }
     }
 
@@ -111,6 +116,7 @@ export class Razor {
     }
 
     spawnMissileHitEffects(x, y) {
+        soundManager.playSound("sfx/razor/shoot-2", { volume: 0.5 })
         this.spawnSingleHitEffect(x, y, "normal_turn_off_effect", 0.5);
         this.spawnSingleHitEffect(x, y, "mega_effective_effect", 0.25);
     }

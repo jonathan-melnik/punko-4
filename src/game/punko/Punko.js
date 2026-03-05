@@ -7,6 +7,7 @@ import { gameState } from "../game-state.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import { PunkoKillProgressBar } from "./PunkoKillProgressBar.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
@@ -87,6 +88,7 @@ export class Punko {
             const attackName = "attack_crystal_staff";
             this.spine.animationState.setAnimation(0, attackName, false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
+            soundManager.playSound("sfx/punko/shoot-1", { volume: 0.2 })
         }
     }
 
