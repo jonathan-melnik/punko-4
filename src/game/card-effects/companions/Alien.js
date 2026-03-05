@@ -35,7 +35,7 @@ export class Alien {
         this.scene = scene;
         this._x = x;
         this._y = y;
-        this.scale = 0.1;
+        this.scale = 0.4;
         this.initialFacingRight = options.initialFacingRight ?? false;
 
 

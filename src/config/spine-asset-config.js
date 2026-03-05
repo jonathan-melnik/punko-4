@@ -7,7 +7,7 @@ export const SPINE_ASSET_CONFIG = {
         // Enemy assets
         "male-zombie-creep-data": "Male Zombie Creep.json",
         "female-zombie-creep-data": "Female Zombie Creep.json",
-        "all-atlas": "All.atlas",
+        "all-atlas": "all.atlas",
     },
 };
 
