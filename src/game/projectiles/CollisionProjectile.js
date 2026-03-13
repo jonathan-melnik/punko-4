@@ -21,8 +21,11 @@ export class CollisionProjectile {
         this.hitEnemies = new Set();
         this.isActive = true;
         this.damage = options.damage ?? versionsConfig.values?.punko?.damage ?? 100;
-        this.hitRadius = 8;
+        this.hitRadius = options.hitRadius ?? versionsConfig.values?.punko?.hitRadius ?? 8;
+        this.enemyHitRadius = options.enemyHitRadius ?? versionsConfig.values?.enemies?.hitRadius ?? 0;
         this.trailOptions = options.trail ?? null;
+        /** When false, projectile is destroyed after damaging the first enemy. Default true (piercing). */
+        this.traverseEnemies = options.traverseEnemies !== false;
 
         const movementConfig =
             typeof direction === "number"
@@ -91,9 +94,14 @@ export class CollisionProjectile {
             const dx = enemy.spine.x - this.x;
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance <= this.hitRadius) {
+            const hitThreshold = this.hitRadius + this.enemyHitRadius;
+            if (distance <= hitThreshold) {
                 this.hitEnemies.add(enemy);
                 enemy.onHit(this.damage);
+                if (!this.traverseEnemies) {
+                    this.destroy();
+                    return;
+                }
             }
         }
 

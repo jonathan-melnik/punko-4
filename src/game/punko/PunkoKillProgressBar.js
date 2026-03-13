@@ -28,6 +28,21 @@ export class PunkoKillProgressBar {
         this.setKillProgress(0, { animate: false });
     }
 
+    updatePosition(centerX, centerY) {
+        const adjustedY = centerY + KILL_PROGRESS_CENTER_OFFSET_Y;
+        const angleSpan = KILL_PROGRESS_END_ANGLE - KILL_PROGRESS_START_ANGLE;
+
+        for (let i = 0; i < KILL_PROGRESS_SEGMENTS; i++) {
+            const t = i / (KILL_PROGRESS_SEGMENTS - 1);
+            const angle = KILL_PROGRESS_START_ANGLE + (angleSpan * t);
+            const x = centerX + Math.cos(angle) * KILL_PROGRESS_RADIUS;
+            const y = adjustedY + Math.sin(angle) * KILL_PROGRESS_RADIUS;
+
+            this.emptySegments[i]?.setPosition(x, y);
+            this.fullSegments[i]?.setPosition(x, y);
+        }
+    }
+
     getKillsRequiredForCurrentLevel() {
         const lastIndex = KILL_PROGRESS_KILLS_PER_LEVEL.length - 1;
         const levelIndex = Math.min(this.progressLevel, lastIndex);

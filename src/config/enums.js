@@ -60,40 +60,8 @@ export const versionIds = {
     offset0WithMeters: "offset0-with-meters",
 };
 
-export const ScriptIds = {
-    script1: "script1",
-    script2: "script2",
-    script3: "script3",
-    script4: "script4",
-};
-
 export const EnemyIds = {
     zombieMale: "zombieMale",
     zombieFemale: "zombieFemale",
 };
 
-/** Scripted event types (event.type in script descriptors) */
-export const EventType = {
-    spawnEnemy: "spawnEnemy",
-    cameraTransition: "cameraTransition",
-    wait: "wait",
-    setShootingEnabled: "setShootingEnabled",
-    setGravestoneSpawnEnabled: "setGravestoneSpawnEnabled",
-    setCards: "setCards",
-    addCards: "addCards",
-    showCardSelector: "showCardSelector",
-    showRedBorder: "showRedBorder",
-    hideRedBorder: "hideRedBorder",
-    showSurviveTheZombies: "showSurviveTheZombies",
-    hideSurviveTheZombies: "hideSurviveTheZombies",
-    stopEnemiesUntilCardUsed: "stopEnemiesUntilCardUsed",
-    stopShootingUntilCardUsed: "stopShootingUntilCardUsed",
-    showBoostersMenu: "showBoostersMenu",
-    pauseGame: "pauseGame",
-    pauseGameUntilCardUsed: "pauseGameUntilCardUsed",
-    removeCardCooldown: "removeCardCooldown",
-    enemiesStream: "enemiesStream",
-    stopEnemiesStream: "stopEnemiesStream",
-    setEnemySpawnerRate: "setEnemySpawnerRate",
-    startEnemySpawner: "startEnemySpawner",
-};

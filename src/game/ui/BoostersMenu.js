@@ -14,13 +14,12 @@ import { gameState } from "../game-state.js";
 import { openStoreLink } from "../../utils/browser-utils.js";
 import { soundManager } from "../../managers/sound-manager.js";
 
-const COMPANION_CARD_IDS = new Set([CardId.Razor, CardId.Jack, CardId.Alien]);
-const MAX_COMPANIONS = 2;
 
 export class BoostersMenu {
     constructor(scene) {
         this.scene = scene;
         this.isVisible = false;
+        this.isTreasurePick = false;
         this.boosterCardPickCount = 0;
 
         // UI elements
@@ -66,24 +65,13 @@ export class BoostersMenu {
 
     /**
      * Remove cards that cannot currently be offered in boosters menu:
-     * - new companion cards when 2 companions are already active
      * - magic shield card when a shield is currently active
      * @param {string[]} cardIds
      * @returns {string[]}
      */
     _filterUnavailableCardIds(cardIds) {
-        const companionCount =
-            (this.scene.companionsManager?.razors?.length ?? 0) +
-            (this.scene.companionsManager?.jacks?.length ?? 0) +
-            (this.scene.companionsManager?.aliens?.length ?? 0);
-        const hasMaxCompanions = companionCount >= MAX_COMPANIONS;
         const hasActiveMagicShield = Boolean(this.scene.cardEffectsCoordinator?.getActiveMagicShield?.());
-
         return cardIds.filter(cardId => {
-            const isOwnedCompanion = COMPANION_CARD_IDS.has(cardId) && gameState.inventoryCardIds.includes(cardId);
-            if (hasMaxCompanions && COMPANION_CARD_IDS.has(cardId) && !isOwnedCompanion) {
-                return false;
-            }
             if (hasActiveMagicShield && cardId === CardId.MagicShield) {
                 return false;
             }
@@ -112,14 +100,19 @@ export class BoostersMenu {
      * @param {string[]|null} cardIds - Array of card IDs to show, or null for random inventory-aware selection
      * @returns {Promise<string|null>} - Resolves with the selected card ID, or null if menu not shown
      */
-    show(cardIds = null) {
+    show(cardIds = null, options = {}) {
         if (this.isVisible) {
             return Promise.resolve(null);
         }
 
+        this.isTreasurePick = options.treasurePick === true;
+
         let idsToShow;
         if (cardIds === null) {
-            const pool = this._getEligibleCardIds();
+            let pool = this._getEligibleCardIds();
+            if (pool.length === 0 && this.isTreasurePick) {
+                pool = Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
+            }
             if (pool.length === 0) {
                 return Promise.resolve(null);
             }
@@ -503,6 +496,15 @@ export class BoostersMenu {
             return;
         }
 
+        if (this.isTreasurePick) {
+            this.hide();
+            if (this.resolveSelection) {
+                this.resolveSelection(null);
+                this.resolveSelection = null;
+            }
+            return;
+        }
+
         this.boosterCardPickCount += 1;
 
         let leveledUp = false;
@@ -542,24 +544,13 @@ export class BoostersMenu {
         }
     }
 
-    applyLevelUpImmediateGameplayUpdates(cardId) {
-        if (cardId !== CardId.Alien) return;
-        const aliens = this.scene.companionsManager?.aliens ?? [];
-        aliens.forEach(alien => alien?.restartTargetingImmediatelyIfLocking?.());
+    applyLevelUpImmediateGameplayUpdates(_cardId) {
+        // No per-card immediate gameplay updates (companions removed).
     }
 
     getCharacterSpineForCard(cardId) {
         if (cardId === CardId.Punko) {
             return this.scene.punko?.spine ?? null;
-        }
-        if (cardId === CardId.Razor) {
-            return this.scene.companionsManager?.razors?.[0]?.spine ?? null;
-        }
-        if (cardId === CardId.Jack) {
-            return this.scene.companionsManager?.jacks?.[0]?.spine ?? null;
-        }
-        if (cardId === CardId.Alien) {
-            return this.scene.companionsManager?.aliens?.[0]?.spine ?? null;
         }
         return null;
     }

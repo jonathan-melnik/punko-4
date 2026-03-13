@@ -9,7 +9,7 @@ export { CardId };
 /** Card IDs that use placement/drag mode (ability cards) */
 export const SpellCardIds = [CardId.MagicShield];
 /** Card IDs that use placement mode (tower cards) */
-export const TowerCardIds = [CardId.Jack, CardId.Alien, CardId.Punko, CardId.Razor];
+export const TowerCardIds = [CardId.Punko];
 /** Default card cooldown: 2 minutes (ms) */
 const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
 
@@ -24,32 +24,6 @@ const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
  * - name: Display name of the card
  */
 const cardData = {};
-cardData[CardId.Jack] = {
-    id: CardId.Jack,
-    name: "Jack".toUpperCase(),
-    manaCost: 4,
-    cooldownMs: 5000,
-    description: "Sniperoni".toUpperCase(),
-    assetKey: "jack-card",
-    levels: [
-        { idleDurationMs: 1000, lockDurationMs: 2000, shotCount: 1 },
-        { idleDurationMs: 1000, lockDurationMs: 2000, shotCount: 3 },
-        { idleDurationMs: 500, lockDurationMs: 1500, shotCount: 5 },
-    ],
-};
-cardData[CardId.Alien] = {
-    id: CardId.Alien,
-    name: "Alien".toUpperCase(),
-    manaCost: 4,
-    cooldownMs: 1000,
-    description: "Sniperoni".toUpperCase(),
-    assetKey: "alien-card",
-    levels: [
-        { idleDurationMs: 1000, lockDurationMs: 2200, extraTargets: 0 },
-        { idleDurationMs: 900, lockDurationMs: 2200, extraTargets: 2 },
-        { idleDurationMs: 800, lockDurationMs: 2200, extraTargets: 5 },
-    ],
-};
 cardData[CardId.Punko] = {
     id: CardId.Punko,
     name: "Punko".toUpperCase(),
@@ -60,19 +34,6 @@ cardData[CardId.Punko] = {
         { cooldownMs: 500 },
         { cooldownMs: 300 },
         { cooldownMs: 200 },
-    ],
-};
-cardData[CardId.Razor] = {
-    id: CardId.Razor,
-    name: "Razor".toUpperCase(),
-    manaCost: 4,
-    cooldownMs: 5000,
-    description: "Misilazos\npara todos\ny todas".toUpperCase(),
-    assetKey: "razor-card",
-    levels: [
-        { volleyCount: 2, cooldownMs: 4000 },
-        { volleyCount: 3, cooldownMs: 3000 },
-        { volleyCount: 4, cooldownMs: 3000 },
     ],
 };
 cardData[CardId.MagicShield] = {

@@ -19,7 +19,6 @@ import { EnemySpawner } from "./enemies/EnemySpawner.js";
 import { EnemyPlacementEditor } from "./editor/EnemyPlacementEditor.js";
 import { Punko } from "./punko/Punko.js";
 import { BoostersMenu } from "./ui/BoostersMenu.js";
-import { CompanionsManager } from "./card-effects/companions/CompanionsManager.js";
 import { CardEffectsCoordinator } from "./card-effects/CardEffectsCoordinator.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
 import { CameraManager } from "./CameraManager.js";
@@ -51,7 +50,6 @@ export default class GameScene extends Phaser.Scene {
         this.boostersMenu = null;
         this.cameraTransitionManager = null;
         this.cardEffectsCoordinator = null;
-        this.companionsManager = null;
         this.errorMessageManager = null;
         this.spineManager = null;
         this.shapeManager = null;
@@ -123,7 +121,6 @@ export default class GameScene extends Phaser.Scene {
         this.enemyManager = new EnemyManager(this);
         this.enemySpawner = new EnemySpawner(this);
         this.cardEffectsCoordinator = new CardEffectsCoordinator(this);
-        this.companionsManager = new CompanionsManager(this);
         // this.redBorderManager = new RedBorderManager(this);
         this.errorMessageManager = new ErrorMessageManager(this);
         this.uiManager = new UIManager(this);
@@ -204,7 +201,7 @@ export default class GameScene extends Phaser.Scene {
             switch (startOn.id) {
                 case StartOnIds.cardMenu:
                 case StartOnIds.boostersMenu:
-                    this.boostersMenu.show(startOn.params?.cardIds ?? null);
+                    this.boostersMenu.show(startOn.params?.cardIds ?? null, { treasurePick: true });
                     break;
                 case StartOnIds.fail:
                     if (this.uiManager) this.uiManager.showFailScreen();
@@ -223,7 +220,9 @@ export default class GameScene extends Phaser.Scene {
 
             // Start enemies, then show boosters menu on startup
             await this.enemySpawner.start();
-            await this.boostersMenu.show(versionsConfig.useDebugCardIds ? versionsConfig.debugCardIds : null);
+            await this.boostersMenu.show(versionsConfig.useDebugCardIds ? versionsConfig.debugCardIds : null, {
+                treasurePick: true,
+            });
         }
     }
 
@@ -348,11 +347,6 @@ export default class GameScene extends Phaser.Scene {
             endPunko?.();
         }
 
-        // Update companions (Sniper, Razor shooting)
-        if (this.companionsManager) {
-            this.companionsManager.update(delta);
-        }
-
         // Update all card effects
         if (this.cardEffectsCoordinator) {
             const endEffects = this.debugOverlay?.beginSubsystem("cardEffects");
@@ -375,6 +369,8 @@ export default class GameScene extends Phaser.Scene {
     handlePointerMove(pointer) {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerMove(pointer)) return;
+        } else if (this.punko) {
+            this.punko.setX(pointer.worldX ?? pointer.x);
         }
     }
 
@@ -478,7 +474,7 @@ export default class GameScene extends Phaser.Scene {
             id => gameState.inventoryCardIds.includes(id) && gameState.isCardAtMaxLevel(id)
         );
         if (!allCardsOwnedAndMaxed) {
-            this.boostersMenu.show(null);
+            this.boostersMenu.show(null, { treasurePick: true });
             return true;
         }
         return false;
@@ -552,10 +548,6 @@ export default class GameScene extends Phaser.Scene {
             this.cardEffectsCoordinator.pauseSpineAnimations();
         }
 
-        // Pause companion spine animations
-        if (this.companionsManager) {
-            this.companionsManager.pauseSpineAnimations();
-        }
     }
 
     /**
@@ -582,10 +574,6 @@ export default class GameScene extends Phaser.Scene {
             this.cardEffectsCoordinator.resumeSpineAnimations();
         }
 
-        // Resume companion spine animations
-        if (this.companionsManager) {
-            this.companionsManager.resumeSpineAnimations();
-        }
     }
 
     async onGameComplete() {

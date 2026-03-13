@@ -2,19 +2,20 @@
 // Punko - Player character that shoots at zombies (TargetedShooter).
 // -------------------------------------------------
 
-import { TargetedShooter } from "../projectiles/TargetedShooter.js";
+import { VerticalShooter } from "../projectiles/VerticalShooter.js";
 import { gameState } from "../game-state.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import { PunkoKillProgressBar } from "./PunkoKillProgressBar.js";
 import { soundManager } from "../../managers/sound-manager.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
         this.scale = 0.4;
         // Position in design coordinates (180, 537)
         const punkoX = 180;
-        const punkoY = 537 + gameConfig.baseAreaOffsetY;
+        const punkoY = 560 + gameConfig.baseAreaOffsetY;
 
         this.scene = scene;
         this.enemyManager = enemyManager;
@@ -30,7 +31,7 @@ export class Punko {
         this.isDead = false;
         this.killProgressBar = null;
 
-        this.punkoShooter = new TargetedShooter(scene, enemyManager, {
+        this.punkoShooter = new VerticalShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
             getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000,
         });
@@ -97,7 +98,20 @@ export class Punko {
         return { x: this.spine.x, y: this.spine.y };
     }
 
+    /**
+     * Set Punko's X position (follows touch/mouse). Y stays fixed.
+     */
+    setX(designX) {
+        if (!this.spine || this.isDead) return;
+        const minX = 0;
+        const maxX = screenUtils.getDesignWidth();
+        const clampedX = Math.max(minX, Math.min(maxX, designX));
+        this.spine.x = clampedX;
+        this.killProgressBar?.updatePosition(this.spine.x, this.spine.y);
+    }
+
     playDieAnimation() {
+        this.isDead = true;
         this.shootingEnabled = false;
         if (this.spine?.animationState) {
             this.spine.animationState.setAnimation(0, "die", false);
@@ -122,7 +136,9 @@ export class Punko {
         }
         this.updateAppearanceState(delta);
         const punkoPosition = this.getPosition();
-        this.punkoShooter.update(delta, punkoPosition, this.shootingEnabled && !this.isInAppearanceAnimation);
+        this.killProgressBar?.updatePosition(punkoPosition.x, punkoPosition.y);
+        const canInteract = this.scene.isPlayerInteractionAllowed?.() !== false;
+        this.punkoShooter.update(delta, punkoPosition, canInteract && this.shootingEnabled && !this.isInAppearanceAnimation);
     }
 
     destroy() {

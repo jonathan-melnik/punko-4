@@ -27,7 +27,7 @@ const baseConfig = {
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
     showDamageNumbers: false,
-    debugCardIds: [CardId.Jack, CardId.Razor, CardId.Alien],
+    debugCardIds: [CardId.Punko],
     useDebugCardIds: false,
     values: {
         enemies: {

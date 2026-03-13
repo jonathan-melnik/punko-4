@@ -2,7 +2,7 @@
 // Game Config - Aspect ratios and map dimensions
 // -------------------------------------------------
 
-import { versionIds, StartOnIds, CardId, ScriptIds } from "./enums.js";
+import { versionIds, StartOnIds, CardId } from "./enums.js";
 import { versionConfigMap, defaultConfig } from "./versions-config.js";
 
 export const isProductionBuild = typeof import.meta !== "undefined" && import.meta.env?.PROD === true;
@@ -15,7 +15,7 @@ const debugVersion = versionIds.default;
 const actualVersion = isProductionBuild ? VERSION : VERSION || debugVersion;
 export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ? versionConfigMap[actualVersion] : defaultConfig;
 
-// Global vertical offset for the whole base area (Punko, companions, base art, shield, enemy anchor).
+// Global vertical offset for the whole base area (Punko, base art, shield, enemy anchor).
 const BASE_AREA_OFFSET_Y = versionsConfig.baseAreaOffsetY ?? 100;
 const BASE_ENEMY_ATTACK_LINE_Y = 530;
 const BASE_CENTER_Y_OFFSET = 250;
@@ -23,7 +23,7 @@ const BASE_CENTER_Y_OFFSET = 250;
 let gameConfig = {
     // Debug: Select which screen/state to start with (use StartOnIds enum values)
     // Only one can be active at a time. Use StartOnIds.default for normal game start.
-    startOn: { id: StartOnIds.default, params: { cardIds: [CardId.Razor, CardId.Punko, CardId.MagicShield] } },
+    startOn: { id: StartOnIds.default, params: { cardIds: [CardId.Punko, CardId.MagicShield] } },
     debug: {
         // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
         showPosition: false,
@@ -36,8 +36,6 @@ let gameConfig = {
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
-    // Debug flag: Start with a specific script (1: script1, 2: script2, 3: script3)
-    startScript: ScriptIds.script1,
     // Move all base-related anchors up/down in design-space pixels.
     baseAreaOffsetY: BASE_AREA_OFFSET_Y,
     // Mana cost for using cards
