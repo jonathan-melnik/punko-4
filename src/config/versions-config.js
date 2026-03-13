@@ -17,6 +17,8 @@ const baseConfig = {
     manaAutoFillDurationMs: 2000,
     // show hand pointer pointing at first card in boosters menu (bobbing only)
     pointToCardInBoostersMenu: true,
+    // use big cards in boosters menu
+    useBigCardsInBoostersMenu: true,
     // show retry button in fail screen
     showRetryInFailScreen: false,
     // open store link when retry button is clicked

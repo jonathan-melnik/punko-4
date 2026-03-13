@@ -139,14 +139,14 @@ export class BoostersMenu {
             this.darkOverlay.setVisible(true);
         }
 
-        const useBigButtons = versionsConfig.boostersMenu === BoostersMenuMode.bigCards;
+        const useBigButtons = versionsConfig.useBigCardsInBoostersMenu;
 
         // Create or show ribbon image
         if (!this.labelImage) {
             this.labelImage = this.scene.imageManager.addImageWithConfig({
                 assetKey: "SelectCardForDeckRibbon",
                 x: centerX,
-                y: useBigButtons ? centerY - 200 : centerY - 125,
+                y: useBigButtons ? centerY - 120 : centerY - 125,
                 origin: { x: 0.5, y: 0.5 },
                 depth: this.menuDepth,
                 scale: 0.6,
@@ -183,13 +183,13 @@ export class BoostersMenu {
         this.cardButtonsBaseLayout = [];
         this.cardButtonsGroupPivot = null;
 
-        const useBigButtons = versionsConfig.boostersMenu === BoostersMenuMode.bigCards;
+        const useBigButtons = versionsConfig.useBigCardsInBoostersMenu;
 
         // Create buttons
         if (useBigButtons) {
             const scaleFactor = cardsToShow.length === 3 ? 0.9 : 1;
             const gapBetweenButtons = cardsToShow.length === 3 ? 12 : 20;
-            const buttonY = centerY - 50;
+            const buttonY = centerY + 30;
 
             for (let i = 0; i < cardsToShow.length; i++) {
                 const cardConfig = cardsToShow[i];
