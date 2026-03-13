@@ -173,26 +173,6 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">common/cards/alien-card.png</key>
-            <key type="filename">common/cards/jack-card.png</key>
-            <key type="filename">common/cards/magic-shield-card.png</key>
-            <key type="filename">common/cards/punko-card.png</key>
-            <key type="filename">common/cards/razor-card.png</key>
-            <key type="filename">common/cards/sniper-card.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>0.8</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>43,54,85,109</rect>
-                <key>scale9Paddings</key>
-                <rect>43,54,85,109</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">common/cards/card-border-drag.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -250,6 +230,53 @@
                 <rect>44,61,89,122</rect>
                 <key>scale9Paddings</key>
                 <rect>44,61,89,122</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/cards/fireball-card.png</key>
+            <key type="filename">common/cards/lightning-bolt-card.png</key>
+            <key type="filename">common/cards/volley-of-arrows-card.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>0.8</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>42,54,85,108</rect>
+                <key>scale9Paddings</key>
+                <rect>42,54,85,108</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/cards/punko-card.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>0.8</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>43,54,85,109</rect>
+                <key>scale9Paddings</key>
+                <rect>43,54,85,109</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/cards/snowball-card.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>0.8</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>42,54,85,107</rect>
+                <key>scale9Paddings</key>
+                <rect>42,54,85,107</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -798,21 +825,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/weapons-aim/alien-weapon-aim.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>42,23,83,46</rect>
-                <key>scale9Paddings</key>
-                <rect>42,23,83,46</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">common/weapons-aim/circleEffectiveEffect.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -843,21 +855,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/weapons-aim/jack-weapon-aim.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>38,19,76,39</rect>
-                <key>scale9Paddings</key>
-                <rect>38,19,76,39</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">common/weapons-aim/lightEffectiveEffect.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -870,21 +867,6 @@
                 <rect>25,25,49,49</rect>
                 <key>scale9Paddings</key>
                 <rect>25,25,49,49</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">common/weapons-aim/razor-weapon-aim.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>40,22,79,43</rect>
-                <key>scale9Paddings</key>
-                <rect>40,22,79,43</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>

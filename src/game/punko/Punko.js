@@ -12,7 +12,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
-        this.scale = 0.4;
+        this.scale = 0.1;
         // Position in design coordinates (180, 537)
         const punkoX = 180;
         const punkoY = 560 + gameConfig.baseAreaOffsetY;

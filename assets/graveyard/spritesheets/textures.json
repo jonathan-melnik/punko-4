@@ -55,8 +55,8 @@
 						"h": 107
 					},
 					"anchor": {
-						"x": 0.46534653465346537,
-						"y": 0.5607476635514018
+						"x": 0.465347,
+						"y": 0.560748
 					}
 				},
 				{
@@ -80,8 +80,8 @@
 						"h": 97
 					},
 					"anchor": {
-						"x": 0.46534653465346537,
-						"y": 0.5154639175257731
+						"x": 0.465347,
+						"y": 0.515464
 					}
 				},
 				{
@@ -235,31 +235,6 @@
 					}
 				},
 				{
-					"filename": "razor-weapon-aim.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 159,
-						"h": 87
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 159,
-						"h": 87
-					},
-					"frame": {
-						"x": 745,
-						"y": 282,
-						"w": 159,
-						"h": 87
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
 					"filename": "next-level-button.png",
 					"rotated": false,
 					"trimmed": false,
@@ -278,6 +253,131 @@
 						"y": 378,
 						"w": 267,
 						"h": 117
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "gravestone-2.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 49,
+						"h": 86
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 49,
+						"h": 86
+					},
+					"frame": {
+						"x": 745,
+						"y": 282,
+						"w": 49,
+						"h": 86
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "gravestone-3.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 47,
+						"h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 47,
+						"h": 80
+					},
+					"frame": {
+						"x": 802,
+						"y": 282,
+						"w": 47,
+						"h": 80
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "health-meter-heart.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 45,
+						"h": 43
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 45,
+						"h": 43
+					},
+					"frame": {
+						"x": 857,
+						"y": 282,
+						"w": 45,
+						"h": 43
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "bullet.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 18,
+						"h": 34
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 18,
+						"h": 34
+					},
+					"frame": {
+						"x": 857,
+						"y": 333,
+						"w": 18,
+						"h": 34
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "card-star.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 22,
+						"h": 22
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 22,
+						"h": 22
+					},
+					"frame": {
+						"x": 883,
+						"y": 333,
+						"w": 22,
+						"h": 22
 					},
 					"anchor": {
 						"x": 0.5,
@@ -555,8 +655,8 @@
 						"h": 79
 					},
 					"anchor": {
-						"x": 0.49382716049382713,
-						"y": 0.5443037974683544
+						"x": 0.493827,
+						"y": 0.544304
 					}
 				},
 				{
@@ -660,31 +760,6 @@
 					}
 				},
 				{
-					"filename": "health-meter-heart.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 45,
-						"h": 43
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 45,
-						"h": 43
-					},
-					"frame": {
-						"x": 489,
-						"y": 1060,
-						"w": 45,
-						"h": 43
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
 					"filename": "missile.png",
 					"rotated": false,
 					"trimmed": false,
@@ -700,7 +775,7 @@
 					},
 					"frame": {
 						"x": 489,
-						"y": 1111,
+						"y": 1060,
 						"w": 31,
 						"h": 53
 					},
@@ -735,31 +810,6 @@
 					}
 				},
 				{
-					"filename": "gravestone-3.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 47,
-						"h": 80
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 47,
-						"h": 80
-					},
-					"frame": {
-						"x": 486,
-						"y": 1172,
-						"w": 47,
-						"h": 80
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
 					"filename": "message-back.png",
 					"rotated": false,
 					"trimmed": true,
@@ -775,84 +825,9 @@
 					},
 					"frame": {
 						"x": 486,
-						"y": 1260,
+						"y": 1245,
 						"w": 419,
 						"h": 70
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "lightEffectiveEffect.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 25,
-						"h": 25
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 25,
-						"h": 25
-					},
-					"frame": {
-						"x": 541,
-						"y": 1225,
-						"w": 25,
-						"h": 25
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "card-star.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 22,
-						"h": 22
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 22,
-						"h": 22
-					},
-					"frame": {
-						"x": 574,
-						"y": 1225,
-						"w": 22,
-						"h": 22
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "white-circle.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 22,
-						"h": 22
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 22,
-						"h": 22
-					},
-					"frame": {
-						"x": 604,
-						"y": 1225,
-						"w": 22,
-						"h": 22
 					},
 					"anchor": {
 						"x": 0.5,
@@ -935,6 +910,56 @@
 					}
 				},
 				{
+					"filename": "lightEffectiveEffect.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 25,
+						"h": 25
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 25,
+						"h": 25
+					},
+					"frame": {
+						"x": 486,
+						"y": 1121,
+						"w": 25,
+						"h": 25
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "white-circle.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 22,
+						"h": 22
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 22,
+						"h": 22
+					},
+					"frame": {
+						"x": 486,
+						"y": 1154,
+						"w": 22,
+						"h": 22
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
 					"filename": "fail.png",
 					"rotated": false,
 					"trimmed": false,
@@ -950,7 +975,7 @@
 					},
 					"frame": {
 						"x": 474,
-						"y": 1338,
+						"y": 1323,
 						"w": 320,
 						"h": 319
 					},
@@ -975,7 +1000,7 @@
 					},
 					"frame": {
 						"x": 802,
-						"y": 1338,
+						"y": 1323,
 						"w": 85,
 						"h": 115
 					},
@@ -1005,8 +1030,8 @@
 						"h": 113
 					},
 					"anchor": {
-						"x": 0.4491525423728814,
-						"y": 0.4778761061946903
+						"x": 0.449153,
+						"y": 0.477876
 					}
 				},
 				{
@@ -1025,7 +1050,7 @@
 					},
 					"frame": {
 						"x": 802,
-						"y": 1461,
+						"y": 1446,
 						"w": 85,
 						"h": 109
 					},
@@ -1055,8 +1080,8 @@
 						"h": 121
 					},
 					"anchor": {
-						"x": 0.5391304347826087,
-						"y": 0.4462809917355372
+						"x": 0.53913,
+						"y": 0.446281
 					}
 				},
 				{
@@ -1075,12 +1100,12 @@
 					},
 					"frame": {
 						"x": 802,
-						"y": 1578,
+						"y": 1563,
 						"w": 85,
 						"h": 96
 					},
 					"anchor": {
-						"x": 0.5058823529411764,
+						"x": 0.505882,
 						"y": 0.5
 					}
 				},
@@ -1110,206 +1135,6 @@
 					}
 				},
 				{
-					"filename": "jack-weapon-aim.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 152,
-						"h": 77
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 152,
-						"h": 77
-					},
-					"frame": {
-						"x": 308,
-						"y": 1369,
-						"w": 152,
-						"h": 77
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "alien-card.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 136,
-						"h": 174
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 136,
-						"h": 174
-					},
-					"frame": {
-						"x": 308,
-						"y": 1454,
-						"w": 136,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "alien-weapon-aim.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 166,
-						"h": 92
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 166,
-						"h": 92
-					},
-					"frame": {
-						"x": 4,
-						"y": 1497,
-						"w": 166,
-						"h": 92
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "skull.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 115,
-						"h": 89
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 115,
-						"h": 89
-					},
-					"frame": {
-						"x": 178,
-						"y": 1497,
-						"w": 115,
-						"h": 89
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "laser-hit-7.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 111,
-						"h": 114
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 111,
-						"h": 114
-					},
-					"frame": {
-						"x": 178,
-						"y": 1594,
-						"w": 111,
-						"h": 114
-					},
-					"anchor": {
-						"x": 0.4954954954954955,
-						"y": 0.5350877192982456
-					}
-				},
-				{
-					"filename": "jack-card.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 136,
-						"h": 174
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 136,
-						"h": 174
-					},
-					"frame": {
-						"x": 4,
-						"y": 1597,
-						"w": 136,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "bullet.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 18,
-						"h": 34
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 18,
-						"h": 34
-					},
-					"frame": {
-						"x": 148,
-						"y": 1597,
-						"w": 18,
-						"h": 34
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "magic-shield-card.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 136,
-						"h": 174
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 136,
-						"h": 174
-					},
-					"frame": {
-						"x": 297,
-						"y": 1636,
-						"w": 136,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
 					"filename": "punko-card.png",
 					"rotated": false,
 					"trimmed": false,
@@ -1324,8 +1149,8 @@
 						"h": 174
 					},
 					"frame": {
-						"x": 148,
-						"y": 1716,
+						"x": 308,
+						"y": 1369,
 						"w": 136,
 						"h": 174
 					},
@@ -1335,24 +1160,24 @@
 					}
 				},
 				{
-					"filename": "razor-card.png",
+					"filename": "fireball-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-						"w": 136,
-						"h": 174
+						"w": 135,
+						"h": 173
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-						"w": 136,
-						"h": 174
+						"w": 135,
+						"h": 173
 					},
 					"frame": {
 						"x": 4,
-						"y": 1779,
-						"w": 136,
-						"h": 174
+						"y": 1497,
+						"w": 135,
+						"h": 173
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1360,24 +1185,74 @@
 					}
 				},
 				{
-					"filename": "ShotgunProjectile.png",
+					"filename": "lightning-bolt-card.png",
 					"rotated": false,
-					"trimmed": true,
+					"trimmed": false,
 					"sourceSize": {
-						"w": 121,
-						"h": 157
+						"w": 135,
+						"h": 173
 					},
 					"spriteSourceSize": {
-						"x": 23,
-						"y": 41,
-						"w": 74,
-						"h": 74
+						"x": 0,
+						"y": 0,
+						"w": 135,
+						"h": 173
+					},
+					"frame": {
+						"x": 147,
+						"y": 1497,
+						"w": 135,
+						"h": 173
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "volley-of-arrows-card.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 135,
+						"h": 173
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 135,
+						"h": 173
+					},
+					"frame": {
+						"x": 290,
+						"y": 1551,
+						"w": 135,
+						"h": 173
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "snowball-card.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 135,
+						"h": 172
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 135,
+						"h": 172
 					},
 					"frame": {
 						"x": 4,
-						"y": 1961,
-						"w": 74,
-						"h": 74
+						"y": 1732,
+						"w": 135,
+						"h": 172
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1399,39 +1274,14 @@
 						"h": 129
 					},
 					"frame": {
-						"x": 148,
-						"y": 1898,
+						"x": 4,
+						"y": 1912,
 						"w": 129,
 						"h": 129
 					},
 					"anchor": {
-						"x": 0.4883720930232558,
-						"y": 0.5503875968992248
-					}
-				},
-				{
-					"filename": "flashEffectiveEffect.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 50,
-						"h": 50
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 50,
-						"h": 50
-					},
-					"frame": {
-						"x": 86,
-						"y": 1961,
-						"w": 50,
-						"h": 50
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
+						"x": 0.488372,
+						"y": 0.550388
 					}
 				},
 				{
@@ -1449,64 +1299,39 @@
 						"h": 113
 					},
 					"frame": {
-						"x": 285,
-						"y": 1898,
+						"x": 147,
+						"y": 1678,
 						"w": 126,
 						"h": 113
 					},
 					"anchor": {
-						"x": 0.5396825396825397,
-						"y": 0.5132743362831859
+						"x": 0.539683,
+						"y": 0.513274
 					}
 				},
 				{
-					"filename": "pause-button.png",
+					"filename": "laser-hit-7.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-						"w": 55,
-						"h": 64
+						"w": 111,
+						"h": 114
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-						"w": 55,
-						"h": 64
+						"w": 111,
+						"h": 114
 					},
 					"frame": {
-						"x": 292,
-						"y": 1818,
-						"w": 55,
-						"h": 64
+						"x": 141,
+						"y": 1912,
+						"w": 111,
+						"h": 114
 					},
 					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "sniper-card.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 136,
-						"h": 174
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 136,
-						"h": 174
-					},
-					"frame": {
-						"x": 419,
-						"y": 1818,
-						"w": 136,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
+						"x": 0.495495,
+						"y": 0.535088
 					}
 				},
 				{
@@ -1524,8 +1349,8 @@
 						"h": 103
 					},
 					"frame": {
-						"x": 441,
-						"y": 1687,
+						"x": 147,
+						"y": 1799,
 						"w": 64,
 						"h": 103
 					},
@@ -1549,8 +1374,8 @@
 						"h": 102
 					},
 					"frame": {
-						"x": 513,
-						"y": 1687,
+						"x": 219,
+						"y": 1799,
 						"w": 79,
 						"h": 102
 					},
@@ -1560,49 +1385,24 @@
 					}
 				},
 				{
-					"filename": "laser-hit-10.png",
+					"filename": "flashEffectiveEffect.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-						"w": 108,
-						"h": 96
+						"w": 50,
+						"h": 50
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-						"w": 108,
-						"h": 96
+						"w": 50,
+						"h": 50
 					},
 					"frame": {
-						"x": 600,
-						"y": 1665,
-						"w": 108,
-						"h": 96
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
-					}
-				},
-				{
-					"filename": "gravestone-2.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 49,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 49,
-						"h": 86
-					},
-					"frame": {
-						"x": 716,
-						"y": 1665,
-						"w": 49,
-						"h": 86
+						"x": 281,
+						"y": 1732,
+						"w": 50,
+						"h": 50
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1624,10 +1424,110 @@
 						"h": 101
 					},
 					"frame": {
-						"x": 773,
-						"y": 1682,
+						"x": 260,
+						"y": 1909,
 						"w": 79,
 						"h": 101
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "laser-hit-10.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 108,
+						"h": 96
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 108,
+						"h": 96
+					},
+					"frame": {
+						"x": 306,
+						"y": 1790,
+						"w": 108,
+						"h": 96
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "skull.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 115,
+						"h": 89
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 115,
+						"h": 89
+					},
+					"frame": {
+						"x": 347,
+						"y": 1894,
+						"w": 115,
+						"h": 89
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "ShotgunProjectile.png",
+					"rotated": false,
+					"trimmed": true,
+					"sourceSize": {
+						"w": 121,
+						"h": 157
+					},
+					"spriteSourceSize": {
+						"x": 23,
+						"y": 41,
+						"w": 74,
+						"h": 74
+					},
+					"frame": {
+						"x": 422,
+						"y": 1732,
+						"w": 74,
+						"h": 74
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "pause-button.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 55,
+						"h": 64
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 55,
+						"h": 64
+					},
+					"frame": {
+						"x": 422,
+						"y": 1814,
+						"w": 55,
+						"h": 64
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1640,6 +1540,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:6cb740d3397bc232b9786e9f8bdf8f52:c5452911d01a22c6646241ef7f0597f5:ec9e78938c11793d4f4d7c54db86b20a$"
+		"smartupdate": "$TexturePacker:SmartUpdate:b32d70e1f0d37de2707b096b37ad9a1e:0e7ce8324e5c70c1ea162c9e7493a33a:ec9e78938c11793d4f4d7c54db86b20a$"
 	}
 }

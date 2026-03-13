@@ -60,23 +60,7 @@ export class BoostersMenu {
      * @returns {string[]}
      */
     _getEligibleCardIds() {
-        return this._filterUnavailableCardIds(Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id)));
-    }
-
-    /**
-     * Remove cards that cannot currently be offered in boosters menu:
-     * - magic shield card when a shield is currently active
-     * @param {string[]} cardIds
-     * @returns {string[]}
-     */
-    _filterUnavailableCardIds(cardIds) {
-        const hasActiveMagicShield = Boolean(this.scene.cardEffectsCoordinator?.getActiveMagicShield?.());
-        return cardIds.filter(cardId => {
-            if (hasActiveMagicShield && cardId === CardId.MagicShield) {
-                return false;
-            }
-            return true;
-        });
+        return Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
     }
 
     /**
@@ -119,7 +103,7 @@ export class BoostersMenu {
             idsToShow = this._pickRandomCardIds(pool, 3);
         } else {
             // Explicit list from script: filter out cards already at max level
-            idsToShow = this._filterUnavailableCardIds(cardIds.filter(id => !gameState.isCardAtMaxLevel(id)));
+            idsToShow = cardIds.filter(id => !gameState.isCardAtMaxLevel(id));
         }
 
         let cardsToShow = idsToShow

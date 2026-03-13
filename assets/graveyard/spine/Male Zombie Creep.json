@@ -1,12 +1,12 @@
 {
 "skeleton": {
-	"hash": "Htl9Ex+vpdg",
+	"hash": "4dUMP4UFNRc",
 	"spine": "4.2.43",
-	"x": -27.21,
+	"x": -27.22,
 	"y": -4.56,
 	"width": 56,
 	"height": 71.35,
-	"images": "./data/male-zombie-creep/",
+	"images": "../Zombie-Creeps/",
 	"audio": "./audio"
 },
 "bones": [
@@ -431,16 +431,6 @@
 			}
 		},
 		"bones": {
-			"bone3": {
-				"rotate": [
-					{ "value": 24.48 }
-				]
-			},
-			"bone4": {
-				"rotate": [
-					{ "value": 88.11 }
-				]
-			},
 			"MaleZombie/l_LegMaleZombie": {
 				"rotate": [
 					{
@@ -1162,6 +1152,16 @@
 					{ "time": 3.8667, "x": 0.98, "y": 1.02 },
 					{ "time": 4.0333 }
 				]
+			},
+			"bone4": {
+				"rotate": [
+					{ "value": 88.11 }
+				]
+			},
+			"bone3": {
+				"rotate": [
+					{ "value": 24.48 }
+				]
 			}
 		}
 	},
@@ -1467,18 +1467,6 @@
 			}
 		},
 		"bones": {
-			"MaleZombie/r_EyeMaleZombie": {
-				"translate": [
-					{ "y": -1.12 },
-					{ "time": 0.6667, "curve": "stepped" },
-					{ "time": 0.7 },
-					{ "time": 1.3667, "y": -1.12, "curve": "stepped" },
-					{ "time": 1.4, "y": -1.12 },
-					{ "time": 2.0667, "curve": "stepped" },
-					{ "time": 2.1 },
-					{ "time": 2.7667, "y": -1.12 }
-				]
-			},
 			"MaleZombie/bodyMaleZombie": {
 				"rotate": [
 					{
@@ -1866,6 +1854,18 @@
 						"curve": [ 2.567, 1.58, 2.667, -0.95, 2.567, -1.47, 2.667, 0 ]
 					},
 					{ "time": 2.7667, "x": -0.95 }
+				]
+			},
+			"MaleZombie/r_EyeMaleZombie": {
+				"translate": [
+					{ "y": -1.12 },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7 },
+					{ "time": 1.3667, "y": -1.12, "curve": "stepped" },
+					{ "time": 1.4, "y": -1.12 },
+					{ "time": 2.0667, "curve": "stepped" },
+					{ "time": 2.1 },
+					{ "time": 2.7667, "y": -1.12 }
 				]
 			},
 			"MaleZombie/headMaleZombie2": {

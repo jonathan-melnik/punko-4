@@ -48,7 +48,10 @@ export const CardId = {
     Alien: "alien",
     Punko: "punko",
     Razor: "razor",
-    MagicShield: "magic-shield",
+    Fireball: "fireball",
+    LightningBolt: "lightning-bolt",
+    VolleyOfArrows: "volley-of-arrows",
+    Snowball: "snowball",
 };
 
 /** Version identifiers for version config map */

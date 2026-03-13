@@ -7,7 +7,12 @@ import { CardId } from "./enums.js";
 export { CardId };
 
 /** Card IDs that use placement/drag mode (ability cards) */
-export const SpellCardIds = [CardId.MagicShield];
+export const SpellCardIds = [
+    CardId.Fireball,
+    CardId.LightningBolt,
+    CardId.VolleyOfArrows,
+    CardId.Snowball,
+];
 /** Card IDs that use placement mode (tower cards) */
 export const TowerCardIds = [CardId.Punko];
 /** Default card cooldown: 2 minutes (ms) */
@@ -36,17 +41,56 @@ cardData[CardId.Punko] = {
         { cooldownMs: 200 },
     ],
 };
-cardData[CardId.MagicShield] = {
-    id: CardId.MagicShield,
-    name: "Magic Shield".toUpperCase(),
+cardData[CardId.Fireball] = {
+    id: CardId.Fireball,
+    name: "Fireball".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Blocks damage".toUpperCase(),
-    assetKey: "magic-shield-card",
+    description: "Burn enemies".toUpperCase(),
+    assetKey: "fireball-card",
     levels: [
-        { health: 100 },
-        { health: 250 },
-        { health: 400 },
+        { damage: 25 },
+        { damage: 40 },
+        { damage: 55 },
+    ],
+};
+cardData[CardId.LightningBolt] = {
+    id: CardId.LightningBolt,
+    name: "Lightning Bolt".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Strikes quickly".toUpperCase(),
+    assetKey: "lightning-bolt-card",
+    levels: [
+        { damage: 20 },
+        { damage: 35 },
+        { damage: 50 },
+    ],
+};
+cardData[CardId.VolleyOfArrows] = {
+    id: CardId.VolleyOfArrows,
+    name: "Volley Of Arrows".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Rain arrows".toUpperCase(),
+    assetKey: "volley-of-arrows-card",
+    levels: [
+        { arrows: 3 },
+        { arrows: 5 },
+        { arrows: 7 },
+    ],
+};
+cardData[CardId.Snowball] = {
+    id: CardId.Snowball,
+    name: "Snowball".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Slows enemies".toUpperCase(),
+    assetKey: "snowball-card",
+    levels: [
+        { slowPct: 15 },
+        { slowPct: 25 },
+        { slowPct: 35 },
     ],
 };
 export { cardData };

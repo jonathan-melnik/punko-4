@@ -1,12 +1,12 @@
 {
 "skeleton": {
-	"hash": "PXblwf2XhNE",
+	"hash": "0WcsrZsh07w",
 	"spine": "4.2.43",
-	"x": -26.42,
+	"x": -26.43,
 	"y": -4,
 	"width": 59.25,
-	"height": 80.22,
-	"images": "./data/female-zombie-creep/",
+	"height": 80.23,
+	"images": "../Zombie-Creeps/",
 	"audio": "./audio"
 },
 "bones": [
@@ -463,54 +463,6 @@
 			}
 		},
 		"bones": {
-			"bone3": {
-				"rotate": [
-					{ "value": 29.88 },
-					{ "time": 0.6, "value": 45.83 },
-					{ "time": 0.6667, "value": 35.6 },
-					{ "time": 1.2667, "value": 45.83 },
-					{ "time": 1.3333, "value": 35.6 },
-					{ "time": 1.9, "value": 45.83 },
-					{ "time": 1.9667, "value": 35.6 },
-					{ "time": 2.4333, "value": 45.83 },
-					{ "time": 2.5, "value": 35.6 },
-					{ "time": 2.8333, "value": 45.83 },
-					{ "time": 2.9, "value": 35.6 },
-					{ "time": 3.2667, "value": 45.83 },
-					{ "time": 3.3333, "value": 35.6 },
-					{ "time": 3.7667, "value": 24.48 }
-				],
-				"translate": [
-					{ "x": 0.78, "y": -0.89 },
-					{ "time": 3.5, "x": 0.03, "y": 0.11 }
-				]
-			},
-			"bone4": {
-				"rotate": [
-					{ "value": 88.11, "curve": "stepped" },
-					{ "time": 1.5667, "value": 88.11 },
-					{ "time": 1.6667, "value": 93.57 },
-					{ "time": 2.2, "value": 96.55 },
-					{ "time": 2.2667, "value": 102.31, "curve": "stepped" },
-					{ "time": 3.0333, "value": 102.31 },
-					{ "time": 3.4333, "value": 103.09 },
-					{ "time": 3.7667, "value": 88.11 }
-				]
-			},
-			"FemaleZombie/MouthFemaleZombie": {
-				"translate": [
-					{ "time": 1.8667 },
-					{ "time": 1.9, "x": -1.13, "y": 0.24, "curve": "stepped" },
-					{ "time": 3.3667, "x": -1.13, "y": 0.24 },
-					{ "time": 3.4 }
-				],
-				"scale": [
-					{ "time": 1.8667 },
-					{ "time": 1.9, "x": 0.9, "y": 0.9, "curve": "stepped" },
-					{ "time": 3.3667, "x": 0.9, "y": 0.9 },
-					{ "time": 3.4 }
-				]
-			},
 			"FemaleZombie/l_LegFemaleZombie": {
 				"rotate": [
 					{
@@ -1281,6 +1233,54 @@
 					},
 					{ "time": 1.6333, "x": -0.81, "y": 0.93 }
 				]
+			},
+			"bone4": {
+				"rotate": [
+					{ "value": 88.11, "curve": "stepped" },
+					{ "time": 1.5667, "value": 88.11 },
+					{ "time": 1.6667, "value": 93.57 },
+					{ "time": 2.2, "value": 96.55 },
+					{ "time": 2.2667, "value": 102.31, "curve": "stepped" },
+					{ "time": 3.0333, "value": 102.31 },
+					{ "time": 3.4333, "value": 103.09 },
+					{ "time": 3.7667, "value": 88.11 }
+				]
+			},
+			"bone3": {
+				"rotate": [
+					{ "value": 29.88 },
+					{ "time": 0.6, "value": 45.83 },
+					{ "time": 0.6667, "value": 35.6 },
+					{ "time": 1.2667, "value": 45.83 },
+					{ "time": 1.3333, "value": 35.6 },
+					{ "time": 1.9, "value": 45.83 },
+					{ "time": 1.9667, "value": 35.6 },
+					{ "time": 2.4333, "value": 45.83 },
+					{ "time": 2.5, "value": 35.6 },
+					{ "time": 2.8333, "value": 45.83 },
+					{ "time": 2.9, "value": 35.6 },
+					{ "time": 3.2667, "value": 45.83 },
+					{ "time": 3.3333, "value": 35.6 },
+					{ "time": 3.7667, "value": 24.48 }
+				],
+				"translate": [
+					{ "x": 0.78, "y": -0.89 },
+					{ "time": 3.5, "x": 0.03, "y": 0.11 }
+				]
+			},
+			"FemaleZombie/MouthFemaleZombie": {
+				"translate": [
+					{ "time": 1.8667 },
+					{ "time": 1.9, "x": -1.13, "y": 0.24, "curve": "stepped" },
+					{ "time": 3.3667, "x": -1.13, "y": 0.24 },
+					{ "time": 3.4 }
+				],
+				"scale": [
+					{ "time": 1.8667 },
+					{ "time": 1.9, "x": 0.9, "y": 0.9, "curve": "stepped" },
+					{ "time": 3.3667, "x": 0.9, "y": 0.9 },
+					{ "time": 3.4 }
+				]
 			}
 		}
 	},
@@ -1595,18 +1595,6 @@
 			}
 		},
 		"bones": {
-			"FemaleZombie/r_EyeFemaleZombie": {
-				"translate": [
-					{ "y": -1.12 },
-					{ "time": 0.6667, "curve": "stepped" },
-					{ "time": 0.7 },
-					{ "time": 1.3667, "y": -1.12, "curve": "stepped" },
-					{ "time": 1.4, "y": -1.12 },
-					{ "time": 2.0667, "curve": "stepped" },
-					{ "time": 2.1 },
-					{ "time": 2.7667, "y": -1.12 }
-				]
-			},
 			"FemaleZombie/bodyFemaleZombie": {
 				"rotate": [
 					{
@@ -1963,6 +1951,18 @@
 						"curve": [ 2.567, 1.58, 2.667, -3.61, 2.567, -1.47, 2.667, 0.55 ]
 					},
 					{ "time": 2.7667, "x": -3.61, "y": 0.55 }
+				]
+			},
+			"FemaleZombie/r_EyeFemaleZombie": {
+				"translate": [
+					{ "y": -1.12 },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7 },
+					{ "time": 1.3667, "y": -1.12, "curve": "stepped" },
+					{ "time": 1.4, "y": -1.12 },
+					{ "time": 2.0667, "curve": "stepped" },
+					{ "time": 2.1 },
+					{ "time": 2.7667, "y": -1.12 }
 				]
 			},
 			"Skull/waistSkull": {

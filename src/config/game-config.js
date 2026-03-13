@@ -23,7 +23,7 @@ const BASE_CENTER_Y_OFFSET = 250;
 let gameConfig = {
     // Debug: Select which screen/state to start with (use StartOnIds enum values)
     // Only one can be active at a time. Use StartOnIds.default for normal game start.
-    startOn: { id: StartOnIds.default, params: { cardIds: [CardId.Punko, CardId.MagicShield] } },
+    startOn: { id: StartOnIds.default, params: { cardIds: [CardId.Punko] } },
     debug: {
         // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
         showPosition: false,
@@ -32,7 +32,7 @@ let gameConfig = {
         // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
         showPerfProfiler: false,
     },
-    isSoundEnabled: true,
+    isSoundEnabled: false,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
