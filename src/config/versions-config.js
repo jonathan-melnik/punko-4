@@ -73,6 +73,7 @@ export const offset0WithMetersConfig = {
     showManaMeter: true,
     showHealthMeter: true,
     values: {
+        ...baseConfig.values,
         enemies: {
             speed: 10,
             speedVarianceMin: 1.0,

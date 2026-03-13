@@ -9,15 +9,15 @@ const MUSIC_KEY = "music/Punkoio_Nivel1_Waves";
 const TEST_SFX_ASSETS = [
     // alien/appear
     // { key: "sfx/alien/appear-1", path: "sfx/tests/alien/appear/Card_Game_Abilities_Air_03.mp3" },
-    { key: "sfx/alien/appear-2", path: "sfx/tests/alien/appear/Powerful Dash 1.mp3" },
+    { key: "sfx/alien/appear-2", path: "sfx/tests/alien/appear/Powerful Dash 1.ogg" },
     // { key: "sfx/alien/appear-3", path: "sfx/tests/alien/appear/Puzzle_Game_Bonus_Bubble_Large_02.mp3" },
     // { key: "sfx/alien/appear-4", path: "sfx/tests/alien/appear/Puzzle_Game_Whoosh_04.mp3" },
     // alien/shoot
-    { key: "sfx/alien/shoot-1", path: "sfx/tests/alien/shoot/slow_frequency_and_v_#4-1772730149385.mp3" },
+    { key: "sfx/alien/shoot-1", path: "sfx/tests/alien/shoot/slow_frequency_and_v_#4-1772730149385.ogg" },
     // click-boosters-menu (single-level folder)
-    { key: "sfx/click-boosters-menu-1", path: "sfx/tests/click-boosters-menu/Cardboard Box Pickup 3.mp3" },
+    { key: "sfx/click-boosters-menu-1", path: "sfx/tests/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
     // evolve (single-level folder)
-    { key: "sfx/evolve-1", path: "sfx/tests/evolve/Builder_Game_Magic_Buff_Fire_1.wav" },
+    { key: "sfx/evolve-1", path: "sfx/tests/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
     // { key: "sfx/evolve-2", path: "sfx/tests/evolve/Builder_Game_Magic_Buff_Fire_3.wav" },
     // { key: "sfx/evolve-3", path: "sfx/tests/evolve/Puzzle_Game_Item_Use_02.mp3" },
     // { key: "sfx/evolve-4", path: "sfx/tests/evolve/Puzzle_Game_Magic_Bubble_02.mp3" },
@@ -26,20 +26,20 @@ const TEST_SFX_ASSETS = [
     // { key: "sfx/jack/appear-1", path: "sfx/tests/jack/appear/Builder_Game_Metal_Power_Up_Item_3.wav" },
     // jack/shoot    
     // { key: "sfx/jack/shoot-1", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_1.wav" },
-    { key: "sfx/jack/shoot-2", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_2.wav" },
+    { key: "sfx/jack/shoot-2", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_2.ogg" },
     // { key: "sfx/jack/shoot-3", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_3.wav" },
     // { key: "sfx/jack/shoot-4", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_4.wav" },
     // { key: "sfx/jack/shoot-5", path: "sfx/tests/jack/shoot/Card_Game_Action_Blow_Wind_02.mp3" },
     // punko/shoot
-    { key: "sfx/punko/shoot-1", path: "sfx/tests/punko/shoot/Card_Game_Effect_Poof_02.mp3" },
+    { key: "sfx/punko/shoot-1", path: "sfx/tests/punko/shoot/Card_Game_Effect_Poof_02.ogg" },
     // razor/appear
-    { key: "sfx/razor/appear-1", path: "sfx/tests/razor/appear/Quest_Game_Collect_Undead_Material_Item_Organic_1.mp3" },
-    { key: "sfx/razor/appear-2", path: "sfx/tests/razor/appear/Goo Harvest 1.mp3" },
+    { key: "sfx/razor/appear-1", path: "sfx/tests/razor/appear/Quest_Game_Collect_Undead_Material_Item_Organic_1.ogg" },
+    { key: "sfx/razor/appear-2", path: "sfx/tests/razor/appear/Goo Harvest 1.ogg" },
     // razor/shoot
-    { key: "sfx/razor/shoot-1", path: "sfx/tests/razor/shoot/Bubble Cannon 1.mp3" },
-    { key: "sfx/razor/shoot-2", path: "sfx/tests/razor/shoot/Builder_Game_Fireworks_Crackle_6.wav" },
+    { key: "sfx/razor/shoot-1", path: "sfx/tests/razor/shoot/Bubble Cannon 1.ogg" },
+    { key: "sfx/razor/shoot-2", path: "sfx/tests/razor/shoot/Builder_Game_Fireworks_Crackle_6.ogg" },
     // music
-    { key: "sfx/music-1", path: "sfx/tests/music/Siege_Protocol.mp3" },
+    { key: "sfx/music-1", path: "sfx/tests/music/Siege_Protocol.ogg" },
     // { key: "sfx/music-2", path: "sfx/tests/music/Siegebreaker_Protocol.mp3" },
 ];
 
