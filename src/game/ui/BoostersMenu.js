@@ -472,7 +472,7 @@ export class BoostersMenu {
     }
 
     /**
-     * Handle card selection. Add to inventory or level up, consume mana, emit cardUsed, then resolve.
+     * Handle card selection. Add to inventory or level up, consume mana, emit card events, then resolve.
      */
     selectCard(cardId) {
         // Ignore taps after menu has started closing (exit animation still visible).
@@ -480,14 +480,7 @@ export class BoostersMenu {
             return;
         }
 
-        if (this.isTreasurePick) {
-            this.hide();
-            if (this.resolveSelection) {
-                this.resolveSelection(null);
-                this.resolveSelection = null;
-            }
-            return;
-        }
+        const selectedStarCount = gameState.getNextCardLevel(cardId);
 
         this.boosterCardPickCount += 1;
 
@@ -498,10 +491,12 @@ export class BoostersMenu {
             leveledUp = gameState.levelUpCard(cardId);
         }
 
-        const manaCost = getCardManaCost(cardId);
-        const manaMeter = this.scene.uiManager?.manaMeter;
-        if (manaMeter) {
-            manaMeter.consumeMana(manaCost);
+        if (!this.isTreasurePick) {
+            const manaCost = getCardManaCost(cardId);
+            const manaMeter = this.scene.uiManager?.manaMeter;
+            if (manaMeter) {
+                manaMeter.consumeMana(manaCost);
+            }
         }
 
         // Hide the menu
@@ -514,14 +509,14 @@ export class BoostersMenu {
 
         // Resolve the promise with the selected card ID
         if (this.resolveSelection) {
-            this.resolveSelection(cardId);
+            this.resolveSelection(this.isTreasurePick ? null : cardId);
             this.resolveSelection = null;
         }
 
-        eventBus.emit(events.boostersMenu.cardSelected, cardId);
+        eventBus.emit(events.boostersMenu.cardSelected, cardId, { starCount: selectedStarCount });
         eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
 
-        if (this.shouldOpenStoreOnConfiguredBoosterPick()) {
+        if (!this.isTreasurePick && this.shouldOpenStoreOnConfiguredBoosterPick()) {
             openStoreLink();
         } else {
             soundManager.playSound("sfx/click-boosters-menu-1")

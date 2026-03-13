@@ -97,6 +97,8 @@ export class AssetManager {
         // Common spine assets (loaded from common folder, same across all skins)
         this.scene.load.spineJson64("punko-data", getSkinAssetPath("spine/Punko.json"));
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
+        this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));
+        this.scene.load.spineJson64("snowball-data", getSkinAssetPath("spine/Snowball.json"));
 
         // Load audio assets via sound manager
         soundManager.preload();
