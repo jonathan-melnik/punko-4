@@ -229,9 +229,8 @@ export class Enemy {
     }
 
     getEffectiveSpeed() {
-        const now = this.scene?.time?.now ?? 0;
-        if (now <= this.slowUntilMs) {
-            return this.speed * (1 - this.slowPct / 100);
+        if (this.isSlowed()) {
+            return this.speed * 0.5;
         }
 
         this.slowPct = 0;
@@ -240,14 +239,29 @@ export class Enemy {
         return this.speed;
     }
 
+    isSlowed() {
+        const now = this.scene?.time?.now ?? 0;
+        return now <= this.slowUntilMs && this.slowPct > 0;
+    }
+
+    getSlowAnimationTimeScale() {
+        return this.isSlowed() ? 0.5 : 1;
+    }
+
+    updateSlowAnimationState() {
+        if (!this.spine?.animationState) {
+            return;
+        }
+        this.spine.animationState.timeScale = this.getSlowAnimationTimeScale();
+    }
+
     updateSlowVisualState() {
         if (!this.isActive || !this.spine || this.isDead) {
             this.clearSlowEffect();
             return;
         }
 
-        const now = this.scene?.time?.now ?? 0;
-        if (now <= this.slowUntilMs && this.slowPct > 0) {
+        if (this.isSlowed()) {
             this.ensureSlowEffect();
             this.syncSlowEffectPosition();
             return;
@@ -271,7 +285,7 @@ export class Enemy {
             null,
             true
         );
-        this.slowEffectSpine.setScale(0.75);
+        this.slowEffectSpine.setScale(0.4);
         this.slowEffectSpine.setDepth((this.spine.depth ?? 0) + 1);
         this.slowEffectSpine.animationState.setAnimation(0, "normal_freeze", true);
     }

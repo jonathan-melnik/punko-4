@@ -91,9 +91,9 @@ cardData[CardId.Snowball] = {
     description: "Slows enemies".toUpperCase(),
     assetKey: "snowball-card",
     levels: [
-        { damage: 20, slowPct: 15, slowDurationMs: 10000 },
-        { damage: 35, slowPct: 25, slowDurationMs: 12000 },
-        { damage: 50, slowPct: 35, slowDurationMs: 14000 },
+        { damage: 20, slowStrength: 1, slowDurationMs: 10000 },
+        { damage: 35, slowStrength: 1, slowDurationMs: 12000 },
+        { damage: 50, slowStrength: 1, slowDurationMs: 14000 },
     ],
 };
 export { cardData };

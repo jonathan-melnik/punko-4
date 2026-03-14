@@ -29,7 +29,7 @@ export class Snowball {
         this.spine = null;
         this.isActive = true;
         this.damage = 0;
-        this.slowPct = 0;
+        this.slowStrength = 0;
         this.slowDurationMs = 10000;
         this.hitRadius = (versionsConfig.values?.punko?.hitRadius ?? 8) * 2;
         this.enemyHitRadius = versionsConfig.values?.enemies?.hitRadius ?? 0;
@@ -71,7 +71,8 @@ export class Snowball {
     refreshStatsFromLevel() {
         const levelConfig = getCardLevelConfig(CardId.Snowball, this.starCount) ?? {};
         this.damage = levelConfig.damage ?? versionsConfig.values?.punko?.damage ?? 100;
-        this.slowPct = Math.max(0, Math.min(95, levelConfig.slowPct ?? 15));
+        // Keep backward compatibility with older configs using slowPct.
+        this.slowStrength = Math.max(0, levelConfig.slowStrength ?? levelConfig.slowPct ?? 1);
         this.slowDurationMs = Math.max(1000, levelConfig.slowDurationMs ?? 10000);
     }
 
@@ -204,7 +205,7 @@ export class Snowball {
                 this.lastEnemyHitAt.set(enemy, now);
                 enemy.onHit(this.damage);
                 if (typeof enemy.applySlow === "function") {
-                    enemy.applySlow(this.slowPct, this.slowDurationMs);
+                    enemy.applySlow(this.slowStrength, this.slowDurationMs);
                 }
             }
         }

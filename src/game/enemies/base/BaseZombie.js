@@ -176,6 +176,7 @@ export class BaseZombie extends Enemy {
         }
 
         this.updateSlowVisualState();
+        this.updateSlowAnimationState();
 
         if (this.isDying()) {
             if (this.spine && this.spine.animationState && this._deathAnimationName) {

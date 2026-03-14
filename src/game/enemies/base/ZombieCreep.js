@@ -58,6 +58,15 @@ export class ZombieCreep extends BaseZombieMinion {
         }
     }
 
+    updateSlowSkinState() {
+        if (!this.spine || this.hitFlashTimer) {
+            return;
+        }
+
+        const skinName = this.isSlowed() ? "frozen" : "color";
+        this.spine.skeleton.setSkinByName(skinName);
+    }
+
     onHit(damage) {
         if (!this.isActive || !this.spine) {
             return 0;
@@ -86,7 +95,9 @@ export class ZombieCreep extends BaseZombieMinion {
         this.spine.skeleton.setSkinByName("white");
         this.hitFlashTimer = this.scene.time.delayedCall(300, () => {
             if (this.isActive && this.spine) {
-                this.spine.skeleton.setSkinByName("color");
+                this.hitFlashTimer = null;
+                this.updateSlowSkinState();
+                return;
             }
             this.hitFlashTimer = null;
         });
@@ -151,6 +162,7 @@ export class ZombieCreep extends BaseZombieMinion {
             return;
         }
 
+        this.updateSlowSkinState();
         this.applyFlip(this.isFlipped);
         super.update(delta);
 

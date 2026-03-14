@@ -2,10 +2,10 @@
 "skeleton": {
 	"hash": "97Dpf5ZW/vQ",
 	"spine": "4.2.43",
-	"x": -309.24,
+	"x": -254.8,
 	"y": -20.41,
-	"width": 432.48,
-	"height": 473.44,
+	"width": 453.46,
+	"height": 482.35,
 	"images": "../Punko/",
 	"audio": "../../../source-assets/spines/common/Punko/"
 },
