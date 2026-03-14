@@ -20,7 +20,7 @@ export class Punko {
         this.scene = scene;
         this.enemyManager = enemyManager;
 
-        this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
+        this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle_shotgun", true);
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
         this.spine.skeleton.setSkinByName("shotgun");
@@ -30,7 +30,7 @@ export class Punko {
         this.appearanceTimerMs = 0;
         this.isDead = false;
         this.killProgressBar = null;
-        this.baseAnimationName = "idle";
+        this.baseAnimationName = "idle_shotgun";
         this.movementAnimationHoldMs = 0;
         this.movementAnimationHoldDurationMs = 120;
         this.shootLowerBodyHoldMs = 0;
@@ -94,7 +94,7 @@ export class Punko {
     getDesiredBaseAnimationName() {
         if (this.movementAnimationHoldMs > 0) return "walk_lower_only";
         if (this.shootLowerBodyHoldMs > 0) return "attack_shotgun_lower_only";
-        return "idle";
+        return "idle_shotgun";
     }
 
     updateBaseAnimation() {
@@ -102,7 +102,7 @@ export class Punko {
         const currentEntry = this.spine.animationState.getCurrent?.(0);
         const currentAnimationName = currentEntry?.animation?.name ?? this.baseAnimationName;
         const isCurrentBaseAnimation =
-            currentAnimationName === "idle" ||
+            currentAnimationName === "idle_shotgun" ||
             currentAnimationName === "walk_lower_only" ||
             currentAnimationName === "attack_shotgun_lower_only";
         if (!isCurrentBaseAnimation) return;
