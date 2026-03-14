@@ -17,6 +17,7 @@ export class Fireball {
         this.pendingDestroy = false;
         this.destroyAtTime = 0;
         this.hitRadius = 20;
+        this.closeEnemiesHitRadius = 40;
 
         this.movement = new ProjectileMovementStraightDirection(this, {
             directionX: 0,
@@ -75,6 +76,21 @@ export class Fireball {
                     enemy.dieFromFire();
                 } else {
                     enemy.onHit(999999);
+                }
+                // kill other enemies close to the fireball
+                for (const enemy of enemies) {
+                    if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
+                    const enemyHitRadius = this.getEnemyHitRadius(enemy);
+                    const dx = enemy.spine.x - this.x;
+                    const dy = enemy.spine.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance <= this.closeEnemiesHitRadius + enemyHitRadius) {
+                        if (typeof enemy.dieFromFire === "function") {
+                            enemy.dieFromFire();
+                        } else {
+                            enemy.onHit(999999);
+                        }
+                    }
                 }
                 this.destroy();
                 break;
