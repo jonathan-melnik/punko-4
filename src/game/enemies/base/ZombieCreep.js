@@ -12,6 +12,7 @@ export class ZombieCreep extends BaseZombieMinion {
         this.hitFlashTimer = null;
         this.isFlipped = false;
         this.health = 500;
+        this.hitRadius = 10;
     }
 
     getGravestoneAnimationName() {

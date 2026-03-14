@@ -10,6 +10,7 @@ import { Fireball } from "./Fireball.js";
 const AUTO_PROJECTILE_INTERVAL_MS = 5000;
 const MIN_X_SPACING = 50;
 const FIREBALL_SPAWN_Y_OFFSET = 40;
+const FIRST_FIREBALL_CENTER_OFFSET = 80;
 
 export class FireballEffectSystem {
     constructor(scene) {
@@ -38,8 +39,19 @@ export class FireballEffectSystem {
     pickSpawnXs(count) {
         const width = screenUtils.getDesignWidth();
         const selectedXs = [];
+        const centerX = width / 2;
 
-        for (let index = 0; index < count; index += 1) {
+        if (count > 0) {
+            const minFirstX = centerX - FIRST_FIREBALL_CENTER_OFFSET;
+            const maxFirstX = centerX + FIRST_FIREBALL_CENTER_OFFSET;
+            const firstX = Math.max(
+                0,
+                Math.min(width, minFirstX + Math.random() * (maxFirstX - minFirstX))
+            );
+            selectedXs.push(firstX);
+        }
+
+        for (let index = selectedXs.length; index < count; index += 1) {
             let picked = null;
             for (let attempt = 0; attempt < 64; attempt += 1) {
                 const candidate = Math.random() * width;

@@ -26,7 +26,7 @@ export class LightningBolt {
     }
 
     create() {
-        const scale = 0.3;
+        const scale = 0.35;
         const spineYOffset = -1320 * scale;
         this.spine = this.scene.spineManager.createSpine(
             this.x,

@@ -11,6 +11,7 @@ const AUTO_STRIKE_INTERVAL_MS = 5000;
 const DEFAULT_STRIKE_RADIUS = 45;
 const STRIKE_SCREEN_MARGIN = 20;
 const MIN_ENEMY_STRIKE_Y = 150;
+const FIRST_STRIKE_MIN_ENEMY_STRIKE_Y = 300;
 const STRIKE_ENEMY_OFFSET_RADIUS = 14;
 
 export class LightningBoltEffectSystem {
@@ -21,6 +22,7 @@ export class LightningBoltEffectSystem {
         this.starCount = 1;
         this.timerMs = 0;
         this.strikes = [];
+        this.firstStrikePending = false;
     }
 
     handleCardSelected(cardId, metadata = {}) {
@@ -28,6 +30,7 @@ export class LightningBoltEffectSystem {
 
         this.enabled = true;
         this.starCount = Math.max(1, Math.min(3, metadata.starCount ?? 1));
+        this.firstStrikePending = true;
         this.spawnStrike();
         this.timerMs = 0;
     }
@@ -37,7 +40,7 @@ export class LightningBoltEffectSystem {
         return Math.max(1, levelConfig.radius ?? levelConfig.damage ?? DEFAULT_STRIKE_RADIUS);
     }
 
-    getRandomStrikePoint() {
+    getRandomStrikePoint(minEnemyStrikeY = MIN_ENEMY_STRIKE_Y) {
         const width = screenUtils.getDesignWidth();
         const height = screenUtils.getDesignHeight();
 
@@ -46,7 +49,7 @@ export class LightningBoltEffectSystem {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) return false;
             const x = enemy.spine.x;
             const y = enemy.spine.y;
-            return x >= 0 && x <= width && y >= MIN_ENEMY_STRIKE_Y && y <= height;
+            return x >= 0 && x <= width && y >= minEnemyStrikeY && y <= height;
         });
 
         if (strikeCandidates.length > 0) {
@@ -57,13 +60,13 @@ export class LightningBoltEffectSystem {
             const offsetY = Math.sin(angle) * distance;
             return {
                 x: this.clamp(targetEnemy.spine.x + offsetX, STRIKE_SCREEN_MARGIN, width - STRIKE_SCREEN_MARGIN),
-                y: this.clamp(targetEnemy.spine.y + offsetY, MIN_ENEMY_STRIKE_Y, height - STRIKE_SCREEN_MARGIN),
+                y: this.clamp(targetEnemy.spine.y + offsetY, minEnemyStrikeY, height - STRIKE_SCREEN_MARGIN),
             };
         }
 
         return {
             x: STRIKE_SCREEN_MARGIN + Math.random() * Math.max(1, width - STRIKE_SCREEN_MARGIN * 2),
-            y: MIN_ENEMY_STRIKE_Y + Math.random() * Math.max(1, height - MIN_ENEMY_STRIKE_Y - STRIKE_SCREEN_MARGIN),
+            y: minEnemyStrikeY + Math.random() * Math.max(1, height - minEnemyStrikeY - STRIKE_SCREEN_MARGIN),
         };
     }
 
@@ -72,7 +75,9 @@ export class LightningBoltEffectSystem {
     }
 
     spawnStrike() {
-        const point = this.getRandomStrikePoint();
+        const minEnemyStrikeY = this.firstStrikePending ? FIRST_STRIKE_MIN_ENEMY_STRIKE_Y : MIN_ENEMY_STRIKE_Y;
+        const point = this.getRandomStrikePoint(minEnemyStrikeY);
+        this.firstStrikePending = false;
         const strike = new LightningBolt(this.scene, point.x, point.y, {
             starCount: this.starCount,
             radius: this.getStrikeRadiusForLevel(),
