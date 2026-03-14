@@ -101,6 +101,46 @@ export class BoostersMenu {
     }
 
     /**
+     * Get configured fixed cards for every boosters menu, filtered to valid/eligible IDs.
+     * @returns {string[]}
+     */
+    _getConfiguredAlwaysCardIds() {
+        const configuredIds = gameConfig.boostersMenuAlwaysCardIds;
+        if (!Array.isArray(configuredIds) || configuredIds.length === 0) {
+            return [];
+        }
+
+        const uniqueValidIds = [];
+        configuredIds.forEach(id => {
+            if (typeof id !== "string") return;
+            if (!cardData[id]) return;
+            if (uniqueValidIds.includes(id)) return;
+            uniqueValidIds.push(id);
+        });
+
+        return uniqueValidIds.filter(id => !gameState.isCardAtMaxLevel(id));
+    }
+
+    _mergeAndFillCardIds(preferredIds = [], count = 3) {
+        const eligiblePool = this._getEligibleCardIds();
+        const merged = [];
+
+        preferredIds.forEach(id => {
+            if (!eligiblePool.includes(id)) return;
+            if (merged.includes(id)) return;
+            merged.push(id);
+        });
+
+        if (merged.length >= count) {
+            return merged.slice(0, count);
+        }
+
+        const fillPool = eligiblePool.filter(id => !merged.includes(id));
+        const randomFill = this._pickRandomCardIds(fillPool, count - merged.length);
+        return [...merged, ...randomFill];
+    }
+
+    /**
      * Show the boosters menu and wait for selection
      * @param {string[]|null} cardIds - Array of card IDs to show, or null for random inventory-aware selection
      * @returns {Promise<string|null>} - Resolves with the selected card ID, or null if menu not shown
@@ -114,13 +154,12 @@ export class BoostersMenu {
 
         let idsToShow;
         if (cardIds === null) {
+            const configuredAlwaysIds = this._getConfiguredAlwaysCardIds();
             const isFirstBoosterPick = this.boosterCardPickCount === 0;
             if (isFirstBoosterPick) {
                 const configuredFirstIds = this._getConfiguredFirstCardIds();
                 if (configuredFirstIds.length > 0) {
-                    const randomFillPool = this._getEligibleCardIds().filter(id => !configuredFirstIds.includes(id));
-                    const randomFill = this._pickRandomCardIds(randomFillPool, 3 - configuredFirstIds.length);
-                    idsToShow = [...configuredFirstIds, ...randomFill].slice(0, 3);
+                    idsToShow = this._mergeAndFillCardIds([...configuredAlwaysIds, ...configuredFirstIds], 3);
                 }
             }
 
@@ -134,7 +173,16 @@ export class BoostersMenu {
                 if (pool.length === 0) {
                     return Promise.resolve(null);
                 }
-                idsToShow = this._pickRandomCardIds(pool, 3);
+                if (this.isTreasurePick) {
+                    const preferredTreasureIds = configuredAlwaysIds.filter(id => pool.includes(id));
+                    const randomFill = this._pickRandomCardIds(
+                        pool.filter(id => !preferredTreasureIds.includes(id)),
+                        3 - preferredTreasureIds.length
+                    );
+                    idsToShow = [...preferredTreasureIds, ...randomFill].slice(0, 3);
+                } else {
+                    idsToShow = this._mergeAndFillCardIds(configuredAlwaysIds, 3);
+                }
             }
         } else {
             // Explicit list from script: filter out cards already at max level

@@ -44,6 +44,9 @@ let gameConfig = {
     // Set to null to keep fully random behavior.
     // Example: [CardId.Punko, CardId.Fireball, CardId.LightningBolt]
     boostersMenuFirstCardIds: [CardId.VolleyOfArrows, CardId.Fireball, CardId.LightningBolt],
+    // Optional card IDs that should appear in every boosters menu (dev/testing helper).
+    // Keep this empty in production-oriented configs.
+    boostersMenuAlwaysCardIds: [],
     // Enemy attack line - Y position in design space where enemies stop walking and start attacking
     enemyAttackLineY: BASE_ENEMY_ATTACK_LINE_Y + BASE_AREA_OFFSET_Y,
     // When true, enemies move toward the center of the base instead of straight down
@@ -65,6 +68,7 @@ if (isProductionBuild) {
             showFps: false,
             showPerfProfiler: false,
         },
+        boostersMenuAlwaysCardIds: [],
     };
 }
 
