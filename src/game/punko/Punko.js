@@ -30,6 +30,14 @@ export class Punko {
         this.appearanceTimerMs = 0;
         this.isDead = false;
         this.killProgressBar = null;
+        this.baseAnimationName = "idle";
+        this.movementAnimationHoldMs = 0;
+        this.movementAnimationHoldDurationMs = 120;
+        this.lastX = punkoX;
+        this.attackOverlayAnimationName =
+            this.getAnimationDurationMs("attack_shotgun_upper_only") > 0
+                ? "attack_shotgun_upper_only"
+                : "attack_shotgun";
 
         this.punkoShooter = new VerticalShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
@@ -81,6 +89,25 @@ export class Punko {
         this.isInAppearanceAnimation = false;
     }
 
+    getDesiredBaseAnimationName() {
+        return this.movementAnimationHoldMs > 0 ? "walk_lower_only" : "idle";
+    }
+
+    updateBaseAnimation() {
+        if (!this.spine?.animationState || this.isDead || this.isInAppearanceAnimation) return;
+        const currentEntry = this.spine.animationState.getCurrent?.(0);
+        const currentAnimationName = currentEntry?.animation?.name ?? this.baseAnimationName;
+        const isCurrentBaseAnimation = currentAnimationName === "idle" || currentAnimationName === "walk_lower_only";
+        if (!isCurrentBaseAnimation) return;
+        const nextAnimationName = this.getDesiredBaseAnimationName();
+        if (currentAnimationName === nextAnimationName) {
+            this.baseAnimationName = nextAnimationName;
+            return;
+        }
+        this.spine.animationState.setAnimation(0, nextAnimationName, true);
+        this.baseAnimationName = nextAnimationName;
+    }
+
     getCurrentCooldownMs() {
         const baseCooldown = getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000;
         const abilities = gameState.getPunkoAbilities();
@@ -113,9 +140,10 @@ export class Punko {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
-            const attackName = "attack_shotgun";
-            this.spine.animationState.setAnimation(0, attackName, false);
-            this.spine.animationState.addAnimation(0, "idle", true, 0);
+            this.spine.animationState.setAnimation(1, this.attackOverlayAnimationName, false);
+            if (typeof this.spine.animationState.addEmptyAnimation === "function") {
+                this.spine.animationState.addEmptyAnimation(1, 0.08, 0);
+            }
             soundManager.playSound("sfx/punko/shoot-1", { volume: 0.2 })
         }
     }
@@ -133,8 +161,13 @@ export class Punko {
         const minX = 0;
         const maxX = screenUtils.getDesignWidth();
         const clampedX = Math.max(minX, Math.min(maxX, designX));
+        if (Math.abs(clampedX - this.lastX) > 0.5) {
+            this.movementAnimationHoldMs = this.movementAnimationHoldDurationMs;
+        }
         this.spine.x = clampedX;
+        this.lastX = clampedX;
         this.killProgressBar?.updatePosition(this.spine.x, this.spine.y);
+        this.updateBaseAnimation();
     }
 
     playDieAnimation() {
@@ -148,13 +181,13 @@ export class Punko {
     playDamagedAnimation() {
         if (!this.spine?.animationState || this.isDead || this.isInAppearanceAnimation) return;
         this.spine.animationState.setAnimation(0, "damaged", false);
-        this.spine.animationState.addAnimation(0, "idle", true, 0);
+        this.spine.animationState.addAnimation(0, this.getDesiredBaseAnimationName(), true, 0);
     }
 
     playLevelUpAnimation() {
         if (!this.spine?.animationState || this.isDead || this.isInAppearanceAnimation) return;
         this.spine.animationState.setAnimation(0, "level_up", false);
-        this.spine.animationState.addAnimation(0, "idle", true, 0);
+        this.spine.animationState.addAnimation(0, this.getDesiredBaseAnimationName(), true, 0);
     }
 
     update(delta) {
@@ -162,6 +195,10 @@ export class Punko {
             return;
         }
         this.updateAppearanceState(delta);
+        if (this.movementAnimationHoldMs > 0) {
+            this.movementAnimationHoldMs = Math.max(0, this.movementAnimationHoldMs - delta);
+        }
+        this.updateBaseAnimation();
         const punkoPosition = this.getPosition();
         this.killProgressBar?.updatePosition(punkoPosition.x, punkoPosition.y);
         const canInteract = this.scene.isPlayerInteractionAllowed?.() !== false;
