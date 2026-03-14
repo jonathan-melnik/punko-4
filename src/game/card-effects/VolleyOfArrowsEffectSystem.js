@@ -1,0 +1,170 @@
+// -------------------------------------------------
+// Volley Of Arrows Effect System - Runtime system for random volley strikes.
+// -------------------------------------------------
+
+import { CardId } from "../../config/enums.js";
+import { getCardLevelConfig } from "../../config/card-data.js";
+import { gameConfig } from "../../config/game-config.js";
+import { screenUtils } from "../../utils/screen-utils.js";
+import { VolleyOfArrows } from "./VolleyOfArrows.js";
+
+const AUTO_VOLLEY_INTERVAL_MS = 5000;
+const MIN_STRIKE_Y = 150;
+const SCREEN_MARGIN_X = 20;
+const LOWER_BASE_MARGIN = 20;
+const FIRST_VOLLEY_CENTER_ENEMY_HALF_WIDTH = 50;
+const ENEMY_TARGET_X_SPREAD = 8;
+const ENEMY_TARGET_BELOW_Y_MIN = 6;
+const ENEMY_TARGET_BELOW_Y_MAX = 14;
+
+export class VolleyOfArrowsEffectSystem {
+    constructor(scene) {
+        this.scene = scene;
+        this.cardId = CardId.VolleyOfArrows;
+        this.enabled = false;
+        this.starCount = 1;
+        this.timerMs = 0;
+        this.strikes = [];
+        this.firstVolleyPending = false;
+    }
+
+    handleCardSelected(cardId, metadata = {}) {
+        if (cardId !== this.cardId) return;
+
+        this.enabled = true;
+        this.starCount = Math.max(1, Math.min(3, metadata.starCount ?? 1));
+        this.firstVolleyPending = true;
+        this.spawnVolleyBatch();
+        this.timerMs = 0;
+    }
+
+    getArrowCountForLevel() {
+        const levelConfig = getCardLevelConfig(CardId.VolleyOfArrows, this.starCount) ?? {};
+        return Math.max(1, Math.floor(levelConfig.arrows ?? 1));
+    }
+
+    clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    getSpawnBounds() {
+        const width = screenUtils.getDesignWidth();
+        const maxYFromBase = (gameConfig.enemyAttackLineY ?? screenUtils.getDesignHeight()) - LOWER_BASE_MARGIN;
+        const minY = MIN_STRIKE_Y;
+        const maxY = Math.max(minY, maxYFromBase);
+        return {
+            minX: SCREEN_MARGIN_X,
+            maxX: Math.max(SCREEN_MARGIN_X, width - SCREEN_MARGIN_X),
+            minY,
+            maxY,
+        };
+    }
+
+    getEnemyCandidates(bounds) {
+        const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        return enemies.filter(enemy => {
+            if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) return false;
+            const x = enemy.spine.x;
+            const y = enemy.spine.y;
+            return x >= bounds.minX && x <= bounds.maxX && y >= bounds.minY && y <= bounds.maxY;
+        });
+    }
+
+    getStrikePointNearEnemy(enemy, bounds) {
+        const xOffset = (Math.random() * 2 - 1) * ENEMY_TARGET_X_SPREAD;
+        const yOffset = ENEMY_TARGET_BELOW_Y_MIN + Math.random() * (ENEMY_TARGET_BELOW_Y_MAX - ENEMY_TARGET_BELOW_Y_MIN);
+        return {
+            x: this.clamp(enemy.spine.x + xOffset, bounds.minX, bounds.maxX),
+            y: this.clamp(enemy.spine.y + yOffset, bounds.minY, bounds.maxY),
+        };
+    }
+
+    getEnemyAnchoredStrikePoint() {
+        const bounds = this.getSpawnBounds();
+        const candidates = this.getEnemyCandidates(bounds);
+        if (candidates.length === 0) {
+            const centerX = screenUtils.getDesignCenterX();
+            return { x: centerX, y: bounds.minY };
+        }
+
+        const targetEnemy = candidates[Math.floor(Math.random() * candidates.length)];
+        return this.getStrikePointNearEnemy(targetEnemy, bounds);
+    }
+
+    getFirstVolleyEnemyAnchoredStrikePoint() {
+        const bounds = this.getSpawnBounds();
+        const centerX = screenUtils.getDesignCenterX();
+        const centeredCandidates = this.getEnemyCandidates(bounds).filter(enemy => {
+            return Math.abs(enemy.spine.x - centerX) <= FIRST_VOLLEY_CENTER_ENEMY_HALF_WIDTH && enemy.spine.y >= MIN_STRIKE_Y;
+        });
+
+        if (centeredCandidates.length > 0) {
+            const targetEnemy = centeredCandidates[Math.floor(Math.random() * centeredCandidates.length)];
+            return this.getStrikePointNearEnemy(targetEnemy, bounds);
+        }
+
+        return this.getEnemyAnchoredStrikePoint();
+    }
+
+    spawnVolleyBatch() {
+        const count = this.getArrowCountForLevel();
+        const useCenterTargeting = this.firstVolleyPending;
+        this.firstVolleyPending = false;
+        for (let i = 0; i < count; i += 1) {
+            const point = useCenterTargeting
+                ? this.getFirstVolleyEnemyAnchoredStrikePoint()
+                : this.getEnemyAnchoredStrikePoint();
+            const strike = new VolleyOfArrows(this.scene, point.x, point.y, {
+                starCount: this.starCount,
+            });
+            strike.create();
+            this.strikes.push(strike);
+        }
+    }
+
+    updateSpawner(delta) {
+        if (!this.enabled) return;
+
+        this.timerMs += delta;
+        if (this.timerMs < AUTO_VOLLEY_INTERVAL_MS) return;
+        this.timerMs = 0;
+        this.spawnVolleyBatch();
+    }
+
+    updateStrikes() {
+        this.strikes.forEach(strike => {
+            if (strike.isActive) strike.update();
+        });
+        this.strikes = this.strikes.filter(strike => !strike.shouldRemove());
+    }
+
+    update(delta) {
+        this.updateSpawner(delta);
+        this.updateStrikes();
+    }
+
+    pauseSpineAnimations() {
+        this.strikes.forEach(strike => {
+            if (strike?.spine?.animationState) {
+                strike.spine.animationState.timeScale = 0;
+            }
+        });
+    }
+
+    resumeSpineAnimations() {
+        this.strikes.forEach(strike => {
+            if (strike?.spine?.animationState) {
+                strike.spine.animationState.timeScale = 1;
+            }
+        });
+    }
+
+    clear() {
+        this.strikes.forEach(strike => strike.destroy());
+        this.strikes = [];
+    }
+
+    destroy() {
+        this.clear();
+    }
+}

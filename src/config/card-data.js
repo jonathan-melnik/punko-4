@@ -77,9 +77,9 @@ cardData[CardId.VolleyOfArrows] = {
     description: "Rain arrows".toUpperCase(),
     assetKey: "volley-of-arrows-card",
     levels: [
-        { arrows: 3 },
-        { arrows: 5 },
-        { arrows: 7 },
+        { arrows: 1 },
+        { arrows: 1 },
+        { arrows: 1 },
     ],
 };
 cardData[CardId.Snowball] = {

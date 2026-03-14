@@ -100,6 +100,7 @@ export class AssetManager {
         this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));
         this.scene.load.spineJson64("lightning-bolt-data", getSkinAssetPath("spine/LightningBolt.json"));
         this.scene.load.spineJson64("snowball-data", getSkinAssetPath("spine/Snowball.json"));
+        this.scene.load.spineJson64("volley-of-arrows-data", getSkinAssetPath("spine/Volley of arrows.json"));
 
         // Load audio assets via sound manager
         soundManager.preload();

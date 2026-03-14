@@ -1,0 +1,112 @@
+// -------------------------------------------------
+// Volley Of Arrows - Area strike that kills enemies in a small radius.
+// -------------------------------------------------
+
+const DEFAULT_STRIKE_RADIUS = 50;
+const IMPACT_DELAY_MS = 1000;
+const DEFAULT_LIFETIME_MS = 1900;
+const NORMAL_DEATH_CAUSE = "normal";
+const NORMAL_DEATH_ANIMATION = "die_normal";
+const STAR_TO_SKIN = {
+    1: "mini",
+    2: "normal",
+    3: "mega",
+};
+
+export class VolleyOfArrows {
+    constructor(scene, x, y, options = {}) {
+        this.scene = scene;
+        this.x = x;
+        this.y = y;
+        this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
+        this.radius = Math.max(1, options.radius ?? DEFAULT_STRIKE_RADIUS);
+        this.impactDelayMs = Math.max(0, options.impactDelayMs ?? IMPACT_DELAY_MS);
+        this.lifetimeMs = Math.max(this.impactDelayMs + 200, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
+        this.spine = null;
+        this.isActive = true;
+    }
+
+    create() {
+        const scale = 0.7;
+        const offsetY = 900 * scale;
+        this.spine = this.scene.spineManager.createSpine(
+            this.x,
+            this.y + offsetY,
+            "volley-of-arrows-data",
+            "all-atlas",
+            "active",
+            false
+        );
+        this.spine.setDepth(13);
+        this.spine.setScale(scale);
+        if (this.spine?.skeleton) {
+            this.spine.skeleton.setSkinByName("normal");
+        }
+        this.scheduleImpact();
+        this.scheduleDestroy();
+    }
+
+    scheduleImpact() {
+        this.scene.time.delayedCall(this.impactDelayMs, () => {
+            if (!this.isActive) return;
+            this.killEnemiesInRadius();
+        });
+    }
+
+    scheduleDestroy() {
+        this.scene.time.delayedCall(this.lifetimeMs, () => {
+            this.destroy();
+        });
+    }
+
+    killEnemiesInRadius() {
+        const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        for (const enemy of enemies) {
+            if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
+
+            const enemyHitRadius = this.getEnemyHitRadius(enemy);
+            const distance = Math.hypot(enemy.spine.x - this.x, enemy.spine.y - this.y);
+            if (distance > this.radius + enemyHitRadius) continue;
+
+            if (typeof enemy.dieNormally === "function") {
+                enemy.dieNormally();
+                continue;
+            }
+            if (typeof enemy.startDeathAnimation === "function") {
+                enemy.startDeathAnimation(NORMAL_DEATH_CAUSE, NORMAL_DEATH_ANIMATION);
+                continue;
+            }
+            enemy.onHit(999999);
+        }
+    }
+
+    getEnemyHitRadius(enemy) {
+        if (typeof enemy.getHitRadius === "function") {
+            return Math.max(0, enemy.getHitRadius());
+        }
+        if (typeof enemy.hitRadius === "number") {
+            return Math.max(0, enemy.hitRadius);
+        }
+        if (enemy.walkArea?.width) {
+            return Math.max(0, enemy.walkArea.width / 2);
+        }
+        return 0;
+    }
+
+    update() {
+        if (!this.isActive || !this.spine) return;
+    }
+
+    destroy() {
+        if (!this.isActive) return;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
+        }
+        this.isActive = false;
+    }
+
+    shouldRemove() {
+        return !this.isActive;
+    }
+}
