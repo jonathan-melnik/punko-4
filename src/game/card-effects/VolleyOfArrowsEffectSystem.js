@@ -17,6 +17,8 @@ const FIRST_VOLLEY_CENTER_ENEMY_HALF_WIDTH = 50;
 const ENEMY_TARGET_X_SPREAD = 8;
 const ENEMY_TARGET_BELOW_Y_MIN = 6;
 const ENEMY_TARGET_BELOW_Y_MAX = 14;
+const FORCED_HIT_SEQUENCE_LEVEL_KEY = "forcedHitSequence";
+const GUARANTEED_MISS_MAX_ATTEMPTS = 40;
 
 export class VolleyOfArrowsEffectSystem {
     constructor(scene) {
@@ -27,6 +29,7 @@ export class VolleyOfArrowsEffectSystem {
         this.timerMs = 0;
         this.strikes = [];
         this.firstVolleyPending = false;
+        this.forcedHitSequence = [];
     }
 
     handleCardSelected(cardId, metadata = {}) {
@@ -35,6 +38,7 @@ export class VolleyOfArrowsEffectSystem {
         this.enabled = true;
         this.starCount = Math.max(1, Math.min(4, metadata.starCount ?? 1));
         this.firstVolleyPending = true;
+        this.resetForcedHitSequence();
         this.spawnVolleyBatch();
         this.timerMs = 0;
     }
@@ -51,6 +55,22 @@ export class VolleyOfArrowsEffectSystem {
     getVolleyIntervalMs() {
         const levelConfig = this.getLevelConfig();
         return Math.max(50, Math.floor(levelConfig.fireIntervalMs ?? AUTO_VOLLEY_INTERVAL_MS));
+    }
+
+    resetForcedHitSequence() {
+        const levelConfig = this.getLevelConfig();
+        const configuredSequence = levelConfig[FORCED_HIT_SEQUENCE_LEVEL_KEY];
+        if (!Array.isArray(configuredSequence)) {
+            this.forcedHitSequence = [];
+            return;
+        }
+
+        this.forcedHitSequence = configuredSequence.filter(value => typeof value === "boolean");
+    }
+
+    consumeForcedHitResult() {
+        if (this.forcedHitSequence.length === 0) return null;
+        return this.forcedHitSequence.shift();
     }
 
     clamp(value, min, max) {
@@ -89,6 +109,13 @@ export class VolleyOfArrowsEffectSystem {
         };
     }
 
+    getStrikePointOnEnemy(enemy, bounds) {
+        return {
+            x: this.clamp(enemy.spine.x, bounds.minX, bounds.maxX),
+            y: this.clamp(enemy.spine.y, bounds.minY, bounds.maxY),
+        };
+    }
+
     getEnemyAnchoredStrikePoint() {
         const bounds = this.getSpawnBounds();
         const candidates = this.getEnemyCandidates(bounds);
@@ -107,6 +134,64 @@ export class VolleyOfArrowsEffectSystem {
             x: bounds.minX + Math.random() * (bounds.maxX - bounds.minX),
             y: bounds.minY + Math.random() * (bounds.maxY - bounds.minY),
         };
+    }
+
+    getEnemyHitRadius(enemy) {
+        if (typeof enemy.getHitRadius === "function") {
+            return Math.max(0, enemy.getHitRadius());
+        }
+        if (typeof enemy.hitRadius === "number") {
+            return Math.max(0, enemy.hitRadius);
+        }
+        if (enemy.walkArea?.width) {
+            return Math.max(0, enemy.walkArea.width / 2);
+        }
+        return 0;
+    }
+
+    doesPointHitEnemy(point, enemy, strikeRadius) {
+        if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) return false;
+        const enemyHitRadius = this.getEnemyHitRadius(enemy);
+        const distance = Math.hypot(enemy.spine.x - point.x, enemy.spine.y - point.y);
+        return distance <= strikeRadius + enemyHitRadius;
+    }
+
+    doesPointHitAnyEnemy(point, strikeRadius) {
+        const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        return enemies.some(enemy => this.doesPointHitEnemy(point, enemy, strikeRadius));
+    }
+
+    getGuaranteedMissStrikePoint(strikeRadius) {
+        const bounds = this.getSpawnBounds();
+        for (let i = 0; i < GUARANTEED_MISS_MAX_ATTEMPTS; i += 1) {
+            const point = {
+                x: bounds.minX + Math.random() * (bounds.maxX - bounds.minX),
+                y: bounds.minY + Math.random() * (bounds.maxY - bounds.minY),
+            };
+            if (!this.doesPointHitAnyEnemy(point, strikeRadius)) {
+                return point;
+            }
+        }
+        return this.getRandomStrikePoint();
+    }
+
+    getForcedHitStrikePoint(useCenterTargeting) {
+        const bounds = this.getSpawnBounds();
+        if (useCenterTargeting) {
+            const centerX = screenUtils.getDesignCenterX();
+            const centeredCandidates = this.getEnemyCandidates(bounds).filter(enemy => {
+                return Math.abs(enemy.spine.x - centerX) <= FIRST_VOLLEY_CENTER_ENEMY_HALF_WIDTH && enemy.spine.y >= MIN_STRIKE_Y;
+            });
+            if (centeredCandidates.length > 0) {
+                const targetEnemy = centeredCandidates[Math.floor(Math.random() * centeredCandidates.length)];
+                return this.getStrikePointOnEnemy(targetEnemy, bounds);
+            }
+        }
+
+        const candidates = this.getEnemyCandidates(bounds);
+        if (candidates.length === 0) return this.getRandomStrikePoint();
+        const targetEnemy = candidates[Math.floor(Math.random() * candidates.length)];
+        return this.getStrikePointOnEnemy(targetEnemy, bounds);
     }
 
     getFirstVolleyEnemyAnchoredStrikePoint() {
@@ -132,11 +217,19 @@ export class VolleyOfArrowsEffectSystem {
         const useCenterTargeting = this.firstVolleyPending;
         this.firstVolleyPending = false;
         for (let i = 0; i < count; i += 1) {
-            const point = USE_RANDOM_POSITIONING
-                ? this.getRandomStrikePoint()
-                : useCenterTargeting
-                    ? this.getFirstVolleyEnemyAnchoredStrikePoint()
-                    : this.getEnemyAnchoredStrikePoint();
+            const forcedHitResult = this.consumeForcedHitResult();
+            let point;
+            if (forcedHitResult === true) {
+                point = this.getForcedHitStrikePoint(useCenterTargeting);
+            } else if (forcedHitResult === false) {
+                point = this.getGuaranteedMissStrikePoint(strikeRadius);
+            } else {
+                point = USE_RANDOM_POSITIONING
+                    ? this.getRandomStrikePoint()
+                    : useCenterTargeting
+                        ? this.getFirstVolleyEnemyAnchoredStrikePoint()
+                        : this.getEnemyAnchoredStrikePoint();
+            }
             const strike = new VolleyOfArrows(this.scene, point.x, point.y, {
                 starCount: this.starCount,
                 radius: strikeRadius,
