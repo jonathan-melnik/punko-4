@@ -4,6 +4,7 @@
 
 const DEFAULT_STRIKE_RADIUS = 45;
 const DEFAULT_LIFETIME_MS = 700;
+const IMPACT_DELAY_MS = 400;
 const STAR_TO_SKIN = {
     1: "Mini",
     2: "Normal",
@@ -17,7 +18,7 @@ export class LightningBolt {
         this.y = y;
         this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
         this.radius = Math.max(1, options.radius ?? DEFAULT_STRIKE_RADIUS);
-        this.lifetimeMs = Math.max(100, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
+        this.lifetimeMs = Math.max(IMPACT_DELAY_MS + 200, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
         this.spine = null;
         this.isActive = true;
     }
@@ -39,8 +40,15 @@ export class LightningBolt {
         if (this.spine?.skeleton) {
             this.spine.skeleton.setSkinByName("Normal");
         }
-        this.killEnemiesInRadius();
+        this.scheduleImpact();
         this.scheduleDestroy();
+    }
+
+    scheduleImpact() {
+        this.scene.time.delayedCall(IMPACT_DELAY_MS, () => {
+            if (!this.isActive) return;
+            this.killEnemiesInRadius();
+        });
     }
 
     killEnemiesInRadius() {
