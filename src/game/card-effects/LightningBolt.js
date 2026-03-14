@@ -4,7 +4,9 @@
 
 const DEFAULT_STRIKE_RADIUS = 45;
 const DEFAULT_LIFETIME_MS = 700;
-const IMPACT_DELAY_MS = 400;
+const IMPACT_DELAY_MS = 0;
+const START_ANIMATION_AT_FRAME = 6;
+const ASSUMED_ANIMATION_FPS = 30;
 const STAR_TO_SKIN = {
     1: "Mini",
     2: "Normal",
@@ -40,8 +42,22 @@ export class LightningBolt {
         if (this.spine?.skeleton) {
             this.spine.skeleton.setSkinByName("Normal");
         }
+        this.jumpAnimationAhead();
         this.scheduleImpact();
         this.scheduleDestroy();
+    }
+
+    jumpAnimationAhead() {
+        if (!this.spine?.animationState || !this.spine?.skeleton) return;
+
+        const track = this.spine.animationState.getCurrent(0);
+        const animation = this.spine.skeleton.data?.findAnimation("idle");
+        if (!track || !animation?.duration) return;
+
+        const offsetSeconds = START_ANIMATION_AT_FRAME / ASSUMED_ANIMATION_FPS;
+        const safeOffset = Math.min(offsetSeconds, Math.max(0, animation.duration - 0.01));
+        track.trackTime = safeOffset;
+        track.animationLast = safeOffset;
     }
 
     scheduleImpact() {

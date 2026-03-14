@@ -10,6 +10,8 @@ import { LightningBolt } from "./LightningBolt.js";
 const AUTO_STRIKE_INTERVAL_MS = 5000;
 const DEFAULT_STRIKE_RADIUS = 45;
 const STRIKE_SCREEN_MARGIN = 20;
+const MIN_ENEMY_STRIKE_Y = 150;
+const STRIKE_ENEMY_OFFSET_RADIUS = 14;
 
 export class LightningBoltEffectSystem {
     constructor(scene) {
@@ -38,15 +40,40 @@ export class LightningBoltEffectSystem {
     getRandomStrikePoint() {
         const width = screenUtils.getDesignWidth();
         const height = screenUtils.getDesignHeight();
+
+        const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        const strikeCandidates = enemies.filter(enemy => {
+            if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) return false;
+            const x = enemy.spine.x;
+            const y = enemy.spine.y;
+            return x >= 0 && x <= width && y >= MIN_ENEMY_STRIKE_Y && y <= height;
+        });
+
+        if (strikeCandidates.length > 0) {
+            const targetEnemy = strikeCandidates[Math.floor(Math.random() * strikeCandidates.length)];
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.sqrt(Math.random()) * STRIKE_ENEMY_OFFSET_RADIUS;
+            const offsetX = Math.cos(angle) * distance;
+            const offsetY = Math.sin(angle) * distance;
+            return {
+                x: this.clamp(targetEnemy.spine.x + offsetX, STRIKE_SCREEN_MARGIN, width - STRIKE_SCREEN_MARGIN),
+                y: this.clamp(targetEnemy.spine.y + offsetY, MIN_ENEMY_STRIKE_Y, height - STRIKE_SCREEN_MARGIN),
+            };
+        }
+
         return {
             x: STRIKE_SCREEN_MARGIN + Math.random() * Math.max(1, width - STRIKE_SCREEN_MARGIN * 2),
-            y: STRIKE_SCREEN_MARGIN + Math.random() * Math.max(1, height - STRIKE_SCREEN_MARGIN * 2),
+            y: MIN_ENEMY_STRIKE_Y + Math.random() * Math.max(1, height - MIN_ENEMY_STRIKE_Y - STRIKE_SCREEN_MARGIN),
         };
+    }
+
+    clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     spawnStrike() {
         const point = this.getRandomStrikePoint();
-        const strike = new LightningBolt(this.scene, screenUtils.getDesignWidth() / 2, screenUtils.getDesignHeight() / 2, {
+        const strike = new LightningBolt(this.scene, point.x, point.y, {
             starCount: this.starCount,
             radius: this.getStrikeRadiusForLevel(),
         });
