@@ -8,7 +8,8 @@ import { gameConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { VolleyOfArrows } from "./VolleyOfArrows.js";
 
-const AUTO_VOLLEY_INTERVAL_MS = 5000;
+const AUTO_VOLLEY_INTERVAL_MS = 2000;
+const USE_RANDOM_POSITIONING = true;
 const MIN_STRIKE_Y = 150;
 const SCREEN_MARGIN_X = 20;
 const LOWER_BASE_MARGIN = 20;
@@ -32,15 +33,24 @@ export class VolleyOfArrowsEffectSystem {
         if (cardId !== this.cardId) return;
 
         this.enabled = true;
-        this.starCount = Math.max(1, Math.min(3, metadata.starCount ?? 1));
+        this.starCount = Math.max(1, Math.min(4, metadata.starCount ?? 1));
         this.firstVolleyPending = true;
         this.spawnVolleyBatch();
         this.timerMs = 0;
     }
 
+    getLevelConfig() {
+        return getCardLevelConfig(CardId.VolleyOfArrows, this.starCount) ?? {};
+    }
+
     getArrowCountForLevel() {
-        const levelConfig = getCardLevelConfig(CardId.VolleyOfArrows, this.starCount) ?? {};
+        const levelConfig = this.getLevelConfig();
         return Math.max(1, Math.floor(levelConfig.arrows ?? 1));
+    }
+
+    getVolleyIntervalMs() {
+        const levelConfig = this.getLevelConfig();
+        return Math.max(50, Math.floor(levelConfig.fireIntervalMs ?? AUTO_VOLLEY_INTERVAL_MS));
     }
 
     clamp(value, min, max) {
@@ -91,6 +101,14 @@ export class VolleyOfArrowsEffectSystem {
         return this.getStrikePointNearEnemy(targetEnemy, bounds);
     }
 
+    getRandomStrikePoint() {
+        const bounds = this.getSpawnBounds();
+        return {
+            x: bounds.minX + Math.random() * (bounds.maxX - bounds.minX),
+            y: bounds.minY + Math.random() * (bounds.maxY - bounds.minY),
+        };
+    }
+
     getFirstVolleyEnemyAnchoredStrikePoint() {
         const bounds = this.getSpawnBounds();
         const centerX = screenUtils.getDesignCenterX();
@@ -108,14 +126,21 @@ export class VolleyOfArrowsEffectSystem {
 
     spawnVolleyBatch() {
         const count = this.getArrowCountForLevel();
+        const levelConfig = this.getLevelConfig();
+        const strikeRadius = Math.max(1, levelConfig.strikeRadius ?? 30);
+        const skinName = levelConfig.skinName ?? null;
         const useCenterTargeting = this.firstVolleyPending;
         this.firstVolleyPending = false;
         for (let i = 0; i < count; i += 1) {
-            const point = useCenterTargeting
-                ? this.getFirstVolleyEnemyAnchoredStrikePoint()
-                : this.getEnemyAnchoredStrikePoint();
+            const point = USE_RANDOM_POSITIONING
+                ? this.getRandomStrikePoint()
+                : useCenterTargeting
+                    ? this.getFirstVolleyEnemyAnchoredStrikePoint()
+                    : this.getEnemyAnchoredStrikePoint();
             const strike = new VolleyOfArrows(this.scene, point.x, point.y, {
                 starCount: this.starCount,
+                radius: strikeRadius,
+                skinName,
             });
             strike.create();
             this.strikes.push(strike);
@@ -125,9 +150,10 @@ export class VolleyOfArrowsEffectSystem {
     updateSpawner(delta) {
         if (!this.enabled) return;
 
+        const intervalMs = this.getVolleyIntervalMs();
         this.timerMs += delta;
-        if (this.timerMs < AUTO_VOLLEY_INTERVAL_MS) return;
-        this.timerMs = 0;
+        if (this.timerMs < intervalMs) return;
+        this.timerMs -= intervalMs;
         this.spawnVolleyBatch();
     }
 

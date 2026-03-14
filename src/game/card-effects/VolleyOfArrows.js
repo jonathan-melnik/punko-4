@@ -2,15 +2,16 @@
 // Volley Of Arrows - Area strike that kills enemies in a small radius.
 // -------------------------------------------------
 
-const DEFAULT_STRIKE_RADIUS = 50;
+const DEFAULT_STRIKE_RADIUS = 30;
 const IMPACT_DELAY_MS = 1000;
 const DEFAULT_LIFETIME_MS = 1900;
 const NORMAL_DEATH_CAUSE = "normal";
 const NORMAL_DEATH_ANIMATION = "die_normal";
 const STAR_TO_SKIN = {
     1: "mini",
-    2: "normal",
-    3: "mega",
+    2: "mini",
+    3: "normal",
+    4: "mega",
 };
 
 export class VolleyOfArrows {
@@ -18,10 +19,11 @@ export class VolleyOfArrows {
         this.scene = scene;
         this.x = x;
         this.y = y;
-        this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
+        this.starCount = Math.max(1, Math.min(4, options.starCount ?? 1));
         this.radius = Math.max(1, options.radius ?? DEFAULT_STRIKE_RADIUS);
         this.impactDelayMs = Math.max(0, options.impactDelayMs ?? IMPACT_DELAY_MS);
         this.lifetimeMs = Math.max(this.impactDelayMs + 200, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
+        this.skinName = options.skinName ?? STAR_TO_SKIN[this.starCount] ?? "mini";
         this.spine = null;
         this.isActive = true;
     }
@@ -40,7 +42,7 @@ export class VolleyOfArrows {
         this.spine.setDepth(13);
         this.spine.setScale(scale);
         if (this.spine?.skeleton) {
-            this.spine.skeleton.setSkinByName("normal");
+            this.spine.skeleton.setSkinByName(this.skinName);
         }
         this.scheduleImpact();
         this.scheduleDestroy();

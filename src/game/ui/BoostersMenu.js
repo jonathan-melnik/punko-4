@@ -127,14 +127,14 @@ export class BoostersMenu {
             if (idsToShow && idsToShow.length > 0) {
                 // Keep configured first pick cards (possibly with random fill).
             } else {
-            let pool = this._getEligibleCardIds();
-            if (pool.length === 0 && this.isTreasurePick) {
-                pool = Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
-            }
-            if (pool.length === 0) {
-                return Promise.resolve(null);
-            }
-            idsToShow = this._pickRandomCardIds(pool, 3);
+                let pool = this._getEligibleCardIds();
+                if (pool.length === 0 && this.isTreasurePick) {
+                    pool = Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
+                }
+                if (pool.length === 0) {
+                    return Promise.resolve(null);
+                }
+                idsToShow = this._pickRandomCardIds(pool, 3);
             }
         } else {
             // Explicit list from script: filter out cards already at max level
@@ -552,7 +552,7 @@ export class BoostersMenu {
 
         if (leveledUp) {
             this.applyLevelUpImmediateGameplayUpdates(cardId, selectedStarCount);
-            this.playCharacterLevelUpEffect(cardId);
+            // this.playCharacterLevelUpEffect(cardId);
         }
 
         // Resolve the promise with the selected card ID

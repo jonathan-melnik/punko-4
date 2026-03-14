@@ -23,7 +23,7 @@ export class Punko {
         this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle", true);
         this.spine.setScale(this.scale);
         this.spine.setDepth(12);
-        this.spine.skeleton.setSkinByName("normal");
+        this.spine.skeleton.setSkinByName("shotgun");
 
         this.shootingEnabled = true;
         this.isInAppearanceAnimation = false;
@@ -113,7 +113,7 @@ export class Punko {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
-            const attackName = "attack_crystal_staff";
+            const attackName = "attack_shotgun";
             this.spine.animationState.setAnimation(0, attackName, false);
             this.spine.animationState.addAnimation(0, "idle", true, 0);
             soundManager.playSound("sfx/punko/shoot-1", { volume: 0.2 })

@@ -1,5 +1,14 @@
 {
-"skeleton": { "hash": "Oiv6CLKIMt4", "spine": "4.2.43", "images": "../Fire Spin/", "audio": "../Fire Spin/" },
+"skeleton": {
+	"hash": "Oiv6CLKIMt4",
+	"spine": "4.2.43",
+	"x": -169.26,
+	"y": -168.38,
+	"width": 338.54,
+	"height": 338.54,
+	"images": "../Fire Spin/",
+	"audio": "../Fire Spin/"
+},
 "bones": [
 	{ "name": "root" },
 	{ "name": "Master", "parent": "root", "x": 0.01, "y": 0.89 },

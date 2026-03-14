@@ -77,9 +77,10 @@ cardData[CardId.VolleyOfArrows] = {
     description: "Rain arrows".toUpperCase(),
     assetKey: "volley-of-arrows-card",
     levels: [
-        { arrows: 1 },
-        { arrows: 1 },
-        { arrows: 1 },
+        { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, skinName: "mini" },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 30, skinName: "mini" },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, skinName: "normal" },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, skinName: "mega" },
     ],
 };
 cardData[CardId.Snowball] = {

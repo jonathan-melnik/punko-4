@@ -10,7 +10,7 @@ export class GameState {
         this.level = 1;
         this.currentXP = 0;
         this.baseXP = 50; // Base XP multiplier
-        this.levelMultiplier = 1.5; // Multiplier for scaling XP requirements
+        this.levelMultiplier = 1.3; // Multiplier for scaling XP requirements
 
         // Player health tracking
         this.health = 5;

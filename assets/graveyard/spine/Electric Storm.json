@@ -1,5 +1,14 @@
 {
-"skeleton": { "hash": "Whhjb2mNGQc", "spine": "4.2.43", "images": "../Electric Storm/", "audio": "../Electric Storm/" },
+"skeleton": {
+	"hash": "Whhjb2mNGQc",
+	"spine": "4.2.43",
+	"x": -177.5,
+	"y": -120.57,
+	"width": 355,
+	"height": 241.15,
+	"images": "../Electric Storm/",
+	"audio": "../Electric Storm/"
+},
 "bones": [
 	{ "name": "root" },
 	{ "name": "Master", "parent": "root" },

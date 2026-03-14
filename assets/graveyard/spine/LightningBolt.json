@@ -1,5 +1,14 @@
 {
-"skeleton": { "hash": "D+WrUDX5gN8", "spine": "4.2.43", "images": "../Lightning Bolt/", "audio": "../Lightning Bolt/" },
+"skeleton": {
+	"hash": "D+WrUDX5gN8",
+	"spine": "4.2.43",
+	"x": -79.66,
+	"y": -1359.5,
+	"width": 130.2,
+	"height": 1360.04,
+	"images": "../Lightning Bolt/",
+	"audio": "../Lightning Bolt/"
+},
 "bones": [
 	{ "name": "root" },
 	{ "name": "Normal", "parent": "root", "color": "dbc60fff" },
