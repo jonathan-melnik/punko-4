@@ -6,7 +6,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { CardSelectButtonSmall } from "./CardSelectButtonSmall.js";
 import { CardSelectButton } from "./CardSelectButton.js";
 import { BoostersMenuMode, CardId } from "../../config/enums.js";
-import { isProductionBuild, versionsConfig } from "../../config/game-config.js";
+import { gameConfig, isProductionBuild, versionsConfig } from "../../config/game-config.js";
 import { cardData, getCardData, getCardManaCost } from "../../config/card-data.js";
 import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
@@ -80,6 +80,27 @@ export class BoostersMenu {
     }
 
     /**
+     * Get configured fixed cards for first boosters menu (if enabled), filtered to valid/eligible IDs.
+     * @returns {string[]}
+     */
+    _getConfiguredFirstCardIds() {
+        const configuredIds = gameConfig.boostersMenuFirstCardIds;
+        if (!Array.isArray(configuredIds) || configuredIds.length === 0) {
+            return [];
+        }
+
+        const uniqueValidIds = [];
+        configuredIds.forEach(id => {
+            if (typeof id !== "string") return;
+            if (!cardData[id]) return;
+            if (uniqueValidIds.includes(id)) return;
+            uniqueValidIds.push(id);
+        });
+
+        return uniqueValidIds.filter(id => !gameState.isCardAtMaxLevel(id));
+    }
+
+    /**
      * Show the boosters menu and wait for selection
      * @param {string[]|null} cardIds - Array of card IDs to show, or null for random inventory-aware selection
      * @returns {Promise<string|null>} - Resolves with the selected card ID, or null if menu not shown
@@ -93,6 +114,19 @@ export class BoostersMenu {
 
         let idsToShow;
         if (cardIds === null) {
+            const isFirstBoosterPick = this.boosterCardPickCount === 0;
+            if (isFirstBoosterPick) {
+                const configuredFirstIds = this._getConfiguredFirstCardIds();
+                if (configuredFirstIds.length > 0) {
+                    const randomFillPool = this._getEligibleCardIds().filter(id => !configuredFirstIds.includes(id));
+                    const randomFill = this._pickRandomCardIds(randomFillPool, 3 - configuredFirstIds.length);
+                    idsToShow = [...configuredFirstIds, ...randomFill].slice(0, 3);
+                }
+            }
+
+            if (idsToShow && idsToShow.length > 0) {
+                // Keep configured first pick cards (possibly with random fill).
+            } else {
             let pool = this._getEligibleCardIds();
             if (pool.length === 0 && this.isTreasurePick) {
                 pool = Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
@@ -101,6 +135,7 @@ export class BoostersMenu {
                 return Promise.resolve(null);
             }
             idsToShow = this._pickRandomCardIds(pool, 3);
+            }
         } else {
             // Explicit list from script: filter out cards already at max level
             idsToShow = cardIds.filter(id => !gameState.isCardAtMaxLevel(id));

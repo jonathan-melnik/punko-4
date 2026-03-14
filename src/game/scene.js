@@ -72,6 +72,7 @@ export default class GameScene extends Phaser.Scene {
         this.DAMAGE_PER_HIT = 1; // Damage per attacking enemy per interval
 
         this.debugOverlay = null;
+        this.debugCenterLine = null;
     }
 
     preload() {
@@ -158,6 +159,7 @@ export default class GameScene extends Phaser.Scene {
         }
 
         this.debugOverlay = new DebugOverlay(this);
+        // this.createDebugCenterLine();
 
         // Setup input
         this.inputManager.setup();
@@ -484,6 +486,34 @@ export default class GameScene extends Phaser.Scene {
 
         // Update UI
         this.uiManager.layout();
+
+        this.layoutDebugCenterLine();
+    }
+
+    createDebugCenterLine() {
+        const centerY = screenUtils.getDesignCenterY();
+        const width = screenUtils.getDesignWidth();
+        this.debugCenterLine = this.add.line(
+            0,
+            0,
+            0,
+            centerY,
+            width,
+            centerY,
+            0x00ff88,
+            0.9
+        );
+        this.debugCenterLine.setLineWidth(2, 2);
+        this.debugCenterLine.setDepth(9999);
+    }
+
+    layoutDebugCenterLine() {
+        if (!this.debugCenterLine) {
+            return;
+        }
+        const centerY = screenUtils.getDesignCenterY();
+        const width = screenUtils.getDesignWidth();
+        this.debugCenterLine.setTo(0, centerY, width, centerY);
     }
 
     /**

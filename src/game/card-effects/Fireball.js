@@ -120,12 +120,39 @@ export class Fireball {
                     if (effect?.active) effect.destroy();
                 },
             };
-            return;
+        } else {
+            this.scene.time.delayedCall(1000, () => {
+                if (effect?.active) effect.destroy();
+            });
         }
 
-        this.scene.time.delayedCall(1000, () => {
-            if (effect?.active) effect.destroy();
-        });
+        const topEffect = this.scene.spineManager.createSpine(
+            this.x,
+            this.y,
+            "effects-data",
+            "all-atlas",
+            null,
+            false
+        );
+        topEffect.setDepth(13);
+        topEffect.animationState.setAnimation(0, "normal_prop_destruction", false);
+        // make it play faster
+        topEffect.animationState.timeScale = 2.3;
+        // randomly flip it
+        topEffect.setScale(0.45, (Math.random() < 0.5 ? -1 : 1) * 0.45);
+
+        const topTrackEntry = topEffect.animationState.getCurrent(0);
+        if (topTrackEntry) {
+            topTrackEntry.listener = {
+                complete: () => {
+                    if (topEffect?.active) topEffect.destroy();
+                },
+            };
+        } else {
+            this.scene.time.delayedCall(1000, () => {
+                if (topEffect?.active) topEffect.destroy();
+            });
+        }
     }
 
     shouldRemove() {

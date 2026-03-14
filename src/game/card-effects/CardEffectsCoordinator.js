@@ -4,6 +4,7 @@
 
 import { eventBus, events } from "../eventBus.js";
 import { FireballEffectSystem } from "./FireballEffectSystem.js";
+import { LightningBoltEffectSystem } from "./LightningBoltEffectSystem.js";
 import { SnowballEffectSystem } from "./SnowballEffectSystem.js";
 
 export class CardEffectsCoordinator {
@@ -11,8 +12,9 @@ export class CardEffectsCoordinator {
         this.scene = scene;
 
         this.fireballSystem = new FireballEffectSystem(scene);
+        this.lightningBoltSystem = new LightningBoltEffectSystem(scene);
         this.snowballSystem = new SnowballEffectSystem(scene);
-        this.systems = [this.fireballSystem, this.snowballSystem];
+        this.systems = [this.fireballSystem, this.lightningBoltSystem, this.snowballSystem];
 
         this.onCardSelected = (cardId, metadata = {}) => {
             this.systems.forEach(system => system.handleCardSelected(cardId, metadata));

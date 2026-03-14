@@ -1,0 +1,100 @@
+// -------------------------------------------------
+// Lightning Bolt - Random strike that instantly kills enemies in a small radius.
+// -------------------------------------------------
+
+const DEFAULT_STRIKE_RADIUS = 45;
+const DEFAULT_LIFETIME_MS = 700;
+const STAR_TO_SKIN = {
+    1: "Mini",
+    2: "Normal",
+    3: "Mega",
+};
+
+export class LightningBolt {
+    constructor(scene, x, y, options = {}) {
+        this.scene = scene;
+        this.x = x;
+        this.y = y;
+        this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
+        this.radius = Math.max(1, options.radius ?? DEFAULT_STRIKE_RADIUS);
+        this.lifetimeMs = Math.max(100, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
+        this.spine = null;
+        this.isActive = true;
+    }
+
+    create() {
+        const scale = 0.3;
+        const spineYOffset = -1320 * scale;
+        this.spine = this.scene.spineManager.createSpine(
+            this.x,
+            this.y + spineYOffset,
+            "lightning-bolt-data",
+            "all-atlas",
+            "idle",
+            false
+        );
+        // draw a circle around the spine
+        this.spine.setScale(scale);
+        this.spine.setDepth(13);
+        if (this.spine?.skeleton) {
+            this.spine.skeleton.setSkinByName("Normal");
+        }
+        this.killEnemiesInRadius();
+        this.scheduleDestroy();
+    }
+
+    killEnemiesInRadius() {
+        const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        for (const enemy of enemies) {
+            if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
+            const enemyHitRadius = this.getEnemyHitRadius(enemy);
+            const dx = enemy.spine.x - this.x;
+            const dy = enemy.spine.y - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance <= this.radius + enemyHitRadius) {
+                if (typeof enemy.dieFromElectricity === "function") {
+                    enemy.dieFromElectricity();
+                } else {
+                    enemy.onHit(999999);
+                }
+            }
+        }
+    }
+
+    getEnemyHitRadius(enemy) {
+        if (typeof enemy.getHitRadius === "function") {
+            return Math.max(0, enemy.getHitRadius());
+        }
+        if (typeof enemy.hitRadius === "number") {
+            return Math.max(0, enemy.hitRadius);
+        }
+        if (enemy.walkArea?.width) {
+            return Math.max(0, enemy.walkArea.width / 2);
+        }
+        return 0;
+    }
+
+    scheduleDestroy() {
+        this.scene.time.delayedCall(this.lifetimeMs, () => {
+            this.destroy();
+        });
+    }
+
+    update() {
+        if (!this.isActive || !this.spine) return;
+        // this.spine.setPosition(this.x, this.y);
+    }
+
+    destroy() {
+        if (!this.isActive) return;
+        if (this.spine) {
+            this.spine.destroy();
+            this.spine = null;
+        }
+        this.isActive = false;
+    }
+
+    shouldRemove() {
+        return !this.isActive;
+    }
+}
