@@ -17,6 +17,9 @@ export class VerticalShooter {
         this.enemyManager = enemyManager;
         this.onRequestShoot = callbacks.onRequestShoot || (() => { });
         this.getCooldownMs = callbacks.getCooldownMs || (() => null);
+        this.getProjectileDamageFn = callbacks.getProjectileDamage || (() => null);
+        this.getParallelShotsFn = callbacks.getParallelShots || (() => 1);
+        this.getTraverseEnemiesFn = callbacks.getTraverseEnemies || (() => null);
 
         /** When true, the shot can hit multiple enemies; when false, it is destroyed on first hit. Default false. */
         this.traverseEnemies = params.traverseEnemies === true;
@@ -28,7 +31,27 @@ export class VerticalShooter {
     }
 
     getProjectileDamage() {
+        const callbackDamage = this.getProjectileDamageFn();
+        if (Number.isFinite(callbackDamage) && callbackDamage > 0) {
+            return callbackDamage;
+        }
         return versionsConfig.values?.punko?.damage || 100;
+    }
+
+    getParallelShots() {
+        const callbackParallel = this.getParallelShotsFn();
+        if (Number.isFinite(callbackParallel) && callbackParallel > 0) {
+            return Math.max(1, Math.min(3, Math.floor(callbackParallel)));
+        }
+        return 1;
+    }
+
+    shouldTraverseEnemies() {
+        const callbackTraverse = this.getTraverseEnemiesFn();
+        if (typeof callbackTraverse === "boolean") {
+            return callbackTraverse;
+        }
+        return this.traverseEnemies;
     }
 
     /**
@@ -36,22 +59,29 @@ export class VerticalShooter {
      * @param {{ x: number, y: number }} punkoPosition
      */
     createProjectile(punkoPosition) {
-        const projectile = new CollisionProjectile(
-            this.scene,
-            punkoPosition.x,
-            punkoPosition.y,
-            DIRECTION_UP,
-            this.enemyManager,
-            {
-                damage: this.getProjectileDamage(),
-                speed: 450,
-                traverseEnemies: this.traverseEnemies,
-                hitRadius: (versionsConfig.values?.punko?.hitRadius ?? 8) * 2,
-                enemyHitRadius: versionsConfig.values?.enemies?.hitRadius ?? 0,
-            }
-        );
-        projectile.create();
-        this.projectiles.push(projectile);
+        const projectileDamage = this.getProjectileDamage();
+        const parallelShots = this.getParallelShots();
+        const traverseEnemies = this.shouldTraverseEnemies();
+        const spacingX = 24;
+        for (let i = 0; i < parallelShots; i += 1) {
+            const horizontalOffset = (i - (parallelShots - 1) / 2) * spacingX;
+            const projectile = new CollisionProjectile(
+                this.scene,
+                punkoPosition.x + horizontalOffset,
+                punkoPosition.y,
+                DIRECTION_UP,
+                this.enemyManager,
+                {
+                    damage: projectileDamage,
+                    speed: 450,
+                    traverseEnemies,
+                    hitRadius: (versionsConfig.values?.punko?.hitRadius ?? 8) * 2,
+                    enemyHitRadius: versionsConfig.values?.enemies?.hitRadius ?? 0,
+                }
+            );
+            projectile.create();
+            this.projectiles.push(projectile);
+        }
     }
 
     getCooldown() {

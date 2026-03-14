@@ -204,7 +204,7 @@ export class BaseZombie extends Enemy {
         if (this.canWalk && !this.isStopped()) {
             // Convert delta from milliseconds to seconds
             const deltaSeconds = delta / 1000;
-            const moveDistance = this.speed * deltaSeconds;
+            const moveDistance = this.getEffectiveSpeed() * deltaSeconds;
 
             if (gameConfig.enemiesMoveTowardBaseCenter) {
                 const baseCenterX = screenUtils.getDesignCenterX();

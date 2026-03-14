@@ -37,7 +37,9 @@ cardData[CardId.Punko] = {
     assetKey: "punko-card",
     levels: [
         { cooldownMs: 500 },
+        { cooldownMs: 400 },
         { cooldownMs: 300 },
+        { cooldownMs: 250 },
         { cooldownMs: 200 },
     ],
 };
@@ -49,9 +51,9 @@ cardData[CardId.Fireball] = {
     description: "Burn enemies".toUpperCase(),
     assetKey: "fireball-card",
     levels: [
-        { damage: 25 },
-        { damage: 40 },
-        { damage: 55 },
+        { fireballs: 1 },
+        { fireballs: 2 },
+        { fireballs: 3 },
     ],
 };
 cardData[CardId.LightningBolt] = {
@@ -88,9 +90,9 @@ cardData[CardId.Snowball] = {
     description: "Slows enemies".toUpperCase(),
     assetKey: "snowball-card",
     levels: [
-        { slowPct: 15 },
-        { slowPct: 25 },
-        { slowPct: 35 },
+        { damage: 20, slowPct: 15, slowDurationMs: 10000 },
+        { damage: 35, slowPct: 25, slowDurationMs: 12000 },
+        { damage: 50, slowPct: 35, slowDurationMs: 14000 },
     ],
 };
 export { cardData };

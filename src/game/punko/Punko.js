@@ -33,7 +33,10 @@ export class Punko {
 
         this.punkoShooter = new VerticalShooter(scene, enemyManager, {
             onRequestShoot: opts => this.onRequestShoot(opts),
-            getCooldownMs: () => getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000,
+            getCooldownMs: () => this.getCurrentCooldownMs(),
+            getProjectileDamage: () => this.getCurrentProjectileDamage(),
+            getParallelShots: () => this.getCurrentParallelShots(),
+            getTraverseEnemies: () => this.getCurrentPiercingEnabled(),
         });
 
         this.createKillProgressBar();
@@ -76,6 +79,30 @@ export class Punko {
         if (this.appearanceTimerMs > 0) return;
         this.appearanceTimerMs = 0;
         this.isInAppearanceAnimation = false;
+    }
+
+    getCurrentCooldownMs() {
+        const baseCooldown = getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000;
+        const abilities = gameState.getPunkoAbilities();
+        const speedMultiplier = 1 + (abilities.attackSpeedBonusPct / 100);
+        return Math.max(60, Math.round(baseCooldown / speedMultiplier));
+    }
+
+    getCurrentProjectileDamage() {
+        const baseDamage = versionsConfig.values?.punko?.damage ?? 100;
+        const abilities = gameState.getPunkoAbilities();
+        const damageMultiplier = 1 + (abilities.damageBonusPct / 100);
+        return Math.max(1, Math.round(baseDamage * damageMultiplier));
+    }
+
+    getCurrentParallelShots() {
+        const abilities = gameState.getPunkoAbilities();
+        return Math.max(1, Math.min(3, abilities.parallelShots ?? 1));
+    }
+
+    getCurrentPiercingEnabled() {
+        const abilities = gameState.getPunkoAbilities();
+        return abilities.piercing === true;
     }
 
     /**

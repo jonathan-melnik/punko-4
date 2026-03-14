@@ -21,6 +21,8 @@ export class Enemy {
         this.scriptId = null; // ID of the script that spawned this enemy
         this.isFlipped = Math.random() < 0.5;
         this._stopped = false;
+        this.slowPct = 0;
+        this.slowUntilMs = 0;
 
         // Rectangle used only for walking collision with towers (subclasses can override)
         this.walkArea = { width: 40, height: 60 };
@@ -60,6 +62,8 @@ export class Enemy {
             this.spine.destroy();
             this.spine = null;
         }
+        this.slowPct = 0;
+        this.slowUntilMs = 0;
         this.isActive = false;
     }
 
@@ -203,6 +207,32 @@ export class Enemy {
 
     setStopped(value) {
         this._stopped = value;
+    }
+
+    applySlow(slowPct, durationMs) {
+        if (!this.isActive || this.isDead) {
+            return;
+        }
+        const pct = Math.max(0, Math.min(95, slowPct ?? 0));
+        const duration = Math.max(0, durationMs ?? 0);
+        if (pct <= 0 || duration <= 0) {
+            return;
+        }
+
+        const now = this.scene?.time?.now ?? 0;
+        this.slowPct = Math.max(this.slowPct, pct);
+        this.slowUntilMs = Math.max(this.slowUntilMs, now + duration);
+    }
+
+    getEffectiveSpeed() {
+        const now = this.scene?.time?.now ?? 0;
+        if (now <= this.slowUntilMs) {
+            return this.speed * (1 - this.slowPct / 100);
+        }
+
+        this.slowPct = 0;
+        this.slowUntilMs = 0;
+        return this.speed;
     }
 
     /**

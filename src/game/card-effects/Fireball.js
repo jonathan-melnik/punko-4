@@ -1,10 +1,9 @@
 // -------------------------------------------------
-// Fireball - Upward-moving card projectile spawned from Punko.
+// Fireball - Upward-moving card projectile spawned from random X.
 // -------------------------------------------------
 
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
 import { versionsConfig } from "../../config/game-config.js";
-import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 
 const STAR_TO_SKIN = {
     1: "Mini",
@@ -22,8 +21,6 @@ export class Fireball {
         this.starCount = Math.max(1, Math.min(3, starCount));
         this.spine = null;
         this.isActive = true;
-        this.hitEnemies = new Set();
-        this.damage = getCardLevelConfig(CardId.Fireball, this.starCount)?.damage ?? versionsConfig.values?.punko?.damage ?? 100;
         this.hitRadius = (versionsConfig.values?.punko?.hitRadius ?? 8) * 2;
         this.enemyHitRadius = versionsConfig.values?.enemies?.hitRadius ?? 0;
 
@@ -68,13 +65,17 @@ export class Fireball {
         const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
         for (const enemy of enemies) {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
-            if (this.hitEnemies.has(enemy)) continue;
             const dx = enemy.spine.x - this.x;
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.hitRadius + this.enemyHitRadius) {
-                this.hitEnemies.add(enemy);
-                enemy.onHit(this.damage);
+                if (typeof enemy.dieFromFire === "function") {
+                    enemy.dieFromFire();
+                } else {
+                    enemy.onHit(999999);
+                }
+                this.destroy();
+                break;
             }
         }
     }

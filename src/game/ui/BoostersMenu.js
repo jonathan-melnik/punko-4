@@ -110,7 +110,11 @@ export class BoostersMenu {
             .map(cardId => {
                 const data = getCardData(cardId);
                 if (!data) return null;
-                return { id: cardId, text: data.name, description: data.description };
+                return {
+                    id: cardId,
+                    text: data.name,
+                    description: this.getCardDescriptionForMenu(cardId, data.description),
+                };
             })
             .filter(Boolean);
 
@@ -169,6 +173,15 @@ export class BoostersMenu {
         return new Promise(resolve => {
             this.resolveSelection = resolve;
         });
+    }
+
+    getCardDescriptionForMenu(cardId, defaultDescription = "") {
+        if (cardId !== CardId.Punko) {
+            return defaultDescription;
+        }
+        const nextStarCount = gameState.getNextCardLevel(CardId.Punko);
+        const punkoOffer = gameState.getPunkoOffer(nextStarCount, true);
+        return gameState.formatPunkoOfferDescription(punkoOffer);
     }
 
     /**
@@ -503,7 +516,7 @@ export class BoostersMenu {
         this.hide();
 
         if (leveledUp) {
-            this.applyLevelUpImmediateGameplayUpdates(cardId);
+            this.applyLevelUpImmediateGameplayUpdates(cardId, selectedStarCount);
             this.playCharacterLevelUpEffect(cardId);
         }
 
@@ -523,8 +536,12 @@ export class BoostersMenu {
         }
     }
 
-    applyLevelUpImmediateGameplayUpdates(_cardId) {
-        // No per-card immediate gameplay updates (companions removed).
+    applyLevelUpImmediateGameplayUpdates(cardId, starCount) {
+        if (cardId !== CardId.Punko) {
+            return;
+        }
+        const offer = gameState.consumePunkoOffer(starCount);
+        gameState.applyPunkoOffer(offer);
     }
 
     getCharacterSpineForCard(cardId) {

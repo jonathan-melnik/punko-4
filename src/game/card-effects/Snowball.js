@@ -1,16 +1,22 @@
 // -------------------------------------------------
-// Snowball - Upward-moving card projectile spawned from Punko.
+// Snowball - Bouncing projectile that applies damage + slow.
 // -------------------------------------------------
 
-import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
 import { versionsConfig } from "../../config/game-config.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 
 const STAR_TO_SKIN = {
     1: "Mini",
     2: "Normal",
     3: "Mega",
 };
+
+const BOUNDARY_MARGIN = 120;
+const LIFETIME_MS = 20000;
+const SPEED = 260;
+const ENEMY_HIT_COOLDOWN_MS = 500;
+const ROTATION_OFFSET = Math.PI / 2;
 
 export class Snowball {
     constructor(scene, startX, startY, starCount = 1) {
@@ -22,16 +28,17 @@ export class Snowball {
         this.starCount = Math.max(1, Math.min(3, starCount));
         this.spine = null;
         this.isActive = true;
-        this.hitEnemies = new Set();
-        this.damage = getCardLevelConfig(CardId.Snowball, this.starCount)?.damage ?? versionsConfig.values?.punko?.damage ?? 100;
+        this.damage = 0;
+        this.slowPct = 0;
+        this.slowDurationMs = 10000;
         this.hitRadius = (versionsConfig.values?.punko?.hitRadius ?? 8) * 2;
         this.enemyHitRadius = versionsConfig.values?.enemies?.hitRadius ?? 0;
+        this.lastEnemyHitAt = new WeakMap();
+        this.directionX = 1;
+        this.directionY = -1;
+        this.elapsedMs = 0;
 
-        this.movement = new ProjectileMovementStraightDirection(this, {
-            directionX: 0,
-            directionY: -1,
-            speed: 450,
-        });
+        this.refreshStatsFromLevel();
     }
 
     create() {
@@ -46,7 +53,7 @@ export class Snowball {
         this.spine.setScale(1);
         this.spine.setDepth(11);
         this.spine.skeleton.setSkinByName(STAR_TO_SKIN[this.starCount] ?? "Mini");
-        this.movement.setup();
+        this.respawnAtRandomPositionAndDirection();
     }
 
     syncSpritePosition() {
@@ -55,26 +62,150 @@ export class Snowball {
         }
     }
 
-    update(delta) {
-        if (!this.isActive || !this.spine) return;
-        this.movement.update(delta);
-        this.applyEnemyDamage();
-        if (this.movement.isComplete()) {
-            this.destroy();
+    syncRotationToDirection() {
+        if (!this.spine) return;
+        const rotation = Math.atan2(this.directionY, this.directionX) + ROTATION_OFFSET;
+        this.spine.setRotation(rotation);
+    }
+
+    refreshStatsFromLevel() {
+        const levelConfig = getCardLevelConfig(CardId.Snowball, this.starCount) ?? {};
+        this.damage = levelConfig.damage ?? versionsConfig.values?.punko?.damage ?? 100;
+        this.slowPct = Math.max(0, Math.min(95, levelConfig.slowPct ?? 15));
+        this.slowDurationMs = Math.max(1000, levelConfig.slowDurationMs ?? 10000);
+    }
+
+    setStarCount(starCount) {
+        this.starCount = Math.max(1, Math.min(3, starCount));
+        this.refreshStatsFromLevel();
+        if (this.spine?.skeleton) {
+            this.spine.skeleton.setSkinByName(STAR_TO_SKIN[this.starCount] ?? "Mini");
         }
     }
 
+    getBoundary() {
+        const width = screenUtils.getDesignWidth();
+        const height = screenUtils.getDesignHeight();
+        return {
+            left: -BOUNDARY_MARGIN,
+            right: width + BOUNDARY_MARGIN,
+            top: -BOUNDARY_MARGIN,
+            bottom: height + BOUNDARY_MARGIN,
+            viewportLeft: 0,
+            viewportRight: width,
+            viewportTop: 0,
+            viewportBottom: height,
+        };
+    }
+
+    getRandomSpawnPointOutsideViewport() {
+        const boundary = this.getBoundary();
+        const side = Math.floor(Math.random() * 4);
+        if (side === 0) {
+            return {
+                x: boundary.left + Math.random() * (boundary.viewportLeft - boundary.left),
+                y: boundary.top + Math.random() * (boundary.bottom - boundary.top),
+            };
+        }
+        if (side === 1) {
+            return {
+                x: boundary.viewportRight + Math.random() * (boundary.right - boundary.viewportRight),
+                y: boundary.top + Math.random() * (boundary.bottom - boundary.top),
+            };
+        }
+        if (side === 2) {
+            return {
+                x: boundary.left + Math.random() * (boundary.right - boundary.left),
+                y: boundary.top + Math.random() * (boundary.viewportTop - boundary.top),
+            };
+        }
+        return {
+            x: boundary.left + Math.random() * (boundary.right - boundary.left),
+            y: boundary.viewportBottom + Math.random() * (boundary.bottom - boundary.viewportBottom),
+        };
+    }
+
+    pickRandom45DegreeDirection() {
+        const options = [
+            { x: 1, y: 1 },
+            { x: 1, y: -1 },
+            { x: -1, y: 1 },
+            { x: -1, y: -1 },
+        ];
+        const picked = options[Math.floor(Math.random() * options.length)];
+        const invSqrt2 = 1 / Math.sqrt(2);
+        this.directionX = picked.x * invSqrt2;
+        this.directionY = picked.y * invSqrt2;
+    }
+
+    respawnAtRandomPositionAndDirection() {
+        const point = this.getRandomSpawnPointOutsideViewport();
+        this.x = point.x;
+        this.y = point.y;
+        this.startX = this.x;
+        this.startY = this.y;
+        this.elapsedMs = 0;
+        this.lastEnemyHitAt = new WeakMap();
+        this.pickRandom45DegreeDirection();
+        this.syncRotationToDirection();
+        this.syncSpritePosition();
+    }
+
+    updateMovement(delta) {
+        const boundary = this.getBoundary();
+        const deltaSeconds = delta / 1000;
+        this.x += this.directionX * SPEED * deltaSeconds;
+        this.y += this.directionY * SPEED * deltaSeconds;
+
+        if (this.x < boundary.left) {
+            this.x = boundary.left + (boundary.left - this.x);
+            this.directionX = Math.abs(this.directionX);
+        } else if (this.x > boundary.right) {
+            this.x = boundary.right - (this.x - boundary.right);
+            this.directionX = -Math.abs(this.directionX);
+        }
+
+        if (this.y < boundary.top) {
+            this.y = boundary.top + (boundary.top - this.y);
+            this.directionY = Math.abs(this.directionY);
+        } else if (this.y > boundary.bottom) {
+            this.y = boundary.bottom - (this.y - boundary.bottom);
+            this.directionY = -Math.abs(this.directionY);
+        }
+
+        this.syncRotationToDirection();
+        this.syncSpritePosition();
+    }
+
+    update(delta) {
+        if (!this.isActive || !this.spine) return;
+        this.elapsedMs += delta;
+        if (this.elapsedMs >= LIFETIME_MS) {
+            this.spine.setVisible(false);
+            this.respawnAtRandomPositionAndDirection();
+            this.spine.setVisible(true);
+        }
+
+        this.updateMovement(delta);
+        this.applyEnemyDamage();
+    }
+
     applyEnemyDamage() {
+        const now = this.scene?.time?.now ?? 0;
         const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
         for (const enemy of enemies) {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
-            if (this.hitEnemies.has(enemy)) continue;
+            const lastHitAt = this.lastEnemyHitAt.get(enemy) ?? -Infinity;
+            if (now - lastHitAt < ENEMY_HIT_COOLDOWN_MS) continue;
             const dx = enemy.spine.x - this.x;
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.hitRadius + this.enemyHitRadius) {
-                this.hitEnemies.add(enemy);
+                this.lastEnemyHitAt.set(enemy, now);
                 enemy.onHit(this.damage);
+                if (typeof enemy.applySlow === "function") {
+                    enemy.applySlow(this.slowPct, this.slowDurationMs);
+                }
             }
         }
     }

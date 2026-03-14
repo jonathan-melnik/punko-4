@@ -21,6 +21,13 @@ export class GameState {
         this.inventoryCardIds = [CardId.Punko];
         /** @type {Object<string, number>} cardId -> level (1-based) */
         this.cardLevels = { [CardId.Punko]: 1 };
+        this.punkoAbilities = {
+            piercing: false,
+            damageBonusPct: 0,
+            attackSpeedBonusPct: 0,
+            parallelShots: 1,
+        };
+        this.pendingPunkoOffer = null;
     }
 
     incrementTap() {
@@ -169,6 +176,116 @@ export class GameState {
         const maxLevel = getMaxCardLevel(cardId);
         if (maxLevel === 0) return true;
         return this.getCardLevel(cardId) >= maxLevel;
+    }
+
+    getPunkoAbilities() {
+        return { ...this.punkoAbilities };
+    }
+
+    createPunkoOfferFromTier(starCount) {
+        const maxTier = Math.max(1, Math.min(5, starCount));
+        const offersByTier = {
+            1: [
+                { damageBonusPct: 20 },
+                { attackSpeedBonusPct: 25 },
+                { piercing: true },
+                { parallelShots: 2 },
+            ],
+            2: [
+                { damageBonusPct: 40 },
+                { attackSpeedBonusPct: 50 },
+                { damageBonusPct: 20, attackSpeedBonusPct: 25 },
+                { piercing: true, damageBonusPct: 20 },
+                { piercing: true, attackSpeedBonusPct: 25 },
+                { parallelShots: 2, damageBonusPct: 20 },
+                { parallelShots: 2, attackSpeedBonusPct: 25 },
+            ],
+            3: [
+                { damageBonusPct: 60 },
+                { attackSpeedBonusPct: 75 },
+                { damageBonusPct: 40, attackSpeedBonusPct: 50 },
+                { piercing: true, damageBonusPct: 40 },
+                { piercing: true, attackSpeedBonusPct: 50 },
+                { parallelShots: 3, damageBonusPct: 20 },
+                { parallelShots: 3, attackSpeedBonusPct: 25 },
+                { piercing: true, parallelShots: 2, damageBonusPct: 20 },
+            ],
+            4: [
+                { damageBonusPct: 80, attackSpeedBonusPct: 75 },
+                { piercing: true, damageBonusPct: 60, attackSpeedBonusPct: 50 },
+                { parallelShots: 3, damageBonusPct: 60, attackSpeedBonusPct: 50 },
+                { piercing: true, parallelShots: 3, damageBonusPct: 40 },
+                { piercing: true, parallelShots: 3, attackSpeedBonusPct: 50 },
+            ],
+            5: [
+                { piercing: true, parallelShots: 3, damageBonusPct: 100, attackSpeedBonusPct: 100 },
+                { piercing: true, parallelShots: 3, damageBonusPct: 120, attackSpeedBonusPct: 75 },
+                { piercing: true, parallelShots: 3, damageBonusPct: 80, attackSpeedBonusPct: 125 },
+            ],
+        };
+        const tierOffers = offersByTier[maxTier];
+        const randomIndex = Math.floor(Math.random() * tierOffers.length);
+        const picked = tierOffers[randomIndex];
+        return {
+            starCount: maxTier,
+            piercing: picked.piercing === true,
+            damageBonusPct: picked.damageBonusPct ?? 0,
+            attackSpeedBonusPct: picked.attackSpeedBonusPct ?? 0,
+            parallelShots: picked.parallelShots ?? null,
+        };
+    }
+
+    getPunkoOffer(starCount, forceNew = false) {
+        if (!forceNew && this.pendingPunkoOffer?.starCount === starCount) {
+            return this.pendingPunkoOffer;
+        }
+        this.pendingPunkoOffer = this.createPunkoOfferFromTier(starCount);
+        return this.pendingPunkoOffer;
+    }
+
+    consumePunkoOffer(starCount) {
+        const offer = this.pendingPunkoOffer?.starCount === starCount
+            ? this.pendingPunkoOffer
+            : this.createPunkoOfferFromTier(starCount);
+        this.pendingPunkoOffer = null;
+        return offer;
+    }
+
+    applyPunkoOffer(offer) {
+        if (!offer) return;
+        if (offer.piercing) {
+            this.punkoAbilities.piercing = true;
+        }
+        if (offer.damageBonusPct) {
+            this.punkoAbilities.damageBonusPct += offer.damageBonusPct;
+        }
+        if (offer.attackSpeedBonusPct) {
+            this.punkoAbilities.attackSpeedBonusPct += offer.attackSpeedBonusPct;
+        }
+        if (offer.parallelShots) {
+            this.punkoAbilities.parallelShots = Math.max(this.punkoAbilities.parallelShots, offer.parallelShots);
+        }
+    }
+
+    formatPunkoOfferDescription(offer) {
+        if (!offer) return "SHOOTS ARROWS";
+        const lines = [];
+        if (offer.piercing) {
+            lines.push("PIERCING");
+        }
+        if (offer.damageBonusPct) {
+            lines.push(`DAMAGE +${offer.damageBonusPct}%`);
+        }
+        if (offer.attackSpeedBonusPct) {
+            lines.push(`ATTACK SPEED +${offer.attackSpeedBonusPct}%`);
+        }
+        if (offer.parallelShots && offer.parallelShots > 1) {
+            lines.push(`${offer.parallelShots} PARALLEL SHOTS`);
+        }
+        if (lines.length === 0) {
+            return "SHOOTS ARROWS";
+        }
+        return lines.join("\n");
     }
 }
 
