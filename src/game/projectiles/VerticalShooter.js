@@ -98,7 +98,7 @@ export class VerticalShooter {
      * @returns {boolean} true if a shot was fired
      */
     tryShoot(punkoPosition) {
-        this.onRequestShoot({ facingRight: true, playAttackAnimation: true });
+        this.onRequestShoot({ playAttackAnimation: true });
 
         const timeoutId = setTimeout(() => {
             this.pendingShotTimeouts.delete(timeoutId);

@@ -35,6 +35,7 @@ export class Punko {
         this.movementAnimationHoldDurationMs = 120;
         this.shootLowerBodyHoldMs = 0;
         this.shootLowerBodyHoldDurationMs = 140;
+        this.isFacingRight = false;
         this.lastX = punkoX;
         this.attackOverlayAnimationName =
             this.getAnimationDurationMs("attack_shotgun_upper_only") > 0
@@ -144,8 +145,9 @@ export class Punko {
      */
     onRequestShoot({ facingRight, playAttackAnimation }) {
         if (!this.spine || this.isInAppearanceAnimation) return;
-        const scale = this.scale;
-        this.spine.setScale(facingRight ? -scale : scale, scale);
+        if (typeof facingRight === "boolean") {
+            this.setFacingDirection(facingRight);
+        }
         if (playAttackAnimation && this.spine.animationState) {
             this.shootLowerBodyHoldMs = this.shootLowerBodyHoldDurationMs;
             this.spine.animationState.setAnimation(1, this.attackOverlayAnimationName, false);
@@ -161,6 +163,13 @@ export class Punko {
         return { x: this.spine.x, y: this.spine.y };
     }
 
+    setFacingDirection(facingRight) {
+        if (!this.spine) return;
+        this.isFacingRight = facingRight;
+        const scale = this.scale;
+        this.spine.setScale(facingRight ? -scale : scale, scale);
+    }
+
     /**
      * Set Punko's X position (follows touch/mouse). Y stays fixed.
      */
@@ -169,8 +178,10 @@ export class Punko {
         const minX = 0;
         const maxX = screenUtils.getDesignWidth();
         const clampedX = Math.max(minX, Math.min(maxX, designX));
-        if (Math.abs(clampedX - this.lastX) > 0.5) {
+        const deltaX = clampedX - this.lastX;
+        if (Math.abs(deltaX) > 0.5) {
             this.movementAnimationHoldMs = this.movementAnimationHoldDurationMs;
+            this.setFacingDirection(deltaX > 0);
         }
         this.spine.x = clampedX;
         this.lastX = clampedX;
