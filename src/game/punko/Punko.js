@@ -33,6 +33,8 @@ export class Punko {
         this.baseAnimationName = "idle";
         this.movementAnimationHoldMs = 0;
         this.movementAnimationHoldDurationMs = 120;
+        this.shootLowerBodyHoldMs = 0;
+        this.shootLowerBodyHoldDurationMs = 140;
         this.lastX = punkoX;
         this.attackOverlayAnimationName =
             this.getAnimationDurationMs("attack_shotgun_upper_only") > 0
@@ -90,14 +92,19 @@ export class Punko {
     }
 
     getDesiredBaseAnimationName() {
-        return this.movementAnimationHoldMs > 0 ? "walk_lower_only" : "idle";
+        if (this.movementAnimationHoldMs > 0) return "walk_lower_only";
+        if (this.shootLowerBodyHoldMs > 0) return "attack_shotgun_lower_only";
+        return "idle";
     }
 
     updateBaseAnimation() {
         if (!this.spine?.animationState || this.isDead || this.isInAppearanceAnimation) return;
         const currentEntry = this.spine.animationState.getCurrent?.(0);
         const currentAnimationName = currentEntry?.animation?.name ?? this.baseAnimationName;
-        const isCurrentBaseAnimation = currentAnimationName === "idle" || currentAnimationName === "walk_lower_only";
+        const isCurrentBaseAnimation =
+            currentAnimationName === "idle" ||
+            currentAnimationName === "walk_lower_only" ||
+            currentAnimationName === "attack_shotgun_lower_only";
         if (!isCurrentBaseAnimation) return;
         const nextAnimationName = this.getDesiredBaseAnimationName();
         if (currentAnimationName === nextAnimationName) {
@@ -140,6 +147,7 @@ export class Punko {
         const scale = this.scale;
         this.spine.setScale(facingRight ? -scale : scale, scale);
         if (playAttackAnimation && this.spine.animationState) {
+            this.shootLowerBodyHoldMs = this.shootLowerBodyHoldDurationMs;
             this.spine.animationState.setAnimation(1, this.attackOverlayAnimationName, false);
             if (typeof this.spine.animationState.addEmptyAnimation === "function") {
                 this.spine.animationState.addEmptyAnimation(1, 0.08, 0);
@@ -197,6 +205,9 @@ export class Punko {
         this.updateAppearanceState(delta);
         if (this.movementAnimationHoldMs > 0) {
             this.movementAnimationHoldMs = Math.max(0, this.movementAnimationHoldMs - delta);
+        }
+        if (this.shootLowerBodyHoldMs > 0) {
+            this.shootLowerBodyHoldMs = Math.max(0, this.shootLowerBodyHoldMs - delta);
         }
         this.updateBaseAnimation();
         const punkoPosition = this.getPosition();

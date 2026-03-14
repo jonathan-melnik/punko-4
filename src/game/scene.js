@@ -360,7 +360,7 @@ export default class GameScene extends Phaser.Scene {
     handlePointerMove(pointer) {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerMove(pointer)) return;
-        } else if (this.punko) {
+        } else if (this.punko && this.isPlayerInteractionAllowed()) {
             this.punko.setX(pointer.worldX ?? pointer.x);
         }
     }
@@ -541,6 +541,16 @@ export default class GameScene extends Phaser.Scene {
             return false;
         }
         return this.cardEffectsCoordinator.hasActiveFireballsOnScreen();
+    }
+
+    isPlayerInteractionAllowed() {
+        if (this.isGameOver) {
+            return false;
+        }
+        if (this.isPaused) {
+            return false;
+        }
+        return this.boostersMenu?.isVisible !== true;
     }
 
     /**

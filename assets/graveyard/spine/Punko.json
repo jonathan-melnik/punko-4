@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "Jd+Xol7jUc0",
+	"hash": "W/d0aPwmFn4",
 	"spine": "4.2.43",
 	"x": -309.24,
 	"y": -20.41,
@@ -1768,6 +1768,48 @@
 			"L_ARM_LINK_Fire_S": [
 				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
 			]
+		}
+	},
+	"attack_shotgun_lower_only": {
+		"bones": {
+			"L_LEG": {
+				"rotate": [
+					{ "value": 22.5, "curve": "stepped" },
+					{ "time": 0.0333, "value": -3.6 },
+					{ "time": 0.1333, "value": 11.4 },
+					{ "time": 0.3333, "value": 22.5 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.0333, "x": 23.66 },
+					{ "time": 0.1333, "x": 7.2, "y": 23.66 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "time": 0.0333 },
+					{ "time": 0.1333, "x": 1.425 },
+					{ "time": 0.3333 }
+				]
+			},
+			"R_LEG": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "value": -29.1 },
+					{ "time": 0.1667 }
+				],
+				"translate": [
+					{ "y": 13.1, "curve": "stepped" },
+					{ "time": 0.0333, "x": 28.81, "y": 4.87 },
+					{ "time": 0.1667, "y": 44.99 },
+					{ "time": 0.3, "y": 13.1 }
+				],
+				"scale": [
+					{ "x": 1.195, "curve": "stepped" },
+					{ "time": 0.0333, "x": 1.195 },
+					{ "time": 0.1667, "x": 1.69 },
+					{ "time": 0.3, "x": 1.195 }
+				]
+			}
 		}
 	},
 	"attack_shotgun_upper_only": {
