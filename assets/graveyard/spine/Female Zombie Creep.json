@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "uJaS3IsTGxM",
+	"hash": "MD2pmIDEsqE",
 	"spine": "4.2.43",
 	"x": -26.43,
 	"y": -4,
@@ -220,6 +220,39 @@
 					"vertices": [ -76.18, 148.46, -76.59, 17.92, -29.87, 18.14, -21.49, 18.58, -10.05, 15.6, 3.98, 18.29, 14.52, 14.99, 19.42, 18.37, 29.68, 18.48, 75.47, 18.32, 75.67, 147.95 ],
 					"color": "ce3a3aff"
 				}
+			},
+			"Skull-bodySkull": {
+				"Skull/bodySkull": { "x": 3.89, "y": -0.2, "rotation": -92.05, "width": 20, "height": 15 }
+			},
+			"Skull-electricSkull": {
+				"Skull/electricSkull": { "x": -3.84, "y": 2.35, "width": 89, "height": 116 }
+			},
+			"Skull-fireSkull": {
+				"Skull/fireSkull": { "x": 32.61, "y": -0.05, "rotation": -89.48, "width": 66, "height": 93 }
+			},
+			"Skull-headShull": {
+				"Skull/headSkull": { "x": 10.46, "y": -1.69, "rotation": -91.06, "width": 38, "height": 30 }
+			},
+			"Skull-lightSkull": {
+				"Skull/lightSkull": { "x": 5.99, "y": 0.32, "rotation": -90, "width": 126, "height": 156 }
+			},
+			"Skull-l_ArmSkull": {
+				"Skull/l_ArmSkull": { "x": 0.1, "y": 0.27, "rotation": 90, "width": 9, "height": 10 }
+			},
+			"Skull-l_LegSkull": {
+				"Skull/l_LegSkull": { "x": 0.88, "y": -0.06, "rotation": 90, "width": 8, "height": 10 }
+			},
+			"Skull-r_ArmSkull": {
+				"Skull/r_ArmSkull": { "x": 0.34, "y": 0.3, "rotation": 91.11, "width": 9, "height": 10 }
+			},
+			"Skull-r_LegSkull": {
+				"Skull/r_LegSkull": { "x": 0.89, "y": -0.06, "rotation": 90, "width": 8, "height": 10 }
+			},
+			"Skull-violetLightSkull": {
+				"Skull/violetLightSkull": { "x": -1.06, "y": -0.22, "width": 122, "height": 171 }
+			},
+			"Skull-waistSkull": {
+				"Skull/waistSkull": { "x": 2.96, "y": 0.16, "rotation": -91.33, "width": 20, "height": 10 }
 			}
 		}
 	},
@@ -1362,7 +1395,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/bodySkull" }
 				]
 			},
 			"Skull-electricShockSkull": {
@@ -1380,7 +1413,7 @@
 					{ "time": 1.9, "color": "ffffff00" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/electricSkull" }
 				]
 			},
 			"Skull-headShull": {
@@ -1396,7 +1429,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/headSkull" }
 				]
 			},
 			"Skull-l_ArmSkull": {
@@ -1412,7 +1445,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/l_ArmSkull" }
 				]
 			},
 			"Skull-l_LegSkull": {
@@ -1428,7 +1461,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/l_LegSkull" }
 				]
 			},
 			"Skull-r_ArmSkull": {
@@ -1444,7 +1477,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/r_ArmSkull" }
 				]
 			},
 			"Skull-r_LegSkull": {
@@ -1460,7 +1493,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/r_LegSkull" }
 				]
 			},
 			"Skull-violetLightSkull": {
@@ -1477,7 +1510,7 @@
 					{ "time": 1.8333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/violetLightSkull" }
 				]
 			},
 			"Skull-waistSkull": {
@@ -1493,7 +1526,7 @@
 					{ "time": 1.5, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/waistSkull" }
 				]
 			}
 		},
@@ -2364,18 +2397,18 @@
 			},
 			"Skull-bodySkull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/bodySkull" }
 				]
 			},
 			"Skull-fireSkull": {
 				"attachment": [
-					{ "time": 0.0667 },
+					{ "time": 0.0667, "name": "Skull/fireSkull" },
 					{ "time": 0.5 }
 				]
 			},
 			"Skull-headShull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/headSkull" }
 				]
 			},
 			"Skull-lightSkull": {
@@ -2384,32 +2417,32 @@
 					{ "time": 0.6333, "color": "ffffff00" }
 				],
 				"attachment": [
-					{ "time": 0.1667 }
+					{ "time": 0.1667, "name": "Skull/lightSkull" }
 				]
 			},
 			"Skull-l_ArmSkull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/l_ArmSkull" }
 				]
 			},
 			"Skull-l_LegSkull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/l_LegSkull" }
 				]
 			},
 			"Skull-r_ArmSkull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/r_ArmSkull" }
 				]
 			},
 			"Skull-r_LegSkull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/r_LegSkull" }
 				]
 			},
 			"Skull-waistSkull": {
 				"attachment": [
-					{ "time": 0.1333 }
+					{ "time": 0.1333, "name": "Skull/waistSkull" }
 				]
 			}
 		},

@@ -175,6 +175,8 @@ export class BaseZombie extends Enemy {
             return;
         }
 
+        this.updateSlowVisualState();
+
         if (this.isDying()) {
             if (this.spine && this.spine.animationState && this._deathAnimationName) {
                 const currentTrack = this.spine.animationState.getCurrent(0);
@@ -235,5 +237,7 @@ export class BaseZombie extends Enemy {
             // Zombie is off screen, mark for removal
             this.destroy();
         }
+
+        this.syncSlowEffectPosition();
     }
 }

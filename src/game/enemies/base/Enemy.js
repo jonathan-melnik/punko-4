@@ -23,6 +23,7 @@ export class Enemy {
         this._stopped = false;
         this.slowPct = 0;
         this.slowUntilMs = 0;
+        this.slowEffectSpine = null;
 
         // Rectangle used only for walking collision with towers (subclasses can override)
         this.walkArea = { width: 40, height: 60 };
@@ -58,6 +59,7 @@ export class Enemy {
     }
 
     destroy() {
+        this.clearSlowEffect();
         if (this.spine) {
             this.spine.destroy();
             this.spine = null;
@@ -196,6 +198,7 @@ export class Enemy {
      * @param {string} cause - Cause of death: 'normal' | 'electricity' | 'fire'
      */
     beginDeath(cause) {
+        this.clearSlowEffect();
         this.deathCause = cause;
         this.isDead = true;
         this.health = 0;
@@ -222,6 +225,7 @@ export class Enemy {
         const now = this.scene?.time?.now ?? 0;
         this.slowPct = Math.max(this.slowPct, pct);
         this.slowUntilMs = Math.max(this.slowUntilMs, now + duration);
+        this.ensureSlowEffect();
     }
 
     getEffectiveSpeed() {
@@ -232,7 +236,59 @@ export class Enemy {
 
         this.slowPct = 0;
         this.slowUntilMs = 0;
+        this.clearSlowEffect();
         return this.speed;
+    }
+
+    updateSlowVisualState() {
+        if (!this.isActive || !this.spine || this.isDead) {
+            this.clearSlowEffect();
+            return;
+        }
+
+        const now = this.scene?.time?.now ?? 0;
+        if (now <= this.slowUntilMs && this.slowPct > 0) {
+            this.ensureSlowEffect();
+            this.syncSlowEffectPosition();
+            return;
+        }
+
+        this.slowPct = 0;
+        this.slowUntilMs = 0;
+        this.clearSlowEffect();
+    }
+
+    ensureSlowEffect() {
+        if (this.slowEffectSpine?.active || !this.scene?.spineManager || !this.spine?.active) {
+            return;
+        }
+
+        this.slowEffectSpine = this.scene.spineManager.createSpine(
+            this.spine.x,
+            this.spine.y,
+            "effects-data",
+            "all-atlas",
+            null,
+            true
+        );
+        this.slowEffectSpine.setScale(0.75);
+        this.slowEffectSpine.setDepth((this.spine.depth ?? 0) + 1);
+        this.slowEffectSpine.animationState.setAnimation(0, "normal_freeze", true);
+    }
+
+    syncSlowEffectPosition() {
+        if (!this.slowEffectSpine?.active || !this.spine?.active) {
+            return;
+        }
+        this.slowEffectSpine.setPosition(this.spine.x, this.spine.y);
+        this.slowEffectSpine.setDepth((this.spine.depth ?? 0) + 1);
+    }
+
+    clearSlowEffect() {
+        if (this.slowEffectSpine?.active) {
+            this.slowEffectSpine.destroy();
+        }
+        this.slowEffectSpine = null;
     }
 
     /**

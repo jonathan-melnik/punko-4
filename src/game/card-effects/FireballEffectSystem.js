@@ -26,6 +26,7 @@ export class FireballEffectSystem {
 
         this.enabled = true;
         this.starCount = Math.max(1, Math.min(3, metadata.starCount ?? 1));
+        this.spawnFireballBatch();
         this.timerMs = 0;
     }
 

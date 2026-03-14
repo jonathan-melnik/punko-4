@@ -3,13 +3,6 @@
 // -------------------------------------------------
 
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
-import { versionsConfig } from "../../config/game-config.js";
-
-const STAR_TO_SKIN = {
-    1: "Mini",
-    2: "Normal",
-    3: "Mega",
-};
 
 export class Fireball {
     constructor(scene, startX, startY, starCount = 1) {
@@ -21,8 +14,7 @@ export class Fireball {
         this.starCount = Math.max(1, Math.min(3, starCount));
         this.spine = null;
         this.isActive = true;
-        this.hitRadius = (versionsConfig.values?.punko?.hitRadius ?? 8) * 2;
-        this.enemyHitRadius = versionsConfig.values?.enemies?.hitRadius ?? 0;
+        this.hitRadius = 30;
 
         this.movement = new ProjectileMovementStraightDirection(this, {
             directionX: 0,
@@ -42,7 +34,7 @@ export class Fireball {
         );
         this.spine.setScale(1);
         this.spine.setDepth(11);
-        this.spine.skeleton.setSkinByName(STAR_TO_SKIN[this.starCount] ?? "Mini");
+        this.spine.skeleton.setSkinByName("Mini");
         this.movement.setup();
     }
 
@@ -65,10 +57,11 @@ export class Fireball {
         const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
         for (const enemy of enemies) {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
+            const enemyHitRadius = this.getEnemyHitRadius(enemy);
             const dx = enemy.spine.x - this.x;
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance <= this.hitRadius + this.enemyHitRadius) {
+            if (distance <= this.hitRadius + enemyHitRadius) {
                 if (typeof enemy.dieFromFire === "function") {
                     enemy.dieFromFire();
                 } else {
@@ -80,12 +73,59 @@ export class Fireball {
         }
     }
 
+    getEnemyHitRadius(enemy) {
+        if (typeof enemy.getHitRadius === "function") {
+            return Math.max(0, enemy.getHitRadius());
+        }
+        if (typeof enemy.hitRadius === "number") {
+            return Math.max(0, enemy.hitRadius);
+        }
+        if (enemy.walkArea?.width) {
+            return Math.max(0, enemy.walkArea.width / 2);
+        }
+        return 0;
+    }
+
     destroy() {
+        if (!this.isActive) {
+            return;
+        }
+        this.playDestroyEffect();
         if (this.spine) {
             this.spine.destroy();
             this.spine = null;
         }
         this.isActive = false;
+    }
+
+    playDestroyEffect() {
+        if (!this.scene?.spineManager) return;
+
+        const effect = this.scene.spineManager.createSpine(
+            this.x,
+            this.y,
+            "effects-data",
+            "all-atlas",
+            null,
+            false
+        );
+        effect.setScale(0.65);
+        effect.setDepth(12);
+        effect.animationState.setAnimation(0, "normal_turn_off_effect", false);
+
+        const trackEntry = effect.animationState.getCurrent(0);
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: () => {
+                    if (effect?.active) effect.destroy();
+                },
+            };
+            return;
+        }
+
+        this.scene.time.delayedCall(1000, () => {
+            if (effect?.active) effect.destroy();
+        });
     }
 
     shouldRemove() {

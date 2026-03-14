@@ -52,7 +52,7 @@ export class Snowball {
         );
         this.spine.setScale(1);
         this.spine.setDepth(11);
-        this.spine.skeleton.setSkinByName(STAR_TO_SKIN[this.starCount] ?? "Mini");
+        this.spine.skeleton.setSkinByName("Mini");
         this.respawnAtRandomPositionAndDirection();
     }
 
