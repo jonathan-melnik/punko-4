@@ -1,9 +1,12 @@
 // -------------------------------------------------
-// Lightning Bolt - Random strike that instantly kills enemies in a small radius.
+// Lightning Bolt - Random strike that deals configurable electricity damage in a radius.
 // -------------------------------------------------
+
+import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 const DEFAULT_STRIKE_RADIUS = 45;
 const DEFAULT_LIFETIME_MS = 700;
+const DEFAULT_LIGHTNING_DAMAGE = 800;
 const IMPACT_DELAY_MS = 0;
 const START_ANIMATION_AT_FRAME = 6;
 const ASSUMED_ANIMATION_FPS = 30;
@@ -20,6 +23,7 @@ export class LightningBolt {
         this.y = y;
         this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
         this.radius = Math.max(1, options.radius ?? DEFAULT_STRIKE_RADIUS);
+        this.damage = Math.max(1, options.damage ?? DEFAULT_LIGHTNING_DAMAGE);
         this.lifetimeMs = Math.max(IMPACT_DELAY_MS + 200, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
         this.spine = null;
         this.isActive = true;
@@ -38,7 +42,7 @@ export class LightningBolt {
         );
         // draw a circle around the spine
         this.spine.setScale(scale);
-        this.spine.setDepth(13);
+        this.spine.setDepth(WORLD_DEPTH.LIGHTNING_BOLT);
         if (this.spine?.skeleton) {
             this.spine.skeleton.setSkinByName("Normal");
         }
@@ -76,13 +80,19 @@ export class LightningBolt {
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.radius + enemyHitRadius) {
-                if (typeof enemy.dieFromElectricity === "function") {
-                    enemy.dieFromElectricity();
-                } else {
-                    enemy.onHit(999999);
-                }
+                this.applyElectricDamage(enemy);
             }
         }
+    }
+
+    applyElectricDamage(enemy) {
+        const enemyHealth = typeof enemy.health === "number" ? enemy.health : Infinity;
+        const willDie = this.damage >= enemyHealth;
+        if (willDie && typeof enemy.dieFromElectricity === "function") {
+            enemy.dieFromElectricity();
+            return;
+        }
+        enemy.onHit(this.damage);
     }
 
     getEnemyHitRadius(enemy) {

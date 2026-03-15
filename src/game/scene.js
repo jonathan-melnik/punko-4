@@ -29,6 +29,7 @@ import { eventBus, events } from "./eventBus.js";
 import { ErrorMessageManager } from "./ui/ErrorMessageManager.js";
 import { initRemoteLogger, remoteLog } from "../utils/remote-logger.js";
 import { cardData } from "../config/card-data.js";
+import { WORLD_DEPTH } from "../config/depth-config.js";
 
 // -------------------------------------------------
 // Game Scene - Orchestrates all managers
@@ -147,7 +148,7 @@ export default class GameScene extends Phaser.Scene {
 
         // Layer for enemies: y-sorted so lower-on-screen enemies render on top
         this.enemyLayer = this.add.layer();
-        this.enemyLayer.setDepth(0);
+        this.enemyLayer.setDepth(WORLD_DEPTH.ENEMY_LAYER);
 
         // Setup UI
         this.uiManager.create();

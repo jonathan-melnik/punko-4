@@ -1,17 +1,21 @@
 // -------------------------------------------------
-// Fireball - Upward-moving card projectile spawned from random X.
+// Fireball - Upward-moving card projectile that deals configurable fire damage.
 // -------------------------------------------------
 
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
+import { WORLD_DEPTH } from "../../config/depth-config.js";
+
+const DEFAULT_FIREBALL_DAMAGE = 700;
 
 export class Fireball {
-    constructor(scene, startX, startY, starCount = 1) {
+    constructor(scene, startX, startY, options = {}) {
         this.scene = scene;
         this.x = startX;
         this.y = startY;
         this.startX = startX;
         this.startY = startY;
-        this.starCount = Math.max(1, Math.min(3, starCount));
+        this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
+        this.damage = Math.max(1, options.damage ?? DEFAULT_FIREBALL_DAMAGE);
         this.spine = null;
         this.isActive = true;
         this.pendingDestroy = false;
@@ -36,7 +40,7 @@ export class Fireball {
             true
         );
         this.spine.setScale(1);
-        this.spine.setDepth(11);
+        this.spine.setDepth(WORLD_DEPTH.FIREBALL);
         this.spine.skeleton.setSkinByName("Mini");
         this.movement.setup();
     }
@@ -72,12 +76,8 @@ export class Fireball {
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.hitRadius + enemyHitRadius) {
-                if (typeof enemy.dieFromFire === "function") {
-                    enemy.dieFromFire();
-                } else {
-                    enemy.onHit(999999);
-                }
-                // kill other enemies close to the fireball
+                this.applyFireDamage(enemy);
+                // damage other enemies close to the fireball impact
                 for (const enemy of enemies) {
                     if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
                     const enemyHitRadius = this.getEnemyHitRadius(enemy);
@@ -85,17 +85,23 @@ export class Fireball {
                     const dy = enemy.spine.y - this.y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
                     if (distance <= this.closeEnemiesHitRadius + enemyHitRadius) {
-                        if (typeof enemy.dieFromFire === "function") {
-                            enemy.dieFromFire();
-                        } else {
-                            enemy.onHit(999999);
-                        }
+                        this.applyFireDamage(enemy);
                     }
                 }
                 this.destroy();
                 break;
             }
         }
+    }
+
+    applyFireDamage(enemy) {
+        const enemyHealth = typeof enemy.health === "number" ? enemy.health : Infinity;
+        const willDie = this.damage >= enemyHealth;
+        if (willDie && typeof enemy.dieFromFire === "function") {
+            enemy.dieFromFire();
+            return;
+        }
+        enemy.onHit(this.damage);
     }
 
     getEnemyHitRadius(enemy) {
@@ -147,7 +153,7 @@ export class Fireball {
             false
         );
         effect.setScale(0.65);
-        effect.setDepth(12);
+        effect.setDepth(WORLD_DEPTH.FIREBALL_DESTROY_EFFECT);
         effect.animationState.setAnimation(0, "normal_turn_off_effect", false);
 
         const trackEntry = effect.animationState.getCurrent(0);
@@ -171,7 +177,7 @@ export class Fireball {
             null,
             false
         );
-        topEffect.setDepth(13);
+        topEffect.setDepth(WORLD_DEPTH.FIREBALL_TOP_EFFECT);
         topEffect.animationState.setAnimation(0, "normal_prop_destruction", false);
         // make it play faster
         topEffect.animationState.timeScale = 2.3;

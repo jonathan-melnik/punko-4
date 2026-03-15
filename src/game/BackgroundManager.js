@@ -6,6 +6,7 @@
 import { screenUtils } from "../utils/screen-utils.js";
 import { getDecorationsForCurrentSkin } from "../config/background-decoration-config.js";
 import { gameConfig } from "../config/game-config.js";
+import { WORLD_DEPTH } from "../config/depth-config.js";
 import { eventBus, events } from "./eventBus.js";
 
 export class BackgroundManager {
@@ -34,7 +35,7 @@ export class BackgroundManager {
             x: designCenterX,
             y: designCenterY - 90,
             origin: { x: 0.5, y: 0.5 },
-            depth: 0,
+            depth: WORLD_DEPTH.BACKGROUND,
             scale: 0.72,
         });
         if (floor) tempSprites.push(floor);
@@ -81,7 +82,7 @@ export class BackgroundManager {
             x: designCenterX,
             y: designCenterY + 188 + gameConfig.baseAreaOffsetY,
             origin: { x: 0.5, y: 0.5 },
-            depth: 11,
+            depth: WORLD_DEPTH.BASE,
             scale: 0.8,
         });
 
@@ -90,7 +91,7 @@ export class BackgroundManager {
             x: designCenterX,
             y: designCenterY - 330,
             origin: { x: 0.5, y: 0.5 },
-            depth: 10,
+            depth: WORLD_DEPTH.MAP_FOG,
             scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
         });
     }
@@ -116,7 +117,7 @@ export class BackgroundManager {
             x: designCenterX,
             y: designCenterY - 90,
             origin: { x: 0.5, y: 0.5 },
-            depth: 0,
+            depth: WORLD_DEPTH.BACKGROUND,
             scale: 0.72,
         });
         if (floor) tempSprites.push(floor);
@@ -126,7 +127,7 @@ export class BackgroundManager {
             x: designCenterX - 290,
             y: designCenterY + 50,
             origin: { x: 0.5, y: 0.5 },
-            depth: 10,
+            depth: WORLD_DEPTH.MAP_FOG,
             scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
         });
 
@@ -136,7 +137,7 @@ export class BackgroundManager {
             x: designCenterX + 290,
             y: designCenterY + 50,
             origin: { x: 0.5, y: 0.5 },
-            depth: 10,
+            depth: WORLD_DEPTH.MAP_FOG,
             scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
         });
         if (this.map_fog_right) tempSprites.push(this.map_fog_right);
@@ -150,7 +151,7 @@ export class BackgroundManager {
                     x: position[0],
                     y: position[1],
                     origin: { x: 0.5, y: 0.5 },
-                    depth: 0,
+                    depth: WORLD_DEPTH.BACKGROUND,
                     scale: decoration.scale ?? 1,
                     flipX: decoration.flipX ?? false,
                 });
@@ -166,7 +167,7 @@ export class BackgroundManager {
             x: x,
             y: y,
             origin: { x: 0.5, y: 0.5 },
-            depth: 0, // Between base and fog
+            depth: WORLD_DEPTH.BACKGROUND, // Between base and fog
             scale: scale,
             flipX: flipX,
         });

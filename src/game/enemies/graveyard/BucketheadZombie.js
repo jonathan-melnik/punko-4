@@ -11,6 +11,10 @@ export class BucketheadZombie extends ZombieCreep {
         this.id = EnemyIds.zombieBuckethead;
     }
 
+    getEnemySymbol() {
+        return "B";
+    }
+
     getSkeletonKey() {
         return "buckethead-zombie-data";
     }

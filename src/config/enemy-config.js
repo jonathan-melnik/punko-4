@@ -12,6 +12,30 @@ export const ENEMY_CONFIG = {
 };
 
 /**
+ * Spawn tuning for randomly spawned enemies.
+ * - `weight`: Relative chance once this enemy is eligible.
+ * - `minElapsedSeconds`: Minimum seconds since run start before this enemy can spawn.
+ * - `minBoosterMenuShows`: Minimum number of boosters menu completions required.
+ */
+export const ENEMY_SPAWN_SELECTION_CONFIG = {
+    M: { weight: 1, minElapsedSeconds: 0, minBoosterMenuShows: 0 },
+    F: { weight: 1, minElapsedSeconds: 0, minBoosterMenuShows: 0 },
+    B: { weight: 0.22, minElapsedSeconds: 25, minBoosterMenuShows: 1 },
+    Boss: { weight: 0.06, minElapsedSeconds: 75, minBoosterMenuShows: 2 },
+};
+
+/**
+ * Core combat stats by enemy symbol.
+ * Keep these values centralized so enemy durability is easy to tune.
+ */
+export const ENEMY_STATS_CONFIG = {
+    M: { health: 500 },
+    F: { health: 500 },
+    B: { health: 1800 },
+    Boss: { health: 3500 },
+};
+
+/**
  * Get the enemy class for a given symbol and skin
  * @param {string} symbol - Enemy symbol (M, F, B, Boss)
  * @param {string} skin - Skin name (graveyard, forest, etc.)
@@ -29,5 +53,14 @@ export async function getEnemyClass(symbol, skin) {
     }
 
     return await classLoader();
+}
+
+/**
+ * Get enemy combat stats for a symbol.
+ * @param {string} symbol - Enemy symbol (M, F, B, Boss)
+ * @returns {{health:number}}
+ */
+export function getEnemyStatsConfig(symbol) {
+    return ENEMY_STATS_CONFIG[symbol] ?? ENEMY_STATS_CONFIG.M;
 }
 

@@ -4,7 +4,9 @@
 
 import { versionsConfig } from "../../config/game-config.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
+import { gameConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
+import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 const STAR_TO_SKIN = {
     1: "Mini",
@@ -17,9 +19,11 @@ const LIFETIME_MS = 20000;
 const SPEED = 260;
 const ENEMY_HIT_COOLDOWN_MS = 500;
 const ROTATION_OFFSET = Math.PI / 2;
+const DEBUG_HIT_RADIUS = false;
 
 export class Snowball {
     constructor(scene, startX, startY, starCount = 1) {
+        console.log("Snowball constructor", (versionsConfig.values?.punko?.hitRadius ?? 8) * 2);
         this.scene = scene;
         this.x = startX;
         this.y = startY;
@@ -27,11 +31,12 @@ export class Snowball {
         this.startY = startY;
         this.starCount = Math.max(1, Math.min(3, starCount));
         this.spine = null;
+        this.hitRadiusDebugGraphics = null;
         this.isActive = true;
         this.damage = 0;
         this.slowStrength = 0;
         this.slowDurationMs = 10000;
-        this.hitRadius = (versionsConfig.values?.punko?.hitRadius ?? 8) * 2;
+        this.hitRadius = 25;
         this.enemyHitRadius = versionsConfig.values?.enemies?.hitRadius ?? 0;
         this.lastEnemyHitAt = new WeakMap();
         this.directionX = 1;
@@ -51,14 +56,23 @@ export class Snowball {
             true
         );
         this.spine.setScale(1);
-        this.spine.setDepth(11);
+        this.spine.setDepth(WORLD_DEPTH.SNOWBALL);
         this.spine.skeleton.setSkinByName("Mini");
+        if (DEBUG_HIT_RADIUS) {
+            this.hitRadiusDebugGraphics = this.scene.add.graphics();
+            this.hitRadiusDebugGraphics.setDepth(WORLD_DEPTH.SNOWBALL + 0.01);
+            this.hitRadiusDebugGraphics.lineStyle(2, 0x00e5ff, 0.9);
+            this.hitRadiusDebugGraphics.strokeCircle(0, 0, this.hitRadius);
+        }
         this.respawnAtRandomPositionAndDirection();
     }
 
     syncSpritePosition() {
         if (this.spine) {
             this.spine.setPosition(this.x, this.y);
+        }
+        if (this.hitRadiusDebugGraphics) {
+            this.hitRadiusDebugGraphics.setPosition(this.x, this.y);
         }
     }
 
@@ -91,7 +105,7 @@ export class Snowball {
             left: -BOUNDARY_MARGIN,
             right: width + BOUNDARY_MARGIN,
             top: -BOUNDARY_MARGIN,
-            bottom: height + BOUNDARY_MARGIN,
+            bottom: height - 130,
             viewportLeft: 0,
             viewportRight: width,
             viewportTop: 0,
@@ -212,6 +226,10 @@ export class Snowball {
     }
 
     destroy() {
+        if (this.hitRadiusDebugGraphics) {
+            this.hitRadiusDebugGraphics.destroy();
+            this.hitRadiusDebugGraphics = null;
+        }
         if (this.spine) {
             this.spine.destroy();
             this.spine = null;

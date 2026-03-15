@@ -11,6 +11,7 @@ const AUTO_PROJECTILE_INTERVAL_MS = 5000;
 const MIN_X_SPACING = 50;
 const FIREBALL_SPAWN_Y_OFFSET = 40;
 const FIRST_FIREBALL_CENTER_OFFSET = 80;
+const DEFAULT_FIREBALL_DAMAGE = 700;
 
 export class FireballEffectSystem {
     constructor(scene) {
@@ -34,6 +35,11 @@ export class FireballEffectSystem {
     getFireballCountForLevel() {
         const levelConfig = getCardLevelConfig(CardId.Fireball, this.starCount) ?? {};
         return Math.max(1, Math.floor(levelConfig.fireballs ?? 1));
+    }
+
+    getFireballDamageForLevel() {
+        const levelConfig = getCardLevelConfig(CardId.Fireball, this.starCount) ?? {};
+        return Math.max(1, levelConfig.damage ?? DEFAULT_FIREBALL_DAMAGE);
     }
 
     pickSpawnXs(count) {
@@ -75,9 +81,13 @@ export class FireballEffectSystem {
     spawnFireballBatch() {
         const y = screenUtils.getDesignHeight() + FIREBALL_SPAWN_Y_OFFSET;
         const count = this.getFireballCountForLevel();
+        const damage = this.getFireballDamageForLevel();
         const spawnXs = this.pickSpawnXs(count);
         spawnXs.forEach(x => {
-            const fireball = new Fireball(this.scene, x, y, this.starCount);
+            const fireball = new Fireball(this.scene, x, y, {
+                starCount: this.starCount,
+                damage,
+            });
             fireball.create();
             this.projectiles.push(fireball);
         });

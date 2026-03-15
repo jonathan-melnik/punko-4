@@ -51,9 +51,9 @@ cardData[CardId.Fireball] = {
     description: "Burn enemies".toUpperCase(),
     assetKey: "fireball-card",
     levels: [
-        { fireballs: 1 },
-        { fireballs: 2 },
-        { fireballs: 3 },
+        { fireballs: 1, damage: 700 },
+        { fireballs: 2, damage: 850 },
+        { fireballs: 3, damage: 1000 },
     ],
 };
 cardData[CardId.LightningBolt] = {
@@ -64,9 +64,9 @@ cardData[CardId.LightningBolt] = {
     description: "Strikes quickly".toUpperCase(),
     assetKey: "lightning-bolt-card",
     levels: [
-        { damage: 20 },
-        { damage: 35 },
-        { damage: 50 },
+        { damage: 800, radius: 35 },
+        { damage: 1000, radius: 45 },
+        { damage: 1200, radius: 55 },
     ],
 };
 cardData[CardId.VolleyOfArrows] = {
@@ -77,10 +77,10 @@ cardData[CardId.VolleyOfArrows] = {
     description: "Rain arrows".toUpperCase(),
     assetKey: "volley-of-arrows-card",
     levels: [
-        { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, skinName: "mini", forcedHitSequence: [true, true, false] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 30, skinName: "mini", forcedHitSequence: [] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, skinName: "normal", forcedHitSequence: [] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, skinName: "mega", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, damage: 550, skinName: "mini", forcedHitSequence: [true, true, false] },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 30, damage: 700, skinName: "mini", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, damage: 900, skinName: "normal", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, damage: 1100, skinName: "mega", forcedHitSequence: [] },
     ],
 };
 cardData[CardId.Snowball] = {

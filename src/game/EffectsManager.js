@@ -5,6 +5,7 @@
 import Phaser from "phaser";
 import { screenUtils } from "../utils/screen-utils.js";
 import { soundManager } from "../managers/sound-manager.js";
+import { WORLD_DEPTH } from "../config/depth-config.js";
 
 export class EffectsManager {
     constructor(scene) {
@@ -18,7 +19,7 @@ export class EffectsManager {
             radius: 10,
             fillColor: 0xffffff,
             fillAlpha: 0.25,
-            depth: 2,
+            depth: WORLD_DEPTH.RIPPLE_EFFECT,
         });
 
         this.scene.tweens.add({
@@ -39,7 +40,7 @@ export class EffectsManager {
             assetKey: "Hit",
             x: x,
             y: y,
-            depth: 1.5,
+            depth: WORLD_DEPTH.HIT_EFFECT,
             scale: 0.4,
         });
 
@@ -61,7 +62,7 @@ export class EffectsManager {
             fill: "#ffffff",
             fontFamily: "'Lilita One', Arial, sans-serif",
             align: "center",
-            depth: 1,
+            depth: WORLD_DEPTH.DAMAGE_NUMBER,
             fontStyle: "bold",
             strokeThickness: 8,
             scale: 0.5, // I had to scale up the fontSize and scale down the scale because of zoom(when I fix zoom I can remove this)

@@ -6,6 +6,7 @@
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 export class CollisionProjectile {
     constructor(scene, startX, startY, direction, enemyManager, options = {}) {
@@ -44,13 +45,13 @@ export class CollisionProjectile {
             x: this.startX,
             y: this.startY,
             origin: { x: 0.5, y: 0.5 },
-            depth: 1,
+            depth: WORLD_DEPTH.PROJECTILE,
             scale: 0.4,
         });
 
         const trailConfig = {
             scene: this.scene,
-            depth: 0.9,
+            depth: WORLD_DEPTH.PROJECTILE_TRAIL_SHOTGUN,
             color: 0xfff8dc,
             tailWidth: 0,
             bodyWidth: 2,

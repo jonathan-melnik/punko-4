@@ -10,6 +10,11 @@ export class MaleZombieCreep extends ZombieCreep {
         super(scene, x, y);
         this.id = EnemyIds.zombieMale;
     }
+
+    getEnemySymbol() {
+        return "M";
+    }
+
     getSkeletonKey() {
         return "male-zombie-creep-data";
     }

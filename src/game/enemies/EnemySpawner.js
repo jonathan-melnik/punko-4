@@ -4,6 +4,7 @@
 
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
+import { ENEMY_SPAWN_SELECTION_CONFIG } from "../../config/enemy-config.js";
 
 const DEFAULT_SPAWN_RATE_MS = 500;
 const SPAWN_TOP_Y = 100;
@@ -35,6 +36,7 @@ export class EnemySpawner {
         this.spawnRateMs = DEFAULT_SPAWN_RATE_MS;
         this.timer = null;
         this.isActive = false;
+        this.startTimeMs = 0;
     }
 
     async start() {
@@ -54,6 +56,7 @@ export class EnemySpawner {
         }
 
         this.isActive = true;
+        this.startTimeMs = this.scene.time?.now ?? 0;
         const delayMs = this.spawnRateMs;
         this.timer = this.scene.time.addEvent({
             delay: delayMs,
@@ -62,9 +65,53 @@ export class EnemySpawner {
         });
     }
 
+    getRunElapsedSeconds() {
+        const nowMs = this.scene.time?.now ?? 0;
+        return Math.max(0, (nowMs - this.startTimeMs) / 1000);
+    }
+
+    getBoosterMenuShowCount() {
+        const count = this.scene.boostersMenu?.boosterCardPickCount;
+        return Number.isFinite(count) ? count : 0;
+    }
+
+    getWeightedEligibleEnemyTypes() {
+        const elapsedSeconds = this.getRunElapsedSeconds();
+        const boosterMenuShows = this.getBoosterMenuShowCount();
+        const weightedTypes = [];
+
+        for (const [enemyType, config] of Object.entries(ENEMY_SPAWN_SELECTION_CONFIG)) {
+            if (!config) continue;
+            const minElapsedSeconds = config.minElapsedSeconds ?? 0;
+            const minBoosterMenuShows = config.minBoosterMenuShows ?? 0;
+            const weight = config.weight ?? 0;
+
+            if (elapsedSeconds < minElapsedSeconds) continue;
+            if (boosterMenuShows < minBoosterMenuShows) continue;
+            if (weight <= 0) continue;
+
+            weightedTypes.push({ enemyType, weight });
+        }
+
+        return weightedTypes;
+    }
+
     getEnemyType() {
-        const types = ["M", "F", "B", "Boss"];
-        return types[Math.floor(Math.random() * types.length)];
+        const weightedTypes = this.getWeightedEligibleEnemyTypes();
+        if (weightedTypes.length === 0) {
+            return "M";
+        }
+
+        const totalWeight = weightedTypes.reduce((sum, entry) => sum + entry.weight, 0);
+        let random = Math.random() * totalWeight;
+        for (const entry of weightedTypes) {
+            random -= entry.weight;
+            if (random <= 0) {
+                return entry.enemyType;
+            }
+        }
+
+        return weightedTypes[weightedTypes.length - 1].enemyType;
     }
 
     /**

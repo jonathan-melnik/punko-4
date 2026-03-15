@@ -11,6 +11,10 @@ export class ButcherZombieBoss extends ZombieCreep {
         this.id = EnemyIds.boss;
     }
 
+    getEnemySymbol() {
+        return "Boss";
+    }
+
     getSkeletonKey() {
         return "butcher-zombie-boss-data";
     }

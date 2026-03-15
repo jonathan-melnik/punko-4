@@ -5,6 +5,7 @@
 import { Projectile } from "./Projectile.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { ProjectileMovementStraight } from "../projectile-movement/ProjectileMovementStraight.js";
+import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 export class ShotgunProjectile extends Projectile {
     constructor(scene, startX, startY, targetEnemy) {
@@ -19,13 +20,13 @@ export class ShotgunProjectile extends Projectile {
             x: this.startX,
             y: this.startY,
             origin: { x: 0.5, y: 0.5 },
-            depth: 1,
+            depth: WORLD_DEPTH.PROJECTILE,
             scale: 0.4,
         });
 
         this.trail = new ProjectileTrail({
             scene: this.scene,
-            depth: 0.9,
+            depth: WORLD_DEPTH.PROJECTILE_TRAIL_SHOTGUN,
             color: 0xfff8dc,
             tailWidth: 0,
             bodyWidth: 2,

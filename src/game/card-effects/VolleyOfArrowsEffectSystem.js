@@ -19,6 +19,7 @@ const ENEMY_TARGET_BELOW_Y_MIN = 6;
 const ENEMY_TARGET_BELOW_Y_MAX = 14;
 const FORCED_HIT_SEQUENCE_LEVEL_KEY = "forcedHitSequence";
 const GUARANTEED_MISS_MAX_ATTEMPTS = 40;
+const DEFAULT_VOLLEY_DAMAGE = 550;
 
 export class VolleyOfArrowsEffectSystem {
     constructor(scene) {
@@ -55,6 +56,11 @@ export class VolleyOfArrowsEffectSystem {
     getVolleyIntervalMs() {
         const levelConfig = this.getLevelConfig();
         return Math.max(50, Math.floor(levelConfig.fireIntervalMs ?? AUTO_VOLLEY_INTERVAL_MS));
+    }
+
+    getStrikeDamageForLevel() {
+        const levelConfig = this.getLevelConfig();
+        return Math.max(1, levelConfig.damage ?? DEFAULT_VOLLEY_DAMAGE);
     }
 
     resetForcedHitSequence() {
@@ -213,6 +219,7 @@ export class VolleyOfArrowsEffectSystem {
         const count = this.getArrowCountForLevel();
         const levelConfig = this.getLevelConfig();
         const strikeRadius = Math.max(1, levelConfig.strikeRadius ?? 30);
+        const strikeDamage = this.getStrikeDamageForLevel();
         const skinName = levelConfig.skinName ?? null;
         const useCenterTargeting = this.firstVolleyPending;
         this.firstVolleyPending = false;
@@ -233,6 +240,7 @@ export class VolleyOfArrowsEffectSystem {
             const strike = new VolleyOfArrows(this.scene, point.x, point.y, {
                 starCount: this.starCount,
                 radius: strikeRadius,
+                damage: strikeDamage,
                 skinName,
             });
             strike.create();

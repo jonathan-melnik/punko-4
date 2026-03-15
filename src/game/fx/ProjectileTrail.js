@@ -2,10 +2,12 @@
 // ProjectileTrail - Reusable graphics trail for projectiles/arrows
 // -------------------------------------------------
 
+import { WORLD_DEPTH } from "../../config/depth-config.js";
+
 export class ProjectileTrail {
     constructor(config = {}) {
         this.scene = config.scene;
-        this.depth = config.depth != null ? config.depth : 1.5;
+        this.depth = config.depth != null ? config.depth : WORLD_DEPTH.PROJECTILE_TRAIL_MAGIC;
         this.color = config.color != null ? config.color : 0xe15fb2;
         this.alpha = config.alpha != null ? config.alpha : 1.0;
         this.updateInterval = config.updateInterval != null ? config.updateInterval : 10;

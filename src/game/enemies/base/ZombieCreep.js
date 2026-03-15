@@ -3,6 +3,7 @@
 // -------------------------------------------------
 
 import { BaseZombie } from "./BaseZombie.js";
+import { getEnemyStatsConfig } from "../../../config/enemy-config.js";
 
 export class ZombieCreep extends BaseZombie {
     constructor(scene, x, y) {
@@ -11,8 +12,12 @@ export class ZombieCreep extends BaseZombie {
         this.damagePerHit = 1;
         this.hitFlashTimer = null;
         this.isFlipped = false;
-        this.health = 500;
+        this.health = getEnemyStatsConfig(this.getEnemySymbol()).health;
         this.hitRadius = 10;
+    }
+
+    getEnemySymbol() {
+        return "M";
     }
 
     getDefaultAnimation() {
@@ -74,6 +79,7 @@ export class ZombieCreep extends BaseZombie {
         if (wouldDie) {
             this.health = 0;
             this.dieNormally();
+            return actualDamage;
         }
 
         this.health -= actualDamage;

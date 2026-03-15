@@ -1,8 +1,11 @@
 // -------------------------------------------------
-// Volley Of Arrows - Area strike that kills enemies in a small radius.
+// Volley Of Arrows - Area strike that deals configurable damage.
 // -------------------------------------------------
 
+import { WORLD_DEPTH } from "../../config/depth-config.js";
+
 const DEFAULT_STRIKE_RADIUS = 30;
+const DEFAULT_VOLLEY_DAMAGE = 550;
 const IMPACT_DELAY_MS = 1000;
 const DEFAULT_LIFETIME_MS = 1900;
 const NORMAL_DEATH_CAUSE = "normal";
@@ -21,6 +24,7 @@ export class VolleyOfArrows {
         this.y = y;
         this.starCount = Math.max(1, Math.min(4, options.starCount ?? 1));
         this.radius = Math.max(1, options.radius ?? DEFAULT_STRIKE_RADIUS);
+        this.damage = Math.max(1, options.damage ?? DEFAULT_VOLLEY_DAMAGE);
         this.impactDelayMs = Math.max(0, options.impactDelayMs ?? IMPACT_DELAY_MS);
         this.lifetimeMs = Math.max(this.impactDelayMs + 200, options.lifetimeMs ?? DEFAULT_LIFETIME_MS);
         this.skinName = options.skinName ?? STAR_TO_SKIN[this.starCount] ?? "mini";
@@ -39,7 +43,7 @@ export class VolleyOfArrows {
             "active",
             false
         );
-        this.spine.setDepth(13);
+        this.spine.setDepth(WORLD_DEPTH.VOLLEY_OF_ARROWS);
         this.spine.setScale(scale);
         if (this.spine?.skeleton) {
             this.spine.skeleton.setSkinByName(this.skinName);
@@ -70,16 +74,22 @@ export class VolleyOfArrows {
             const distance = Math.hypot(enemy.spine.x - this.x, enemy.spine.y - this.y);
             if (distance > this.radius + enemyHitRadius) continue;
 
-            if (typeof enemy.dieNormally === "function") {
-                enemy.dieNormally();
-                continue;
-            }
-            if (typeof enemy.startDeathAnimation === "function") {
-                enemy.startDeathAnimation(NORMAL_DEATH_CAUSE, NORMAL_DEATH_ANIMATION);
-                continue;
-            }
-            enemy.onHit(999999);
+            this.applyNormalDamage(enemy);
         }
+    }
+
+    applyNormalDamage(enemy) {
+        const enemyHealth = typeof enemy.health === "number" ? enemy.health : Infinity;
+        const willDie = this.damage >= enemyHealth;
+        if (willDie && typeof enemy.dieNormally === "function") {
+            enemy.dieNormally();
+            return;
+        }
+        if (willDie && typeof enemy.startDeathAnimation === "function") {
+            enemy.startDeathAnimation(NORMAL_DEATH_CAUSE, NORMAL_DEATH_ANIMATION);
+            return;
+        }
+        enemy.onHit(this.damage);
     }
 
     getEnemyHitRadius(enemy) {

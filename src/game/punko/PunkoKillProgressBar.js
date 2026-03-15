@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { eventBus, events } from "../eventBus.js";
+import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 const KILL_PROGRESS_KILLS_PER_LEVEL = [5, 10, 15, 20, 25];
 const KILL_PROGRESS_SEGMENTS = 100;
@@ -8,7 +9,6 @@ const KILL_PROGRESS_CENTER_OFFSET_Y = -20;
 const KILL_PROGRESS_START_ANGLE = Phaser.Math.DegToRad(-135);
 const KILL_PROGRESS_END_ANGLE = Phaser.Math.DegToRad(-45);
 const KILL_PROGRESS_SEGMENT_SCALE = 0.25;
-const KILL_PROGRESS_DEPTH = 14;
 const KILL_PROGRESS_EMPTY_COLOR = 0x143f65;
 const KILL_PROGRESS_FULL_COLOR = 0x53f6ff;
 
@@ -67,14 +67,14 @@ export class PunkoKillProgressBar {
             const emptySegment = this.scene.add.image(x, y, circleFrame.atlasKey, circleFrame.frameName);
             emptySegment.setScale(KILL_PROGRESS_SEGMENT_SCALE);
             emptySegment.setTint(KILL_PROGRESS_EMPTY_COLOR);
-            emptySegment.setDepth(KILL_PROGRESS_DEPTH);
+            emptySegment.setDepth(WORLD_DEPTH.PUNKO_KILL_PROGRESS);
             eventBus.emit(events.gameObject.created, emptySegment, false);
             this.emptySegments.push(emptySegment);
 
             const fullSegment = this.scene.add.image(x, y, circleFrame.atlasKey, circleFrame.frameName);
             fullSegment.setScale(KILL_PROGRESS_SEGMENT_SCALE);
             fullSegment.setTint(KILL_PROGRESS_FULL_COLOR);
-            fullSegment.setDepth(KILL_PROGRESS_DEPTH + 0.01);
+            fullSegment.setDepth(WORLD_DEPTH.PUNKO_KILL_PROGRESS + 0.01);
             fullSegment.setVisible(false);
             eventBus.emit(events.gameObject.created, fullSegment, false);
             this.fullSegments.push(fullSegment);

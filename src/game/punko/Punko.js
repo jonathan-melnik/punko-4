@@ -9,6 +9,7 @@ import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import { PunkoKillProgressBar } from "./PunkoKillProgressBar.js";
 import { soundManager } from "../../managers/sound-manager.js";
 import { screenUtils } from "../../utils/screen-utils.js";
+import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 export class Punko {
     constructor(scene, enemyManager) {
@@ -22,7 +23,7 @@ export class Punko {
 
         this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle_shotgun", true);
         this.spine.setScale(this.scale);
-        this.spine.setDepth(12);
+        this.spine.setDepth(WORLD_DEPTH.PUNKO);
         this.spine.skeleton.setSkinByName("shotgun");
 
         this.shootingEnabled = true;

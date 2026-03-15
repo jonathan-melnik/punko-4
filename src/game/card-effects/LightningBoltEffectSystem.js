@@ -9,6 +9,7 @@ import { LightningBolt } from "./LightningBolt.js";
 
 const AUTO_STRIKE_INTERVAL_MS = 5000;
 const DEFAULT_STRIKE_RADIUS = 45;
+const DEFAULT_LIGHTNING_DAMAGE = 800;
 const STRIKE_SCREEN_MARGIN = 20;
 const MIN_ENEMY_STRIKE_Y = 150;
 const FIRST_STRIKE_MIN_ENEMY_STRIKE_Y = 300;
@@ -37,7 +38,12 @@ export class LightningBoltEffectSystem {
 
     getStrikeRadiusForLevel() {
         const levelConfig = getCardLevelConfig(CardId.LightningBolt, this.starCount) ?? {};
-        return Math.max(1, levelConfig.radius ?? levelConfig.damage ?? DEFAULT_STRIKE_RADIUS);
+        return Math.max(1, levelConfig.radius ?? DEFAULT_STRIKE_RADIUS);
+    }
+
+    getStrikeDamageForLevel() {
+        const levelConfig = getCardLevelConfig(CardId.LightningBolt, this.starCount) ?? {};
+        return Math.max(1, levelConfig.damage ?? DEFAULT_LIGHTNING_DAMAGE);
     }
 
     getRandomStrikePoint(minEnemyStrikeY = MIN_ENEMY_STRIKE_Y) {
@@ -81,6 +87,7 @@ export class LightningBoltEffectSystem {
         const strike = new LightningBolt(this.scene, point.x, point.y, {
             starCount: this.starCount,
             radius: this.getStrikeRadiusForLevel(),
+            damage: this.getStrikeDamageForLevel(),
         });
         strike.create();
         this.strikes.push(strike);

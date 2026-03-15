@@ -10,6 +10,10 @@ export class FemaleZombieCreep extends ZombieCreep {
         this.id = EnemyIds.zombieFemale;
     }
 
+    getEnemySymbol() {
+        return "F";
+    }
+
     getSkeletonKey() {
         return "female-zombie-creep-data";
     }
