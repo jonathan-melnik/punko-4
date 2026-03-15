@@ -233,10 +233,10 @@ export class Snowball {
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.hitRadius + this.enemyHitRadius) {
                 this.lastEnemyHitAt.set(enemy, now);
-                enemy.onHit(this.damage);
                 if (typeof enemy.applySlow === "function") {
                     enemy.applySlow(this.slowStrength, this.slowDurationMs);
                 }
+                enemy.onHit(this.damage);
             }
         }
     }
