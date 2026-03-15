@@ -6,6 +6,7 @@ import { VerticalShooter } from "../projectiles/VerticalShooter.js";
 import { gameState } from "../game-state.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 import { gameConfig, versionsConfig } from "../../config/game-config.js";
+import { getPunkoBaseDamage } from "../../config/damage-config.js";
 import { PunkoKillProgressBar } from "./PunkoKillProgressBar.js";
 import { soundManager } from "../../managers/sound-manager.js";
 import { screenUtils } from "../../utils/screen-utils.js";
@@ -125,7 +126,7 @@ export class Punko {
     }
 
     getCurrentProjectileDamage() {
-        const baseDamage = versionsConfig.values?.punko?.damage ?? 100;
+        const baseDamage = getPunkoBaseDamage();
         const abilities = gameState.getPunkoAbilities();
         const damageMultiplier = 1 + (abilities.damageBonusPct / 100);
         return Math.max(1, Math.round(baseDamage * damageMultiplier));

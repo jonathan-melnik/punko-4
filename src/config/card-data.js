@@ -3,6 +3,7 @@
 // -------------------------------------------------
 
 import { CardId } from "./enums.js";
+import { getSpellDamageByLevel } from "./damage-config.js";
 
 export { CardId };
 
@@ -13,6 +14,22 @@ export const SpellCardIds = [
     CardId.VolleyOfArrows,
     CardId.Snowball,
 ];
+
+const SPELL_DESCRIPTION_EXCLUDED_KEYS = new Set(["skinName", "forcedHitSequence"]);
+
+const SPELL_STAT_LABELS = {
+    damage: "DAMAGE",
+    cooldownMs: "COOLDOWN",
+    fireballs: "FIREBALL COUNT",
+    arrows: "ARROW COUNT",
+    fireIntervalMs: "STRIKE INTERVAL",
+    strikeRadius: "STRIKE RADIUS",
+    radius: "RADIUS",
+    slowDurationMs: "SLOW DURATION",
+    slowStrength: "SLOW STRENGTH",
+};
+
+const SPELL_STAT_ABSOLUTE_DIFF_KEYS = new Set(["fireballs"]);
 /** Card IDs that use placement mode (tower cards) */
 export const TowerCardIds = [CardId.Punko];
 /** Default card cooldown: 2 minutes (ms) */
@@ -39,7 +56,6 @@ cardData[CardId.Punko] = {
         { cooldownMs: 500 },
         { cooldownMs: 400 },
         { cooldownMs: 300 },
-        { cooldownMs: 250 },
         { cooldownMs: 200 },
     ],
 };
@@ -51,9 +67,9 @@ cardData[CardId.Fireball] = {
     description: "Burn enemies".toUpperCase(),
     assetKey: "fireball-card",
     levels: [
-        { fireballs: 1, damage: 700 },
-        { fireballs: 2, damage: 850 },
-        { fireballs: 3, damage: 1000 },
+        { fireballs: 1, damage: getSpellDamageByLevel(CardId.Fireball, 1) },
+        { fireballs: 2, damage: getSpellDamageByLevel(CardId.Fireball, 2) },
+        { fireballs: 3, damage: getSpellDamageByLevel(CardId.Fireball, 3) },
     ],
 };
 cardData[CardId.LightningBolt] = {
@@ -64,9 +80,9 @@ cardData[CardId.LightningBolt] = {
     description: "Strikes quickly".toUpperCase(),
     assetKey: "lightning-bolt-card",
     levels: [
-        { damage: 800, radius: 35 },
-        { damage: 1000, radius: 45 },
-        { damage: 1200, radius: 55 },
+        { damage: getSpellDamageByLevel(CardId.LightningBolt, 1), radius: 35 },
+        { damage: getSpellDamageByLevel(CardId.LightningBolt, 2), radius: 45 },
+        { damage: getSpellDamageByLevel(CardId.LightningBolt, 3), radius: 55 },
     ],
 };
 cardData[CardId.VolleyOfArrows] = {
@@ -77,10 +93,10 @@ cardData[CardId.VolleyOfArrows] = {
     description: "Rain arrows".toUpperCase(),
     assetKey: "volley-of-arrows-card",
     levels: [
-        { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, damage: 550, skinName: "mini", forcedHitSequence: [true, true, false] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 30, damage: 700, skinName: "mini", forcedHitSequence: [] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, damage: 900, skinName: "normal", forcedHitSequence: [] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, damage: 1100, skinName: "mega", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 1), skinName: "mini", forcedHitSequence: [true, true, false] },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 30, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 2), skinName: "mini", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 3), skinName: "normal", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 4), skinName: "mega", forcedHitSequence: [] },
     ],
 };
 cardData[CardId.Snowball] = {
@@ -88,12 +104,12 @@ cardData[CardId.Snowball] = {
     name: "Snowball".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Slows enemies".toUpperCase(),
+    description: "Slows enemies\ndeals light damage".toUpperCase(),
     assetKey: "snowball-card",
     levels: [
-        { damage: 20, slowStrength: 1, slowDurationMs: 10000 },
-        { damage: 35, slowStrength: 1, slowDurationMs: 12000 },
-        { damage: 50, slowStrength: 1, slowDurationMs: 14000 },
+        { damage: getSpellDamageByLevel(CardId.Snowball, 1), slowStrength: 1, slowDurationMs: 10000 },
+        { damage: getSpellDamageByLevel(CardId.Snowball, 2), slowStrength: 1, slowDurationMs: 12000 },
+        { damage: getSpellDamageByLevel(CardId.Snowball, 3), slowStrength: 1, slowDurationMs: 14000 },
     ],
 };
 export { cardData };
@@ -150,4 +166,119 @@ export function getCardManaCost(cardId) {
 export function getCardCooldownMs(cardId) {
     const data = getCardData(cardId);
     return data?.cooldownMs ?? CARD_COOLDOWN_DEFAULT_MS;
+}
+
+function isNumeric(value) {
+    return typeof value === "number" && Number.isFinite(value);
+}
+
+function getSpellStatLabel(statKey) {
+    return SPELL_STAT_LABELS[statKey] || statKey.replace(/([A-Z])/g, " $1").toUpperCase();
+}
+
+function formatPercentChange(changeRatio) {
+    const absPct = Math.abs(changeRatio * 100);
+    if (absPct >= 10) {
+        return `${Math.round(absPct)}%`;
+    }
+    return `${absPct.toFixed(1).replace(/\.0$/, "")}%`;
+}
+
+function formatSpellStatDiffLine(statKey, previousValue, nextValue) {
+    const label = getSpellStatLabel(statKey);
+    if (!isNumeric(previousValue) || !isNumeric(nextValue) || previousValue === nextValue) {
+        return null;
+    }
+
+    if (SPELL_STAT_ABSOLUTE_DIFF_KEYS.has(statKey)) {
+        const delta = nextValue - previousValue;
+        const sign = delta > 0 ? "+" : "";
+        return `${label} ${sign}${delta}`;
+    }
+
+    if (previousValue === 0) {
+        const signedDelta = nextValue - previousValue;
+        const prefix = signedDelta > 0 ? "+" : "";
+        return `${label} ${prefix}${signedDelta}`;
+    }
+
+    const ratio = (nextValue - previousValue) / previousValue;
+    if (ratio === 0) {
+        return null;
+    }
+    const sign = ratio > 0 ? "+" : "-";
+    return `${label} ${sign}${formatPercentChange(ratio)}`;
+}
+
+function getComparableSpellStatKeys(cardId, previousLevelConfig, nextLevelConfig) {
+    const keys = new Set([
+        ...Object.keys(previousLevelConfig || {}),
+        ...Object.keys(nextLevelConfig || {}),
+    ]);
+
+    // Include base card cooldown if levels do not override it.
+    keys.add("cooldownMs");
+
+    return [...keys].filter(key => !SPELL_DESCRIPTION_EXCLUDED_KEYS.has(key));
+}
+
+/**
+ * Get dynamic spell level-up description based on changes from previous level.
+ * For level 1, this returns fallbackDescription unchanged.
+ *
+ * @param {string} cardId
+ * @param {number} nextLevel - 1-based level to show in menu
+ * @param {string} fallbackDescription
+ * @returns {string}
+ */
+export function getSpellLevelUpDescription(cardId, nextLevel, fallbackDescription = "") {
+    if (!SpellCardIds.includes(cardId)) {
+        return fallbackDescription;
+    }
+
+    const safeLevel = Math.max(1, Math.floor(nextLevel || 1));
+    if (safeLevel <= 1) {
+        return fallbackDescription;
+    }
+
+    const card = getCardData(cardId);
+    const levels = card?.levels;
+    if (!Array.isArray(levels) || levels.length === 0) {
+        return fallbackDescription;
+    }
+
+    const previousLevelIndex = Math.max(0, Math.min(safeLevel - 2, levels.length - 1));
+    const nextLevelIndex = Math.max(0, Math.min(safeLevel - 1, levels.length - 1));
+    const previousLevelConfig = levels[previousLevelIndex] || {};
+    const nextLevelConfig = levels[nextLevelIndex] || {};
+
+    const lines = [];
+    const keys = getComparableSpellStatKeys(cardId, previousLevelConfig, nextLevelConfig);
+    keys.forEach(key => {
+        const previousValue = previousLevelConfig[key] ?? (key === "cooldownMs" ? card?.cooldownMs : undefined);
+        const nextValue = nextLevelConfig[key] ?? (key === "cooldownMs" ? card?.cooldownMs : undefined);
+        const line = formatSpellStatDiffLine(key, previousValue, nextValue);
+        if (line) {
+            lines.push(line);
+        }
+    });
+
+    return lines.length > 0 ? lines.join("\n") : fallbackDescription;
+}
+
+/**
+ * Returns all menu description texts for each level of a spell.
+ * @param {string} cardId
+ * @returns {{level:number, description:string}[]}
+ */
+export function getAllSpellLevelDescriptions(cardId) {
+    const card = getCardData(cardId);
+    const levels = card?.levels ?? [];
+    return levels.map((_, index) => {
+        const level = index + 1;
+        return {
+            level,
+            description: getSpellLevelUpDescription(cardId, level, card?.description || ""),
+        };
+    });
 }

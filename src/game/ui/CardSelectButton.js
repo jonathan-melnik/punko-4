@@ -32,6 +32,7 @@ export class CardSelectButton {
         this.titleText = null;
         this.card = null;
         this.descriptionText = null;
+        this.descriptionTextPieces = [];
         this.container = this.scene.add.container(this.x, this.y);
         this.container.setDepth(this.depth);
 
@@ -41,7 +42,8 @@ export class CardSelectButton {
             y: this.y,
             origin: { x: 0.5, y: 0.5 },
             depth: this.depth,
-            scale: this.baseButtonScale,
+            scaleX: this.baseButtonScale,
+            scaleY: this.baseButtonScale,
         });
 
         // Make button interactive
@@ -79,19 +81,10 @@ export class CardSelectButton {
         });
         this.container.add(this.titleText);
 
-        // Create description text
-        this.descriptionText = this.scene.textManager.addText({
-            text: this.description,
-            fontSize: 10 * 2 * this.scaleFactor,
-            fill: "#ffffff",
-            align: "left",
-            strokeColor: "#000000",
-            strokeThickness: 5,
-            origin: { x: 0, y: 0 },
-            depth: this.textDepth,
-            scale: this.baseDescriptionScale,
-        });
+        // Create description text container (supports inline token coloring)
+        this.descriptionText = this.scene.add.container(0, 0);
         this.container.add(this.descriptionText);
+        this.renderDescriptionText();
 
         this.updatePosition(this.x, this.y);
     }
@@ -122,13 +115,17 @@ export class CardSelectButton {
     updateConfig(config) {
         let needsRecreate = false;
         const oldCardId = this.cardId;
+        let textChanged = false;
+        let descriptionChanged = false;
 
         if (config.text !== undefined && config.text !== this.text) {
             this.text = config.text;
+            textChanged = true;
         }
 
         if (config.description !== undefined && config.description !== this.description) {
             this.description = config.description;
+            descriptionChanged = true;
         }
 
         if (config.cardId !== undefined && config.cardId !== this.cardId) {
@@ -167,6 +164,111 @@ export class CardSelectButton {
 
             // Update positions after recreating to ensure they use current x, y values
             this.updatePosition(this.x, this.y);
+        } else {
+            if (textChanged && this.titleText) {
+                this.titleText.setText(this.text);
+            }
+            if (descriptionChanged) {
+                this.renderDescriptionText();
+            }
+        }
+    }
+
+    getDescriptionTokenColor(token) {
+        // Highlight numeric percentages in green, keep everything else white.
+        return /[+-]?\d+(?:\.\d+)?%/.test(token) ? "#6DDB7B" : "#ffffff";
+    }
+
+    tokenizeDescriptionText(text) {
+        return String(text || "")
+            .split(/(\n|[^\S\n]+)/)
+            .filter(token => token.length > 0);
+    }
+
+    renderDescriptionText() {
+        if (!this.descriptionText) {
+            return;
+        }
+
+        if (this.descriptionTextPieces.length > 0) {
+            for (const piece of this.descriptionTextPieces) {
+                piece.destroy();
+            }
+            this.descriptionTextPieces = [];
+        }
+        this.descriptionText.removeAll(false);
+
+        const wrapWidth = 90;
+        const tokens = this.tokenizeDescriptionText(this.description);
+        const spaceProbe = this.scene.textManager.addText({
+            text: " ",
+            fontSize: 10 * 2 * this.scaleFactor,
+            fill: "#ffffff",
+            align: "left",
+            strokeColor: "#000000",
+            strokeThickness: 0,
+            origin: { x: 0, y: 0 },
+            depth: this.textDepth,
+            scale: this.baseDescriptionScale,
+        });
+        const spaceWidth = spaceProbe.displayWidth;
+        const defaultLineHeight = spaceProbe.displayHeight;
+        spaceProbe.destroy();
+
+        let cursorX = 0;
+        let cursorY = 0;
+        let currentLineHeight = defaultLineHeight;
+        let pendingSpaceWidth = 0;
+
+        for (const token of tokens) {
+            if (token === "\n") {
+                cursorX = 0;
+                cursorY += currentLineHeight;
+                currentLineHeight = defaultLineHeight;
+                pendingSpaceWidth = 0;
+                continue;
+            }
+
+            const isWhitespace = /^[^\S\n]+$/.test(token);
+            if (isWhitespace) {
+                if (cursorX === 0) {
+                    continue;
+                }
+                pendingSpaceWidth += token.length * spaceWidth;
+                continue;
+            }
+
+            const piece = this.scene.textManager.addText({
+                text: token,
+                fontSize: 10 * 2 * this.scaleFactor,
+                fill: this.getDescriptionTokenColor(token),
+                align: "left",
+                strokeColor: "#000000",
+                strokeThickness: 5,
+                origin: { x: 0, y: 0 },
+                depth: this.textDepth,
+                scale: this.baseDescriptionScale,
+            });
+
+            const pieceWidth = piece.displayWidth;
+            const pieceHeight = piece.displayHeight;
+
+            const prefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
+            if (cursorX > 0 && cursorX + prefixWidth + pieceWidth > wrapWidth) {
+                cursorX = 0;
+                cursorY += currentLineHeight;
+                currentLineHeight = pieceHeight;
+                pendingSpaceWidth = 0;
+            } else {
+                currentLineHeight = Math.max(currentLineHeight, pieceHeight);
+            }
+
+            const appliedPrefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
+            piece.setPosition(cursorX + appliedPrefixWidth, cursorY);
+            this.descriptionText.add(piece);
+            this.descriptionTextPieces.push(piece);
+            cursorX += appliedPrefixWidth + pieceWidth;
+            pendingSpaceWidth = 0;
         }
     }
 
@@ -232,9 +334,11 @@ export class CardSelectButton {
             this.titleText = null;
         }
         if (this.descriptionText) {
+            this.descriptionText.removeAll(false);
             this.descriptionText.destroy();
             this.descriptionText = null;
         }
+        this.descriptionTextPieces = [];
         if (this.container) {
             this.container.destroy();
             this.container = null;

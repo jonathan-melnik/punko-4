@@ -3,7 +3,7 @@
 // Subclasses set this.movement and implement create() and getHitCheckTargetPosition().
 // -------------------------------------------------
 
-import { versionsConfig } from "../../config/game-config.js";
+import { getPunkoBaseDamage } from "../../config/damage-config.js";
 
 export class Projectile {
     constructor(scene, startX, startY, targetEnemy) {
@@ -17,7 +17,7 @@ export class Projectile {
 
         this.isActive = true;
         this.hasHit = false;
-        this.damage = versionsConfig.values.punko.damage || 100;
+        this.damage = getPunkoBaseDamage();
         this.hitRadius = 5;
     }
 

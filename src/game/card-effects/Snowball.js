@@ -4,6 +4,7 @@
 
 import { versionsConfig } from "../../config/game-config.js";
 import { CardId, getCardLevelConfig } from "../../config/card-data.js";
+import { getPunkoBaseDamage } from "../../config/damage-config.js";
 import { gameConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
@@ -21,9 +22,13 @@ const ENEMY_HIT_COOLDOWN_MS = 500;
 const ROTATION_OFFSET = Math.PI / 2;
 const DEBUG_HIT_RADIUS = false;
 
+const BASE_HIT_RADIUS = 25;
+const HIT_RADIUS_PER_STAR = 5;
+const BASE_SCALE = 0.5;
+const SCALE_PER_STAR = 0.1;
+
 export class Snowball {
     constructor(scene, startX, startY, starCount = 1) {
-        console.log("Snowball constructor", (versionsConfig.values?.punko?.hitRadius ?? 8) * 2);
         this.scene = scene;
         this.x = startX;
         this.y = startY;
@@ -36,7 +41,8 @@ export class Snowball {
         this.damage = 0;
         this.slowStrength = 0;
         this.slowDurationMs = 10000;
-        this.hitRadius = 25;
+        this.hitRadius = this.getHitRadiusForStarCount(this.starCount);
+        this.scale = this.getScaleForStarCount(this.starCount);
         this.enemyHitRadius = versionsConfig.values?.enemies?.hitRadius ?? 0;
         this.lastEnemyHitAt = new WeakMap();
         this.directionX = 1;
@@ -55,9 +61,9 @@ export class Snowball {
             "idle",
             true
         );
-        this.spine.setScale(1);
+        this.spine.setScale(this.scale);
         this.spine.setDepth(WORLD_DEPTH.SNOWBALL);
-        this.spine.skeleton.setSkinByName("Mini");
+        this.spine.skeleton.setSkinByName("Normal");
         if (DEBUG_HIT_RADIUS) {
             this.hitRadiusDebugGraphics = this.scene.add.graphics();
             this.hitRadiusDebugGraphics.setDepth(WORLD_DEPTH.SNOWBALL + 0.01);
@@ -84,7 +90,7 @@ export class Snowball {
 
     refreshStatsFromLevel() {
         const levelConfig = getCardLevelConfig(CardId.Snowball, this.starCount) ?? {};
-        this.damage = levelConfig.damage ?? versionsConfig.values?.punko?.damage ?? 100;
+        this.damage = levelConfig.damage ?? getPunkoBaseDamage();
         // Keep backward compatibility with older configs using slowPct.
         this.slowStrength = Math.max(0, levelConfig.slowStrength ?? levelConfig.slowPct ?? 1);
         this.slowDurationMs = Math.max(1000, levelConfig.slowDurationMs ?? 10000);
@@ -94,8 +100,18 @@ export class Snowball {
         this.starCount = Math.max(1, Math.min(3, starCount));
         this.refreshStatsFromLevel();
         if (this.spine?.skeleton) {
-            this.spine.skeleton.setSkinByName(STAR_TO_SKIN[this.starCount] ?? "Mini");
+            this.scale = this.getScaleForStarCount(this.starCount);
+            this.spine.setScale(this.scale);
+            this.hitRadius = this.getHitRadiusForStarCount(this.starCount);
         }
+    }
+
+    getScaleForStarCount(starCount) {
+        return BASE_SCALE + (starCount - 1) * SCALE_PER_STAR;
+    }
+
+    getHitRadiusForStarCount(starCount) {
+        return BASE_HIT_RADIUS + (starCount - 1) * HIT_RADIUS_PER_STAR;
     }
 
     getBoundary() {

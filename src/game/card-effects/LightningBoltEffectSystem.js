@@ -4,12 +4,13 @@
 
 import { CardId } from "../../config/enums.js";
 import { getCardLevelConfig } from "../../config/card-data.js";
+import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { LightningBolt } from "./LightningBolt.js";
 
 const AUTO_STRIKE_INTERVAL_MS = 5000;
 const DEFAULT_STRIKE_RADIUS = 45;
-const DEFAULT_LIGHTNING_DAMAGE = 800;
+const DEFAULT_LIGHTNING_DAMAGE = getSpellDamageByLevel(CardId.LightningBolt, 1);
 const STRIKE_SCREEN_MARGIN = 20;
 const MIN_ENEMY_STRIKE_Y = 150;
 const FIRST_STRIKE_MIN_ENEMY_STRIKE_Y = 300;

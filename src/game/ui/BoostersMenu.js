@@ -7,7 +7,7 @@ import { CardSelectButtonSmall } from "./CardSelectButtonSmall.js";
 import { CardSelectButton } from "./CardSelectButton.js";
 import { BoostersMenuMode, CardId } from "../../config/enums.js";
 import { gameConfig, isProductionBuild, versionsConfig } from "../../config/game-config.js";
-import { cardData, getCardData, getCardManaCost } from "../../config/card-data.js";
+import { cardData, getAllSpellLevelDescriptions, getCardData, getCardManaCost, getSpellLevelUpDescription, SpellCardIds } from "../../config/card-data.js";
 import { eventBus, events } from "../eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 import { gameState } from "../game-state.js";
@@ -17,6 +17,8 @@ import { soundManager } from "../../managers/sound-manager.js";
 
 export class BoostersMenu {
     constructor(scene) {
+        this._logSpellDescriptionsDebugOnce();
+
         this.scene = scene;
         this.isVisible = false;
         this.isTreasurePick = false;
@@ -141,6 +143,23 @@ export class BoostersMenu {
     }
 
     /**
+     * Normalize candidate IDs, remove maxed cards, and fill with random eligible cards up to count.
+     * @param {string[]} candidateIds
+     * @param {number} count
+     * @returns {string[]}
+     */
+    _sanitizeAndFillCardIds(candidateIds = [], count = 3) {
+        const uniqueCandidateIds = [];
+        candidateIds.forEach(id => {
+            if (typeof id !== "string") return;
+            if (!cardData[id]) return;
+            if (uniqueCandidateIds.includes(id)) return;
+            uniqueCandidateIds.push(id);
+        });
+        return this._mergeAndFillCardIds(uniqueCandidateIds, count);
+    }
+
+    /**
      * Show the boosters menu and wait for selection
      * @param {string[]|null} cardIds - Array of card IDs to show, or null for random inventory-aware selection
      * @returns {Promise<string|null>} - Resolves with the selected card ID, or null if menu not shown
@@ -188,6 +207,8 @@ export class BoostersMenu {
             // Explicit list from script: filter out cards already at max level
             idsToShow = cardIds.filter(id => !gameState.isCardAtMaxLevel(id));
         }
+
+        idsToShow = this._sanitizeAndFillCardIds(idsToShow, 3);
 
         let cardsToShow = idsToShow
             .map(cardId => {
@@ -259,12 +280,36 @@ export class BoostersMenu {
     }
 
     getCardDescriptionForMenu(cardId, defaultDescription = "") {
-        if (cardId !== CardId.Punko) {
+        if (cardId === CardId.Punko) {
+            const nextStarCount = gameState.getNextCardLevel(CardId.Punko);
+            const punkoOffer = gameState.getPunkoOffer(nextStarCount, true);
+            return gameState.formatPunkoOfferDescription(punkoOffer);
+        }
+
+        if (!SpellCardIds.includes(cardId)) {
             return defaultDescription;
         }
-        const nextStarCount = gameState.getNextCardLevel(CardId.Punko);
-        const punkoOffer = gameState.getPunkoOffer(nextStarCount, true);
-        return gameState.formatPunkoOfferDescription(punkoOffer);
+
+        const nextSpellLevel = gameState.getNextCardLevel(cardId);
+        return getSpellLevelUpDescription(cardId, nextSpellLevel, defaultDescription);
+    }
+
+    _logSpellDescriptionsDebugOnce() {
+        if (BoostersMenu._didLogSpellDescriptionsDebug || !versionsConfig.debugLogAllSpellLevelDescriptions) {
+            return;
+        }
+
+        BoostersMenu._didLogSpellDescriptionsDebug = true;
+
+        SpellCardIds.forEach(cardId => {
+            const card = getCardData(cardId);
+            const entries = getAllSpellLevelDescriptions(cardId);
+            console.group(card?.name || cardId);
+            entries.forEach(entry => {
+                console.log(`L${entry.level}: ${entry.description || "(empty)"}`);
+            });
+            console.groupEnd();
+        });
     }
 
     /**
@@ -280,11 +325,16 @@ export class BoostersMenu {
         this.cardButtonsGroupPivot = null;
 
         const useBigButtons = versionsConfig.useBigCardsInBoostersMenu;
+        const getMenuCardStarCount = cardId => (
+            cardId === CardId.Punko
+                ? gameState.getCardLevel(CardId.Punko)
+                : gameState.getNextCardLevel(cardId)
+        );
 
         // Create buttons
         if (useBigButtons) {
             const scaleFactor = cardsToShow.length === 3 ? 0.9 : 1;
-            const gapBetweenButtons = cardsToShow.length === 3 ? 12 : 20;
+            const gapBetweenButtons = cardsToShow.length === 3 ? 8 : 20;
             const buttonY = centerY + 30;
 
             for (let i = 0; i < cardsToShow.length; i++) {
@@ -294,7 +344,7 @@ export class BoostersMenu {
                     text: cardConfig.text,
                     description: cardConfig.description || "",
                     cardId: cardConfig.id,
-                    starCount: gameState.getNextCardLevel(cardConfig.id),
+                    starCount: getMenuCardStarCount(cardConfig.id),
                     onPointerDown: () => this.selectCard(cardConfig.id),
                     depth: this.menuDepth,
                     textDepth: this.menuDepth + 1,
@@ -326,7 +376,7 @@ export class BoostersMenu {
                     text: cardConfig.text,
                     description: cardConfig.description || "",
                     cardId: cardConfig.id,
-                    starCount: gameState.getNextCardLevel(cardConfig.id),
+                    starCount: getMenuCardStarCount(cardConfig.id),
                     onPointerDown: () => this.selectCard(cardConfig.id),
                     depth: this.menuDepth,
                     textDepth: this.menuDepth + 1,

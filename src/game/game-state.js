@@ -1,4 +1,6 @@
 import { getMaxCardLevel, CardId } from "../config/card-data.js";
+import { gameConfig } from "../config/game-config.js";
+import { getPunkoLevelUpOfferForLevel, selectPunkoLevelUpPath } from "../config/punko-level-up-paths.js";
 
 export class GameState {
     constructor() {
@@ -27,6 +29,8 @@ export class GameState {
             attackSpeedBonusPct: 0,
             parallelShots: 1,
         };
+        this.selectedPunkoLevelUpPath = selectPunkoLevelUpPath(gameConfig.punkoLevelUpPathId);
+        this.applyPunkoOffer(this.createPunkoOfferFromTier(this.getCardLevel(CardId.Punko)));
         this.pendingPunkoOffer = null;
     }
 
@@ -183,55 +187,10 @@ export class GameState {
     }
 
     createPunkoOfferFromTier(starCount) {
-        const maxTier = Math.max(1, Math.min(5, starCount));
-        const offersByTier = {
-            1: [
-                { damageBonusPct: 20 },
-                { attackSpeedBonusPct: 25 },
-                { piercing: true },
-                { parallelShots: 2 },
-            ],
-            2: [
-                { damageBonusPct: 40 },
-                { attackSpeedBonusPct: 50 },
-                { damageBonusPct: 20, attackSpeedBonusPct: 25 },
-                { piercing: true, damageBonusPct: 20 },
-                { piercing: true, attackSpeedBonusPct: 25 },
-                { parallelShots: 2, damageBonusPct: 20 },
-                { parallelShots: 2, attackSpeedBonusPct: 25 },
-            ],
-            3: [
-                { damageBonusPct: 60 },
-                { attackSpeedBonusPct: 75 },
-                { damageBonusPct: 40, attackSpeedBonusPct: 50 },
-                { piercing: true, damageBonusPct: 40 },
-                { piercing: true, attackSpeedBonusPct: 50 },
-                { parallelShots: 3, damageBonusPct: 20 },
-                { parallelShots: 3, attackSpeedBonusPct: 25 },
-                { piercing: true, parallelShots: 2, damageBonusPct: 20 },
-            ],
-            4: [
-                { damageBonusPct: 80, attackSpeedBonusPct: 75 },
-                { piercing: true, damageBonusPct: 60, attackSpeedBonusPct: 50 },
-                { parallelShots: 3, damageBonusPct: 60, attackSpeedBonusPct: 50 },
-                { piercing: true, parallelShots: 3, damageBonusPct: 40 },
-                { piercing: true, parallelShots: 3, attackSpeedBonusPct: 50 },
-            ],
-            5: [
-                { piercing: true, parallelShots: 3, damageBonusPct: 100, attackSpeedBonusPct: 100 },
-                { piercing: true, parallelShots: 3, damageBonusPct: 120, attackSpeedBonusPct: 75 },
-                { piercing: true, parallelShots: 3, damageBonusPct: 80, attackSpeedBonusPct: 125 },
-            ],
-        };
-        const tierOffers = offersByTier[maxTier];
-        const randomIndex = Math.floor(Math.random() * tierOffers.length);
-        const picked = tierOffers[randomIndex];
+        const maxTier = Math.max(1, Math.floor(starCount || 1));
         return {
             starCount: maxTier,
-            piercing: picked.piercing === true,
-            damageBonusPct: picked.damageBonusPct ?? 0,
-            attackSpeedBonusPct: picked.attackSpeedBonusPct ?? 0,
-            parallelShots: picked.parallelShots ?? null,
+            ...getPunkoLevelUpOfferForLevel(this.selectedPunkoLevelUpPath, maxTier),
         };
     }
 

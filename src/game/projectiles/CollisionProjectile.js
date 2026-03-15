@@ -6,6 +6,7 @@
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { getPunkoBaseDamage } from "../../config/damage-config.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 export class CollisionProjectile {
@@ -21,7 +22,7 @@ export class CollisionProjectile {
         this.direction = direction;
         this.hitEnemies = new Set();
         this.isActive = true;
-        this.damage = options.damage ?? versionsConfig.values?.punko?.damage ?? 100;
+        this.damage = options.damage ?? getPunkoBaseDamage();
         this.hitRadius = options.hitRadius ?? versionsConfig.values?.punko?.hitRadius ?? 8;
         this.enemyHitRadius = options.enemyHitRadius ?? versionsConfig.values?.enemies?.hitRadius ?? 0;
         this.trailOptions = options.trail ?? null;

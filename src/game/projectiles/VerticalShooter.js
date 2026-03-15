@@ -5,6 +5,7 @@
 
 import { CollisionProjectile } from "./CollisionProjectile.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { getPunkoBaseDamage } from "../../config/damage-config.js";
 
 const PROJECTILE_ANIMATION_DELAY_MS = 50;
 const COOLDOWN_MS_DEFAULT = versionsConfig.values?.punko?.cooldowns?.normal || 1000;
@@ -35,7 +36,7 @@ export class VerticalShooter {
         if (Number.isFinite(callbackDamage) && callbackDamage > 0) {
             return callbackDamage;
         }
-        return versionsConfig.values?.punko?.damage || 100;
+        return getPunkoBaseDamage();
     }
 
     getParallelShots() {

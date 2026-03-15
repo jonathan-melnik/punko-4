@@ -4,7 +4,10 @@
 
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
-import { ENEMY_SPAWN_SELECTION_CONFIG } from "../../config/enemy-config.js";
+import {
+    ENEMY_FIRST_FORCED_SPAWN_CONFIG,
+    ENEMY_SPAWN_SELECTION_CONFIG,
+} from "../../config/enemy-config.js";
 
 const DEFAULT_SPAWN_RATE_MS = 500;
 const SPAWN_TOP_Y = 100;
@@ -37,10 +40,12 @@ export class EnemySpawner {
         this.timer = null;
         this.isActive = false;
         this.startTimeMs = 0;
+        this.spawnedEnemyTypes = new Set();
     }
 
     async start() {
         this.stop();
+        this.spawnedEnemyTypes.clear();
 
         const config = loadEnemySpawnConfigFromAssets();
         if (config && typeof config === "object" && !Array.isArray(config)) {
@@ -50,6 +55,7 @@ export class EnemySpawner {
                     if (Array.isArray(pos) && pos.length >= 2) {
                         const [x, y] = pos;
                         this.scene.enemyManager.spawnEnemyAtPosition(x, y, enemyType, null);
+                        this.spawnedEnemyTypes.add(enemyType);
                     }
                 }
             }
@@ -96,7 +102,31 @@ export class EnemySpawner {
         return weightedTypes;
     }
 
+    getFirstForcedEnemyType() {
+        const elapsedSeconds = this.getRunElapsedSeconds();
+        const boosterMenuShows = this.getBoosterMenuShowCount();
+
+        for (const [enemyType, config] of Object.entries(ENEMY_FIRST_FORCED_SPAWN_CONFIG)) {
+            if (!config?.enabled) continue;
+            if (this.spawnedEnemyTypes.has(enemyType)) continue;
+
+            const minElapsedSeconds = config.minElapsedSeconds ?? 0;
+            const minBoosterMenuShows = config.minBoosterMenuShows ?? 0;
+            if (elapsedSeconds < minElapsedSeconds) continue;
+            if (boosterMenuShows < minBoosterMenuShows) continue;
+
+            return enemyType;
+        }
+
+        return null;
+    }
+
     getEnemyType() {
+        const forcedEnemyType = this.getFirstForcedEnemyType();
+        if (forcedEnemyType) {
+            return forcedEnemyType;
+        }
+
         const weightedTypes = this.getWeightedEligibleEnemyTypes();
         if (weightedTypes.length === 0) {
             return "M";
@@ -123,7 +153,9 @@ export class EnemySpawner {
         const maxX = screenUtils.getDesignWidth() - SPAWN_PADDING_X;
         const x = minX + Math.random() * (maxX - minX);
         const y = SPAWN_TOP_Y;
-        this.scene.enemyManager.spawnEnemyAtPosition(x, y, this.getEnemyType(), null);
+        const enemyType = this.getEnemyType();
+        this.scene.enemyManager.spawnEnemyAtPosition(x, y, enemyType, null);
+        this.spawnedEnemyTypes.add(enemyType);
     }
 
     /**

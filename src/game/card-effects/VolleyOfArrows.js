@@ -3,9 +3,11 @@
 // -------------------------------------------------
 
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+import { CardId } from "../../config/card-data.js";
+import { getSpellDamageByLevel } from "../../config/damage-config.js";
 
 const DEFAULT_STRIKE_RADIUS = 30;
-const DEFAULT_VOLLEY_DAMAGE = 550;
+const DEFAULT_VOLLEY_DAMAGE = getSpellDamageByLevel(CardId.VolleyOfArrows, 1);
 const IMPACT_DELAY_MS = 1000;
 const DEFAULT_LIFETIME_MS = 1900;
 const NORMAL_DEATH_CAUSE = "normal";

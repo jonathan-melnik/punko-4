@@ -3,6 +3,7 @@
 // -------------------------------------------------
 
 import { CardId, versionIds } from "./enums.js";
+import { PUNKO_BASE_DAMAGE } from "./damage-config.js";
 
 const baseConfig = {
     // enable/disable use retry button at end of the game
@@ -29,6 +30,8 @@ const baseConfig = {
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
     showDamageNumbers: false,
+    // debug only: print computed spell upgrade descriptions for all levels at init
+    debugLogAllSpellLevelDescriptions: true,
     debugCardIds: [CardId.Punko],
     useDebugCardIds: false,
     values: {
@@ -40,7 +43,7 @@ const baseConfig = {
             speedVarianceMax: 1.0,
         },
         punko: {
-            damage: 200,
+            damage: PUNKO_BASE_DAMAGE,
             cooldowns: {
                 normal: 1000,
                 shotgun: 300,

@@ -25,6 +25,17 @@ export const ENEMY_SPAWN_SELECTION_CONFIG = {
 };
 
 /**
+ * Optional first guaranteed spawn conditions (separate from weighted spawn eligibility).
+ * - If `enabled` is true and the conditions are met, the first enemy of that type is forced.
+ * - After the first forced spawn, that enemy type returns to normal weighted spawning.
+ * - Use this for rare enemies that should reliably show up at least once.
+ */
+export const ENEMY_FIRST_FORCED_SPAWN_CONFIG = {
+    B: { enabled: true, minElapsedSeconds: 25, minBoosterMenuShows: 1 },
+    Boss: { enabled: true, minElapsedSeconds: 75, minBoosterMenuShows: 2 },
+};
+
+/**
  * Core combat stats by enemy symbol.
  * Keep these values centralized so enemy durability is easy to tune.
  */
@@ -32,7 +43,7 @@ export const ENEMY_STATS_CONFIG = {
     M: { health: 500 },
     F: { health: 500 },
     B: { health: 1800 },
-    Boss: { health: 3500 },
+    Boss: { health: 5000 },
 };
 
 /**

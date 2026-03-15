@@ -5,6 +5,7 @@
 
 import { MagicProjectile } from "./MagicProjectile.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { getPunkoBaseDamage } from "../../config/damage-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 
 const PROJECTILE_OFFSET = { x: 0, y: 0 };
@@ -43,7 +44,7 @@ export class TargetedShooter {
     }
 
     getProjectileDamage() {
-        return versionsConfig.values?.punko?.damage || 100;
+        return getPunkoBaseDamage();
     }
 
     addIncomingDamage(damageByEnemy, enemy, damage) {

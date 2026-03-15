@@ -4,6 +4,7 @@
 
 import { CardId } from "../../config/enums.js";
 import { getCardLevelConfig } from "../../config/card-data.js";
+import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { Fireball } from "./Fireball.js";
 
@@ -11,7 +12,7 @@ const AUTO_PROJECTILE_INTERVAL_MS = 5000;
 const MIN_X_SPACING = 50;
 const FIREBALL_SPAWN_Y_OFFSET = 40;
 const FIRST_FIREBALL_CENTER_OFFSET = 80;
-const DEFAULT_FIREBALL_DAMAGE = 700;
+const DEFAULT_FIREBALL_DAMAGE = getSpellDamageByLevel(CardId.Fireball, 1);
 
 export class FireballEffectSystem {
     constructor(scene) {

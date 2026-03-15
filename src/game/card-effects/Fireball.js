@@ -3,9 +3,11 @@
 // -------------------------------------------------
 
 import { ProjectileMovementStraightDirection } from "../projectile-movement/ProjectileMovementStraightDirection.js";
+import { CardId } from "../../config/card-data.js";
+import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 
-const DEFAULT_FIREBALL_DAMAGE = 700;
+const DEFAULT_FIREBALL_DAMAGE = getSpellDamageByLevel(CardId.Fireball, 1);
 
 export class Fireball {
     constructor(scene, startX, startY, options = {}) {

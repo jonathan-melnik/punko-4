@@ -3,10 +3,12 @@
 // -------------------------------------------------
 
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+import { CardId } from "../../config/card-data.js";
+import { getSpellDamageByLevel } from "../../config/damage-config.js";
 
 const DEFAULT_STRIKE_RADIUS = 45;
 const DEFAULT_LIFETIME_MS = 700;
-const DEFAULT_LIGHTNING_DAMAGE = 800;
+const DEFAULT_LIGHTNING_DAMAGE = getSpellDamageByLevel(CardId.LightningBolt, 1);
 const IMPACT_DELAY_MS = 0;
 const START_ANIMATION_AT_FRAME = 6;
 const ASSUMED_ANIMATION_FPS = 30;

@@ -46,7 +46,11 @@ let gameConfig = {
     boostersMenuFirstCardIds: [CardId.VolleyOfArrows, CardId.Fireball, CardId.Snowball],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
-    boostersMenuAlwaysCardIds: [],
+    boostersMenuAlwaysCardIds: [CardId.Snowball],
+    // Optional fixed Punko level-up path ID.
+    // When null/empty, one path is selected randomly on game initialization.
+    // See src/config/punko-level-up-paths.js for available IDs.
+    punkoLevelUpPathId: null,
     // Enemy attack line - Y position in design space where enemies stop walking and start attacking
     enemyAttackLineY: BASE_ENEMY_ATTACK_LINE_Y + BASE_AREA_OFFSET_Y,
     // When true, enemies move toward the center of the base instead of straight down

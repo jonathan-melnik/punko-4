@@ -4,6 +4,7 @@
 
 import { CardId } from "../../config/enums.js";
 import { getCardLevelConfig } from "../../config/card-data.js";
+import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { gameConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { VolleyOfArrows } from "./VolleyOfArrows.js";
@@ -19,7 +20,7 @@ const ENEMY_TARGET_BELOW_Y_MIN = 6;
 const ENEMY_TARGET_BELOW_Y_MAX = 14;
 const FORCED_HIT_SEQUENCE_LEVEL_KEY = "forcedHitSequence";
 const GUARANTEED_MISS_MAX_ATTEMPTS = 40;
-const DEFAULT_VOLLEY_DAMAGE = 550;
+const DEFAULT_VOLLEY_DAMAGE = getSpellDamageByLevel(CardId.VolleyOfArrows, 1);
 
 export class VolleyOfArrowsEffectSystem {
     constructor(scene) {
