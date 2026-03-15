@@ -16,7 +16,6 @@ const STAR_TO_SKIN = {
 };
 
 const BOUNDARY_MARGIN = 120;
-const LIFETIME_MS = 20000;
 const SPEED = 260;
 const ENEMY_HIT_COOLDOWN_MS = 500;
 const ROTATION_OFFSET = Math.PI / 2;
@@ -47,7 +46,6 @@ export class Snowball {
         this.lastEnemyHitAt = new WeakMap();
         this.directionX = 1;
         this.directionY = -1;
-        this.elapsedMs = 0;
 
         this.refreshStatsFromLevel();
     }
@@ -175,7 +173,6 @@ export class Snowball {
         this.y = point.y;
         this.startX = this.x;
         this.startY = this.y;
-        this.elapsedMs = 0;
         this.lastEnemyHitAt = new WeakMap();
         this.pickRandom45DegreeDirection();
         this.syncRotationToDirection();
@@ -210,12 +207,6 @@ export class Snowball {
 
     update(delta) {
         if (!this.isActive || !this.spine) return;
-        this.elapsedMs += delta;
-        if (this.elapsedMs >= LIFETIME_MS) {
-            this.spine.setVisible(false);
-            this.respawnAtRandomPositionAndDirection();
-            this.spine.setVisible(true);
-        }
 
         this.updateMovement(delta);
         this.applyEnemyDamage();

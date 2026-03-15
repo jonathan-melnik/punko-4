@@ -218,6 +218,9 @@ export class CardSelectButton {
         this.descriptionText.removeAll(true);
 
         const wrapWidth = 160;
+        // Tokenized layout uses displayWidth (already includes text scale),
+        // so compare against a scaled wrap width to match Phaser word-wrap behavior.
+        const tokenWrapWidth = wrapWidth * this.baseDescriptionScale;
         const tokens = this.tokenizeDescriptionText(this.description);
         const hasColoredTokens = this.hasColoredDescriptionTokens(tokens);
 
@@ -248,7 +251,7 @@ export class CardSelectButton {
             fill: "#ffffff",
             align: "left",
             strokeColor: "#000000",
-            strokeThickness: 0,
+            strokeThickness: 5,
             origin: { x: 0, y: 0 },
             depth: this.textDepth,
             scale: this.baseDescriptionScale,
@@ -297,7 +300,7 @@ export class CardSelectButton {
             const pieceHeight = piece.displayHeight;
 
             const prefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
-            if (cursorX > 0 && cursorX + prefixWidth + pieceWidth > wrapWidth) {
+            if (cursorX > 0 && cursorX + prefixWidth + pieceWidth > tokenWrapWidth) {
                 cursorX = 0;
                 cursorY += currentLineHeight;
                 currentLineHeight = pieceHeight;
