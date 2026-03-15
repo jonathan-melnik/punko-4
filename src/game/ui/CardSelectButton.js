@@ -167,6 +167,8 @@ export class CardSelectButton {
 
             // Destroy old description text if it exists and cardId changed
             if (this.descriptionText && oldCardId !== this.cardId) {
+                this.destroyDescriptionTextPieces();
+                this.descriptionText.removeAll(true);
                 this.descriptionText.destroy();
                 this.descriptionText = null;
             }
@@ -203,13 +205,8 @@ export class CardSelectButton {
             return;
         }
 
-        if (this.descriptionTextPieces.length > 0) {
-            for (const piece of this.descriptionTextPieces) {
-                piece.destroy();
-            }
-            this.descriptionTextPieces = [];
-        }
-        this.descriptionText.removeAll(false);
+        this.destroyDescriptionTextPieces();
+        this.descriptionText.removeAll(true);
 
         const wrapWidth = 90;
         const tokens = this.tokenizeDescriptionText(this.description);
@@ -295,6 +292,19 @@ export class CardSelectButton {
         container.sort("depth");
     }
 
+    destroyDescriptionTextPieces() {
+        if (this.descriptionTextPieces.length === 0) {
+            return;
+        }
+
+        for (const piece of this.descriptionTextPieces) {
+            if (piece && typeof piece.destroy === "function") {
+                piece.destroy();
+            }
+        }
+        this.descriptionTextPieces = [];
+    }
+
     /**
      * Update the button position
      */
@@ -357,7 +367,8 @@ export class CardSelectButton {
             this.titleText = null;
         }
         if (this.descriptionText) {
-            this.descriptionText.removeAll(false);
+            this.destroyDescriptionTextPieces();
+            this.descriptionText.removeAll(true);
             this.descriptionText.destroy();
             this.descriptionText = null;
         }
