@@ -107,6 +107,11 @@ export class BoostersMenu {
      * @returns {string[]}
      */
     _getConfiguredAlwaysCardIds() {
+        // Hard guard: this dev helper must never influence production runs.
+        if (isProductionBuild) {
+            return [];
+        }
+
         const configuredIds = gameConfig.boostersMenuAlwaysCardIds;
         if (!Array.isArray(configuredIds) || configuredIds.length === 0) {
             return [];
@@ -662,7 +667,7 @@ export class BoostersMenu {
         eventBus.emit(events.boostersMenu.cardSelected, cardId, { starCount: selectedStarCount });
         eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
 
-        if (!this.isTreasurePick && this.shouldOpenStoreOnConfiguredBoosterPick()) {
+        if (this.shouldOpenStoreOnConfiguredBoosterPick()) {
             openStoreLink();
         } else {
             soundManager.playSound("sfx/click-boosters-menu-1")
