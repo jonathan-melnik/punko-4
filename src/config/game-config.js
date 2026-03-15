@@ -29,12 +29,12 @@ let gameConfig = {
         // Debug flag: Show FPS meter (top-left corner)
         showFps: false,
         // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
-        showPerfProfiler: true,
+        showPerfProfiler: false,
         // Debug flag: Show gameplay timer overlay (toggle at runtime with "T")
-        showTimer: true,
+        showTimer: false,
         debugLogAllSpellLevelDescriptions: false
     },
-    isSoundEnabled: false,
+    isSoundEnabled: true,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
@@ -48,7 +48,7 @@ let gameConfig = {
     boostersMenuFirstCardIds: [CardId.VolleyOfArrows, CardId.Fireball, CardId.LightningBolt],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
-    boostersMenuAlwaysCardIds: [CardId.Snowball],
+    boostersMenuAlwaysCardIds: [],
     // Optional fixed Punko level-up path ID.
     // When null/empty, one path is selected randomly on game initialization.
     // See src/config/punko-level-up-paths.js for available IDs.

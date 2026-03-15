@@ -221,10 +221,18 @@ export class CardSelectButton {
         // Tokenized layout uses displayWidth (already includes text scale),
         // so compare against a scaled wrap width to match Phaser word-wrap behavior.
         const tokenWrapWidth = wrapWidth * this.baseDescriptionScale;
-        const tokens = this.tokenizeDescriptionText(this.description);
-        const hasColoredTokens = this.hasColoredDescriptionTokens(tokens);
+        const rawDescriptionLines = String(this.description || "").split("\n");
+        const lineDescriptors = rawDescriptionLines.map(lineText => {
+            const tokens = this.tokenizeDescriptionText(lineText);
+            return {
+                lineText,
+                tokens,
+                hasColoredTokens: this.hasColoredDescriptionTokens(tokens),
+            };
+        });
+        const hasAnyColoredLines = lineDescriptors.some(line => line.hasColoredTokens);
 
-        if (!hasColoredTokens) {
+        if (!hasAnyColoredLines) {
             const piece = this.scene.textManager.addText({
                 text: this.description,
                 fontSize: 10 * 2 * this.scaleFactor,
@@ -260,61 +268,85 @@ export class CardSelectButton {
         const defaultLineHeight = spaceProbe.displayHeight;
         spaceProbe.destroy();
 
-        let cursorX = 0;
         let cursorY = 0;
-        let currentLineHeight = defaultLineHeight;
-        let pendingSpaceWidth = 0;
+        for (const lineDescriptor of lineDescriptors) {
+            const { lineText, tokens, hasColoredTokens } = lineDescriptor;
 
-        for (const token of tokens) {
-            if (token === "\n") {
-                cursorX = 0;
-                cursorY += currentLineHeight;
-                currentLineHeight = defaultLineHeight;
-                pendingSpaceWidth = 0;
-                continue;
-            }
-
-            const isWhitespace = /^[^\S\n]+$/.test(token);
-            if (isWhitespace) {
-                if (cursorX === 0) {
+            if (!hasColoredTokens) {
+                if (lineText.length === 0) {
+                    cursorY += defaultLineHeight;
                     continue;
                 }
-                pendingSpaceWidth += token.length * spaceWidth;
+
+                const piece = this.scene.textManager.addText({
+                    text: lineText,
+                    fontSize: 10 * 2 * this.scaleFactor,
+                    fill: "#ffffff",
+                    align: "left",
+                    strokeColor: "#000000",
+                    strokeThickness: 5,
+                    origin: { x: 0, y: 0 },
+                    depth: this.textDepth,
+                    scale: this.baseDescriptionScale,
+                });
+                piece.setDepth(this.childDepths.descriptionPiece);
+                piece.setWordWrapWidth(wrapWidth);
+                piece.setPosition(0, cursorY);
+                this.descriptionText.add(piece);
+                this.descriptionTextPieces.push(piece);
+                cursorY += piece.displayHeight || defaultLineHeight;
                 continue;
             }
 
-            const piece = this.scene.textManager.addText({
-                text: token,
-                fontSize: 10 * 2 * this.scaleFactor,
-                fill: this.getDescriptionTokenColor(token),
-                align: "left",
-                strokeColor: "#000000",
-                strokeThickness: 5,
-                origin: { x: 0, y: 0 },
-                depth: this.textDepth,
-                scale: this.baseDescriptionScale,
-            });
-            piece.setDepth(this.childDepths.descriptionPiece);
+            let cursorX = 0;
+            let currentLineHeight = defaultLineHeight;
+            let pendingSpaceWidth = 0;
 
-            const pieceWidth = piece.displayWidth;
-            const pieceHeight = piece.displayHeight;
+            for (const token of tokens) {
+                const isWhitespace = /^[^\S\n]+$/.test(token);
+                if (isWhitespace) {
+                    if (cursorX === 0) {
+                        continue;
+                    }
+                    pendingSpaceWidth += token.length * spaceWidth;
+                    continue;
+                }
 
-            const prefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
-            if (cursorX > 0 && cursorX + prefixWidth + pieceWidth > tokenWrapWidth) {
-                cursorX = 0;
-                cursorY += currentLineHeight;
-                currentLineHeight = pieceHeight;
+                const piece = this.scene.textManager.addText({
+                    text: token,
+                    fontSize: 10 * 2 * this.scaleFactor,
+                    fill: this.getDescriptionTokenColor(token),
+                    align: "left",
+                    strokeColor: "#000000",
+                    strokeThickness: 5,
+                    origin: { x: 0, y: 0 },
+                    depth: this.textDepth,
+                    scale: this.baseDescriptionScale,
+                });
+                piece.setDepth(this.childDepths.descriptionPiece);
+
+                const pieceWidth = piece.displayWidth;
+                const pieceHeight = piece.displayHeight;
+
+                const prefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
+                if (cursorX > 0 && cursorX + prefixWidth + pieceWidth > tokenWrapWidth) {
+                    cursorX = 0;
+                    cursorY += currentLineHeight;
+                    currentLineHeight = pieceHeight;
+                    pendingSpaceWidth = 0;
+                } else {
+                    currentLineHeight = Math.max(currentLineHeight, pieceHeight);
+                }
+
+                const appliedPrefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
+                piece.setPosition(cursorX + appliedPrefixWidth, cursorY);
+                this.descriptionText.add(piece);
+                this.descriptionTextPieces.push(piece);
+                cursorX += appliedPrefixWidth + pieceWidth;
                 pendingSpaceWidth = 0;
-            } else {
-                currentLineHeight = Math.max(currentLineHeight, pieceHeight);
             }
 
-            const appliedPrefixWidth = cursorX > 0 ? pendingSpaceWidth : 0;
-            piece.setPosition(cursorX + appliedPrefixWidth, cursorY);
-            this.descriptionText.add(piece);
-            this.descriptionTextPieces.push(piece);
-            cursorX += appliedPrefixWidth + pieceWidth;
-            pendingSpaceWidth = 0;
+            cursorY += currentLineHeight;
         }
 
         this.sortContainerByDepth(this.descriptionText);
