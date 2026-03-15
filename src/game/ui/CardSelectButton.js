@@ -175,8 +175,9 @@ export class CardSelectButton {
     }
 
     getDescriptionTokenColor(token) {
-        // Highlight numeric percentages in green, keep everything else white.
-        return /[+-]?\d+(?:\.\d+)?%/.test(token) ? "#6DDB7B" : "#ffffff";
+        // Highlight signed stat deltas (e.g. +1, -12%, +0.5) in green.
+        const normalizedToken = String(token || "").replace(/[.,!?;:)\]]+$/, "");
+        return /^[+-]\d+(?:\.\d+)?%?$/.test(normalizedToken) ? "#6DDB7B" : "#ffffff";
     }
 
     tokenizeDescriptionText(text) {

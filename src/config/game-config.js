@@ -43,10 +43,10 @@ let gameConfig = {
     // Optional fixed card IDs for the very first boosters menu shown in a run.
     // Set to null to keep fully random behavior.
     // Example: [CardId.Punko, CardId.Fireball, CardId.LightningBolt]
-    boostersMenuFirstCardIds: [CardId.VolleyOfArrows, CardId.Fireball, CardId.Snowball],
+    boostersMenuFirstCardIds: [CardId.VolleyOfArrows, CardId.Fireball, CardId.LightningBolt],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
-    boostersMenuAlwaysCardIds: [CardId.Snowball],
+    boostersMenuAlwaysCardIds: [CardId.Fireball],
     // Optional fixed Punko level-up path ID.
     // When null/empty, one path is selected randomly on game initialization.
     // See src/config/punko-level-up-paths.js for available IDs.

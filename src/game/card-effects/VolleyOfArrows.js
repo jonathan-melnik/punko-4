@@ -13,7 +13,6 @@ const DEFAULT_LIFETIME_MS = 1900;
 const NORMAL_DEATH_CAUSE = "normal";
 const NORMAL_DEATH_ANIMATION = "die_normal";
 const STAR_TO_SKIN = {
-    1: "mini",
     2: "mini",
     3: "normal",
     4: "mega",

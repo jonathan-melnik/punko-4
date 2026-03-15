@@ -50,7 +50,7 @@ cardData[CardId.Punko] = {
     id: CardId.Punko,
     name: "Punko".toUpperCase(),
     manaCost: 4,
-    description: "Shoots arrows".toUpperCase(),
+    description: "".toUpperCase(),
     assetKey: "punko-card",
     levels: [
         { cooldownMs: 500 },
@@ -64,7 +64,7 @@ cardData[CardId.Fireball] = {
     name: "Fireball".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Burn enemies".toUpperCase(),
+    description: "Explodes on impact".toUpperCase(),
     assetKey: "fireball-card",
     levels: [
         { fireballs: 1, damage: getSpellDamageByLevel(CardId.Fireball, 1) },
@@ -77,7 +77,7 @@ cardData[CardId.LightningBolt] = {
     name: "Lightning Bolt".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Strikes quickly".toUpperCase(),
+    description: "Precise thunder blast".toUpperCase(),
     assetKey: "lightning-bolt-card",
     levels: [
         { damage: getSpellDamageByLevel(CardId.LightningBolt, 1), radius: 35 },
@@ -90,11 +90,10 @@ cardData[CardId.VolleyOfArrows] = {
     name: "Volley Of Arrows".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Rain arrows".toUpperCase(),
+    description: "Repeated arrow strikes".toUpperCase(),
     assetKey: "volley-of-arrows-card",
     levels: [
         { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 1), skinName: "mini", forcedHitSequence: [true, true, false] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 30, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 2), skinName: "mini", forcedHitSequence: [] },
         { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 3), skinName: "normal", forcedHitSequence: [] },
         { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 4), skinName: "mega", forcedHitSequence: [] },
     ],
