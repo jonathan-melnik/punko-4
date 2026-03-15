@@ -200,6 +200,15 @@ export class CardSelectButton {
             .filter(token => token.length > 0);
     }
 
+    hasColoredDescriptionTokens(tokens) {
+        return tokens.some(token => {
+            if (token === "\n" || /^[^\S\n]+$/.test(token)) {
+                return false;
+            }
+            return this.getDescriptionTokenColor(token) !== "#ffffff";
+        });
+    }
+
     renderDescriptionText() {
         if (!this.descriptionText) {
             return;
@@ -208,8 +217,31 @@ export class CardSelectButton {
         this.destroyDescriptionTextPieces();
         this.descriptionText.removeAll(true);
 
-        const wrapWidth = 90;
+        const wrapWidth = 160;
         const tokens = this.tokenizeDescriptionText(this.description);
+        const hasColoredTokens = this.hasColoredDescriptionTokens(tokens);
+
+        if (!hasColoredTokens) {
+            const piece = this.scene.textManager.addText({
+                text: this.description,
+                fontSize: 10 * 2 * this.scaleFactor,
+                fill: "#ffffff",
+                align: "left",
+                strokeColor: "#000000",
+                strokeThickness: 5,
+                origin: { x: 0, y: 0 },
+                depth: this.textDepth,
+                scale: this.baseDescriptionScale,
+            });
+            piece.setDepth(this.childDepths.descriptionPiece);
+            piece.setWordWrapWidth(wrapWidth);
+            piece.setPosition(0, 0);
+            this.descriptionText.add(piece);
+            this.descriptionTextPieces.push(piece);
+            this.sortContainerByDepth(this.descriptionText);
+            return;
+        }
+
         const spaceProbe = this.scene.textManager.addText({
             text: " ",
             fontSize: 10 * 2 * this.scaleFactor,
