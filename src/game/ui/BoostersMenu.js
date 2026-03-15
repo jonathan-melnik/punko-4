@@ -300,7 +300,7 @@ export class BoostersMenu {
     }
 
     _logSpellDescriptionsDebugOnce() {
-        if (BoostersMenu._didLogSpellDescriptionsDebug || !versionsConfig.debugLogAllSpellLevelDescriptions) {
+        if (BoostersMenu._didLogSpellDescriptionsDebug || !gameConfig.debug.debugLogAllSpellLevelDescriptions) {
             return;
         }
 

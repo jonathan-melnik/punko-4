@@ -2,15 +2,14 @@
 // Game Config - Aspect ratios and map dimensions
 // -------------------------------------------------
 
-import { versionIds, StartOnIds, CardId } from "./enums.js";
-import { versionConfigMap, defaultConfig } from "./versions-config.js";
+import { StartOnIds, CardId } from "./enums.js";
+import { versionConfigMap, defaultConfig, debugVersion } from "./versions-config.js";
 
 export const isProductionBuild = typeof import.meta !== "undefined" && import.meta.env?.PROD === true;
 
 // Get version from Vite's define (injected at build time), default to defaultConfig
 // When VERSION is not set or empty, use defaultConfig for backward compatibility
 const VERSION = typeof __VERSION__ !== "undefined" ? __VERSION__ : "";
-const debugVersion = versionIds.default;
 // Only use debugVersion during development (not during production builds)
 const actualVersion = isProductionBuild ? VERSION : VERSION || debugVersion;
 export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ? versionConfigMap[actualVersion] : defaultConfig;
@@ -33,6 +32,7 @@ let gameConfig = {
         showPerfProfiler: true,
         // Debug flag: Show gameplay timer overlay (toggle at runtime with "T")
         showTimer: true,
+        debugLogAllSpellLevelDescriptions: false
     },
     isSoundEnabled: false,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
@@ -48,7 +48,7 @@ let gameConfig = {
     boostersMenuFirstCardIds: [CardId.VolleyOfArrows, CardId.Fireball, CardId.LightningBolt],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
-    boostersMenuAlwaysCardIds: [CardId.Fireball],
+    boostersMenuAlwaysCardIds: [],
     // Optional fixed Punko level-up path ID.
     // When null/empty, one path is selected randomly on game initialization.
     // See src/config/punko-level-up-paths.js for available IDs.

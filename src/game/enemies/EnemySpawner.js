@@ -13,7 +13,7 @@ const DEFAULT_SPAWN_RATE_MS = 500;
 const SPAWN_TOP_Y = 120;
 const SPAWN_PADDING_X = -100; // at 0, this is left and right of screen, negative values mean zombies spawn outside the screen
 const CENTER_SPAWN_HALF_RANGE_BY_ENEMY_TYPE = {
-    Boss: 60,
+    Boss: 0,
     B: 150,
 };
 
@@ -44,6 +44,8 @@ export class EnemySpawner {
         this.timer = null;
         this.isActive = false;
         this.startTimeMs = 0;
+        this.activeRunElapsedMs = 0;
+        this.lastElapsedSampleMs = 0;
         this.spawnedEnemyTypes = new Set();
     }
 
@@ -67,6 +69,8 @@ export class EnemySpawner {
 
         this.isActive = true;
         this.startTimeMs = this.scene.time?.now ?? 0;
+        this.activeRunElapsedMs = 0;
+        this.lastElapsedSampleMs = this.startTimeMs;
         const delayMs = this.spawnRateMs;
         this.timer = this.scene.time.addEvent({
             delay: delayMs,
@@ -76,8 +80,8 @@ export class EnemySpawner {
     }
 
     getRunElapsedSeconds() {
-        const nowMs = this.scene.time?.now ?? 0;
-        return Math.max(0, (nowMs - this.startTimeMs) / 1000);
+        this._updateActiveElapsedMs();
+        return Math.max(0, this.activeRunElapsedMs / 1000);
     }
 
     getBoosterMenuShowCount() {
@@ -152,12 +156,30 @@ export class EnemySpawner {
      * Spawn one enemy at the top of the game (random X, fixed Y).
      */
     _spawnOneFromTop() {
+        this._updateActiveElapsedMs();
         if (this.scene.isPaused) return;
         const enemyType = this.getEnemyType();
         const x = this.getSpawnXForEnemyType(enemyType);
         const y = SPAWN_TOP_Y;
         this.scene.enemyManager.spawnEnemyAtPosition(x, y, enemyType, null);
         this.spawnedEnemyTypes.add(enemyType);
+    }
+
+    /**
+     * Accumulate elapsed run time only while gameplay is active (not paused).
+     */
+    _updateActiveElapsedMs() {
+        const nowMs = this.scene.time?.now ?? 0;
+        if (!Number.isFinite(this.lastElapsedSampleMs) || this.lastElapsedSampleMs <= 0) {
+            this.lastElapsedSampleMs = nowMs;
+            return;
+        }
+
+        const deltaMs = Math.max(0, nowMs - this.lastElapsedSampleMs);
+        if (!this.scene.isPaused) {
+            this.activeRunElapsedMs += deltaMs;
+        }
+        this.lastElapsedSampleMs = nowMs;
     }
 
     /**

@@ -20,19 +20,20 @@ export const ENEMY_CONFIG = {
 export const ENEMY_SPAWN_SELECTION_CONFIG = {
     M: { weight: 1, minElapsedSeconds: 0, minBoosterMenuShows: 0 },
     F: { weight: 1, minElapsedSeconds: 0, minBoosterMenuShows: 0 },
-    B: { weight: 0.22, minElapsedSeconds: 15, minBoosterMenuShows: 1 },
-    Boss: { weight: 0.06, minElapsedSeconds: 35, minBoosterMenuShows: 2 },
+    B: { weight: 0.22, minElapsedSeconds: 12, minBoosterMenuShows: 1 },
+    // Boss is forced once via ENEMY_FIRST_FORCED_SPAWN_CONFIG (no random boss spawns).
+    Boss: { weight: 0, minElapsedSeconds: 25, minBoosterMenuShows: 3 },
 };
 
 /**
  * Optional first guaranteed spawn conditions (separate from weighted spawn eligibility).
  * - If `enabled` is true and the conditions are met, the first enemy of that type is forced.
- * - After the first forced spawn, that enemy type returns to normal weighted spawning.
+ * - After the first forced spawn, that enemy type returns to weighted spawning only if its random weight is > 0.
  * - Use this for rare enemies that should reliably show up at least once.
  */
 export const ENEMY_FIRST_FORCED_SPAWN_CONFIG = {
-    B: { enabled: true, minElapsedSeconds: 10, minBoosterMenuShows: 1 },
-    Boss: { enabled: true, minElapsedSeconds: 30, minBoosterMenuShows: 2 },
+    B: { enabled: true, minElapsedSeconds: 7, minBoosterMenuShows: 1 },
+    Boss: { enabled: true, minElapsedSeconds: 15, minBoosterMenuShows: 3 },
 };
 
 /**

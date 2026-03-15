@@ -30,8 +30,6 @@ const baseConfig = {
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
     showDamageNumbers: false,
-    // debug only: print computed spell upgrade descriptions for all levels at init
-    debugLogAllSpellLevelDescriptions: true,
     debugCardIds: [CardId.Punko],
     useDebugCardIds: false,
     values: {
@@ -89,6 +87,7 @@ export const offset0WithMetersConfig = {
 
 // Keep backward compatibility for consumers that import defaultConfig.
 export const defaultConfig = offset100WithoutMetersConfig;
+export const debugVersion = versionIds.default;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
