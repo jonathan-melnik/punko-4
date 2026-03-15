@@ -27,6 +27,13 @@ export class CardSelectButton {
         this.baseTitleScale = 0.5;
         this.baseDescriptionScale = 0.5;
         this.scaleMultiplier = 1;
+        this.childDepths = {
+            button: 0,
+            card: 10,
+            title: 100 + this.textDepth,
+            descriptionContainer: 110 + this.textDepth,
+            descriptionPiece: 120 + this.textDepth,
+        };
 
         this.buttonImage = null;
         this.titleText = null;
@@ -48,6 +55,7 @@ export class CardSelectButton {
 
         // Make button interactive
         if (this.buttonImage) {
+            this.buttonImage.setDepth(this.childDepths.button);
             this.buttonImage.setInteractive({ useHandCursor: true });
             this.buttonImage.on("pointerdown", pointer => {
                 this.onPointerDown(pointer);
@@ -65,6 +73,7 @@ export class CardSelectButton {
             showStar: true,
             starCount: this.starCount,
         });
+        this.card.container.setDepth(this.childDepths.card);
         this.container.add(this.card.container);
 
         // Create button title text
@@ -79,12 +88,15 @@ export class CardSelectButton {
             depth: this.textDepth,
             scale: this.baseTitleScale,
         });
+        this.titleText.setDepth(this.childDepths.title);
         this.container.add(this.titleText);
 
         // Create description text container (supports inline token coloring)
         this.descriptionText = this.scene.add.container(0, 0);
+        this.descriptionText.setDepth(this.childDepths.descriptionContainer);
         this.container.add(this.descriptionText);
         this.renderDescriptionText();
+        this.sortContainerByDepth(this.container);
 
         this.updatePosition(this.x, this.y);
     }
@@ -250,6 +262,7 @@ export class CardSelectButton {
                 depth: this.textDepth,
                 scale: this.baseDescriptionScale,
             });
+            piece.setDepth(this.childDepths.descriptionPiece);
 
             const pieceWidth = piece.displayWidth;
             const pieceHeight = piece.displayHeight;
@@ -271,6 +284,15 @@ export class CardSelectButton {
             cursorX += appliedPrefixWidth + pieceWidth;
             pendingSpaceWidth = 0;
         }
+
+        this.sortContainerByDepth(this.descriptionText);
+    }
+
+    sortContainerByDepth(container) {
+        if (!container || typeof container.sort !== "function") {
+            return;
+        }
+        container.sort("depth");
     }
 
     /**
