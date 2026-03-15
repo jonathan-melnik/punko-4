@@ -2,10 +2,10 @@
 // ButcherZombieBoss - Graveyard boss enemy
 // -------------------------------------------------
 
-import { BossEnemy } from "../base/BossEnemy.js";
+import { ZombieCreep } from "../base/ZombieCreep.js";
 import { EnemyIds } from "../../../config/enums.js";
 
-export class ButcherZombieBoss extends BossEnemy {
+export class ButcherZombieBoss extends ZombieCreep {
     constructor(scene, x, y) {
         super(scene, x, y);
         this.id = EnemyIds.boss;
@@ -17,13 +17,5 @@ export class ButcherZombieBoss extends BossEnemy {
 
     getAtlasKey() {
         return "all-atlas";
-    }
-
-    getWhiteAtlasKey() {
-        return "butcher-zombie-boss-white-atlas";
-    }
-
-    getSkinName() {
-        return "graveyard";
     }
 }

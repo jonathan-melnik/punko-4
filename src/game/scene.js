@@ -401,9 +401,6 @@ export default class GameScene extends Phaser.Scene {
         // Handle click-to-zoom toggle
         // this.cameraTransitionManager.toggleZoomOnClick(designX, designY);
 
-        // Spawn enemy at clicked position with pop animation
-        // this.enemyManager.spawnEnemyAtPosition(designX, designY, null, true);
-
         // Note: Tower placement is now handled in handlePointerUp, not here
 
         // Spawn visual effect

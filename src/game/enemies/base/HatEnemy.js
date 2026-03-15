@@ -2,9 +2,9 @@
 // HatEnemy - Base class for enemies with hat/helmet mechanics (buckethead zombies, pig axe, etc.)
 // -------------------------------------------------
 
-import { BaseZombieMinion } from "./BaseZombieMinion.js";
+import { BaseZombie } from "./BaseZombie.js";
 
-export class HatEnemy extends BaseZombieMinion {
+export class HatEnemy extends BaseZombie {
     constructor(scene, x, y) {
         super(scene, x, y);
         this.hasHat = false;
@@ -134,9 +134,6 @@ export class HatEnemy extends BaseZombieMinion {
         return this.hasHat;
     }
 
-    getGravestoneAnimationName() {
-        return "spawn_front";
-    }
 
     // Tracks hits to trigger hat fall animation after 2 hits
     onHit(damage) {

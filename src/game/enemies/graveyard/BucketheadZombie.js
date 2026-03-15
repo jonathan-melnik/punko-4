@@ -2,10 +2,10 @@
 // BucketheadZombie - Graveyard hat enemy
 // -------------------------------------------------
 
-import { HatEnemy } from "../base/HatEnemy.js";
+import { ZombieCreep } from "../base/ZombieCreep.js";
 import { EnemyIds } from "../../../config/enums.js";
 
-export class BucketheadZombie extends HatEnemy {
+export class BucketheadZombie extends ZombieCreep {
     constructor(scene, x, y) {
         super(scene, x, y);
         this.id = EnemyIds.zombieBuckethead;
@@ -17,13 +17,5 @@ export class BucketheadZombie extends HatEnemy {
 
     getAtlasKey() {
         return "all-atlas";
-    }
-
-    getHatSkinName() {
-        return "Hat";
-    }
-
-    getHatSlotNames() {
-        return ["Buckethead Zombie-bucketBucketheadZombie", "Buckethead Zombie-bucketBucketheadZombie2"];
     }
 }

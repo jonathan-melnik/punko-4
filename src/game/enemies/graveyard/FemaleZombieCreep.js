@@ -10,19 +10,11 @@ export class FemaleZombieCreep extends ZombieCreep {
         this.id = EnemyIds.zombieFemale;
     }
 
-    getGravestoneAnimationName() {
-        return "appearance_front";
-    }
-
     getSkeletonKey() {
         return "female-zombie-creep-data";
     }
 
     getAtlasKey() {
         return "all-atlas";
-    }
-
-    getWhiteAtlasKey() {
-        return "female-zombie-creep-white-atlas";
     }
 }

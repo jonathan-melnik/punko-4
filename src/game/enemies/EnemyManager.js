@@ -124,8 +124,8 @@ export class EnemyManager {
      * Pre-load all enemy classes for the current skin
      */
     async preloadEnemyClasses() {
-        const symbols = ["M", "F"];
-        const classNames = ["MaleZombieCreep", "FemaleZombieCreep"];
+        const symbols = ["M", "F", "B", "Boss"];
+        const classNames = ["MaleZombieCreep", "FemaleZombieCreep", "BucketheadZombie", "ButcherZombieBoss"];
 
         // Pre-load by symbol
         for (const symbol of symbols) {
@@ -141,6 +141,8 @@ export class EnemyManager {
         const classToSymbolMap = {
             MaleZombieCreep: "M",
             FemaleZombieCreep: "F",
+            BucketheadZombie: "B",
+            ButcherZombieBoss: "Boss",
         };
 
         for (const className of classNames) {
@@ -221,7 +223,7 @@ export class EnemyManager {
 
     /**
      * Map enemy type string to constructor class
-     * Supports both class names (for backward compatibility) and symbols (M, F, B, b, Boss)
+     * Supports both class names (for backward compatibility) and symbols (M, F, B, Boss)
      * @param {string} enemyType - The enemy type name or symbol
      * @returns {Function|null} The enemy constructor class (synchronous, uses cache)
      */
@@ -238,7 +240,6 @@ export class EnemyManager {
             FemaleZombieCreep: "F",
             BucketheadZombie: "B",
             ButcherZombieBoss: "Boss",
-            Bat: "b",
         };
 
         // Try to get symbol from class name, or use enemyType directly if it's already a symbol
@@ -333,10 +334,9 @@ export class EnemyManager {
      * @param {number} x - X coordinate in design space
      * @param {number} y - Y coordinate in design space
      * @param {string} [enemyType] - Optional enemy type string. If not provided, uses current phase logic to select
-     * @param {boolean} [playSpawnAnimation] - Whether to play a pop/spawn animation (default: false)
      * @param {string} [scriptId] - Optional script ID to track which script spawned this enemy
      */
-    spawnEnemyAtPosition(x, y, enemyType = null, playSpawnAnimation = false, scriptId = null) {
+    spawnEnemyAtPosition(x, y, enemyType = null, scriptId = null) {
         // Get the enemy constructor
         const EnemyClass = this.getEnemyConstructor(enemyType);
         if (!EnemyClass) {
@@ -348,11 +348,6 @@ export class EnemyManager {
         const enemy = new EnemyClass(this.scene, x, y);
         enemy.scriptId = scriptId; // Store script ID on enemy
         enemy.create();
-
-        // Play spawn animation if requested
-        if (playSpawnAnimation) {
-            enemy.playSpawnAnimation();
-        }
 
         // Add to enemies array
         this.enemies.push(enemy);

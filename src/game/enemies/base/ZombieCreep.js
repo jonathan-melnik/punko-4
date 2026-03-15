@@ -2,9 +2,9 @@
 // ZombieCreep - Base class for zombie creeps with gravestone spawn and white sprite support
 // -------------------------------------------------
 
-import { BaseZombieMinion } from "./BaseZombieMinion.js";
+import { BaseZombie } from "./BaseZombie.js";
 
-export class ZombieCreep extends BaseZombieMinion {
+export class ZombieCreep extends BaseZombie {
     constructor(scene, x, y) {
         super(scene, x, y);
         this.xpValue = 10;
@@ -13,10 +13,6 @@ export class ZombieCreep extends BaseZombieMinion {
         this.isFlipped = false;
         this.health = 500;
         this.hitRadius = 10;
-    }
-
-    getGravestoneAnimationName() {
-        return "appearance_front";
     }
 
     getDefaultAnimation() {
@@ -29,10 +25,6 @@ export class ZombieCreep extends BaseZombieMinion {
 
     getAtlasKey() {
         throw new Error("getAtlasKey() must be implemented by subclass");
-    }
-
-    getWhiteAtlasKey() {
-        throw new Error("getWhiteAtlasKey() must be implemented by subclass");
     }
 
     create() {

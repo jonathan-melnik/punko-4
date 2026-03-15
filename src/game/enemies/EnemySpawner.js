@@ -47,7 +47,7 @@ export class EnemySpawner {
                 for (const pos of positions) {
                     if (Array.isArray(pos) && pos.length >= 2) {
                         const [x, y] = pos;
-                        this.scene.enemyManager.spawnEnemyAtPosition(x, y, enemyType, false, null);
+                        this.scene.enemyManager.spawnEnemyAtPosition(x, y, enemyType, null);
                     }
                 }
             }
@@ -63,7 +63,7 @@ export class EnemySpawner {
     }
 
     getEnemyType() {
-        const types = ["M", "F"];
+        const types = ["M", "F", "B", "Boss"];
         return types[Math.floor(Math.random() * types.length)];
     }
 
@@ -76,7 +76,7 @@ export class EnemySpawner {
         const maxX = screenUtils.getDesignWidth() - SPAWN_PADDING_X;
         const x = minX + Math.random() * (maxX - minX);
         const y = SPAWN_TOP_Y;
-        this.scene.enemyManager.spawnEnemyAtPosition(x, y, this.getEnemyType(), false, null);
+        this.scene.enemyManager.spawnEnemyAtPosition(x, y, this.getEnemyType(), null);
     }
 
     /**

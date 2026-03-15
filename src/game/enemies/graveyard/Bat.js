@@ -18,7 +18,4 @@ export class Bat extends FlyingEnemy {
         return "all-atlas";
     }
 
-    getWhiteAtlasKey() {
-        return "bat-white-atlas";
-    }
 }

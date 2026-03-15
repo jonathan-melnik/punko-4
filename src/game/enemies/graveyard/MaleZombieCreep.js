@@ -10,20 +10,11 @@ export class MaleZombieCreep extends ZombieCreep {
         super(scene, x, y);
         this.id = EnemyIds.zombieMale;
     }
-
-    getGravestoneAnimationName() {
-        return "spawn_front";
-    }
-
     getSkeletonKey() {
         return "male-zombie-creep-data";
     }
 
     getAtlasKey() {
         return "all-atlas";
-    }
-
-    getWhiteAtlasKey() {
-        return "male-zombie-creep-white-atlas";
     }
 }
