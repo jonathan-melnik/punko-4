@@ -20,8 +20,8 @@ export const ENEMY_CONFIG = {
 export const ENEMY_SPAWN_SELECTION_CONFIG = {
     M: { weight: 1, minElapsedSeconds: 0, minBoosterMenuShows: 0 },
     F: { weight: 1, minElapsedSeconds: 0, minBoosterMenuShows: 0 },
-    B: { weight: 0.22, minElapsedSeconds: 25, minBoosterMenuShows: 1 },
-    Boss: { weight: 0.06, minElapsedSeconds: 75, minBoosterMenuShows: 2 },
+    B: { weight: 0.22, minElapsedSeconds: 15, minBoosterMenuShows: 1 },
+    Boss: { weight: 0.06, minElapsedSeconds: 35, minBoosterMenuShows: 2 },
 };
 
 /**
@@ -31,8 +31,8 @@ export const ENEMY_SPAWN_SELECTION_CONFIG = {
  * - Use this for rare enemies that should reliably show up at least once.
  */
 export const ENEMY_FIRST_FORCED_SPAWN_CONFIG = {
-    B: { enabled: true, minElapsedSeconds: 25, minBoosterMenuShows: 1 },
-    Boss: { enabled: true, minElapsedSeconds: 75, minBoosterMenuShows: 2 },
+    B: { enabled: true, minElapsedSeconds: 10, minBoosterMenuShows: 1 },
+    Boss: { enabled: true, minElapsedSeconds: 30, minBoosterMenuShows: 2 },
 };
 
 /**

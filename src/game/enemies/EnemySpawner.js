@@ -10,8 +10,12 @@ import {
 } from "../../config/enemy-config.js";
 
 const DEFAULT_SPAWN_RATE_MS = 500;
-const SPAWN_TOP_Y = 100;
+const SPAWN_TOP_Y = 120;
 const SPAWN_PADDING_X = -100; // at 0, this is left and right of screen, negative values mean zombies spawn outside the screen
+const CENTER_SPAWN_HALF_RANGE_BY_ENEMY_TYPE = {
+    Boss: 60,
+    B: 150,
+};
 
 /** Asset key for enemy spawn config (embedded like other assets for single-HTML playable). */
 export const ENEMY_SPAWN_CONFIG_ASSET_KEY = getCommonAssetPath("data/enemy-spawn-config.json");
@@ -149,13 +153,32 @@ export class EnemySpawner {
      */
     _spawnOneFromTop() {
         if (this.scene.isPaused) return;
-        const minX = SPAWN_PADDING_X;
-        const maxX = screenUtils.getDesignWidth() - SPAWN_PADDING_X;
-        const x = minX + Math.random() * (maxX - minX);
-        const y = SPAWN_TOP_Y;
         const enemyType = this.getEnemyType();
+        const x = this.getSpawnXForEnemyType(enemyType);
+        const y = SPAWN_TOP_Y;
         this.scene.enemyManager.spawnEnemyAtPosition(x, y, enemyType, null);
         this.spawnedEnemyTypes.add(enemyType);
+    }
+
+    /**
+     * Get spawn X for enemy type.
+     * - Boss spawns near center +/- 60 px.
+     * - Buckethead (B) spawns near center +/- 150 px.
+     * - Other enemies use full-width random spawn with padding.
+     * @param {string} enemyType
+     * @returns {number}
+     */
+    getSpawnXForEnemyType(enemyType) {
+        const centerHalfRange = CENTER_SPAWN_HALF_RANGE_BY_ENEMY_TYPE[enemyType];
+        if (Number.isFinite(centerHalfRange)) {
+            const centerX = screenUtils.getDesignWidth() / 2;
+            const randomOffset = (Math.random() * 2 - 1) * centerHalfRange;
+            return centerX + randomOffset;
+        }
+
+        const minX = SPAWN_PADDING_X;
+        const maxX = screenUtils.getDesignWidth() - SPAWN_PADDING_X;
+        return minX + Math.random() * (maxX - minX);
     }
 
     /**

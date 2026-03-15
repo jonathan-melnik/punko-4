@@ -4,6 +4,7 @@
 
 import { gameConfig } from "../../config/game-config.js";
 import { remotePerfSnapshot, remoteLog } from "../../utils/remote-logger.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 
 export class DebugOverlay {
     constructor(scene) {
@@ -11,6 +12,9 @@ export class DebugOverlay {
         this.positionDebugText = null;
         this.fpsText = null;
         this.perfText = null;
+        this.timerText = null;
+        this.showTimer = Boolean(gameConfig.debug?.showTimer);
+        this.elapsedRunMs = 0;
 
         // Profiling state
         this.updateStartTime = 0;
@@ -85,6 +89,9 @@ export class DebugOverlay {
                 scale: 0.5,
             });
         }
+
+        this._createOrDestroyTimerText();
+        this._bindTimerToggleHotkey();
     }
 
     /**
@@ -117,6 +124,10 @@ export class DebugOverlay {
 
     update(time, delta) {
         const now = performance.now();
+
+        if (!this.scene.isPaused) {
+            this.elapsedRunMs += delta;
+        }
 
         // Calculate render time estimate: time between end of last update and start of this update
         // This is an approximation — the GPU work happens between update() calls
@@ -188,6 +199,10 @@ export class DebugOverlay {
             this.perfText.setText(lines.join("\n"));
         }
 
+        if (this.showTimer && this.timerText) {
+            this.timerText.setText(this._formatElapsedTime(this.elapsedRunMs));
+        }
+
         // Remote logging
         if (gameConfig.remoteLogUrl) {
             this.remoteLogFrameCounter++;
@@ -211,6 +226,61 @@ export class DebugOverlay {
         // Store when this update ended (for render time estimation next frame)
         // This gets overwritten by endUpdateProfile(), but we set it here as fallback
         this.lastFrameEnd = performance.now();
+    }
+
+    _bindTimerToggleHotkey() {
+        const keyboard = this.scene.input?.keyboard;
+        if (!keyboard) return;
+
+        this._onToggleTimerKeyDown = event => {
+            if (event?.repeat) return;
+            this.toggleTimer();
+        };
+
+        keyboard.on("keydown-T", this._onToggleTimerKeyDown);
+        this.scene.events.once("shutdown", () => {
+            keyboard.off("keydown-T", this._onToggleTimerKeyDown);
+        });
+    }
+
+    toggleTimer() {
+        this.showTimer = !this.showTimer;
+        this._createOrDestroyTimerText();
+    }
+
+    _createOrDestroyTimerText() {
+        if (this.showTimer) {
+            if (this.timerText) return;
+            this.timerText = this.scene.textManager.addText({
+                id: "timer-debug",
+                text: "00:00.0",
+                x: screenUtils.getDesignCenterX(),
+                y: 0,
+                fontSize: 22,
+                fill: "#00ffff",
+                strokeColor: "#000000",
+                strokeThickness: 2,
+                origin: { x: 0.5, y: 0 },
+                depth: 10000,
+                isUI: true,
+                scale: 0.5,
+            });
+            return;
+        }
+
+        if (this.timerText) {
+            this.timerText.destroy();
+            this.timerText = null;
+        }
+    }
+
+    _formatElapsedTime(totalMs) {
+        const safeMs = Math.max(0, totalMs);
+        const totalSeconds = safeMs / 1000;
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = Math.floor(totalSeconds % 60);
+        const tenths = Math.floor((safeMs % 1000) / 100);
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${tenths}`;
     }
 
     /**
