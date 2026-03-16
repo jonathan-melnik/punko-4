@@ -7,40 +7,62 @@ import { gameConfig } from "../config/game-config.js";
 
 const MUSIC_KEY = "music/Punkoio_Nivel1_Waves";
 const TEST_SFX_ASSETS = [
-    // alien/appear
-    // { key: "sfx/alien/appear-1", path: "sfx/tests/alien/appear/Card_Game_Abilities_Air_03.mp3" },
-    { key: "sfx/alien/appear-2", path: "sfx/tests/alien/appear/Powerful Dash 1.ogg" },
-    // { key: "sfx/alien/appear-3", path: "sfx/tests/alien/appear/Puzzle_Game_Bonus_Bubble_Large_02.mp3" },
-    // { key: "sfx/alien/appear-4", path: "sfx/tests/alien/appear/Puzzle_Game_Whoosh_04.mp3" },
-    // alien/shoot
-    { key: "sfx/alien/shoot-1", path: "sfx/tests/alien/shoot/slow_frequency_and_v_#4-1772730149385.ogg" },
-    // click-boosters-menu (single-level folder)
+    // click-boosters-menu
     { key: "sfx/click-boosters-menu-1", path: "sfx/tests/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
-    // evolve (single-level folder)
+    // evolve
     { key: "sfx/evolve-1", path: "sfx/tests/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
-    // { key: "sfx/evolve-2", path: "sfx/tests/evolve/Builder_Game_Magic_Buff_Fire_3.wav" },
-    // { key: "sfx/evolve-3", path: "sfx/tests/evolve/Puzzle_Game_Item_Use_02.mp3" },
-    // { key: "sfx/evolve-4", path: "sfx/tests/evolve/Puzzle_Game_Magic_Bubble_02.mp3" },
-    // { key: "sfx/evolve-5", path: "sfx/tests/evolve/Puzzle_Game_Upgrade_Big_01.mp3" },
-    // jack/appear
-    // { key: "sfx/jack/appear-1", path: "sfx/tests/jack/appear/Builder_Game_Metal_Power_Up_Item_3.wav" },
-    // jack/shoot    
-    // { key: "sfx/jack/shoot-1", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_1.wav" },
-    { key: "sfx/jack/shoot-2", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_2.ogg" },
-    // { key: "sfx/jack/shoot-3", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_3.wav" },
-    // { key: "sfx/jack/shoot-4", path: "sfx/tests/jack/shoot/Builder_Game_Magic_Fire_Work_4.wav" },
-    // { key: "sfx/jack/shoot-5", path: "sfx/tests/jack/shoot/Card_Game_Action_Blow_Wind_02.mp3" },
-    // punko/shoot
-    { key: "sfx/punko/shoot-1", path: "sfx/tests/punko/shoot/Card_Game_Effect_Poof_02.ogg" },
-    // razor/appear
-    { key: "sfx/razor/appear-1", path: "sfx/tests/razor/appear/Quest_Game_Collect_Undead_Material_Item_Organic_1.ogg" },
-    { key: "sfx/razor/appear-2", path: "sfx/tests/razor/appear/Goo Harvest 1.ogg" },
-    // razor/shoot
-    { key: "sfx/razor/shoot-1", path: "sfx/tests/razor/shoot/Bubble Cannon 1.ogg" },
-    { key: "sfx/razor/shoot-2", path: "sfx/tests/razor/shoot/Builder_Game_Fireworks_Crackle_6.ogg" },
+    // fireball/explosion
+    { key: "sfx/fireball/explosion-1", path: "sfx/tests/fireball/explosion/Fantasy_Game_Magic_Lightning_5_Blast_Electric_Zap_Spell.wav" },
+    { key: "sfx/fireball/explosion-2", path: "sfx/tests/fireball/explosion/fire_explosion_#4-1773618763881.mp3" },
+    { key: "sfx/fireball/explosion-3", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618818996.mp3" },
+    { key: "sfx/fireball/explosion-4", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618836622.mp3" },
+    { key: "sfx/fireball/explosion-5", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618857004.mp3" },
+    { key: "sfx/fireball/explosion-6", path: "sfx/tests/fireball/explosion/fireball_explosion,__#3-1773618841258.mp3" },
+    // fireball/launch
+    { key: "sfx/fireball/launch-1", path: "sfx/tests/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_B.wav" },
+    { key: "sfx/fireball/launch-2", path: "sfx/tests/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_E.wav" },
+    { key: "sfx/fireball/launch-3", path: "sfx/tests/fireball/launch/Fantasy_Game_Magic_Ice_Instant_Cast_Spell_C.wav" },
+    { key: "sfx/fireball/launch-4", path: "sfx/tests/fireball/launch/Quest_Game_Magic_Fire_Spell_Flame_Cast_Hit_3.mp3" },
+    { key: "sfx/fireball/launch-5", path: "sfx/tests/fireball/launch/Quest_Game_Magic_Fire_Strike_Burn_Spell_4.mp3" },
+    // lightning-bolt/electrified
+    { key: "sfx/lightning-bolt/electrified-1", path: "sfx/tests/lightning-bolt/electrified/electricity,_cartoon_#1-1773616676557.mp3" },
+    { key: "sfx/lightning-bolt/electrified-2", path: "sfx/tests/lightning-bolt/electrified/electricity_#3-1773616657226.mp3" },
+    { key: "sfx/lightning-bolt/electrified-3", path: "sfx/tests/lightning-bolt/electrified/electricity_#4-1773616651988.mp3" },
+    // lightning-bolt/strike
+    { key: "sfx/lightning-bolt/strike-1", path: "sfx/tests/lightning-bolt/strike/cartoon_lightning_bo_#1-1773616230478.mp3" },
+    { key: "sfx/lightning-bolt/strike-2", path: "sfx/tests/lightning-bolt/strike/cartoon_lightning_bo_#2-1773616086777.mp3" },
+    { key: "sfx/lightning-bolt/strike-3", path: "sfx/tests/lightning-bolt/strike/videogame,_zombie_en_#3-1773616367298.mp3" },
+    { key: "sfx/lightning-bolt/strike-4", path: "sfx/tests/lightning-bolt/strike/videogame_lightning__#3-1773616264176.mp3" },
+    { key: "sfx/lightning-bolt/strike-5", path: "sfx/tests/lightning-bolt/strike/zombie_enemies_zappe_#3-1773616462425.mp3" },
     // music
     { key: "sfx/music-1", path: "sfx/tests/music/Siege_Protocol.ogg" },
-    // { key: "sfx/music-2", path: "sfx/tests/music/Siegebreaker_Protocol.mp3" },
+    // punko/shoot
+    { key: "sfx/punko/shoot-1", path: "sfx/tests/punko/shoot/Card_Game_Effect_Poof_02.ogg" },
+    { key: "sfx/punko/shoot-2", path: "sfx/tests/punko/shoot/Card_Game_Play_Punch_Fire_01.mp3" },
+    { key: "sfx/punko/shoot-3", path: "sfx/tests/punko/shoot/Puzzle_Game_Click_Fire_Poof_04.mp3" },
+    { key: "sfx/punko/shoot-4", path: "sfx/tests/punko/shoot/gunshot_cartoon_#1-1773618025971.mp3" },
+    { key: "sfx/punko/shoot-5", path: "sfx/tests/punko/shoot/shotgun_shot_#4-1773617979140.mp3" },
+    // snowball
+    { key: "sfx/snowball-1", path: "sfx/tests/snowball/Frozen Ice Hit Spell Whoosh 1.mp3" },
+    { key: "sfx/snowball-2", path: "sfx/tests/snowball/constant_f_sound_mad_#1-1773615153383.mp3" },
+    { key: "sfx/snowball-3", path: "sfx/tests/snowball/constant_f_sound_mad_#2-1773615285283.mp3" },
+    { key: "sfx/snowball-4", path: "sfx/tests/snowball/constant_f_sound_mad_#2-1773615306309.mp3" },
+    // volley-of-arrows/kill
+    { key: "sfx/volley-of-arrows/kill-1", path: "sfx/tests/volley-of-arrows/kill/Fantasy_Game_Attack_Weapon_Impact.wav" },
+    // volley-of-arrows/miss
+    { key: "sfx/volley-of-arrows/miss-1", path: "sfx/tests/volley-of-arrows/miss/Quest_Game_Transition_Whoosh_2_Light.mp3" },
+    { key: "sfx/volley-of-arrows/miss-2", path: "sfx/tests/volley-of-arrows/miss/Quest_Game_Weapon_Arrow_Impact_1.mp3" },
+    // volley-of-arrows/shoot
+    { key: "sfx/volley-of-arrows/shoot-1", path: "sfx/tests/volley-of-arrows/shoot/Builder_Game_Weapon_Arrow_Fire_1.wav" },
+    { key: "sfx/volley-of-arrows/shoot-2", path: "sfx/tests/volley-of-arrows/shoot/Fantasy_Game_Attack_Fire_Arrow.wav" },
+    { key: "sfx/volley-of-arrows/shoot-3", path: "sfx/tests/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_1_Light.mp3" },
+    { key: "sfx/volley-of-arrows/shoot-4", path: "sfx/tests/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_2_Light.mp3" },
+    // zombie-boss
+    { key: "sfx/zombie-boss-1", path: "sfx/tests/zombie-boss/Fantasy_Game_Attack_Creature_Growl_2.wav" },
+    { key: "sfx/zombie-boss-2", path: "sfx/tests/zombie-boss/zombie_boss_growl,_d_#1-1773617588396.mp3" },
+    { key: "sfx/zombie-boss-3", path: "sfx/tests/zombie-boss/zombie_boss_growl,_d_#4-1773617582530.mp3" },
+    { key: "sfx/zombie-boss-4", path: "sfx/tests/zombie-boss/zombie_boss_growl_#2-1773617491913.mp3" },
+    { key: "sfx/zombie-boss-5", path: "sfx/tests/zombie-boss/zombie_boss_growl_de_#1-1773617530635.mp3" },
 ];
 
 class SoundManager {
@@ -389,6 +411,29 @@ class SoundManager {
         }
 
         this.scene.sound.play(key, defaultConfig);
+    }
+
+    /**
+     * Play a sound effect after a delay, using the scene's game time (delay does not advance when game is paused).
+     * @param {string} key - The audio key to play
+     * @param {number} delayMs - Delay in milliseconds (game time)
+     * @param {Object} config - Optional config object (volume, etc.)
+     * @returns {Phaser.Time.TimerEvent | null} The timer event, or null. Use scene.time.removeEvent() to cancel before it fires.
+     */
+    playSoundDelayed(key, delayMs, config = {}) {
+        if (!gameConfig.isSoundEnabled) {
+            return null;
+        }
+
+        if (!this.scene) {
+            console.warn("SoundManager: Scene not initialized.");
+            return null;
+        }
+
+        const delay = Math.max(0, Number(delayMs) || 0);
+        return this.scene.time.delayedCall(delay, () => {
+            this.playSound(key, config);
+        });
     }
 
     /**

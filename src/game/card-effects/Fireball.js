@@ -6,6 +6,7 @@ import { ProjectileMovementStraightDirection } from "../projectile-movement/Proj
 import { CardId } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const DEFAULT_FIREBALL_DAMAGE = getSpellDamageByLevel(CardId.Fireball, 1);
 
@@ -125,6 +126,7 @@ export class Fireball {
         }
         this.pendingDestroy = true;
         this.destroyAtTime = this.scene.time.now + 50;
+        soundManager.playSoundDelayed("sfx/fireball/explosion-6", 0);
     }
 
     finalizeDestroy() {

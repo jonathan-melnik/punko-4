@@ -7,6 +7,7 @@ import { getCardLevelConfig } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { Fireball } from "./Fireball.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const AUTO_PROJECTILE_INTERVAL_MS = 5000;
 const MIN_X_SPACING = 50;
@@ -92,6 +93,8 @@ export class FireballEffectSystem {
             fireball.create();
             this.projectiles.push(fireball);
         });
+        soundManager.playSoundDelayed("sfx/fireball/launch-1", 250);
+
     }
 
     updateSpawner(delta) {

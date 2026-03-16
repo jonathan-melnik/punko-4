@@ -5,6 +5,7 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { CardId } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const DEFAULT_STRIKE_RADIUS = 30;
 const DEFAULT_VOLLEY_DAMAGE = getSpellDamageByLevel(CardId.VolleyOfArrows, 1);
@@ -51,12 +52,22 @@ export class VolleyOfArrows {
         }
         this.scheduleImpact();
         this.scheduleDestroy();
+
+        soundManager.playSoundDelayed("sfx/volley-of-arrows/shoot-4", 100, { volume: 0.3 });
     }
 
     scheduleImpact() {
         this.scene.time.delayedCall(this.impactDelayMs, () => {
             if (!this.isActive) return;
-            this.killEnemiesInRadius();
+            const hitCount = this.killEnemiesInRadius();
+            if (hitCount > 0) {
+                soundManager.playSound("sfx/volley-of-arrows/kill-1", { volume: 0.25 });
+            } else {
+                soundManager.playSound(
+                    "sfx/volley-of-arrows/miss-2",
+                    { volume: 0.15 }
+                );
+            }
         });
     }
 
@@ -68,6 +79,7 @@ export class VolleyOfArrows {
 
     killEnemiesInRadius() {
         const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        let hitCount = 0;
         for (const enemy of enemies) {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
 
@@ -76,7 +88,9 @@ export class VolleyOfArrows {
             if (distance > this.radius + enemyHitRadius) continue;
 
             this.applyNormalDamage(enemy);
+            hitCount += 1;
         }
+        return hitCount;
     }
 
     applyNormalDamage(enemy) {
