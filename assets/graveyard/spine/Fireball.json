@@ -1,11 +1,11 @@
 {
 "skeleton": {
-	"hash": "e5av/g0WKrI",
+	"hash": "eRXZd0UaaaM",
 	"spine": "4.2.43",
-	"x": -115.11,
-	"y": -207.01,
-	"width": 230,
-	"height": 414,
+	"x": -33.03,
+	"y": -88.48,
+	"width": 66,
+	"height": 168.5,
 	"images": "../Fireball/",
 	"audio": "D:/AgonaleaGame/Animaciones/FIREBALL/V01/Fireball"
 },
@@ -222,58 +222,6 @@
 			},
 			"Fireball-dustfireball7": {
 				"Fireball/dustMegafireball": { "width": 33, "height": 43 }
-			},
-			"Fireball-impactfireball": {
-				"Fireball/impactfireball": { "x": -0.07, "y": -0.35, "width": 205, "height": 209 }
-			},
-			"Fireball-impactfireball2": {
-				"Fireball/impactfireball": { "x": -0.07, "y": -0.35, "width": 205, "height": 209 }
-			},
-			"Fireball-impactfireball3": {
-				"Fireball/impactfireball": { "x": -0.07, "y": -0.35, "width": 205, "height": 209 }
-			}
-		}
-	},
-	{
-		"name": "Mega",
-		"bones": [ "dustMega_1", "dustMega_2", "dustMega_3", "impactMega", "MegaTail0", "MegaTail1", "MegaTail2", "MegaTail3", "MegaTail4", "MegaTail5", "Mega_body_Bone", "Mega_dustTail_Bone", "Mega_light_Bone", "Mega_stroke_Bone", "TxtMega_Bone" ],
-		"attachments": {
-			"Fireball-bodyDefault": {
-				"body": { "name": "Fireball/bodyMegafireball", "width": 276, "height": 266 }
-			},
-			"Fireball-dustTailDefault": {
-				"dustTail": {
-					"name": "Fireball/dustTailMegafireball",
-					"type": "mesh",
-					"uvs": [ 0, 0.03742, 0.27277, 0.86376, 0.30646, 0.63294, 0.3577, 0.78766, 0.40972, 0.68675, 0.51854, 1, 0.6216, 0.65683, 0.66531, 0.76806, 0.71095, 0.67437, 0.76763, 0.87933, 0.99995, 0.04834, 1, 0, 0.84283, 0, 0.77422, 0, 0.70873, 0, 0.54944, 0, 0.40735, 0, 0.33621, 0, 0.26719, 0, 0.17295, 0, 0, 0, 0.42509, 0.52974, 0.372, 0.6361, 0.27977, 0.4503, 0.25123, 0.60442, 0.52466, 0.802, 0.62416, 0.50661, 0.66869, 0.62618, 0.73614, 0.48408, 0.76384, 0.70016 ],
-					"triangles": [ 0, 20, 19, 10, 12, 11, 23, 18, 17, 28, 14, 13, 13, 12, 28, 15, 14, 26, 16, 15, 21, 0, 19, 24, 23, 19, 18, 17, 16, 21, 12, 10, 29, 10, 9, 29, 9, 8, 29, 7, 6, 27, 8, 7, 27, 5, 25, 6, 4, 25, 5, 22, 4, 3, 22, 3, 2, 1, 24, 2, 0, 24, 1, 28, 12, 29, 26, 14, 27, 21, 15, 25, 23, 24, 19, 22, 23, 17, 22, 17, 21, 14, 28, 27, 23, 2, 24, 23, 22, 2, 25, 15, 26, 6, 26, 27, 4, 22, 21, 8, 27, 28, 21, 25, 4, 8, 28, 29, 26, 6, 25 ],
-					"vertices": [ 1, 7, 18.72, -115.71, 1, 1, 19, 0.29, 17.4, 1, 1, 23, -46.35, -132.75, 1, 1, 20, -0.98, 6.46, 1, 1, 23, -22.72, -149.71, 1, 1, 21, 1.6, 9.04, 1, 1, 23, 26.08, -140.73, 1, 1, 22, 0.09, 10.21, 1, 1, 23, 46.59, -146.35, 1, 1, 11, 0.55, 11.11, 1, 1, 7, 22.13, 114.28, 1, 1, 7, 7.05, 114.29, 1, 1, 7, 7.05, 78.15, 1, 1, 7, 7.05, 62.37, 1, 1, 7, 7.05, 47.3, 1, 1, 7, 7.05, 10.67, 1, 1, 7, 7.05, -22.02, 1, 1, 7, 7.05, -38.38, 1, 1, 7, 7.05, -54.25, 1, 1, 7, 7.05, -75.93, 1, 1, 7, 7.05, -115.71, 1, 1, 23, -18.83, -100.75, 1, 1, 20, 2.65, 53.72, 1, 1, 23, -52.07, -75.72, 1, 1, 19, -4.08, 98.36, 1, 1, 21, 3.45, 70.8, 1, 1, 23, 27.01, -93.87, 1, 1, 22, 1.19, 54.47, 1, 1, 23, 52.81, -87.02, 1, 1, 11, 0.08, 67.01, 1 ],
-					"hull": 21,
-					"edges": [ 0, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 0, 40, 38, 40, 28, 30, 22, 24, 34, 36, 36, 38, 30, 32, 32, 34, 24, 26, 26, 28, 8, 42, 42, 32, 6, 44, 44, 34, 4, 46, 46, 36, 2, 48, 48, 38, 10, 50, 50, 30, 12, 52, 14, 54, 54, 28, 16, 56, 56, 26, 18, 58, 58, 24 ],
-					"width": 230,
-					"height": 312
-				}
-			},
-			"Fireball-lightMegafireball": {
-				"lightMegafireball": { "name": "Fireball/lightMegafireball", "x": -0.01, "y": 0.06, "width": 346, "height": 632 }
-			},
-			"Fireball-paffFireball": {
-				"txt": { "name": "Fireball/plumFireball", "x": 0.5, "width": 245, "height": 94 }
-			},
-			"Fireball-shadowMegafireball": {
-				"Shadow": { "name": "Fireball/shadowMegafireball", "width": 239, "height": 139 }
-			},
-			"Fireball-strokeDefault": {
-				"stroke": { "name": "Fireball/strokeMegafireball", "x": -0.35, "y": -0.31, "width": 236, "height": 229 }
-			},
-			"MaskMegaShadow": {
-				"MaskMegaShadow": {
-					"type": "clipping",
-					"end": "MaskMegaShadow",
-					"vertexCount": 86,
-					"vertices": [ -110.22, -3.63, -109.72, 5.45, -108.15, 12.19, -106.22, 17.61, -99.93, 22.91, -94.12, 26.89, -92.2, 33.63, -88.92, 41.02, -90.56, 49.62, -90.86, 55.99, -88.86, 60.7, -84.27, 66.95, -80.5, 70.44, -76.81, 73.3, -65.4, 73.06, -57.97, 78.97, -48.26, 85.35, -41.05, 99.05, -34.35, 103.03, -24.77, 106.08, -12.57, 106.1, -0.34, 98.43, 9.77, 98.22, 19.5, 97.51, 32.91, 102.71, 41.38, 101.4, 47.83, 97.78, 54.21, 93.6, 55.79, 87.94, 56.97, 81.98, 63.94, 76.58, 72.17, 67.7, 86.66, 65.28, 91.79, 60.86, 96.66, 54.15, 99.77, 48.05, 101.45, 41.02, 100.01, 32.33, 97.55, 24.02, 99.45, 17.65, 100.53, 10.45, 105.68, 4.62, 109.51, -0.23, 110.92, -7.8, 110.16, -16.17, 108.24, -22.37, 102.46, -26.59, 96.58, -30.37, 92.62, -40.46, 94.06, -48.97, 94.91, -58.33, 93.75, -63.66, 88.11, -71.24, 82.92, -76.28, 76.81, -80.61, 59.95, -81.42, 54.13, -85.34, 48.94, -88.96, 46.74, -94.88, 43.83, -100.32, 39.36, -103.79, 31.37, -107.08, 23.22, -108.3, 16.99, -104.72, 10.98, -100.76, -1.23, -100.36, -12.76, -99.7, -18.29, -102.26, -24.49, -105.58, -33.32, -105.19, -42.2, -101.24, -49.15, -97.14, -51.77, -94.75, -57.08, -81.97, -62.73, -77.51, -68.17, -72.36, -75.47, -71.31, -81.14, -70.23, -85.87, -66.72, -91.01, -59.92, -93.96, -52.3, -94.32, -48.74, -90.84, -40.26, -93.23, -33.21, -95.16, -25.43, -108.82, -10.6 ],
-					"color": "ce3a3aff"
-				}
 			}
 		}
 	},
@@ -290,9 +238,6 @@
 			"Fireball-lightMinifireball": {
 				"lightMinifireball": { "name": "Fireball/lightMinifireball", "x": -0.03, "y": 0.02, "width": 66, "height": 160 }
 			},
-			"Fireball-paffFireball": {
-				"txt": { "name": "Fireball/pimFireball", "width": 80, "height": 36 }
-			},
 			"Fireball-shadowMegafireball": {
 				"Shadow": { "name": "Fireball/shadowMinifireball", "x": -2.84, "y": -33.14, "width": 42, "height": 30 }
 			},
@@ -305,39 +250,6 @@
 					"end": "MaskMiniShadow",
 					"vertexCount": 16,
 					"vertices": [ -13.24, 3.01, -13.14, 8.2, -4.46, 16.63, -3.33, 16.65, -0.84, 14.71, 5.76, 14.8, 16.54, 4.99, 16.71, -4.99, 15.71, -5.02, 11.88, -11.39, 11.63, -13.64, 3.77, -16.72, 0.72, -14.63, -6, -14.02, -15.12, -5.04, -15.1, 1.68 ],
-					"color": "ce3a3aff"
-				}
-			}
-		}
-	},
-	{
-		"name": "Normal",
-		"bones": [ "dustDefault_1", "dustDefault_2", "impactDefault", "Normal_body_Bone", "Normal_DustTail_Bone", "Normal_light_Bone", "Normal_stroke_Bone", "TxtDefault_Bone" ],
-		"attachments": {
-			"Fireball-bodyDefault": {
-				"body": { "name": "Fireball/bodyNormalfireball", "width": 108, "height": 102 }
-			},
-			"Fireball-dustTailDefault": {
-				"dustTail": { "name": "Fireball/dustTailNormalfireball", "x": -0.71, "y": -95.65, "width": 113, "height": 181 }
-			},
-			"Fireball-lightDefaultlfireball": {
-				"lightNormalfireball": { "name": "Fireball/lightNormalfireball", "x": -0.11, "y": -0.01, "width": 230, "height": 414 }
-			},
-			"Fireball-paffFireball": {
-				"txt": { "name": "Fireball/paffFireball", "width": 150, "height": 68 }
-			},
-			"Fireball-shadowMegafireball": {
-				"Shadow": { "name": "Fireball/shadowNormalfireball", "x": -1.85, "y": -18.72, "width": 136, "height": 82 }
-			},
-			"Fireball-strokeDefault": {
-				"stroke": { "name": "Fireball/strokeNormalfireball", "x": -0.35, "y": -0.31, "width": 117, "height": 111 }
-			},
-			"MaskNormalShadow": {
-				"MaskNormalShadow": {
-					"type": "clipping",
-					"end": "MaskNormalShadow",
-					"vertexCount": 34,
-					"vertices": [ -43.09, -17.39, -44.49, -12.74, -52.94, -6.67, -48.94, 17.36, -41.01, 20.75, -36.65, 27.59, -32.65, 32.63, -32.21, 40.41, -14.94, 50.05, -7.53, 45.93, 1.58, 46.5, 9.89, 45.45, 16.19, 49, 37.27, 37.23, 37.61, 27.97, 41.76, 22.4, 44.16, 16.55, 46.55, 9.8, 52.19, 2.69, 50.01, -14.77, 44.92, -16.58, 40.91, -24.32, 36.03, -30.82, 35.81, -38.1, 15.62, -50.08, 8.53, -46.52, 3.97, -46.91, -4.59, -46.74, -11.51, -45.72, -17.48, -48.22, -32.04, -39.54, -32.62, -32.75, -36.75, -28.37, -40.05, -23.27 ],
 					"color": "ce3a3aff"
 				}
 			}

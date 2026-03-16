@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "LVuVZ1jVVNQ",
+	"hash": "6d9QLBDBJLA",
 	"spine": "4.2.43",
 	"x": -106.03,
 	"y": -223.8,
@@ -91,96 +91,6 @@
 ],
 "skins": [
 	{
-		"name": "Mega",
-		"attachments": {
-			"Snowball-Mega-ballMegaSnowball": {
-				"BallMega_1": { "name": "Snowball/Mega/ballMegaSnowball", "width": 38, "height": 37 }
-			},
-			"Snowball-Mega-ballMegaSnowball2": {
-				"BallMega_2": { "name": "Snowball/Mega/ballMegaSnowball", "scaleX": 0.75, "scaleY": 0.75, "width": 38, "height": 37 }
-			},
-			"Snowball-Mega-ballMegaSnowball3": {
-				"BallMega_3": { "name": "Snowball/Mega/ballMegaSnowball", "scaleX": 0.5, "scaleY": 0.5, "width": 38, "height": 37 }
-			},
-			"Snowball-Mega-bodyMegaSnowball": {
-				"BodyMega": { "name": "Snowball/Mega/bodyMegaSnowball", "width": 239, "height": 244 }
-			},
-			"Snowball-Mega-fxMegaSnowball": {
-				"FxMega": { "name": "Snowball/Mega/fxMegaSnowball", "y": -76.81, "width": 279, "height": 159 }
-			},
-			"Snowball-Mega-lightMegaSnowball": {
-				"LightMega": { "name": "Snowball/Mega/lightMegaSnowball", "width": 423, "height": 396 }
-			},
-			"Snowball-Mega-snowMegaSnowball": {
-				"SnowMega_1": { "name": "Snowball/Mega/snowMegaSnowball", "width": 46, "height": 44 }
-			},
-			"Snowball-Mega-snowMegaSnowball2": {
-				"SnowMega_2": { "name": "Snowball/Mega/snowMegaSnowball", "scaleX": 0.65, "scaleY": 0.65, "width": 46, "height": 44 }
-			},
-			"Snowball-Mega-snowMegaSnowball3": {
-				"SnowMega_3": { "name": "Snowball/Mega/snowMegaSnowball", "scaleX": 0.45, "scaleY": 0.45, "width": 46, "height": 44 }
-			},
-			"Snowball-Mega-tailMegaSnowball": {
-				"TailMega": {
-					"name": "Snowball/Mega/tailMegaSnowball",
-					"type": "mesh",
-					"uvs": [ 0.02108, 0.0427, 0.52032, 1, 0.52444, 1, 0.52772, 0.99991, 0.97906, 0.07834, 1, 0.03216, 0.90786, 0.0292, 0.51428, 0.01654, 0.10317, 0.00332, 0, 0, 0.5239, 0.94764, 0.12251, 0.04672, 0.51473, 0.06029, 0.88944, 0.07327, 0.50436, 0.9473, 0.54162, 0.94779 ],
-					"triangles": [ 4, 3, 15, 3, 10, 15, 1, 0, 14, 1, 14, 10, 3, 2, 10, 0, 11, 14, 2, 1, 10, 4, 15, 13, 13, 15, 12, 12, 15, 10, 10, 14, 12, 14, 11, 12, 13, 6, 4, 4, 6, 5, 6, 13, 7, 11, 7, 12, 13, 12, 7, 0, 8, 11, 11, 8, 7, 0, 9, 8 ],
-					"vertices": [ 1, 34, -110.62, -0.88, 1, 1, 35, 13.26, -13.12, 1, 1, 34, 1.63, -470.93, 1, 1, 36, -13.13, -13.1, 1, 1, 34, 103.01, -18.38, 1, 1, 34, 107.68, 4.3, 1, 1, 34, 87.14, 5.75, 1, 1, 34, -0.63, 11.97, 1, 1, 34, -92.31, 18.46, 1, 1, 34, -115.32, 20.09, 1, 1, 34, 1.51, -445.22, 1, 1, 34, -88, -2.85, 1, 1, 34, -0.53, -9.51, 1, 1, 34, 83.03, -15.89, 1, 1, 35, 9.7, 12.75, 1, 1, 36, -10.03, 12.52, 1 ],
-					"hull": 10,
-					"edges": [ 4, 6, 4, 2, 10, 12, 12, 14, 4, 20, 14, 16, 16, 18, 2, 0, 0, 18, 16, 22, 0, 22, 14, 24, 24, 20, 22, 24, 12, 26, 24, 26, 6, 8, 8, 10, 26, 8, 20, 28, 28, 22, 20, 30, 30, 26, 28, 2, 30, 6 ],
-					"width": 223,
-					"height": 491
-				}
-			},
-			"Snowball-Mega-tailMegaSnowball2": {
-				"TailMega": {
-					"name": "Snowball/Mega/tailMegaSnowball",
-					"type": "mesh",
-					"uvs": [ 0.52986, 0.99985, 0.98938, 0.05024, 1, 0.02763, 0.96052, 0.02676, 0.54436, 0.01504, 0.04213, 0.00161, 0, 0, 0.00461, 0.01939, 0.51787, 1, 0.52428, 1, 0.52433, 0.95546, 0.04744, 0.02055, 0.50865, 0.95554, 0.53771, 0.95563, 0.54391, 0.03617, 0.95204, 0.04901 ],
-					"triangles": [ 8, 7, 12, 10, 8, 12, 1, 0, 13, 0, 10, 13, 7, 11, 12, 9, 8, 10, 9, 10, 0, 1, 13, 15, 15, 13, 14, 10, 12, 14, 13, 10, 14, 14, 12, 11, 15, 3, 1, 1, 3, 2, 3, 15, 4, 15, 14, 4, 14, 11, 4, 7, 5, 11, 11, 5, 4, 7, 6, 5 ],
-					"vertices": [ 1, 38, -16.82, -30.36, 1, 1, 37, 105.32, -4.58, 1, 1, 37, 107.68, 6.52, 1, 1, 37, 98.88, 6.95, 1, 1, 37, 6.07, 12.7, 1, 1, 37, -105.92, 19.3, 1, 1, 37, -115.32, 20.09, 1, 1, 37, -114.29, 10.57, 1, 1, 39, 17.78, -30.6, 1, 1, 37, 1.6, -470.91, 1, 1, 37, 1.61, -449.04, 1, 1, 37, -104.74, 10, 1, 1, 39, 15.72, -8.77, 1, 1, 38, -15.07, -8.63, 1, 1, 37, 5.98, 2.33, 1, 1, 37, 96.99, -3.97, 1 ],
-					"hull": 10,
-					"edges": [ 0, 18, 16, 18, 20, 18, 4, 6, 6, 8, 20, 24, 24, 22, 26, 20, 8, 10, 10, 12, 22, 10, 12, 14, 14, 16, 14, 22, 8, 28, 28, 20, 22, 28, 6, 30, 30, 26, 28, 30, 0, 2, 2, 4, 30, 2, 24, 16, 26, 0 ],
-					"width": 223,
-					"height": 491
-				}
-			},
-			"Snowball-Mega-tailMegaSnowball3": {
-				"TailMega": { "name": "Snowball/Mega/tailMegaSnowball", "x": -3.82, "y": -225.41, "width": 223, "height": 491 }
-			}
-		}
-	},
-	{
-		"name": "Mini",
-		"attachments": {
-			"Snowball-Mini-bodyMiniSnowball": {
-				"BodyMini": { "name": "Snowball/Mini/bodyMiniSnowball", "width": 38, "height": 39 }
-			},
-			"Snowball-Mini-fxMiniSnowball": {
-				"FxMini": { "name": "Snowball/Mini/fxMiniSnowball", "y": -12, "width": 46, "height": 26 }
-			},
-			"Snowball-Mini-lightMiniSnowball": {
-				"LightMini": { "name": "Snowball/Mini/lightMiniSnowball", "width": 77, "height": 77 }
-			},
-			"Snowball-Mini-snowMiniSnowball": {
-				"SnowMini_1": { "name": "Snowball/Mini/snowMiniSnowball", "width": 12, "height": 11 }
-			},
-			"Snowball-Mini-snowMiniSnowball2": {
-				"SnowMini_2": { "name": "Snowball/Mini/snowMiniSnowball", "scaleX": 0.65, "scaleY": 0.65, "width": 12, "height": 11 }
-			},
-			"Snowball-Mini-snowMiniSnowball3": {
-				"SnowMini_3": { "name": "Snowball/Mini/snowMiniSnowball", "scaleX": 0.5, "scaleY": 0.5, "width": 12, "height": 11 }
-			},
-			"Snowball-Mini-tailMiniSnowball": {
-				"TailMini": { "name": "Snowball/Mini/tailMiniSnowball", "x": -0.66, "y": -46.81, "width": 35, "height": 101 }
-			},
-			"Snowball-Mini-tailMiniSnowball2": {
-				"TailMini": { "name": "Snowball/Mini/tailMiniSnowball", "x": -0.66, "y": -46.81, "width": 35, "height": 101 }
-			}
-		}
-	},
-	{
 		"name": "Normal",
 		"attachments": {
 			"Snowball-Normal-ballNormalSnowball": {
@@ -218,7 +128,7 @@
 					"name": "Snowball/Normal/TailNormalSnowball",
 					"type": "mesh",
 					"uvs": [ 0.53414, 0.99999, 0.54104, 1, 0.98884, 0.05619, 1, 0.03023, 0.9447, 0.02856, 0.55168, 0.01672, 0.0728, 0.00228, 0, 9.0E-5, 0.01238, 0.02766, 0.5244, 1, 0.5504, 0.04299, 0.5072, 0.92971, 0.93241, 0.05449, 0.55278, 0.93016, 0.53273, 0.92997, 0.08434, 0.0298 ],
-					"triangles": [ 9, 8, 11, 9, 11, 14, 2, 1, 13, 13, 1, 14, 8, 15, 11, 9, 14, 0, 2, 13, 12, 1, 0, 14, 12, 13, 10, 10, 13, 14, 14, 11, 10, 11, 15, 10, 12, 4, 2, 2, 4, 3, 4, 12, 5, 12, 10, 5, 10, 15, 5, 8, 6, 15, 15, 6, 5, 8, 7, 6 ],
+					"triangles": [ 9, 11, 14, 9, 8, 11, 13, 1, 14, 2, 1, 13, 8, 7, 6, 15, 6, 5, 8, 6, 15, 10, 15, 5, 12, 10, 5, 4, 12, 5, 2, 4, 3, 12, 4, 2, 11, 15, 10, 14, 11, 10, 10, 13, 14, 12, 13, 10, 1, 0, 14, 2, 13, 12, 9, 14, 0, 8, 15, 11 ],
 					"vertices": [ 1, 42, 0.93, -223.8, 1, 1, 43, -10.85, -2.05, 1, 1, 42, 50.49, -2.01, 1, 1, 42, 51.71, 4.09, 1, 1, 42, 45.68, 4.48, 1, 1, 42, 2.84, 7.27, 1, 1, 42, -49.35, 10.66, 1, 1, 42, -57.29, 11.17, 1, 1, 42, -55.94, 4.69, 1, 1, 44, 10.45, -1.75, 1, 1, 42, 2.7, 1.09, 1, 1, 44, 8.57, 14.77, 1, 1, 42, 44.34, -1.61, 1, 1, 43, -9.57, 14.36, 1, 1, 42, 0.78, -207.35, 1, 1, 42, -48.1, 4.19, 1 ],
 					"hull": 10,
 					"edges": [ 2, 0, 0, 18, 14, 16, 10, 20, 2, 4, 4, 6, 4, 24, 24, 20, 24, 26, 22, 18, 26, 2, 0, 28, 22, 28, 28, 26, 16, 18, 16, 30, 30, 20, 30, 22, 10, 12, 12, 14, 30, 12, 6, 8, 8, 10, 24, 8, 28, 20 ],

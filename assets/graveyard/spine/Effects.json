@@ -1,84 +1,16 @@
 {
-"skeleton": { "hash": "VkYAiQ7hEh8", "spine": "4.2.43", "images": "../Effects/", "audio": "../Effects/" },
+"skeleton": { "hash": "6y94tfmK3xw", "spine": "4.2.43", "images": "../Effects/", "audio": "../Effects/" },
 "bones": [
 	{ "name": "root" },
 	{ "name": "FREEZE", "parent": "root", "x": 0.01, "y": 0.89, "color": "95e9f1ff" },
 	{ "name": "Normal_freeze", "parent": "FREEZE", "color": "41da34ff" },
-	{ "name": "Mega_freeze", "parent": "FREEZE", "color": "f32b2bff" },
-	{ "name": "Mini_freeze", "parent": "FREEZE", "color": "fedc12ff" },
-	{ "name": "SnowSmall_Mini1", "parent": "Mini_freeze", "color": "fedc12ff" },
-	{ "name": "SnowSmall_Mini2", "parent": "Mini_freeze", "color": "fedc12ff" },
-	{ "name": "SnowSmall_Mini3", "parent": "Mini_freeze", "color": "fedc12ff" },
 	{ "name": "SnowSmall_Normal1", "parent": "Normal_freeze", "color": "41da34ff" },
 	{ "name": "SnowBig_Normal1", "parent": "Normal_freeze", "color": "41da34ff" },
 	{ "name": "SnowSmall_Normal2", "parent": "Normal_freeze", "color": "41da34ff" },
 	{ "name": "SnowBig_Normal2", "parent": "Normal_freeze", "color": "41da34ff" },
 	{ "name": "SnowSmall_Normal3", "parent": "Normal_freeze", "color": "41da34ff" },
-	{ "name": "SnowBig_Mega1", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowSmall_Mega2", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowBig_Mega2", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowSmall_Mega3", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowBig_Mega3", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowparticleFreeze_Mega1", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowparticleFreeze_Mega2", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "SnowparticleFreeze_Mega3", "parent": "Mega_freeze", "color": "f32b2bff" },
-	{ "name": "BURNED", "parent": "root", "color": "eca80bff" },
-	{ "name": "Mega_burned", "parent": "BURNED", "color": "f32b2bff" },
-	{ "name": "Mini_burned", "parent": "BURNED", "color": "fedc12ff" },
-	{ "name": "Normal_burned", "parent": "BURNED", "color": "41da34ff" },
-	{ "name": "FireA_Mini1", "parent": "Mini_burned", "color": "fedc12ff" },
-	{ "name": "LigthA1Burned_Mini1", "parent": "FireA_Mini1", "y": 21.26, "color": "fedc12ff" },
-	{ "name": "FireB_Mini1", "parent": "Mini_burned", "color": "fedc12ff" },
-	{ "name": "LigthA1Burned_Mini2", "parent": "FireB_Mini1", "y": 21.26, "color": "fedc12ff" },
-	{ "name": "FireB_Mini2", "parent": "Mini_burned", "color": "fedc12ff" },
-	{ "name": "LigthA1Burned_Mini3", "parent": "FireB_Mini2", "y": 21.26, "color": "fedc12ff" },
-	{ "name": "FireA_Normal1", "parent": "Normal_burned", "color": "41da34ff" },
-	{ "name": "LigthA1Burned_Mini4", "parent": "FireA_Normal1", "y": 21.26, "color": "41da34ff" },
-	{ "name": "FireB_Normal1", "parent": "Normal_burned", "color": "41da34ff" },
-	{ "name": "LigthA1Burned_Mini5", "parent": "FireB_Normal1", "y": 21.26, "color": "41da34ff" },
-	{ "name": "FireA_Normal2", "parent": "Normal_burned", "color": "41da34ff" },
-	{ "name": "LigthA1Burned_Mini6", "parent": "FireA_Normal2", "y": 21.26, "color": "41da34ff" },
-	{ "name": "FireB_Normal2", "parent": "Normal_burned", "color": "41da34ff" },
-	{ "name": "LigthA1Burned_Mini7", "parent": "FireB_Normal2", "y": 21.26, "color": "41da34ff" },
-	{ "name": "FireB_Normal3", "parent": "Normal_burned", "color": "41da34ff" },
-	{ "name": "LigthA1Burned_Mini8", "parent": "FireB_Normal3", "y": 21.26, "color": "41da34ff" },
-	{ "name": "FireB_Normal4", "parent": "Normal_burned", "color": "41da34ff" },
-	{ "name": "LigthA1Burned_Mini9", "parent": "FireB_Normal4", "y": 21.26, "color": "41da34ff" },
-	{ "name": "FireA_Mega1", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini10", "parent": "FireA_Mega1", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireB_Mega1", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini11", "parent": "FireB_Mega1", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireA_Mega2", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini12", "parent": "FireA_Mega2", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireB_Mega2", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini13", "parent": "FireB_Mega2", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireA_Mega3", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini14", "parent": "FireA_Mega3", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireB_Mega3", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini15", "parent": "FireB_Mega3", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "SparkMega1", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "RoteSpark", "parent": "SparkMega1", "color": "f32b2bff" },
-	{ "name": "SparkMega2", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "RoteSpark2", "parent": "SparkMega2", "color": "f32b2bff" },
-	{ "name": "SparkMega3", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "RoteSpark3", "parent": "SparkMega3", "color": "f32b2bff" },
-	{ "name": "SparkMega4", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "RoteSpark4", "parent": "SparkMega4", "color": "f32b2bff" },
-	{ "name": "FireB_Mega4", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini16", "parent": "FireB_Mega4", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireA_Mega4", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini17", "parent": "FireA_Mega4", "y": 21.26, "color": "f32b2bff" },
-	{ "name": "FireA_Mega5", "parent": "Mega_burned", "color": "f32b2bff" },
-	{ "name": "LigthA1Burned_Mini18", "parent": "FireA_Mega5", "y": 21.26, "color": "f32b2bff" },
 	{ "name": "TURN OFF EFFECT", "parent": "root", "color": "000000ff" },
-	{ "name": "Mega_turn_off_effect", "parent": "TURN OFF EFFECT", "color": "f32b2bff" },
-	{ "name": "Mini_turn_off_effect", "parent": "TURN OFF EFFECT", "color": "fedc12ff" },
 	{ "name": "Normal_turn_off_effect", "parent": "TURN OFF EFFECT", "color": "41da34ff" },
-	{ "name": "Smoke4Turnoff_Mini_1", "parent": "Mini_turn_off_effect", "x": 16.1, "y": 11.73, "color": "fedc12ff" },
-	{ "name": "Smoke5Turnoff_Mini_1", "parent": "Mini_turn_off_effect", "x": -23.3, "y": 43.23, "color": "fedc12ff" },
-	{ "name": "Smoke6Turnoff_Mini_2", "parent": "Mini_turn_off_effect", "x": 25.3, "y": 44.91, "color": "fedc12ff" },
-	{ "name": "Smoke4Turnoff_Mini_2", "parent": "Mini_turn_off_effect", "x": -2.02, "y": 56.16, "color": "fedc12ff" },
-	{ "name": "Smoke4Turnoff_Mini_4", "parent": "Mini_turn_off_effect", "x": -9.45, "y": 7.39, "color": "fedc12ff" },
 	{ "name": "Smoke3Turnoff_Normal_1", "parent": "Normal_turn_off_effect", "rotation": -41.7, "x": 28.5, "y": 28.39, "color": "41da34ff" },
 	{ "name": "Smoke2Turnoff_Normal_1", "parent": "Normal_turn_off_effect", "rotation": 26.1, "x": -7.81, "y": 25.14, "color": "41da34ff" },
 	{ "name": "Smoke3Turnoff_Normal_2", "parent": "Normal_turn_off_effect", "x": -17.93, "y": 53.83, "scaleX": -1, "color": "41da34ff" },
@@ -97,560 +29,43 @@
 		"color": "41da34ff"
 	},
 	{ "name": "Smoke4Turnoff_Normal_2", "parent": "Normal_turn_off_effect", "x": 0.03, "y": 73.31, "color": "41da34ff" },
-	{ "name": "Smoke1Turnoff2:Mega_1", "parent": "Mega_turn_off_effect", "rotation": -33.6, "x": 44.35, "y": 130.61, "color": "f32b2bff" },
-	{ "name": "Smoke3Turnoff4Mega_1", "parent": "Mega_turn_off_effect", "rotation": -60, "x": 34.72, "y": 58.08, "color": "f32b2bff" },
-	{ "name": "Smoke2Turnoff2_Mega_2", "parent": "Mega_turn_off_effect", "x": 1.56, "y": 42.3, "scaleX": -1, "color": "f32b2bff" },
-	{
-		"name": "Smoke3Turnoff4Mega_2",
-		"parent": "Mega_turn_off_effect",
-		"rotation": -6.6,
-		"x": -25.77,
-		"y": 122.78,
-		"scaleX": -1,
-		"color": "f32b2bff"
-	},
-	{ "name": "Smoke2Turnoff2_Mega_4", "parent": "Mega_turn_off_effect", "x": 4.05, "y": 138.13, "scaleX": -1, "color": "f32b2bff" },
-	{ "name": "Smoke5Turnoff_Mega_1", "parent": "Mega_turn_off_effect", "x": -22.14, "y": 137.19, "color": "f32b2bff" },
-	{ "name": "Smoke5Turnoff_Mega_2", "parent": "Mega_turn_off_effect", "x": 55.18, "y": 147.74, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_1", "parent": "Mega_turn_off_effect", "x": 43.12, "y": 103.14, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_2", "parent": "Mega_turn_off_effect", "x": 86.24, "y": 83.24, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_3", "parent": "Mega_turn_off_effect", "x": 86.24, "y": 83.24, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_4", "parent": "Mega_turn_off_effect", "x": -0.32, "y": 114.86, "color": "f32b2bff" },
-	{ "name": "Smoke5Turnoff_Mega_3", "parent": "Mega_turn_off_effect", "rotation": -110.4, "x": -33.51, "y": 97.17, "color": "f32b2bff" },
-	{ "name": "Smoke5Turnoff_Mega_4", "parent": "Mega_turn_off_effect", "y": 74.12, "color": "f32b2bff" },
-	{ "name": "Smoke2Turnoff2_Mega_5", "parent": "Mega_turn_off_effect", "x": -47.44, "y": 77.43, "color": "f32b2bff" },
-	{ "name": "Smoke5Turnoff_Mega_6", "parent": "Mega_turn_off_effect", "x": -3.63, "y": 6.12, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_5", "parent": "Mega_turn_off_effect", "x": -53.69, "y": 27.36, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_6", "parent": "Mega_turn_off_effect", "x": -42.32, "y": 7.24, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_7", "parent": "Mega_turn_off_effect", "x": -30.94, "y": 7.24, "color": "f32b2bff" },
-	{ "name": "Smoke5Turnoff_Mega_7", "parent": "Mega_turn_off_effect", "rotation": -163.8, "x": 73.87, "y": 29.9, "color": "f32b2bff" },
-	{ "name": "Smoke6Turnoff1_Mega2", "parent": "Mega_turn_off_effect", "x": 47.37, "y": 13.17, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_8", "parent": "Mega_turn_off_effect", "x": -0.32, "y": 69.65, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_9", "parent": "Mega_turn_off_effect", "x": -15.45, "y": 48.65, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_10", "parent": "Mega_turn_off_effect", "x": 22.74, "y": 89.5, "color": "f32b2bff" },
-	{ "name": "Smoke4Turnoff_Mega_11", "parent": "Mega_turn_off_effect", "x": 41.88, "y": 103.21, "color": "f32b2bff" },
-	{ "name": "EVO LEVEL UP", "parent": "root", "color": "c400ffff" },
-	{ "name": "EVO AURA", "parent": "root", "color": "00ff99ff" },
-	{ "name": "RingEvoLevelUp", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "LightDomeEvoLevelUp", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "DomeEvoLevelUp", "parent": "EVO LEVEL UP", "y": 1.49, "color": "c400ffff" },
-	{ "name": "LinesEvoLevelUp", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "SparkEvoLevelUp1", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "SparkEvoLevelUp2", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "SparkEvoLevelUp3", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "SparkEvoLevelUp4", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "LightEvoLevelUp", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "ArrowEvoLevelUp", "parent": "EVO LEVEL UP", "color": "c400ffff" },
-	{ "name": "01", "parent": "ArrowEvoLevelUp", "x": -11.83, "y": -53.21, "color": "c400ffff" },
-	{ "name": "02", "parent": "ArrowEvoLevelUp", "x": 11.2, "y": -55.39, "color": "c400ffff" },
-	{ "name": "00", "parent": "ArrowEvoLevelUp", "x": -0.12, "y": 18.74, "color": "c400ffff" },
-	{ "name": "ArrowEvoAura1", "parent": "EVO AURA", "color": "00ff99ff" },
-	{ "name": "LightEvoAura", "parent": "EVO AURA", "y": 34.56, "color": "00ff99ff" },
-	{ "name": "SparkEvoAura1", "parent": "EVO AURA", "color": "00ff99ff" },
-	{ "name": "SparkEvoAura2", "parent": "EVO AURA", "color": "00ff99ff" },
-	{ "name": "ArrowEvoAura2", "parent": "EVO AURA", "color": "00ff99ff" },
-	{ "name": "ArrowEvoAura3", "parent": "EVO AURA", "color": "00ff99ff" },
-	{ "name": "ArrowEvoAura4", "parent": "EVO AURA", "color": "00ff99ff" },
-	{ "name": "SparkEvoAura3", "parent": "EVO AURA", "color": "00ff99ff" },
 	{ "name": "PROP DESTRUCTION", "parent": "root" },
 	{ "name": "Normal_PropDestruction", "parent": "PROP DESTRUCTION", "color": "41da34ff" },
 	{ "name": "BigRock1_Normal", "parent": "Normal_PropDestruction", "x": 34.83, "y": -2.25 },
 	{ "name": "MiniRock1_Normal", "parent": "Normal_PropDestruction", "x": 22.28, "y": 43.86 },
 	{ "name": "MediumRock1_Normal", "parent": "Normal_PropDestruction", "x": -34.09, "y": 7.99 },
-	{ "name": "Grass1_Normal", "parent": "Normal_PropDestruction", "x": -26.01, "y": 44.57 },
-	{ "name": "RESURRECTION", "parent": "root", "color": "e43ef0ff" },
-	{ "name": "Resurrection_wave", "parent": "RESURRECTION", "color": "e43ef0ff" },
-	{ "name": "WaveA1Resurrection", "parent": "Resurrection_wave", "x": -4.52, "y": 239.38, "color": "e43ef0ff" },
-	{ "name": "WaveA2Resurrection", "parent": "Resurrection_wave", "x": -4.52, "y": 239.38, "color": "e43ef0ff" },
-	{ "name": "WaveA3Resurrection", "parent": "Resurrection_wave", "x": -4.52, "y": 239.38, "color": "e43ef0ff" },
-	{ "name": "WaveA4Resurrection", "parent": "Resurrection_wave", "x": -4.52, "y": 239.38, "color": "e43ef0ff" },
-	{ "name": "WaveA5Resurrection", "parent": "Resurrection_wave", "x": -4.52, "y": 239.38, "color": "e43ef0ff" },
-	{ "name": "Fx1Resurrection", "parent": "Resurrection_wave", "color": "e43ef0ff" },
-	{ "name": "Fx2Resurrection", "parent": "Resurrection_wave", "color": "e43ef0ff" },
-	{ "name": "LightResurrection", "parent": "Resurrection_wave", "y": 2, "color": "e43ef0ff" },
-	{ "name": "EFFECTIVE_EFFECT", "parent": "root", "color": "f5fe6cff" },
-	{ "name": "Circle_EffectiveEffect", "parent": "EFFECTIVE_EFFECT", "color": "f5fe6cff" },
-	{ "name": "Light_EffectiveEffect", "parent": "EFFECTIVE_EFFECT", "color": "f5fe6cff" },
-	{ "name": "Flash_EffectiveEffect", "parent": "EFFECTIVE_EFFECT", "x": 0.43, "y": 3, "color": "f5fe6cff" },
-	{ "name": "Circle_EffectiveEffect2", "parent": "EFFECTIVE_EFFECT", "color": "f5fe6cff" },
-	{ "name": "CELERITY EFFECT", "parent": "root", "color": "01d629ff" },
-	{ "name": "ArrowCelerityFx1", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "SparkCelerityFx1", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "SparkCelerityFx2", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "ArrowCelerityFx2", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "ArrowCelerityFx3", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "ArrowCelerityFx4", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "SparkCelerityFx3", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "ArrowCelerityFx5", "parent": "CELERITY EFFECT", "color": "01d629ff" },
-	{ "name": "SparkCelerityFx4", "parent": "CELERITY EFFECT", "color": "01d629ff" }
+	{ "name": "Grass1_Normal", "parent": "Normal_PropDestruction", "x": -26.01, "y": 44.57 }
 ],
 "slots": [
-	{ "name": "Effects-Freeze-snowSmallFreeze", "bone": "SnowSmall_Mini1" },
 	{ "name": "Effects-Freeze-snowSmallFreeze4", "bone": "SnowSmall_Normal1" },
-	{ "name": "Effects-Freeze-snowSmallFreeze7", "bone": "SnowSmall_Mega2" },
-	{ "name": "Effects-Freeze-snowSmallFreeze8", "bone": "SnowSmall_Mega3" },
 	{ "name": "Effects-Freeze-snowSmallFreeze6", "bone": "SnowSmall_Normal3" },
 	{ "name": "Effects-Freeze-snowSmallFreeze5", "bone": "SnowSmall_Normal2" },
-	{ "name": "Effects-Freeze-snowSmallFreeze2", "bone": "SnowSmall_Mini2" },
-	{ "name": "Effects-Freeze-snowSmallFreeze3", "bone": "SnowSmall_Mini3" },
 	{ "name": "Effects-Freeze-snowBigFreeze", "bone": "SnowBig_Normal1" },
-	{ "name": "Effects-Freeze-snowBigFreeze3", "bone": "SnowBig_Mega1" },
-	{ "name": "Effects-Freeze-snowBigFreeze4", "bone": "SnowBig_Mega2" },
-	{ "name": "Effects-Freeze-snowBigFreeze5", "bone": "SnowBig_Mega3" },
 	{ "name": "Effects-Freeze-snowBigFreeze2", "bone": "SnowBig_Normal2" },
-	{ "name": "Effects-Freeze-snowparticleFreeze", "bone": "SnowparticleFreeze_Mega1" },
-	{ "name": "Effects-Freeze-snowparticleFreeze2", "bone": "SnowparticleFreeze_Mega2" },
-	{ "name": "Effects-Freeze-snowparticleFreeze3", "bone": "SnowparticleFreeze_Mega3" },
-	{ "name": "Effects-Burned-ligthBurned", "bone": "LigthA1Burned_Mini1" },
-	{ "name": "Effects-Burned-ligthBurned10", "bone": "LigthA1Burned_Mini10" },
-	{ "name": "Effects-Burned-ligthBurned18", "bone": "LigthA1Burned_Mini18" },
-	{ "name": "Effects-Burned-ligthBurned12", "bone": "LigthA1Burned_Mini12" },
-	{ "name": "Effects-Burned-ligthBurned14", "bone": "LigthA1Burned_Mini14" },
-	{ "name": "Effects-Burned-ligthBurned17", "bone": "LigthA1Burned_Mini17" },
-	{ "name": "Effects-Burned-ligthBurned4", "bone": "LigthA1Burned_Mini4" },
-	{ "name": "Effects-Burned-ligthBurned6", "bone": "LigthA1Burned_Mini6" },
-	{ "name": "Effects-Burned-ligthBurned2", "bone": "LigthA1Burned_Mini2" },
-	{ "name": "Effects-Burned-ligthBurned11", "bone": "LigthA1Burned_Mini11" },
-	{ "name": "Effects-Burned-ligthBurned13", "bone": "LigthA1Burned_Mini13" },
-	{ "name": "Effects-Burned-ligthBurned15", "bone": "LigthA1Burned_Mini15" },
-	{ "name": "Effects-Burned-ligthBurned16", "bone": "LigthA1Burned_Mini16" },
-	{ "name": "Effects-Burned-ligthBurned5", "bone": "LigthA1Burned_Mini5" },
-	{ "name": "Effects-Burned-ligthBurned7", "bone": "LigthA1Burned_Mini7" },
-	{ "name": "Effects-Burned-ligthBurned8", "bone": "LigthA1Burned_Mini8" },
-	{ "name": "Effects-Burned-ligthBurned9", "bone": "LigthA1Burned_Mini9" },
-	{ "name": "Effects-Burned-ligthBurned3", "bone": "LigthA1Burned_Mini3" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned", "bone": "FireA_Mini1" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned4", "bone": "FireA_Mega1" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned8", "bone": "FireA_Mega5" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned5", "bone": "FireA_Mega2" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned6", "bone": "FireA_Mega3" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned7", "bone": "FireA_Mega4" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned2", "bone": "FireA_Normal1" },
-	{ "name": "Effects-Burned-FireA-fireA1Burned3", "bone": "FireA_Normal2" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned", "bone": "FireB_Mini1" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned7", "bone": "FireB_Mega1" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned8", "bone": "FireB_Mega2" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned9", "bone": "FireB_Mega3" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned10", "bone": "FireB_Mega4" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned3", "bone": "FireB_Normal1" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned4", "bone": "FireB_Normal2" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned5", "bone": "FireB_Normal3" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned6", "bone": "FireB_Normal4" },
-	{ "name": "Effects-Burned-FireB-fireB1Burned2", "bone": "FireB_Mini2" },
-	{ "name": "Effects-Burned-sparkBurned", "bone": "RoteSpark" },
-	{ "name": "Effects-Burned-sparkBurned2", "bone": "RoteSpark2" },
-	{ "name": "Effects-Burned-sparkBurned3", "bone": "RoteSpark3" },
-	{ "name": "Effects-Burned-sparkBurned4", "bone": "RoteSpark4" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff", "bone": "Smoke4Turnoff_Mini_1" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff4", "bone": "Smoke4Turnoff_Mini_4" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff2", "bone": "Smoke4Turnoff_Mini_2" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff", "bone": "Smoke5Turnoff_Mini_1" },
-	{ "name": "Effects-Turnoff-Smoke6Turnoff2", "bone": "Smoke6Turnoff_Mini_2" },
 	{ "name": "Effects-Turnoff-Smoke2Turnoff", "bone": "Smoke2Turnoff_Normal_1" },
 	{ "name": "Effects-Turnoff-Smoke5Turnoff2", "bone": "Smoke5Turnoff_Normal_1" },
 	{ "name": "Effects-Turnoff-Smoke6Turnoff3", "bone": "Smoke6Turnoff_Normal_1" },
 	{ "name": "Effects-Turnoff-Smoke6Turnoff4", "bone": "Smoke6Turnoff_Normal_2" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff10", "bone": "Smoke4Turnoff_Mega_2" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff11", "bone": "Smoke4Turnoff_Mega_3" },
 	{ "name": "Effects-Turnoff-Smoke6Turnoff5", "bone": "Smoke6Turnoff_Normal_3" },
 	{ "name": "Effects-Turnoff-Smoke3Turnoff", "bone": "Smoke3Turnoff_Normal_1" },
 	{ "name": "Effects-Turnoff-Smoke3Turnoff3", "bone": "Smoke3Turnoff_Normal_3" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff3", "bone": "Smoke5Turnoff_Mega_1" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff9", "bone": "Smoke5Turnoff_Mega_7" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff8", "bone": "Smoke5Turnoff_Mega_6" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff5", "bone": "Smoke5Turnoff_Mega_3" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff6", "bone": "Smoke5Turnoff_Mega_4" },
-	{ "name": "Effects-Turnoff-Smoke5Turnoff4", "bone": "Smoke5Turnoff_Mega_2" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff19", "bone": "Smoke4Turnoff_Mega_11" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff13", "bone": "Smoke4Turnoff_Mega_5" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff14", "bone": "Smoke4Turnoff_Mega_6" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff15", "bone": "Smoke4Turnoff_Mega_7" },
-	{ "name": "Effects-Turnoff-Smoke6Turnoff7", "bone": "Smoke6Turnoff1_Mega2" },
 	{ "name": "Effects-Turnoff-Smoke3Turnoff2", "bone": "Smoke3Turnoff_Normal_2" },
 	{ "name": "Effects-Turnoff-Smoke4Turnoff5", "bone": "Smoke4Turnoff_Normal_1" },
 	{ "name": "Effects-Turnoff-Smoke4Turnoff6", "bone": "Smoke4Turnoff_Normal_2" },
-	{ "name": "Effects-Turnoff-Smoke1Turnoff2", "bone": "Smoke1Turnoff2:Mega_1" },
-	{ "name": "Effects-Turnoff-Smoke2Turnoff6", "bone": "Smoke2Turnoff2_Mega_5" },
-	{ "name": "Effects-Turnoff-Smoke2Turnoff3", "bone": "Smoke2Turnoff2_Mega_2" },
-	{ "name": "Effects-Turnoff-Smoke2Turnoff5", "bone": "Smoke2Turnoff2_Mega_4" },
-	{ "name": "Effects-Turnoff-Smoke3Turnoff4", "bone": "Smoke3Turnoff4Mega_1" },
-	{ "name": "Effects-Turnoff-Smoke3Turnoff5", "bone": "Smoke3Turnoff4Mega_2" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff9", "bone": "Smoke4Turnoff_Mega_1" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff12", "bone": "Smoke4Turnoff_Mega_4" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff16", "bone": "Smoke4Turnoff_Mega_8" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff17", "bone": "Smoke4Turnoff_Mega_9" },
-	{ "name": "Effects-Turnoff-Smoke4Turnoff18", "bone": "Smoke4Turnoff_Mega_10" },
-	{ "name": "Effects-EvoAura-arrowEvoAura3", "bone": "ArrowEvoAura3" },
-	{ "name": "Effects-CelerityEffect-arrowCelerityFx3", "bone": "ArrowCelerityFx3" },
-	{ "name": "Effects-CelerityEffect-arrowCelerityFx5", "bone": "ArrowCelerityFx5" },
-	{ "name": "Effects-EvoAura-arrowEvoAura4", "bone": "ArrowEvoAura4" },
-	{ "name": "Effects-CelerityEffect-arrowCelerityFx4", "bone": "ArrowCelerityFx4" },
-	{ "name": "Effects-EvoAura-arrowEvoAura2", "bone": "ArrowEvoAura2" },
-	{ "name": "Effects-CelerityEffect-arrowCelerityFx2", "bone": "ArrowCelerityFx2" },
-	{ "name": "Effects-EvoAura-lightEvoAura", "bone": "LightEvoAura", "blend": "screen" },
-	{ "name": "Effects-EvoAura-sparkEvoAura2", "bone": "SparkEvoAura2" },
-	{ "name": "Effects-CelerityEffect-sparkCelerityFx2", "bone": "SparkCelerityFx2" },
-	{ "name": "Effects-CelerityEffect-sparkCelerityFx4", "bone": "SparkCelerityFx4" },
-	{ "name": "Effects-EvoAura-sparkEvoAura", "bone": "SparkEvoAura1" },
-	{ "name": "Effects-CelerityEffect-sparkCelerityFx1", "bone": "SparkCelerityFx1" },
-	{ "name": "Effects-EvoAura-sparkEvoAura3", "bone": "SparkEvoAura3" },
-	{ "name": "Effects-CelerityEffect-sparkCelerityFx3", "bone": "SparkCelerityFx3" },
-	{ "name": "Effects-EvoAura-arrowEvoAura", "bone": "ArrowEvoAura1" },
-	{ "name": "Effects-CelerityEffect-arrowCelerityFx1", "bone": "ArrowCelerityFx1" },
-	{ "name": "Effects-EvoLevelUp-lightDomeEvoLevelUp", "bone": "LightDomeEvoLevelUp", "blend": "screen" },
-	{ "name": "Effects-EvoLevelUp-linesEvoLevelUp", "bone": "LinesEvoLevelUp" },
-	{ "name": "Effects-EvoLevelUp-lightEvoLevelUp", "bone": "LightEvoLevelUp" },
-	{ "name": "Effects-EvoLevelUp-domeEvoLevelUp", "bone": "DomeEvoLevelUp", "blend": "additive" },
-	{ "name": "Effects-EvoLevelUp-arrowEvoLevelUp", "bone": "ArrowEvoLevelUp", "blend": "additive" },
-	{ "name": "Effects-EvoLevelUp-ringFullEvoLevelUp", "bone": "RingEvoLevelUp" },
-	{ "name": "Effects-EvoLevelUp-sparkEvoLevelUp", "bone": "SparkEvoLevelUp1", "blend": "screen" },
-	{ "name": "Effects-EvoLevelUp-sparkEvoLevelUp2", "bone": "SparkEvoLevelUp2", "blend": "screen" },
-	{ "name": "Effects-EvoLevelUp-sparkEvoLevelUp3", "bone": "SparkEvoLevelUp3", "blend": "screen" },
-	{ "name": "Effects-EvoLevelUp-sparkEvoLevelUp4", "bone": "SparkEvoLevelUp4", "blend": "screen" },
 	{ "name": "Effects-Prop Destruction-bigRockPropDestruction", "bone": "BigRock1_Normal" },
 	{ "name": "Effects-Prop Destruction-grassPropDestruction", "bone": "Grass1_Normal" },
 	{ "name": "Effects-Prop Destruction-mediumRockPropDestruction", "bone": "MediumRock1_Normal" },
-	{ "name": "Effects-Prop Destruction-miniRockPropDestruction", "bone": "MiniRock1_Normal" },
-	{ "name": "Effects-Resurrection-lightResurrection", "bone": "LightResurrection" },
-	{ "name": "Effects-Resurrection-waveA1Resurrection", "bone": "WaveA1Resurrection" },
-	{ "name": "Effects-Resurrection-waveA2Resurrection", "bone": "WaveA2Resurrection" },
-	{ "name": "Effects-Resurrection-waveA3Resurrection", "bone": "WaveA3Resurrection" },
-	{ "name": "Effects-Resurrection-waveA4Resurrection", "bone": "WaveA4Resurrection" },
-	{ "name": "Effects-Resurrection-waveA5Resurrection", "bone": "WaveA5Resurrection" },
-	{ "name": "Effects-Resurrection-fx1Resurrection", "bone": "Fx1Resurrection" },
-	{ "name": "Effects-Resurrection-fx2Resurrection", "bone": "Fx2Resurrection" },
-	{ "name": "Effects-EffectiveEffect-lightEffectiveEffect", "bone": "Light_EffectiveEffect", "dark": "000000" },
-	{ "name": "Effects-EffectiveEffect-flashEffectiveEffect", "bone": "Flash_EffectiveEffect", "dark": "000000" },
-	{ "name": "Effects-EffectiveEffect-circleEffectiveEffect1", "bone": "Circle_EffectiveEffect", "dark": "000000" },
-	{ "name": "Effects-EffectiveEffect-circleEffectiveEffect2", "bone": "Circle_EffectiveEffect2", "dark": "000000" },
-	{ "name": "Effects-EffectiveEffect-Asset 19@0.75x", "bone": "root" },
-	{ "name": "Effects-EffectiveEffect-Asset 20@0.75x", "bone": "root" },
-	{ "name": "Effects-EffectiveEffect-Asset 21@0.75x", "bone": "root" }
+	{ "name": "Effects-Prop Destruction-miniRockPropDestruction", "bone": "MiniRock1_Normal" }
 ],
 "skins": [
 	{
 		"name": "default",
 		"attachments": {
-			"Effects-Burned-FireA-fireA1Burned": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned2": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned3": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned4": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned5": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned6": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned7": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireA-fireA1Burned8": {
-				"Effects/Burned/FireA/fireA1Burned": { "y": 24.12, "width": 32, "height": 50 },
-				"Effects/Burned/FireA/fireA2Burned": { "y": 22.02, "width": 37, "height": 46 },
-				"Effects/Burned/FireA/fireA3Burned": { "y": 34.14, "width": 40, "height": 70 },
-				"Effects/Burned/FireA/fireA4Burned": { "y": 29.54, "width": 37, "height": 61 },
-				"Effects/Burned/FireA/fireA5Burned": { "y": 29.09, "width": 29, "height": 60 }
-			},
-			"Effects-Burned-FireB-fireB1Burned": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned2": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned3": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned4": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned5": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned6": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned7": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned8": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned9": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-FireB-fireB1Burned10": {
-				"Effects/Burned/FireB/fireB1Burned": { "y": 36.01, "width": 38, "height": 74 },
-				"Effects/Burned/FireB/fireB2Burned": { "y": 26.62, "width": 36, "height": 55 },
-				"Effects/Burned/FireB/fireB3Burned": { "y": 31.09, "width": 27, "height": 64 },
-				"Effects/Burned/FireB/fireB4Burned": { "y": 33.5, "width": 42, "height": 69 }
-			},
-			"Effects-Burned-ligthBurned": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned2": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned3": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned4": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned5": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned6": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned7": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned8": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned9": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned11": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned13": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned14": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned15": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned16": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned17": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-ligthBurned18": {
-				"Effects/Burned/ligthBurned": { "width": 83, "height": 108 }
-			},
-			"Effects-Burned-sparkBurned": {
-				"Effects/Burned/sparkBurned": { "width": 5, "height": 15 }
-			},
-			"Effects-Burned-sparkBurned2": {
-				"Effects/Burned/sparkBurned": { "width": 5, "height": 15 }
-			},
-			"Effects-Burned-sparkBurned3": {
-				"Effects/Burned/sparkBurned": { "width": 5, "height": 15 }
-			},
-			"Effects-Burned-sparkBurned4": {
-				"Effects/Burned/sparkBurned": { "width": 5, "height": 15 }
-			},
-			"Effects-CelerityEffect-arrowCelerityFx1": {
-				"Effects/CelerityEffect/arrowCelerityFx": { "width": 29, "height": 33 }
-			},
-			"Effects-CelerityEffect-arrowCelerityFx2": {
-				"Effects/CelerityEffect/arrowCelerityFx": { "width": 29, "height": 33 }
-			},
-			"Effects-CelerityEffect-arrowCelerityFx3": {
-				"Effects/CelerityEffect/arrowCelerityFx": { "width": 29, "height": 33 }
-			},
-			"Effects-CelerityEffect-arrowCelerityFx4": {
-				"Effects/CelerityEffect/arrowCelerityFx": { "width": 29, "height": 33 }
-			},
-			"Effects-CelerityEffect-arrowCelerityFx5": {
-				"Effects/CelerityEffect/arrowCelerityFx": { "width": 29, "height": 33 }
-			},
-			"Effects-CelerityEffect-sparkCelerityFx1": {
-				"Effects/CelerityEffect/lineCelerityFx": { "width": 10, "height": 31 }
-			},
-			"Effects-CelerityEffect-sparkCelerityFx2": {
-				"Effects/CelerityEffect/lineCelerityFx": { "width": 10, "height": 31 }
-			},
-			"Effects-CelerityEffect-sparkCelerityFx3": {
-				"Effects/CelerityEffect/lineCelerityFx": { "width": 10, "height": 31 }
-			},
-			"Effects-CelerityEffect-sparkCelerityFx4": {
-				"Effects/CelerityEffect/lineCelerityFx": { "width": 10, "height": 31 }
-			},
-			"Effects-EffectiveEffect-Asset 19@0.75x": {
-				"Effects/EffectiveEffect/Asset 19@0.75x": { "width": 86, "height": 86 }
-			},
-			"Effects-EffectiveEffect-Asset 20@0.75x": {
-				"Effects/EffectiveEffect/Asset 20@0.75x": { "width": 223, "height": 223 }
-			},
-			"Effects-EffectiveEffect-Asset 21@0.75x": {
-				"Effects/EffectiveEffect/Asset 21@0.75x": { "width": 133, "height": 133 }
-			},
-			"Effects-EffectiveEffect-circleEffectiveEffect1": {
-				"Effects/EffectiveEffect/circleEffectiveEffect": { "width": 223, "height": 223 }
-			},
-			"Effects-EffectiveEffect-circleEffectiveEffect2": {
-				"Effects/EffectiveEffect/circleEffectiveEffect": { "width": 223, "height": 223 }
-			},
-			"Effects-EffectiveEffect-flashEffectiveEffect": {
-				"Effects/EffectiveEffect/flashEffectiveEffect": { "x": 2.57, "y": -9.84, "width": 198, "height": 200 }
-			},
-			"Effects-EffectiveEffect-lightEffectiveEffect": {
-				"Effects/EffectiveEffect/lightEffectiveEffect": { "width": 99, "height": 99 }
-			},
-			"Effects-EvoAura-arrowEvoAura": {
-				"Effects/EvoAura/arrowEvoAura": { "width": 9, "height": 16 }
-			},
-			"Effects-EvoAura-arrowEvoAura2": {
-				"Effects/EvoAura/arrowEvoAura": { "width": 9, "height": 16 }
-			},
-			"Effects-EvoAura-arrowEvoAura3": {
-				"Effects/EvoAura/arrowEvoAura": { "width": 9, "height": 16 }
-			},
-			"Effects-EvoAura-arrowEvoAura4": {
-				"Effects/EvoAura/arrowEvoAura": { "width": 9, "height": 16 }
-			},
-			"Effects-EvoAura-lightEvoAura": {
-				"Effects/EvoAura/lightEvoAura": { "width": 121, "height": 121 }
-			},
-			"Effects-EvoAura-sparkEvoAura": {
-				"Effects/EvoAura/sparkEvoAura": { "width": 9, "height": 9 }
-			},
-			"Effects-EvoAura-sparkEvoAura2": {
-				"Effects/EvoAura/sparkEvoAura": { "width": 9, "height": 9 }
-			},
-			"Effects-EvoAura-sparkEvoAura3": {
-				"Effects/EvoAura/sparkEvoAura": { "width": 9, "height": 9 }
-			},
-			"Effects-EvoLevelUp-arrowEvoLevelUp": {
-				"Effects/EvoLevelUp/arrowEvoLevelUp": {
-					"type": "mesh",
-					"uvs": [ 0.34584, 0.57137, 0.34629, 0.61859, 0.35062, 0.69857, 0.36476, 0.8441, 0.42982, 0.84563, 0.45668, 0.69943, 0.47178, 0.61718, 0.50001, 0.45212, 0.52775, 0.61994, 0.54118, 0.69386, 0.56869, 0.84531, 0.63066, 0.84438, 0.64149, 0.6926, 0.64667, 0.62006, 0.65163, 0.5702, 0.77863, 0.68029, 0.8094, 0.66163, 0.51693, 0.13724, 0.47562, 0.13765, 0.19302, 0.64981, 0.23379, 0.67226, 0.48327, 0.39355, 0.51512, 0.39346, 0.58853, 0.78712, 0.60514, 0.78712, 0.5626, 0.69325, 0.62527, 0.69276, 0.5424, 0.6201, 0.6407, 0.62041, 0.40867, 0.78409, 0.39395, 0.78387, 0.37043, 0.6986, 0.43283, 0.69947, 0.45548, 0.61756, 0.35304, 0.61843 ],
-					"triangles": [ 11, 10, 24, 10, 23, 24, 10, 9, 23, 23, 9, 25, 11, 24, 12, 12, 24, 26, 24, 23, 26, 26, 23, 25, 9, 27, 25, 9, 8, 27, 26, 25, 28, 28, 25, 27, 5, 29, 32, 4, 30, 29, 5, 4, 29, 4, 3, 30, 30, 2, 31, 30, 3, 2, 29, 30, 32, 30, 31, 32, 5, 32, 33, 33, 32, 34, 5, 33, 6, 32, 31, 34, 2, 34, 31, 2, 1, 34, 26, 28, 12, 12, 28, 13, 16, 15, 14, 20, 19, 0, 21, 0, 19, 13, 28, 14, 14, 28, 27, 7, 14, 27, 7, 27, 8, 1, 0, 34, 34, 0, 33, 6, 33, 7, 7, 33, 0, 0, 21, 7, 18, 21, 19, 7, 22, 14, 17, 16, 14, 14, 22, 17, 7, 21, 22, 21, 18, 22, 22, 18, 17 ],
-					"vertices": [ 1, 126, -17.61, -29.95, 1, 3, 126, -17.56, -37.36, 0.86104, 124, -5.85, 34.59, 0.12467, 125, -28.88, 36.77, 0.01429, 3, 126, -17.06, -49.92, 0.56451, 124, -5.35, 22.04, 0.42978, 125, -28.38, 24.22, 0.00571, 1, 124, -3.73, -0.81, 1, 1, 124, 3.75, -1.05, 1, 2, 126, -4.86, -50.05, 0.30227, 124, 6.84, 21.9, 0.69773, 2, 126, -3.13, -37.14, 0.4829, 124, 8.58, 34.82, 0.5171, 3, 126, 0.12, -11.22, 0.71356, 124, 11.83, 60.73, 0.14405, 125, -11.2, 62.91, 0.1424, 2, 126, 3.31, -37.57, 0.49128, 125, -8.01, 36.56, 0.50872, 2, 126, 4.85, -49.18, 0.32021, 125, -6.47, 24.96, 0.67979, 1, 125, -3.3, 1.18, 1, 1, 125, 3.82, 1.32, 1, 2, 126, 16.39, -48.98, 0.57091, 125, 5.07, 25.15, 0.42909, 2, 126, 16.98, -37.59, 0.84377, 125, 5.66, 36.54, 0.15623, 1, 126, 17.56, -29.76, 1, 1, 126, 32.16, -47.05, 1, 1, 126, 35.7, -44.12, 1, 1, 126, 2.07, 38.21, 1, 1, 126, -2.69, 38.15, 1, 1, 126, -35.18, -42.26, 1, 1, 126, -30.5, -45.79, 1, 2, 126, -1.81, -2.03, 0.99063, 124, 9.9, 69.93, 0.00937, 2, 126, 1.86, -2.01, 0.99679, 124, 13.56, 69.94, 0.00321, 1, 125, -1.02, 10.31, 1, 1, 125, 0.89, 10.31, 1, 3, 126, 7.32, -49.08, 0.2299, 124, 19.02, 22.87, 0.00286, 125, -4, 25.05, 0.76725, 3, 126, 14.52, -49, 0.43167, 124, 26.23, 22.95, 0.04571, 125, 3.2, 25.13, 0.52261, 2, 126, 4.99, -37.6, 0.4249, 125, -6.33, 36.53, 0.5751, 2, 126, 16.3, -37.64, 0.7992, 125, 4.98, 36.49, 0.2008, 1, 124, 1.32, 8.61, 1, 1, 124, -0.37, 8.64, 1, 2, 126, -14.78, -49.92, 0.43485, 124, -3.08, 22.03, 0.56515, 3, 126, -7.61, -50.06, 0.20563, 124, 4.1, 21.9, 0.79151, 125, -18.93, 24.07, 0.00286, 2, 126, -5, -37.2, 0.41972, 124, 6.71, 34.76, 0.58028, 2, 126, -16.78, -37.33, 0.82938, 124, -5.08, 34.62, 0.17062 ],
-					"hull": 21,
-					"edges": [ 6, 8, 20, 22, 28, 30, 30, 32, 32, 34, 34, 36, 36, 38, 38, 40, 0, 40, 14, 28, 0, 42, 14, 44, 44, 28, 42, 44, 42, 36, 44, 34, 42, 14, 14, 0, 48, 46, 46, 20, 48, 22, 18, 20, 50, 46, 18, 50, 52, 48, 50, 52, 22, 24, 52, 24, 14, 16, 16, 18, 14, 54, 54, 50, 16, 54, 28, 56, 56, 52, 54, 56, 24, 26, 26, 28, 56, 26, 58, 60, 60, 6, 58, 8, 4, 6, 62, 60, 4, 62, 64, 58, 62, 64, 8, 10, 64, 10, 10, 12, 12, 14, 14, 66, 66, 64, 12, 66, 0, 68, 68, 62, 66, 68, 0, 2, 2, 4, 68, 2 ],
-					"width": 115,
-					"height": 157
-				}
-			},
-			"Effects-EvoLevelUp-domeEvoLevelUp": {
-				"Effects/EvoLevelUp/domeEvoLevelUp": { "y": 10.19, "width": 128, "height": 94 }
-			},
-			"Effects-EvoLevelUp-lightDomeEvoLevelUp": {
-				"Effects/EvoLevelUp/lightDomeEvoLevelUp": { "y": 15.54, "width": 229, "height": 122 }
-			},
-			"Effects-EvoLevelUp-lightEvoLevelUp": {
-				"Effects/EvoLevelUp/lightEvoLevelUp": { "y": 26.41, "width": 142, "height": 205 }
-			},
-			"Effects-EvoLevelUp-linesEvoLevelUp": {
-				"Effects/EvoLevelUp/linesEvoLevelUp": { "y": 57.82, "width": 97, "height": 116 }
-			},
-			"Effects-EvoLevelUp-ringFullEvoLevelUp": {
-				"Effects/EvoLevelUp/ringFullEvoLevelUp": { "width": 156, "height": 72 },
-				"Effects/EvoLevelUp/ringHalfEvoLevelUp": { "y": -2.89, "width": 156, "height": 69 }
-			},
-			"Effects-EvoLevelUp-sparkEvoLevelUp": {
-				"Effects/EvoLevelUp/sparkEvoLevelUp": { "width": 6, "height": 12 }
-			},
-			"Effects-EvoLevelUp-sparkEvoLevelUp2": {
-				"Effects/EvoLevelUp/sparkEvoLevelUp": { "width": 6, "height": 12 }
-			},
-			"Effects-EvoLevelUp-sparkEvoLevelUp3": {
-				"Effects/EvoLevelUp/sparkEvoLevelUp": { "width": 6, "height": 12 }
-			},
-			"Effects-EvoLevelUp-sparkEvoLevelUp4": {
-				"Effects/EvoLevelUp/sparkEvoLevelUp": { "width": 6, "height": 12 }
-			},
 			"Effects-Freeze-snowBigFreeze": {
 				"Effects/Freeze/snowBigFreeze": { "width": 38, "height": 43 }
 			},
 			"Effects-Freeze-snowBigFreeze2": {
 				"Effects/Freeze/snowBigFreeze": { "width": 38, "height": 43 }
-			},
-			"Effects-Freeze-snowBigFreeze3": {
-				"Effects/Freeze/snowBigFreeze": { "width": 38, "height": 43 }
-			},
-			"Effects-Freeze-snowBigFreeze4": {
-				"Effects/Freeze/snowBigFreeze": { "width": 38, "height": 43 }
-			},
-			"Effects-Freeze-snowBigFreeze5": {
-				"Effects/Freeze/snowBigFreeze": { "width": 38, "height": 43 }
-			},
-			"Effects-Freeze-snowparticleFreeze": {
-				"Effects/Freeze/snowparticleFreeze": { "width": 9, "height": 9 }
-			},
-			"Effects-Freeze-snowparticleFreeze2": {
-				"Effects/Freeze/snowparticleFreeze": { "width": 9, "height": 9 }
-			},
-			"Effects-Freeze-snowparticleFreeze3": {
-				"Effects/Freeze/snowparticleFreeze": { "width": 9, "height": 9 }
-			},
-			"Effects-Freeze-snowSmallFreeze": {
-				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
-			},
-			"Effects-Freeze-snowSmallFreeze2": {
-				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
-			},
-			"Effects-Freeze-snowSmallFreeze3": {
-				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
 			},
 			"Effects-Freeze-snowSmallFreeze4": {
 				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
@@ -659,12 +74,6 @@
 				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
 			},
 			"Effects-Freeze-snowSmallFreeze6": {
-				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
-			},
-			"Effects-Freeze-snowSmallFreeze7": {
-				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
-			},
-			"Effects-Freeze-snowSmallFreeze8": {
 				"Effects/Freeze/snowSmallFreeze": { "width": 24, "height": 28 }
 			},
 			"Effects-Prop Destruction-bigRockPropDestruction": {
@@ -679,19 +88,7 @@
 			"Effects-Prop Destruction-miniRockPropDestruction": {
 				"Effects/Prop Destruction/miniRockPropDestruction": { "width": 23, "height": 18 }
 			},
-			"Effects-Turnoff-Smoke1Turnoff2": {
-				"Effects/Turnoff/Smoke1Turnoff": { "width": 64, "height": 49 }
-			},
 			"Effects-Turnoff-Smoke2Turnoff": {
-				"Effects/Turnoff/Smoke2Turnoff": { "width": 44, "height": 45 }
-			},
-			"Effects-Turnoff-Smoke2Turnoff3": {
-				"Effects/Turnoff/Smoke2Turnoff": { "width": 44, "height": 45 }
-			},
-			"Effects-Turnoff-Smoke2Turnoff5": {
-				"Effects/Turnoff/Smoke2Turnoff": { "width": 44, "height": 45 }
-			},
-			"Effects-Turnoff-Smoke2Turnoff6": {
 				"Effects/Turnoff/Smoke2Turnoff": { "width": 44, "height": 45 }
 			},
 			"Effects-Turnoff-Smoke3Turnoff": {
@@ -703,86 +100,14 @@
 			"Effects-Turnoff-Smoke3Turnoff3": {
 				"Effects/Turnoff/Smoke3Turnoff": { "width": 46, "height": 60 }
 			},
-			"Effects-Turnoff-Smoke3Turnoff4": {
-				"Effects/Turnoff/Smoke3Turnoff": { "width": 46, "height": 60 }
-			},
-			"Effects-Turnoff-Smoke3Turnoff5": {
-				"Effects/Turnoff/Smoke3Turnoff": { "width": 46, "height": 60 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff": {
-				"Effects/Turnoff/Smoke4Turnoff": { "rotation": 0.31, "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff2": {
-				"Effects/Turnoff/Smoke4Turnoff": { "rotation": 0.31, "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff4": {
-				"Effects/Turnoff/Smoke4Turnoff": { "rotation": 0.31, "width": 11, "height": 11 }
-			},
 			"Effects-Turnoff-Smoke4Turnoff5": {
 				"Effects/Turnoff/Smoke4Turnoff": { "rotation": 180, "width": 11, "height": 11 }
 			},
 			"Effects-Turnoff-Smoke4Turnoff6": {
 				"Effects/Turnoff/Smoke4Turnoff": { "rotation": 180, "width": 11, "height": 11 }
 			},
-			"Effects-Turnoff-Smoke4Turnoff9": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff10": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff11": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff12": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff13": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff14": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff15": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff16": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff17": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff18": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke4Turnoff19": {
-				"Effects/Turnoff/Smoke4Turnoff": { "width": 11, "height": 11 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
 			"Effects-Turnoff-Smoke5Turnoff2": {
 				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff3": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff4": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff5": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff6": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff8": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke5Turnoff9": {
-				"Effects/Turnoff/Smoke5Turnoff": { "width": 18, "height": 21 }
-			},
-			"Effects-Turnoff-Smoke6Turnoff2": {
-				"Effects/Turnoff/Smoke6Turnoff": { "width": 28, "height": 29 }
 			},
 			"Effects-Turnoff-Smoke6Turnoff3": {
 				"Effects/Turnoff/Smoke6Turnoff": { "width": 28, "height": 29 }
@@ -791,9 +116,6 @@
 				"Effects/Turnoff/Smoke6Turnoff": { "width": 28, "height": 29 }
 			},
 			"Effects-Turnoff-Smoke6Turnoff5": {
-				"Effects/Turnoff/Smoke6Turnoff": { "width": 28, "height": 29 }
-			},
-			"Effects-Turnoff-Smoke6Turnoff7": {
 				"Effects/Turnoff/Smoke6Turnoff": { "width": 28, "height": 29 }
 			}
 		}
