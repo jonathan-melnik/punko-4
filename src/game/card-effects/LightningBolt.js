@@ -5,6 +5,7 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { CardId } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const DEFAULT_STRIKE_RADIUS = 45;
 const DEFAULT_LIFETIME_MS = 700;
@@ -51,6 +52,8 @@ export class LightningBolt {
         this.jumpAnimationAhead();
         this.scheduleImpact();
         this.scheduleDestroy();
+
+        soundManager.playSoundDelayed("sfx/lightning-bolt/strike-1", 0, { volume: 0.3 });
     }
 
     jumpAnimationAhead() {
@@ -69,12 +72,16 @@ export class LightningBolt {
     scheduleImpact() {
         this.scene.time.delayedCall(IMPACT_DELAY_MS, () => {
             if (!this.isActive) return;
-            this.killEnemiesInRadius();
+            const hitCount = this.killEnemiesInRadius();
+            if (hitCount > 0) {
+                soundManager.playSoundDelayed("sfx/lightning-bolt/electrified-2", 300, { volume: 0.35 });
+            }
         });
     }
 
     killEnemiesInRadius() {
         const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
+        let hitCount = 0;
         for (const enemy of enemies) {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
             const enemyHitRadius = this.getEnemyHitRadius(enemy);
@@ -83,8 +90,10 @@ export class LightningBolt {
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.radius + enemyHitRadius) {
                 this.applyElectricDamage(enemy);
+                hitCount += 1;
             }
         }
+        return hitCount;
     }
 
     applyElectricDamage(enemy) {
