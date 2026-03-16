@@ -30,11 +30,15 @@ export class LightningBoltEffectSystem {
     handleCardSelected(cardId, metadata = {}) {
         if (cardId !== this.cardId) return;
 
+        const wasAlreadyEnabled = this.enabled;
         this.enabled = true;
         this.starCount = Math.max(1, Math.min(3, metadata.starCount ?? 1));
-        this.firstStrikePending = true;
-        this.spawnStrike();
-        this.timerMs = 0;
+
+        if (!wasAlreadyEnabled) {
+            this.firstStrikePending = true;
+            this.spawnStrike();
+            this.timerMs = 0;
+        }
     }
 
     getStrikeRadiusForLevel() {

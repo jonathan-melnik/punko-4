@@ -53,7 +53,7 @@ export class LightningBolt {
         this.scheduleImpact();
         this.scheduleDestroy();
 
-        soundManager.playSoundDelayed("sfx/lightning-bolt/strike-1", 0, { volume: 0.3 });
+        soundManager.playSoundDelayed("sfx/lightning-bolt/strike-3", 0, { volume: 0.15 });
     }
 
     jumpAnimationAhead() {
@@ -72,9 +72,9 @@ export class LightningBolt {
     scheduleImpact() {
         this.scene.time.delayedCall(IMPACT_DELAY_MS, () => {
             if (!this.isActive) return;
-            const hitCount = this.killEnemiesInRadius();
-            if (hitCount > 0) {
-                soundManager.playSoundDelayed("sfx/lightning-bolt/electrified-2", 300, { volume: 0.35 });
+            const { deathByElectricCount } = this.killEnemiesInRadius();
+            if (deathByElectricCount > 0) {
+                soundManager.playSoundDelayed("sfx/lightning-bolt/electrified-3", 300, { volume: 0.35 });
             }
         });
     }
@@ -82,6 +82,7 @@ export class LightningBolt {
     killEnemiesInRadius() {
         const enemies = this.scene.enemyManager?.getEnemies?.() ?? [];
         let hitCount = 0;
+        let deathByElectricCount = 0;
         for (const enemy of enemies) {
             if (!enemy || !enemy.spine || enemy.isDead || !enemy.isActive) continue;
             const enemyHitRadius = this.getEnemyHitRadius(enemy);
@@ -89,11 +90,11 @@ export class LightningBolt {
             const dy = enemy.spine.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance <= this.radius + enemyHitRadius) {
-                this.applyElectricDamage(enemy);
+                if (this.applyElectricDamage(enemy)) deathByElectricCount += 1;
                 hitCount += 1;
             }
         }
-        return hitCount;
+        return { hitCount, deathByElectricCount };
     }
 
     applyElectricDamage(enemy) {
@@ -101,9 +102,10 @@ export class LightningBolt {
         const willDie = this.damage >= enemyHealth;
         if (willDie && typeof enemy.dieFromElectricity === "function") {
             enemy.dieFromElectricity();
-            return;
+            return true;
         }
         enemy.onHit(this.damage);
+        return false;
     }
 
     getEnemyHitRadius(enemy) {

@@ -126,7 +126,7 @@ export class Fireball {
         }
         this.pendingDestroy = true;
         this.destroyAtTime = this.scene.time.now + 50;
-        soundManager.playSoundDelayed("sfx/fireball/explosion-6", 0);
+        soundManager.playSoundDelayed("sfx/fireball/explosion-6", 0, { volume: 0.5 });
     }
 
     finalizeDestroy() {

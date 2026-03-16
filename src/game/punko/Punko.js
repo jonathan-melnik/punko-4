@@ -156,7 +156,7 @@ export class Punko {
             if (typeof this.spine.animationState.addEmptyAnimation === "function") {
                 this.spine.animationState.addEmptyAnimation(1, 0.08, 0);
             }
-            soundManager.playSound("sfx/punko/shoot-1", { volume: 0.2 })
+            soundManager.playSound("sfx/punko/shoot-8", { volume: 0.2 })
         }
     }
 

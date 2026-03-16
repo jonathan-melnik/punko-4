@@ -8,6 +8,7 @@ import { getPunkoBaseDamage } from "../../config/damage-config.js";
 import { gameConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const STAR_TO_SKIN = {
     1: "Mini",
@@ -69,6 +70,8 @@ export class Snowball {
             this.hitRadiusDebugGraphics.strokeCircle(0, 0, this.hitRadius);
         }
         this.respawnAtRandomPositionAndDirection();
+
+        soundManager.playSound("sfx/snowball-3", { volume: 0.2, loop: true });
     }
 
     syncSpritePosition() {

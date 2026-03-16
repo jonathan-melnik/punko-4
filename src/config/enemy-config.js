@@ -33,7 +33,7 @@ export const ENEMY_SPAWN_SELECTION_CONFIG = {
  */
 export const ENEMY_FIRST_FORCED_SPAWN_CONFIG = {
     B: { enabled: true, minElapsedSeconds: 7, minBoosterMenuShows: 1 },
-    Boss: { enabled: true, minElapsedSeconds: 15, minBoosterMenuShows: 3 },
+    Boss: { enabled: true, minElapsedSeconds: 5, minBoosterMenuShows: 1 },
 };
 
 /**
@@ -44,7 +44,7 @@ export const ENEMY_STATS_CONFIG = {
     M: { health: 500 },
     F: { health: 500 },
     B: { health: 1800 },
-    Boss: { health: 5000 },
+    Boss: { health: 8000 },
 };
 
 /**

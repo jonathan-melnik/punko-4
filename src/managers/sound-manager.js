@@ -42,6 +42,10 @@ const TEST_SFX_ASSETS = [
     { key: "sfx/punko/shoot-3", path: "sfx/tests/punko/shoot/Puzzle_Game_Click_Fire_Poof_04.mp3" },
     { key: "sfx/punko/shoot-4", path: "sfx/tests/punko/shoot/gunshot_cartoon_#1-1773618025971.mp3" },
     { key: "sfx/punko/shoot-5", path: "sfx/tests/punko/shoot/shotgun_shot_#4-1773617979140.mp3" },
+    { key: "sfx/punko/shoot-6", path: "sfx/tests/punko/shoot/sfxGP_base_dmg_fx.wav" },
+    { key: "sfx/punko/shoot-7", path: "sfx/tests/punko/shoot/sfxGP_bullet_fire.wav" },
+    { key: "sfx/punko/shoot-8", path: "sfx/tests/punko/shoot/tiny_explosion_#3-1773621490380.mp3" },
+    { key: "sfx/punko/shoot-9", path: "sfx/tests/punko/shoot/tiny_explosion_#4-1773621516704.mp3" },
     // snowball
     { key: "sfx/snowball-1", path: "sfx/tests/snowball/Frozen Ice Hit Spell Whoosh 1.mp3" },
     { key: "sfx/snowball-2", path: "sfx/tests/snowball/constant_f_sound_mad_#1-1773615153383.mp3" },
@@ -411,6 +415,34 @@ class SoundManager {
         }
 
         this.scene.sound.play(key, defaultConfig);
+    }
+
+    /**
+     * Play a sequence of sounds in order. Each sound starts when the previous one completes.
+     * @param {string[]} keys - Array of audio keys to play in order
+     * @param {Object} config - Optional config object (volume, etc.)
+     */
+    playSoundSequence(keys, config = {}) {
+        if (!keys || keys.length === 0) {
+            return;
+        }
+        if (!gameConfig.isSoundEnabled || !this.scene) {
+            return;
+        }
+        const defaultConfig = { volume: 1.0, ...config };
+        if (!this.volumeUnlocked) {
+            return;
+        }
+        const playNext = (index) => {
+            if (index >= keys.length) {
+                return;
+            }
+            const sound = this.scene.sound.play(keys[index], defaultConfig);
+            if (sound && index + 1 < keys.length) {
+                sound.once("complete", () => playNext(index + 1));
+            }
+        };
+        playNext(0);
     }
 
     /**
