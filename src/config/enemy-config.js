@@ -33,7 +33,7 @@ export const ENEMY_SPAWN_SELECTION_CONFIG = {
  */
 export const ENEMY_FIRST_FORCED_SPAWN_CONFIG = {
     B: { enabled: true, minElapsedSeconds: 7, minBoosterMenuShows: 1 },
-    Boss: { enabled: true, minElapsedSeconds: 5, minBoosterMenuShows: 1 },
+    Boss: { enabled: true, minElapsedSeconds: 15, minBoosterMenuShows: 3 },
 };
 
 /**

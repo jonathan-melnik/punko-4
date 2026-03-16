@@ -8,67 +8,36 @@ import { gameConfig } from "../config/game-config.js";
 const MUSIC_KEY = "music/Punkoio_Nivel1_Waves";
 const TEST_SFX_ASSETS = [
     // click-boosters-menu
-    { key: "sfx/click-boosters-menu-1", path: "sfx/tests/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
+    { key: "sfx/click-boosters-menu-1", path: "sfx/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
     // evolve
-    { key: "sfx/evolve-1", path: "sfx/tests/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
+    { key: "sfx/evolve-1", path: "sfx/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
     // fireball/explosion
-    { key: "sfx/fireball/explosion-1", path: "sfx/tests/fireball/explosion/Fantasy_Game_Magic_Lightning_5_Blast_Electric_Zap_Spell.wav" },
-    { key: "sfx/fireball/explosion-2", path: "sfx/tests/fireball/explosion/fire_explosion_#4-1773618763881.mp3" },
-    { key: "sfx/fireball/explosion-3", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618818996.mp3" },
-    { key: "sfx/fireball/explosion-4", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618836622.mp3" },
-    { key: "sfx/fireball/explosion-5", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618857004.mp3" },
-    { key: "sfx/fireball/explosion-6", path: "sfx/tests/fireball/explosion/fireball_explosion,__#3-1773618841258.mp3" },
+    { key: "sfx/fireball/explosion-6", path: "sfx/fireball/explosion/fireball_explosion,__#3-1773618841258.ogg" },
     // fireball/launch
-    { key: "sfx/fireball/launch-1", path: "sfx/tests/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_B.wav" },
-    { key: "sfx/fireball/launch-2", path: "sfx/tests/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_E.wav" },
-    { key: "sfx/fireball/launch-3", path: "sfx/tests/fireball/launch/Fantasy_Game_Magic_Ice_Instant_Cast_Spell_C.wav" },
-    { key: "sfx/fireball/launch-4", path: "sfx/tests/fireball/launch/Quest_Game_Magic_Fire_Spell_Flame_Cast_Hit_3.mp3" },
-    { key: "sfx/fireball/launch-5", path: "sfx/tests/fireball/launch/Quest_Game_Magic_Fire_Strike_Burn_Spell_4.mp3" },
+    { key: "sfx/fireball/launch-1", path: "sfx/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_B.ogg" },
     // lightning-bolt/electrified
-    { key: "sfx/lightning-bolt/electrified-1", path: "sfx/tests/lightning-bolt/electrified/electricity,_cartoon_#1-1773616676557.mp3" },
-    { key: "sfx/lightning-bolt/electrified-2", path: "sfx/tests/lightning-bolt/electrified/electricity_#3-1773616657226.mp3" },
-    { key: "sfx/lightning-bolt/electrified-3", path: "sfx/tests/lightning-bolt/electrified/electricity_#4-1773616651988.mp3" },
+    { key: "sfx/lightning-bolt/electrified-3", path: "sfx/lightning-bolt/electrified/electricity_#4-1773616651988.ogg" },
     // lightning-bolt/strike
-    { key: "sfx/lightning-bolt/strike-1", path: "sfx/tests/lightning-bolt/strike/cartoon_lightning_bo_#1-1773616230478.mp3" },
-    { key: "sfx/lightning-bolt/strike-2", path: "sfx/tests/lightning-bolt/strike/cartoon_lightning_bo_#2-1773616086777.mp3" },
-    { key: "sfx/lightning-bolt/strike-3", path: "sfx/tests/lightning-bolt/strike/videogame,_zombie_en_#3-1773616367298.mp3" },
-    { key: "sfx/lightning-bolt/strike-4", path: "sfx/tests/lightning-bolt/strike/videogame_lightning__#3-1773616264176.mp3" },
-    { key: "sfx/lightning-bolt/strike-5", path: "sfx/tests/lightning-bolt/strike/zombie_enemies_zappe_#3-1773616462425.mp3" },
+    { key: "sfx/lightning-bolt/strike-3", path: "sfx/lightning-bolt/strike/videogame,_zombie_en_#3-1773616367298.ogg" },
     // music
-    { key: "sfx/music-1", path: "sfx/tests/music/Siege_Protocol.ogg" },
+    { key: "sfx/music-1", path: "sfx/music/Siege_Protocol.ogg" },
     // punko/shoot
-    { key: "sfx/punko/shoot-1", path: "sfx/tests/punko/shoot/Card_Game_Effect_Poof_02.ogg" },
-    { key: "sfx/punko/shoot-2", path: "sfx/tests/punko/shoot/Card_Game_Play_Punch_Fire_01.mp3" },
-    { key: "sfx/punko/shoot-3", path: "sfx/tests/punko/shoot/Puzzle_Game_Click_Fire_Poof_04.mp3" },
-    { key: "sfx/punko/shoot-4", path: "sfx/tests/punko/shoot/gunshot_cartoon_#1-1773618025971.mp3" },
-    { key: "sfx/punko/shoot-5", path: "sfx/tests/punko/shoot/shotgun_shot_#4-1773617979140.mp3" },
-    { key: "sfx/punko/shoot-6", path: "sfx/tests/punko/shoot/sfxGP_base_dmg_fx.wav" },
-    { key: "sfx/punko/shoot-7", path: "sfx/tests/punko/shoot/sfxGP_bullet_fire.wav" },
-    { key: "sfx/punko/shoot-8", path: "sfx/tests/punko/shoot/tiny_explosion_#3-1773621490380.mp3" },
-    { key: "sfx/punko/shoot-9", path: "sfx/tests/punko/shoot/tiny_explosion_#4-1773621516704.mp3" },
+    { key: "sfx/punko/shoot-8", path: "sfx/punko/shoot/tiny_explosion_#3-1773621490380.ogg" },
     // snowball
-    { key: "sfx/snowball-1", path: "sfx/tests/snowball/Frozen Ice Hit Spell Whoosh 1.mp3" },
-    { key: "sfx/snowball-2", path: "sfx/tests/snowball/constant_f_sound_mad_#1-1773615153383.mp3" },
-    { key: "sfx/snowball-3", path: "sfx/tests/snowball/constant_f_sound_mad_#2-1773615285283.mp3" },
-    { key: "sfx/snowball-4", path: "sfx/tests/snowball/constant_f_sound_mad_#2-1773615306309.mp3" },
+    { key: "sfx/snowball-3", path: "sfx/snowball/constant_f_sound_mad_#2-1773615285283.ogg" },
     // volley-of-arrows/kill
-    { key: "sfx/volley-of-arrows/kill-1", path: "sfx/tests/volley-of-arrows/kill/Fantasy_Game_Attack_Weapon_Impact.wav" },
+    { key: "sfx/volley-of-arrows/kill-1", path: "sfx/volley-of-arrows/kill/Fantasy_Game_Attack_Weapon_Impact.ogg" },
     // volley-of-arrows/miss
-    { key: "sfx/volley-of-arrows/miss-1", path: "sfx/tests/volley-of-arrows/miss/Quest_Game_Transition_Whoosh_2_Light.mp3" },
-    { key: "sfx/volley-of-arrows/miss-2", path: "sfx/tests/volley-of-arrows/miss/Quest_Game_Weapon_Arrow_Impact_1.mp3" },
+    { key: "sfx/volley-of-arrows/miss-2", path: "sfx/volley-of-arrows/miss/Quest_Game_Weapon_Arrow_Impact_1.ogg" },
     // volley-of-arrows/shoot
-    { key: "sfx/volley-of-arrows/shoot-1", path: "sfx/tests/volley-of-arrows/shoot/Builder_Game_Weapon_Arrow_Fire_1.wav" },
-    { key: "sfx/volley-of-arrows/shoot-2", path: "sfx/tests/volley-of-arrows/shoot/Fantasy_Game_Attack_Fire_Arrow.wav" },
-    { key: "sfx/volley-of-arrows/shoot-3", path: "sfx/tests/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_1_Light.mp3" },
-    { key: "sfx/volley-of-arrows/shoot-4", path: "sfx/tests/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_2_Light.mp3" },
+    { key: "sfx/volley-of-arrows/shoot-4", path: "sfx/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_2_Light.ogg" },
     // volley-of-arrow-/explosion
-    { key: "sfx/volley-of-arrows/explosion-1", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618818996.mp3" },
+    { key: "sfx/volley-of-arrows/explosion-1", path: "sfx/fireball/explosion/fireball_explosion,__#1-1773618818996.ogg" },
     // zombie-boss
-    { key: "sfx/zombie-boss-1", path: "sfx/tests/zombie-boss/Fantasy_Game_Attack_Creature_Growl_2.wav" },
-    { key: "sfx/zombie-boss-2", path: "sfx/tests/zombie-boss/zombie_boss_growl,_d_#1-1773617588396.mp3" },
-    { key: "sfx/zombie-boss-3", path: "sfx/tests/zombie-boss/zombie_boss_growl,_d_#4-1773617582530.mp3" },
-    { key: "sfx/zombie-boss-4", path: "sfx/tests/zombie-boss/zombie_boss_growl_#2-1773617491913.mp3" },
-    { key: "sfx/zombie-boss-5", path: "sfx/tests/zombie-boss/zombie_boss_growl_de_#1-1773617530635.mp3" },
+    { key: "sfx/zombie-boss-1", path: "sfx/zombie-boss/Fantasy_Game_Attack_Creature_Growl_2.ogg" },
+    { key: "sfx/zombie-boss-2", path: "sfx/zombie-boss/zombie_boss_growl,_d_#1-1773617588396.ogg" },
+    { key: "sfx/zombie-boss-3", path: "sfx/zombie-boss/zombie_boss_growl,_d_#4-1773617582530.ogg" },
+    { key: "sfx/zombie-boss-4", path: "sfx/zombie-boss/zombie_boss_growl_#2-1773617491913.ogg" },
 ];
 
 class SoundManager {
