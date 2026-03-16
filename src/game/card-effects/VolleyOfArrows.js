@@ -68,6 +68,10 @@ export class VolleyOfArrows {
                     { volume: 0.15 }
                 );
             }
+
+            if (this.starCount === 3) {
+                soundManager.playSound("sfx/volley-of-arrows/explosion-1", { volume: 0.25 });
+            }
         });
     }
 

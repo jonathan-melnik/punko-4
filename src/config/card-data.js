@@ -94,8 +94,8 @@ cardData[CardId.VolleyOfArrows] = {
     assetKey: "volley-of-arrows-card",
     levels: [
         { arrows: 1, fireIntervalMs: 2000, strikeRadius: 30, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 1), skinName: "mini", forcedHitSequence: [true, true, false] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 55, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 3), skinName: "normal", forcedHitSequence: [] },
-        { arrows: 1, fireIntervalMs: 1000, strikeRadius: 80, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 4), skinName: "mega", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 1500, strikeRadius: 55, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 3), skinName: "normal", forcedHitSequence: [] },
+        { arrows: 1, fireIntervalMs: 1500, strikeRadius: 80, damage: getSpellDamageByLevel(CardId.VolleyOfArrows, 4), skinName: "mega", forcedHitSequence: [] },
     ],
 };
 cardData[CardId.Snowball] = {

@@ -61,6 +61,8 @@ const TEST_SFX_ASSETS = [
     { key: "sfx/volley-of-arrows/shoot-2", path: "sfx/tests/volley-of-arrows/shoot/Fantasy_Game_Attack_Fire_Arrow.wav" },
     { key: "sfx/volley-of-arrows/shoot-3", path: "sfx/tests/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_1_Light.mp3" },
     { key: "sfx/volley-of-arrows/shoot-4", path: "sfx/tests/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_2_Light.mp3" },
+    // volley-of-arrow-/explosion
+    { key: "sfx/volley-of-arrows/explosion-1", path: "sfx/tests/fireball/explosion/fireball_explosion,__#1-1773618818996.mp3" },
     // zombie-boss
     { key: "sfx/zombie-boss-1", path: "sfx/tests/zombie-boss/Fantasy_Game_Attack_Creature_Growl_2.wav" },
     { key: "sfx/zombie-boss-2", path: "sfx/tests/zombie-boss/zombie_boss_growl,_d_#1-1773617588396.mp3" },
