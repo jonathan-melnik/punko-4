@@ -75,6 +75,8 @@ export default class GameScene extends Phaser.Scene {
         this.debugOverlay = null;
         this.debugCenterLine = null;
         this.startDragHandPointer = null;
+        this.startDragLeftArrow = null;
+        this.startDragRightArrow = null;
         this.startDragTutorialCompleted = false;
         this.awaitingFirstInteractionToStartGame = false;
     }
@@ -503,6 +505,30 @@ export default class GameScene extends Phaser.Scene {
             return;
         }
 
+        const punkoPosition = this.punko?.getPosition?.() ?? { x: centerX, y: centerY };
+        const arrowOffsetX = Math.min(120, Math.max(70, swipeDistance * 0.6));
+        const arrowY = punkoPosition.y - 20;
+        const arrowScale = 0.25;
+
+        this.startDragLeftArrow = this.imageManager.addImageWithConfig({
+            assetKey: "ui/red-arrow",
+            x: punkoPosition.x - arrowOffsetX,
+            y: arrowY,
+            origin: { x: 0.5, y: 0.5 },
+            depth: WORLD_DEPTH.PUNKO_KILL_PROGRESS + 1,
+            scale: arrowScale,
+        });
+        this.startDragRightArrow = this.imageManager.addImageWithConfig({
+            assetKey: "ui/red-arrow",
+            x: punkoPosition.x + arrowOffsetX,
+            y: arrowY,
+            origin: { x: 0.5, y: 0.5 },
+            depth: WORLD_DEPTH.PUNKO_KILL_PROGRESS + 1,
+            scale: arrowScale,
+        });
+        this.startDragRightArrow?.setFlipX(false);
+        this.startDragLeftArrow?.setFlipX(true);
+
         const loopSwipe = () => {
             if (this.startDragTutorialCompleted || !this.startDragHandPointer) {
                 return;
@@ -567,12 +593,19 @@ export default class GameScene extends Phaser.Scene {
     }
 
     cleanupStartDragTutorialPointer() {
-        if (!this.startDragHandPointer) {
-            return;
+        if (this.startDragHandPointer) {
+            this.tweens.killTweensOf(this.startDragHandPointer);
+            this.imageManager?.destroyImage(this.startDragHandPointer);
+            this.startDragHandPointer = null;
         }
-        this.tweens.killTweensOf(this.startDragHandPointer);
-        this.imageManager?.destroyImage(this.startDragHandPointer);
-        this.startDragHandPointer = null;
+        if (this.startDragLeftArrow) {
+            this.imageManager?.destroyImage(this.startDragLeftArrow);
+            this.startDragLeftArrow = null;
+        }
+        if (this.startDragRightArrow) {
+            this.imageManager?.destroyImage(this.startDragRightArrow);
+            this.startDragRightArrow = null;
+        }
     }
 
     onViewportSizeChanged(width, height) {

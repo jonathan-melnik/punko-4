@@ -750,6 +750,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">common/ui/red-arrow.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>41,29,83,59</rect>
+                <key>scale9Paddings</key>
+                <rect>41,29,83,59</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">common/ui/skull.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -792,6 +807,21 @@
                 <rect>293,35,585,70</rect>
                 <key>scale9Paddings</key>
                 <rect>293,35,585,70</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">common/ui/white-arrow.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>26,20,51,39</rect>
+                <key>scale9Paddings</key>
+                <rect>26,20,51,39</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
