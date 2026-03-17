@@ -6,9 +6,11 @@ import { ProjectileMovementStraightDirection } from "../projectile-movement/Proj
 import { CardId } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+import { isProductionBuild } from "../../config/game-config.js";
 import { soundManager } from "../../managers/sound-manager.js";
 
 const DEFAULT_FIREBALL_DAMAGE = getSpellDamageByLevel(CardId.Fireball, 1);
+const SHOW_DEBUG_AOE_CIRCLE = false && !isProductionBuild;
 
 export class Fireball {
     constructor(scene, startX, startY, options = {}) {
@@ -23,9 +25,12 @@ export class Fireball {
         this.areaScale = Math.max(0.1, options.areaScale ?? options.scale ?? 1);
         this.skinName = options.skinName ?? "Mini";
         this.spine = null;
+        this.hitRadiusDebugGraphics = null;
         this.isActive = true;
         this.pendingDestroy = false;
         this.destroyAtTime = 0;
+        this.destroyEffectX = null;
+        this.destroyEffectY = null;
         this.hitRadius = 20 * this.areaScale;
         this.closeEnemiesHitRadius = 40 * this.areaScale;
 
@@ -48,12 +53,23 @@ export class Fireball {
         this.spine.setScale(this.visualScale);
         this.spine.setDepth(WORLD_DEPTH.FIREBALL);
         this.spine.skeleton.setSkinByName(this.skinName);
+        if (SHOW_DEBUG_AOE_CIRCLE) {
+            this.hitRadiusDebugGraphics = this.scene.add.graphics();
+            this.hitRadiusDebugGraphics.setDepth(WORLD_DEPTH.FIREBALL + 0.01);
+            this.hitRadiusDebugGraphics.lineStyle(2, 0xff6b00, 0.9);
+            this.hitRadiusDebugGraphics.strokeCircle(0, 0, this.hitRadius);
+            this.hitRadiusDebugGraphics.lineStyle(2, 0xffd166, 0.75);
+            this.hitRadiusDebugGraphics.strokeCircle(0, 0, this.closeEnemiesHitRadius);
+        }
         this.movement.setup();
     }
 
     syncSpritePosition() {
         if (this.spine) {
             this.spine.setPosition(this.x, this.y);
+        }
+        if (this.hitRadiusDebugGraphics) {
+            this.hitRadiusDebugGraphics.setPosition(this.x, this.y);
         }
     }
 
@@ -128,6 +144,8 @@ export class Fireball {
             return;
         }
         this.pendingDestroy = true;
+        this.destroyEffectX = this.x;
+        this.destroyEffectY = this.y;
         this.destroyAtTime = this.scene.time.now + 50;
         soundManager.playSoundDelayed("sfx/fireball/explosion-6", 0, { volume: 0.5 });
     }
@@ -137,29 +155,42 @@ export class Fireball {
             return;
         }
         this.playDestroyEffect();
+        if (this.hitRadiusDebugGraphics) {
+            this.hitRadiusDebugGraphics.destroy();
+            this.hitRadiusDebugGraphics = null;
+        }
         if (this.spine) {
             this.spine.destroy();
             this.spine = null;
         }
         this.pendingDestroy = false;
         this.destroyAtTime = 0;
+        this.destroyEffectX = null;
+        this.destroyEffectY = null;
         this.isActive = false;
     }
 
     playDestroyEffect() {
         if (!this.scene?.spineManager) return;
 
-        const offsetEffectY = 0;
+        const effectX = this.destroyEffectX ?? this.x;
+        const effectY = this.destroyEffectY ?? this.y;
+        const offsetEffectY = this.areaScale * 10;
 
         const effect = this.scene.spineManager.createSpine(
-            this.x,
-            this.y + offsetEffectY,
+            effectX,
+            effectY + offsetEffectY,
             "effects-data",
             "all-atlas",
             null,
             false
         );
-        effect.setScale(0.65);
+        // Make the destroy effect scale bigger with each fireball level
+        const starCount = this.starCount || 1;
+        // Scale increases: level 1 = 0.65, level 2 = 0.85, level 3 = 1.1
+        const baseScale = 0.65;
+        const scaleByLevel = [0, 0.65, 0.95, 1.35];
+        effect.setScale(scaleByLevel[starCount] || baseScale);
         effect.setDepth(WORLD_DEPTH.FIREBALL_DESTROY_EFFECT);
         effect.animationState.setAnimation(0, "normal_turn_off_effect", false);
 
@@ -177,8 +208,8 @@ export class Fireball {
         }
 
         const topEffect = this.scene.spineManager.createSpine(
-            this.x,
-            this.y + offsetEffectY,
+            effectX,
+            effectY + offsetEffectY,
             "effects-data",
             "all-atlas",
             null,

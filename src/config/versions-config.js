@@ -36,6 +36,13 @@ const baseConfig = {
     // false => increase projectile count per level (legacy)
     // true => keep one projectile and scale it by level (1x, 1.5x, 2.3x)
     useFireballScaleLevelUp: true,
+    // Visual size multiplier for Fireball per level when using skin-based level-up.
+    // Useful to compensate oversized skins (e.g. make Mega smaller) without changing AoE.
+    fireballVisualScaleByLevel: {
+        1: 1,
+        2: 0.9,
+        3: 0.6,
+    },
     debugCardIds: [CardId.Punko],
     useDebugCardIds: false,
     values: {

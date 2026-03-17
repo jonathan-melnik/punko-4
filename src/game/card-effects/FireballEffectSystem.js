@@ -41,8 +41,12 @@ export class FireballEffectSystem {
 
         this.enabled = true;
         this.starCount = Math.max(1, Math.min(3, metadata.starCount ?? 1));
-        this.spawnFireballBatch();
-        this.timerMs = 0;
+        // Only level 1 should spawn instantly when selected.
+        // Higher levels should wait for the natural cooldown timer.
+        if (this.starCount === 1) {
+            this.spawnFireballBatch();
+            this.timerMs = 0;
+        }
     }
 
     getFireballCountForLevel() {
@@ -65,6 +69,17 @@ export class FireballEffectSystem {
             return "Mini";
         }
         return FIREBALL_SKIN_BY_LEVEL[this.starCount] ?? "Mini";
+    }
+
+    getFireballVisualScaleForLevel() {
+        if (!versionsConfig.useFireballScaleLevelUp) {
+            return 1;
+        }
+        const configuredScale = versionsConfig.fireballVisualScaleByLevel?.[this.starCount];
+        if (Number.isFinite(configuredScale)) {
+            return Math.max(0.1, configuredScale);
+        }
+        return 1;
     }
 
     getFireballDamageForLevel() {
@@ -112,6 +127,7 @@ export class FireballEffectSystem {
         const y = screenUtils.getDesignHeight() + FIREBALL_SPAWN_Y_OFFSET;
         const count = this.getFireballCountForLevel();
         const areaScale = this.getFireballScaleForLevel();
+        const visualScale = this.getFireballVisualScaleForLevel();
         const skinName = this.getFireballSkinForLevel();
         const damage = this.getFireballDamageForLevel();
         const spawnXs = this.pickSpawnXs(count);
@@ -119,7 +135,7 @@ export class FireballEffectSystem {
             const fireball = new Fireball(this.scene, x, y, {
                 starCount: this.starCount,
                 damage,
-                visualScale: 1,
+                visualScale,
                 areaScale,
                 skinName,
             });

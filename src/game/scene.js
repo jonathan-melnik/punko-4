@@ -38,6 +38,7 @@ import { WORLD_DEPTH } from "../config/depth-config.js";
 export default class GameScene extends Phaser.Scene {
     constructor() {
         super({ key: "GameScene" });
+        this.BOOSTERS_MENU_LEVEL_UP_DELAY_MS = 800;
 
         // Managers
         this.uiManager = null;
@@ -79,6 +80,7 @@ export default class GameScene extends Phaser.Scene {
         this.startDragRightArrow = null;
         this.startDragTutorialCompleted = false;
         this.awaitingFirstInteractionToStartGame = false;
+        this.pendingBoostersMenuOpenEvent = null;
     }
 
     preload() {
@@ -292,6 +294,7 @@ export default class GameScene extends Phaser.Scene {
                         // Check if health reached 0 - game over
                         if (!this.isGameOver && gameState.health <= 0) {
                             this.isGameOver = true;
+                            this.clearPendingBoostersMenuOpen();
                             this.isPaused = true;
 
                             // Stop mana recharging when game ends
@@ -435,11 +438,7 @@ export default class GameScene extends Phaser.Scene {
         if (this.punko && this.punko.onZombieKilled) {
             const progressCompleted = this.punko.onZombieKilled();
             if (progressCompleted) {
-                const opened = this.showBoostersMenuIfEligible();
-                if (!opened) {
-                    // If boosters cannot open (e.g. all cards maxed), do not leave bar stuck at full.
-                    this.punko?.onBoostersMenuClosed?.();
-                }
+                this.scheduleBoostersMenuOpenAfterLevelUp();
             }
         }
 
@@ -468,6 +467,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     showBoostersMenuIfEligible() {
+        this.clearPendingBoostersMenuOpen();
         if (this.isGameOver || !this.boostersMenu || this.boostersMenu.isVisible) {
             return false;
         }
@@ -480,6 +480,32 @@ export default class GameScene extends Phaser.Scene {
             return true;
         }
         return false;
+    }
+
+    scheduleBoostersMenuOpenAfterLevelUp() {
+        if (this.pendingBoostersMenuOpenEvent || this.isGameOver) {
+            return;
+        }
+
+        this.pendingBoostersMenuOpenEvent = this.time.delayedCall(
+            this.BOOSTERS_MENU_LEVEL_UP_DELAY_MS,
+            () => {
+                this.pendingBoostersMenuOpenEvent = null;
+                const opened = this.showBoostersMenuIfEligible();
+                if (!opened) {
+                    // If boosters cannot open (e.g. all cards maxed), do not leave bar stuck at full.
+                    this.punko?.onBoostersMenuClosed?.();
+                }
+            }
+        );
+    }
+
+    clearPendingBoostersMenuOpen() {
+        if (!this.pendingBoostersMenuOpenEvent) {
+            return;
+        }
+        this.pendingBoostersMenuOpenEvent.remove(false);
+        this.pendingBoostersMenuOpenEvent = null;
     }
 
     startPunkoDragTutorial() {
