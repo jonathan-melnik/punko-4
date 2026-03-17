@@ -5,7 +5,10 @@
 import { StartOnIds, CardId } from "./enums.js";
 import { versionConfigMap, defaultConfig, debugVersion } from "./versions-config.js";
 
-export const isProductionBuild = typeof import.meta !== "undefined" && import.meta.env?.PROD === true;
+const explicitProductionFlag = typeof __IS_PRODUCTION_BUILD__ !== "undefined"
+    ? (__IS_PRODUCTION_BUILD__ === true || __IS_PRODUCTION_BUILD__ === "true")
+    : null;
+export const isProductionBuild = explicitProductionFlag ?? (typeof import.meta !== "undefined" && import.meta.env?.PROD === true);
 
 // Get version from Vite's define (injected at build time), default to defaultConfig
 // When VERSION is not set or empty, use defaultConfig for backward compatibility
@@ -48,7 +51,7 @@ let gameConfig = {
     boostersMenuFirstCardIds: [CardId.Snowball, CardId.Fireball, CardId.LightningBolt],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
-    boostersMenuAlwaysCardIds: [CardId.VolleyOfArrows],
+    boostersMenuAlwaysCardIds: [CardId.Fireball],
     // Optional fixed Punko level-up path ID.
     // When null/empty, one path is selected randomly on game initialization.
     // See src/config/punko-level-up-paths.js for available IDs.

@@ -32,6 +32,10 @@ const baseConfig = {
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
     showDamageNumbers: false,
+    // Fireball level-up behavior:
+    // false => increase projectile count per level (legacy)
+    // true => keep one projectile and scale it by level (1x, 1.5x, 2.3x)
+    useFireballScaleLevelUp: true,
     debugCardIds: [CardId.Punko],
     useDebugCardIds: false,
     values: {

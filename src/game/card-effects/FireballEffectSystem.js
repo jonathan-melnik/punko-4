@@ -5,6 +5,7 @@
 import { CardId } from "../../config/enums.js";
 import { getCardLevelConfig } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
+import { versionsConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { Fireball } from "./Fireball.js";
 import { soundManager } from "../../managers/sound-manager.js";
@@ -14,6 +15,16 @@ const MIN_X_SPACING = 50;
 const FIREBALL_SPAWN_Y_OFFSET = 40;
 const FIRST_FIREBALL_CENTER_OFFSET = 80;
 const DEFAULT_FIREBALL_DAMAGE = getSpellDamageByLevel(CardId.Fireball, 1);
+const FIREBALL_SCALE_BY_LEVEL = {
+    1: 1,
+    2: 2,
+    3: 3,
+};
+const FIREBALL_SKIN_BY_LEVEL = {
+    1: "Mini",
+    2: "Normal",
+    3: "Mega",
+};
 
 export class FireballEffectSystem {
     constructor(scene) {
@@ -35,8 +46,25 @@ export class FireballEffectSystem {
     }
 
     getFireballCountForLevel() {
+        if (versionsConfig.useFireballScaleLevelUp) {
+            return 1;
+        }
         const levelConfig = getCardLevelConfig(CardId.Fireball, this.starCount) ?? {};
         return Math.max(1, Math.floor(levelConfig.fireballs ?? 1));
+    }
+
+    getFireballScaleForLevel() {
+        if (!versionsConfig.useFireballScaleLevelUp) {
+            return 1;
+        }
+        return FIREBALL_SCALE_BY_LEVEL[this.starCount] ?? 1;
+    }
+
+    getFireballSkinForLevel() {
+        if (!versionsConfig.useFireballScaleLevelUp) {
+            return "Mini";
+        }
+        return FIREBALL_SKIN_BY_LEVEL[this.starCount] ?? "Mini";
     }
 
     getFireballDamageForLevel() {
@@ -83,12 +111,17 @@ export class FireballEffectSystem {
     spawnFireballBatch() {
         const y = screenUtils.getDesignHeight() + FIREBALL_SPAWN_Y_OFFSET;
         const count = this.getFireballCountForLevel();
+        const areaScale = this.getFireballScaleForLevel();
+        const skinName = this.getFireballSkinForLevel();
         const damage = this.getFireballDamageForLevel();
         const spawnXs = this.pickSpawnXs(count);
         spawnXs.forEach(x => {
             const fireball = new Fireball(this.scene, x, y, {
                 starCount: this.starCount,
                 damage,
+                visualScale: 1,
+                areaScale,
+                skinName,
             });
             fireball.create();
             this.projectiles.push(fireball);

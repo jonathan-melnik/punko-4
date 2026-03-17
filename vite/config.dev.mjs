@@ -34,6 +34,8 @@ export default defineConfig({
     define: {
         // Inject VERSION as a string at build time for game-config.js
         __VERSION__: JSON.stringify(VERSION),
+        // Explicit production flag for runtime config guards.
+        __IS_PRODUCTION_BUILD__: "false",
     },
     build: {
         rollupOptions: {

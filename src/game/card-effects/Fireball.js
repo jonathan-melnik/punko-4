@@ -19,12 +19,15 @@ export class Fireball {
         this.startY = startY;
         this.starCount = Math.max(1, Math.min(3, options.starCount ?? 1));
         this.damage = Math.max(1, options.damage ?? DEFAULT_FIREBALL_DAMAGE);
+        this.visualScale = Math.max(0.1, options.visualScale ?? options.scale ?? 1);
+        this.areaScale = Math.max(0.1, options.areaScale ?? options.scale ?? 1);
+        this.skinName = options.skinName ?? "Mini";
         this.spine = null;
         this.isActive = true;
         this.pendingDestroy = false;
         this.destroyAtTime = 0;
-        this.hitRadius = 20;
-        this.closeEnemiesHitRadius = 40;
+        this.hitRadius = 20 * this.areaScale;
+        this.closeEnemiesHitRadius = 40 * this.areaScale;
 
         this.movement = new ProjectileMovementStraightDirection(this, {
             directionX: 0,
@@ -42,9 +45,9 @@ export class Fireball {
             "idle",
             true
         );
-        this.spine.setScale(1);
+        this.spine.setScale(this.visualScale);
         this.spine.setDepth(WORLD_DEPTH.FIREBALL);
-        this.spine.skeleton.setSkinByName("Mini");
+        this.spine.skeleton.setSkinByName(this.skinName);
         this.movement.setup();
     }
 
