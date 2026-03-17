@@ -26,6 +26,8 @@ const baseConfig = {
     retryButtonOpenStoreLike: true,
     // open store link when this boosters card pick count is reached
     storeOpenOnBoosterPickCount: 4,
+    // hide Punko from boosters and auto-level Punko on each boosters pick
+    autoLevelPunkoOnBoosterPick: false,
     // non-production only: when true, disable auto-open store on configured boosters card pick
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
@@ -49,7 +51,7 @@ const baseConfig = {
         },
     },
     // vertical offset for all base-related anchors (Punko, companions, base art, shield, enemy anchor)
-    baseAreaOffsetY: 50,
+    baseAreaOffsetY: 70,
     playCharacterAppearanceAnimation: true,
 };
 

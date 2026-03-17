@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { eventBus, events } from "../eventBus.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 
-const KILL_PROGRESS_KILLS_PER_LEVEL = [5, 10, 15, 20, 25];
+const KILL_PROGRESS_KILLS_PER_LEVEL = [1, 5, 10, 15, 20, 25];
 const KILL_PROGRESS_SEGMENTS = 100;
 const KILL_PROGRESS_RADIUS = 62;
 const KILL_PROGRESS_CENTER_OFFSET_Y = -20;

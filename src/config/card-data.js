@@ -53,10 +53,10 @@ cardData[CardId.Punko] = {
     description: "".toUpperCase(),
     assetKey: "punko-card",
     levels: [
-        { cooldownMs: 500 },
-        { cooldownMs: 400 },
+        { cooldownMs: 450 },
+        { cooldownMs: 350 },
         { cooldownMs: 300 },
-        { cooldownMs: 200 },
+        { cooldownMs: 300 },
     ],
 };
 cardData[CardId.Fireball] = {

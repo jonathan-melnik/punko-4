@@ -62,7 +62,12 @@ export class BoostersMenu {
      * @returns {string[]}
      */
     _getEligibleCardIds() {
-        return Object.keys(cardData).filter(id => !gameState.isCardAtMaxLevel(id));
+        return Object.keys(cardData).filter(id => {
+            if (versionsConfig.autoLevelPunkoOnBoosterPick && id === CardId.Punko) {
+                return false;
+            }
+            return !gameState.isCardAtMaxLevel(id);
+        });
     }
 
     /**
@@ -656,6 +661,18 @@ export class BoostersMenu {
         if (leveledUp) {
             this.applyLevelUpImmediateGameplayUpdates(cardId, selectedStarCount);
             // this.playCharacterLevelUpEffect(cardId);
+        }
+
+        if (
+            versionsConfig.autoLevelPunkoOnBoosterPick
+            && cardId !== CardId.Punko
+            && !gameState.isCardAtMaxLevel(CardId.Punko)
+        ) {
+            const punkoSelectedStarCount = gameState.getNextCardLevel(CardId.Punko);
+            const punkoLeveledUp = gameState.levelUpCard(CardId.Punko);
+            if (punkoLeveledUp) {
+                this.applyLevelUpImmediateGameplayUpdates(CardId.Punko, punkoSelectedStarCount);
+            }
         }
 
         // Resolve the promise with the selected card ID

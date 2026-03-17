@@ -34,7 +34,7 @@ let gameConfig = {
         showTimer: false,
         debugLogAllSpellLevelDescriptions: false
     },
-    isSoundEnabled: true,
+    isSoundEnabled: false,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
