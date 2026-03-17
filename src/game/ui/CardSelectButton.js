@@ -8,6 +8,8 @@ import { getCardData } from "../../config/card-data.js";
 export class CardSelectButton {
     constructor(config) {
         this.scene = config.scene || null;
+        this.parentContainer = config.parentContainer || null;
+        this.textParentContainer = config.textParentContainer || this.parentContainer;
         this.x = config.x;
         this.y = config.y;
         this.text = config.text;
@@ -40,8 +42,7 @@ export class CardSelectButton {
         this.card = null;
         this.descriptionText = null;
         this.descriptionTextPieces = [];
-        this.container = this.scene.add.container(this.x, this.y);
-        this.container.setDepth(this.depth);
+        this.detachedManaText = null;
 
         this.buttonImage = this.scene.imageManager.addImageWithConfig({
             assetKey: "CardSelectContainer",
@@ -55,12 +56,14 @@ export class CardSelectButton {
 
         // Make button interactive
         if (this.buttonImage) {
-            this.buttonImage.setDepth(this.childDepths.button);
+            this.buttonImage.setDepth(this.getAbsoluteDepth(this.childDepths.button));
             this.buttonImage.setInteractive({ useHandCursor: true });
             this.buttonImage.on("pointerdown", pointer => {
                 this.onPointerDown(pointer);
             });
-            this.container.add(this.buttonImage);
+            if (this.parentContainer) {
+                this.parentContainer.add(this.buttonImage);
+            }
         }
 
         // Create card image (stars = card level)
@@ -73,8 +76,16 @@ export class CardSelectButton {
             showStar: true,
             starCount: this.starCount,
         });
-        this.card.container.setDepth(this.childDepths.card);
-        this.container.add(this.card.container);
+        this.card.container.setDepth(this.getAbsoluteDepth(this.childDepths.card));
+        if (this.parentContainer) {
+            this.parentContainer.add(this.card.container);
+        }
+        if (this.card?.manaCostText && this.textParentContainer) {
+            this.card.container.remove(this.card.manaCostText);
+            this.card.manaCostText.setDepth(this.getAbsoluteDepth(this.childDepths.title - 1));
+            this.textParentContainer.add(this.card.manaCostText);
+            this.detachedManaText = this.card.manaCostText;
+        }
 
         // Create button title text
         this.titleText = this.scene.textManager.addText({
@@ -88,15 +99,18 @@ export class CardSelectButton {
             depth: this.textDepth,
             scale: this.baseTitleScale,
         });
-        this.titleText.setDepth(this.childDepths.title);
-        this.container.add(this.titleText);
+        this.titleText.setDepth(this.getAbsoluteDepth(this.childDepths.title));
+        if (this.textParentContainer) {
+            this.textParentContainer.add(this.titleText);
+        }
 
         // Create description text container (supports inline token coloring)
         this.descriptionText = this.scene.add.container(0, 0);
-        this.descriptionText.setDepth(this.childDepths.descriptionContainer);
-        this.container.add(this.descriptionText);
+        this.descriptionText.setDepth(this.getAbsoluteDepth(this.childDepths.descriptionContainer));
+        if (this.textParentContainer) {
+            this.textParentContainer.add(this.descriptionText);
+        }
         this.renderDescriptionText();
-        this.sortContainerByDepth(this.container);
 
         this.updatePosition(this.x, this.y);
     }
@@ -106,9 +120,7 @@ export class CardSelectButton {
      */
     setScaleMultiplier(multiplier = 1) {
         this.scaleMultiplier = multiplier;
-        if (this.container) {
-            this.container.setScale(multiplier);
-        }
+        this.updatePosition(this.x, this.y);
     }
 
     /**
@@ -359,6 +371,10 @@ export class CardSelectButton {
         container.sort("depth");
     }
 
+    getAbsoluteDepth(localDepth) {
+        return this.depth + localDepth;
+    }
+
     destroyDescriptionTextPieces() {
         if (this.descriptionTextPieces.length === 0) {
             return;
@@ -378,21 +394,31 @@ export class CardSelectButton {
     updatePosition(x, y) {
         this.x = x;
         this.y = y;
+        const multiplier = this.scaleMultiplier;
 
-        if (this.container) {
-            this.container.setPosition(x, y);
-        }
         if (this.buttonImage) {
-            this.buttonImage.setPosition(0, 0);
+            this.buttonImage.setPosition(x, y);
+            this.buttonImage.setScale(this.baseButtonScale * multiplier);
         }
         if (this.card) {
-            this.card.updatePosition(0, this.cardYOffset * this.scaleFactor);
+            this.card.updatePosition(x, y + this.cardYOffset * this.scaleFactor * multiplier);
+            this.card.setScale(this.baseCardScale * multiplier);
         }
         if (this.titleText) {
-            this.titleText.setPosition(0, this.textYOffset * this.scaleFactor);
+            this.titleText.setPosition(x, y + this.textYOffset * this.scaleFactor * multiplier);
+            this.titleText.setScale(this.baseTitleScale * multiplier);
+        }
+        if (this.detachedManaText) {
+            const cardY = y + this.cardYOffset * this.scaleFactor * multiplier;
+            this.detachedManaText.setPosition(x, cardY + 72 * this.baseCardScale * multiplier);
+            this.detachedManaText.setScale(this.baseCardScale * multiplier);
         }
         if (this.descriptionText) {
-            this.descriptionText.setPosition(this.descriptionTextOffsetX * this.scaleFactor, this.descriptionYOffset * this.scaleFactor);
+            this.descriptionText.setPosition(
+                x + this.descriptionTextOffsetX * this.scaleFactor * multiplier,
+                y + this.descriptionYOffset * this.scaleFactor * multiplier
+            );
+            this.descriptionText.setScale(multiplier);
         }
     }
 
@@ -400,32 +426,38 @@ export class CardSelectButton {
      * Show the button
      */
     show() {
-        if (this.container) {
-            this.container.setVisible(true);
-        }
+        if (this.buttonImage) this.buttonImage.setVisible(true);
+        if (this.card?.container) this.card.container.setVisible(true);
+        if (this.detachedManaText) this.detachedManaText.setVisible(true);
+        if (this.titleText) this.titleText.setVisible(true);
+        if (this.descriptionText) this.descriptionText.setVisible(true);
     }
 
     /**
      * Hide the button
      */
     hide() {
-        if (this.container) {
-            this.container.setVisible(false);
-        }
+        if (this.buttonImage) this.buttonImage.setVisible(false);
+        if (this.card?.container) this.card.container.setVisible(false);
+        if (this.detachedManaText) this.detachedManaText.setVisible(false);
+        if (this.titleText) this.titleText.setVisible(false);
+        if (this.descriptionText) this.descriptionText.setVisible(false);
     }
 
     /**
      * Destroy the button
      */
     destroy() {
-        if (this.container) {
-            this.container.removeAll(false);
-        }
         if (this.buttonImage) {
             this.scene.imageManager.destroyImage(this.buttonImage);
             this.buttonImage = null;
         }
+        if (this.detachedManaText) {
+            this.detachedManaText.destroy();
+            this.detachedManaText = null;
+        }
         if (this.card) {
+            this.card.manaCostText = null;
             this.card.destroy();
             this.card = null;
         }
@@ -440,9 +472,5 @@ export class CardSelectButton {
             this.descriptionText = null;
         }
         this.descriptionTextPieces = [];
-        if (this.container) {
-            this.container.destroy();
-            this.container = null;
-        }
     }
 }

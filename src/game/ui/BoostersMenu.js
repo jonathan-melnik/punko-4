@@ -28,6 +28,9 @@ export class BoostersMenu {
         this.darkOverlay = null;
         this.labelImage = null;
         this.cardButtons = [];
+        this.cardButtonsContainer = null;
+        this.cardButtonsImageLayer = null;
+        this.cardButtonsTextLayer = null;
         this.handPointer = null;
         this.handPointerTween = null;
         this.cardButtonPopTweens = [];
@@ -274,6 +277,18 @@ export class BoostersMenu {
         }
 
         // Create card buttons
+        if (!this.cardButtonsContainer) {
+            this.cardButtonsContainer = this.scene.add.container(0, 0);
+            this.cardButtonsContainer.setDepth(this.menuDepth);
+            this.cardButtonsImageLayer = this.scene.add.container(0, 0);
+            this.cardButtonsImageLayer.setDepth(0);
+            this.cardButtonsTextLayer = this.scene.add.container(0, 0);
+            this.cardButtonsTextLayer.setDepth(1);
+            this.cardButtonsContainer.add(this.cardButtonsImageLayer);
+            this.cardButtonsContainer.add(this.cardButtonsTextLayer);
+        } else {
+            this.cardButtonsContainer.setVisible(true);
+        }
         this.createCardButtons(cardsToShow, centerX, centerY);
 
         this.playCardButtonsPopAnimation(() => {
@@ -351,6 +366,8 @@ export class BoostersMenu {
                 const cardConfig = cardsToShow[i];
                 const button = new CardSelectButton({
                     scene: this.scene,
+                    parentContainer: this.cardButtonsImageLayer,
+                    textParentContainer: this.cardButtonsTextLayer,
                     text: cardConfig.text,
                     description: cardConfig.description || "",
                     cardId: cardConfig.id,
@@ -383,6 +400,8 @@ export class BoostersMenu {
                 const cardConfig = cardsToShow[i];
                 const button = new CardSelectButtonSmall({
                     scene: this.scene,
+                    parentContainer: this.cardButtonsImageLayer,
+                    textParentContainer: this.cardButtonsTextLayer,
                     text: cardConfig.text,
                     description: cardConfig.description || "",
                     cardId: cardConfig.id,
@@ -739,6 +758,9 @@ export class BoostersMenu {
                 this.labelImage.setVisible(false);
             }
             this.cardButtons.forEach(button => button.hide());
+            if (this.cardButtonsContainer) {
+                this.cardButtonsContainer.setVisible(false);
+            }
             this.scene.isPaused = false;
             eventBus.emit(events.game.gameUnpaused);
             eventBus.emit(events.boostersMenu.closed);
@@ -774,5 +796,11 @@ export class BoostersMenu {
             button.destroy();
         });
         this.cardButtons = [];
+        if (this.cardButtonsContainer) {
+            this.cardButtonsContainer.destroy();
+            this.cardButtonsContainer = null;
+        }
+        this.cardButtonsImageLayer = null;
+        this.cardButtonsTextLayer = null;
     }
 }
