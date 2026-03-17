@@ -29,7 +29,7 @@ let gameConfig = {
         // Debug flag: Show FPS meter (top-left corner)
         showFps: false,
         // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
-        showPerfProfiler: false,
+        showPerfProfiler: true,
         // Debug flag: Show gameplay timer overlay (toggle at runtime with "T")
         showTimer: false,
         debugLogAllSpellLevelDescriptions: false

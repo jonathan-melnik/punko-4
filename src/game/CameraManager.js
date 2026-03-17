@@ -6,11 +6,15 @@ import { eventBus, events } from "./eventBus.js";
 // Handles base zoom (viewport-based) and transition zoom (multiplier)
 // -------------------------------------------------
 
+const useUICamera = false;
+
 export class CameraManager {
     constructor(scene) {
         this.scene = scene;
         this.mainCamera = scene.cameras.main;
-        this.uiCamera = scene.cameras.add();
+        if (useUICamera) {
+            this.uiCamera = scene.cameras.add();
+        }
 
         // Base zoom calculated from viewport size
         this.baseZoom = 1;
@@ -23,8 +27,10 @@ export class CameraManager {
         this.originalScrollY = 0;
         this.originalZoomMultiplier = 1;
 
-        eventBus.on(events.gameObject.created, (gameObject, isUI) => this.onGameObjectCreated(gameObject, isUI));
-        eventBus.on(events.gameObject.isUIChanged, gameObject => this.onGameObjectIsUiChanged(gameObject));
+        if (useUICamera) {
+            eventBus.on(events.gameObject.created, (gameObject, isUI) => this.onGameObjectCreated(gameObject, isUI));
+            eventBus.on(events.gameObject.isUIChanged, gameObject => this.onGameObjectIsUiChanged(gameObject));
+        }
     }
 
     onGameObjectCreated(gameObject, isUI) {
@@ -70,7 +76,9 @@ export class CameraManager {
     applyZoom() {
         const finalZoom = this.baseZoom * this.transitionZoomMultiplier;
         this.mainCamera.setZoom(finalZoom);
-        this.uiCamera.setZoom(this.baseZoom);
+        if (useUICamera) {
+            this.uiCamera.setZoom(this.baseZoom);
+        }
     }
 
     /**
@@ -133,7 +141,9 @@ export class CameraManager {
      */
     centerOnDesign() {
         this.mainCamera.centerOn(screenUtils.getDesignCenterX(), screenUtils.getDesignCenterY());
-        this.uiCamera.centerOn(screenUtils.getDesignCenterX(), screenUtils.getDesignCenterY());
+        if (useUICamera) {
+            this.uiCamera.centerOn(screenUtils.getDesignCenterX(), screenUtils.getDesignCenterY());
+        }
     }
 
     /**
