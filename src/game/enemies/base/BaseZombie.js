@@ -73,6 +73,18 @@ export class BaseZombie extends Enemy {
 
         // Add to enemy layer for y-axis depth sorting (layer controls draw order)
         this.scene.enemyLayer.add(this.spine);
+
+        this.applyInitialFacing();
+    }
+
+    applyInitialFacing() {
+        if (!this.spine || !gameConfig.enemiesMoveTowardBaseCenter) {
+            return;
+        }
+        const baseCenterX = screenUtils.getDesignCenterX();
+        const dx = baseCenterX - this.x;
+        this.isFlipped = dx > 0;
+        this.applyFlip(this.isFlipped);
     }
 
     /**

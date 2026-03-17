@@ -92,7 +92,7 @@ export class HatEnemy extends BaseZombie {
             this.spine.skeleton.setSkinByName("color");
         }
 
-        this.applyFlip(this.isFlipped);
+        this.applyInitialFacing();
     }
 
     setWhiteSkin() {

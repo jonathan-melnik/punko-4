@@ -49,10 +49,7 @@ export class ZombieCreep extends BaseZombie {
         this.scene.enemyLayer.add(this.spine);
         this.spine.setVisible(true);
         this.spine.skeleton.setSkinByName("color");
-
-        if (Math.random() < 0.5) {
-            this.applyFlip(true);
-        }
+        this.applyInitialFacing();
     }
 
     updateSlowSkinState() {
