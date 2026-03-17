@@ -74,6 +74,9 @@ export default class GameScene extends Phaser.Scene {
 
         this.debugOverlay = null;
         this.debugCenterLine = null;
+        this.startDragHandPointer = null;
+        this.startDragTutorialCompleted = false;
+        this.awaitingFirstInteractionToStartGame = false;
     }
 
     preload() {
@@ -173,6 +176,7 @@ export default class GameScene extends Phaser.Scene {
                 soundManager.playCrossfadeMusic("sfx/music-1", { fadeMs: 2000, offsetMs: 2000 * 0.92, volume: 0.2, rate: 0.92 });
                 //soundManager.playCrossfadeMusic("sfx/music-2", { fadeMs: 2000, volume: 0.3, rate: 0.92 });
             }
+            this.resumeGameAfterFirstInteractionIfNeeded();
         });
 
         // Layout elements
@@ -221,11 +225,10 @@ export default class GameScene extends Phaser.Scene {
             // Wait for enemy classes to be pre-loaded before game start flow
             await this.enemyManager.preloadPromise;
 
-            // Start enemies, then show boosters menu on startup
+            // Start enemies and show drag tutorial on startup.
             await this.enemySpawner.start();
-            await this.boostersMenu.show(versionsConfig.useDebugCardIds ? versionsConfig.debugCardIds : null, {
-                treasurePick: true,
-            });
+            this.startPunkoDragTutorial();
+            this.pauseGameUntilFirstInteraction();
         }
     }
 
@@ -301,6 +304,7 @@ export default class GameScene extends Phaser.Scene {
 
                             // Clean up boosters menu hand pointer if it's showing
                             this.boostersMenu?.cleanupHandPointer();
+                            this.cleanupStartDragTutorialPointer();
 
                             // Play die animation
                             if (this.punko) {
@@ -362,7 +366,13 @@ export default class GameScene extends Phaser.Scene {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerMove(pointer)) return;
         } else if (this.punko && this.isPlayerInteractionAllowed()) {
-            this.punko.setX(pointer.worldX ?? pointer.x);
+            const targetX = pointer.worldX ?? pointer.x;
+            const beforeX = this.punko.getPosition().x;
+            this.punko.setX(targetX);
+            const afterX = this.punko.getPosition().x;
+            if (!this.startDragTutorialCompleted && Math.abs(afterX - beforeX) > 0.5) {
+                this.completePunkoDragTutorial();
+            }
         }
     }
 
@@ -463,10 +473,106 @@ export default class GameScene extends Phaser.Scene {
             id => gameState.inventoryCardIds.includes(id) && gameState.isCardAtMaxLevel(id)
         );
         if (!allCardsOwnedAndMaxed) {
+            this.completePunkoDragTutorial();
             this.boostersMenu.show(null, { treasurePick: true });
             return true;
         }
         return false;
+    }
+
+    startPunkoDragTutorial() {
+        if (this.startDragTutorialCompleted || this.startDragHandPointer) {
+            return;
+        }
+
+        const centerX = screenUtils.getDesignCenterX();
+        const centerY = screenUtils.getDesignCenterY() + 100;
+        const swipeDistance = Math.min(180, screenUtils.getDesignWidth() * 0.25);
+        const rightX = centerX + swipeDistance;
+        const leftX = centerX - swipeDistance;
+
+        this.startDragHandPointer = this.imageManager.addImageWithConfig({
+            assetKey: "ui/hand-pointer",
+            x: rightX,
+            y: centerY,
+            origin: { x: 0.5, y: 0.5 },
+            depth: WORLD_DEPTH.PUNKO_KILL_PROGRESS + 1,
+            scale: 0.7,
+        });
+        if (!this.startDragHandPointer) {
+            return;
+        }
+
+        const loopSwipe = () => {
+            if (this.startDragTutorialCompleted || !this.startDragHandPointer) {
+                return;
+            }
+
+            this.startDragHandPointer.setVisible(true);
+            this.startDragHandPointer.setAlpha(1);
+            this.startDragHandPointer.x = rightX;
+
+            this.tweens.add({
+                targets: this.startDragHandPointer,
+                x: leftX,
+                duration: 900,
+                ease: "Sine.easeInOut",
+                onComplete: () => {
+                    if (this.startDragTutorialCompleted || !this.startDragHandPointer) {
+                        return;
+                    }
+                    this.startDragHandPointer.setVisible(false);
+                    this.time.delayedCall(180, () => {
+                        if (this.startDragTutorialCompleted || !this.startDragHandPointer) {
+                            return;
+                        }
+                        this.startDragHandPointer.x = rightX;
+                        this.startDragHandPointer.setVisible(true);
+                        loopSwipe();
+                    });
+                },
+            });
+        };
+
+        loopSwipe();
+    }
+
+    pauseGameUntilFirstInteraction() {
+        this.awaitingFirstInteractionToStartGame = true;
+        this.isPaused = true;
+        eventBus.emit(events.game.gamePaused);
+    }
+
+    resumeGameAfterFirstInteractionIfNeeded() {
+        if (!this.awaitingFirstInteractionToStartGame) {
+            return;
+        }
+        this.awaitingFirstInteractionToStartGame = false;
+        if (this.isGameOver) {
+            return;
+        }
+        if (this.boostersMenu?.isVisible) {
+            return;
+        }
+        this.isPaused = false;
+        eventBus.emit(events.game.gameUnpaused);
+    }
+
+    completePunkoDragTutorial() {
+        if (this.startDragTutorialCompleted) {
+            return;
+        }
+        this.startDragTutorialCompleted = true;
+        this.cleanupStartDragTutorialPointer();
+    }
+
+    cleanupStartDragTutorialPointer() {
+        if (!this.startDragHandPointer) {
+            return;
+        }
+        this.tweens.killTweensOf(this.startDragHandPointer);
+        this.imageManager?.destroyImage(this.startDragHandPointer);
+        this.startDragHandPointer = null;
     }
 
     onViewportSizeChanged(width, height) {
@@ -611,6 +717,7 @@ export default class GameScene extends Phaser.Scene {
 
         // Clean up boosters menu hand pointer if it's showing
         this.boostersMenu?.cleanupHandPointer();
+        this.cleanupStartDragTutorialPointer();
 
         // Play level_up animation on Punko
         if (this.punko) {

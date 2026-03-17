@@ -49,7 +49,7 @@ const baseConfig = {
         },
     },
     // vertical offset for all base-related anchors (Punko, companions, base art, shield, enemy anchor)
-    baseAreaOffsetY: 100,
+    baseAreaOffsetY: 50,
     playCharacterAppearanceAnimation: true,
 };
 
