@@ -55,6 +55,105 @@ const baseConfig = {
             // 1.0 means base speed, values below/above slow down/speed up individual zombies.
             speedVarianceMin: 1.0,
             speedVarianceMax: 1.0,
+            // Enemy spawning tuning by Punko level (1-based).
+            // - `spawnIntervalMs`: global interval between spawn attempts.
+            // - `spawnWeightMultipliers`: per-enemy multiplier applied on top of base spawn weights.
+            //   Example: B: 1.6 means Buckethead spawns 60% more often (when eligible).
+            // - `enemySpeedMultiplier`: global movement multiplier for all enemies.
+            // - `enemySpeedMultipliersByType`: optional per-enemy movement multiplier on top of global one.
+            // If a level key is missing, the nearest lower level config is used.
+            spawnByLevel: {
+                1: {
+                    spawnIntervalMs: 650,
+                    enemySpeedMultiplier: 1,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 0.8,
+                        Boss: 0,
+                    },
+                },
+                2: {
+                    spawnIntervalMs: 600,
+                    enemySpeedMultiplier: 1.08,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 0.8,
+                        Boss: 0,
+                    },
+                },
+                3: {
+                    spawnIntervalMs: 550,
+                    enemySpeedMultiplier: 1.25,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 0.85,
+                        Boss: 0,
+                    },
+                },
+                4: {
+                    spawnIntervalMs: 500,
+                    enemySpeedMultiplier: 1.4,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 0.9,
+                        Boss: 0,
+                    },
+                },
+                5: {
+                    spawnIntervalMs: 400,
+                    enemySpeedMultiplier: 1.75,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 1.5,
+                        Boss: 0,
+                    },
+                },
+                6: {
+                    spawnIntervalMs: 400,
+                    enemySpeedMultiplier: 2.0,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 1.5,
+                        Boss: 0,
+                    },
+                },
+                7: {
+                    spawnIntervalMs: 250,
+                    enemySpeedMultiplier: 2.25,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 1.5,
+                        Boss: 0,
+                    },
+                },
+                8: {
+                    spawnIntervalMs: 250,
+                    enemySpeedMultiplier: 2.5,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 1.5,
+                        Boss: 0,
+                    },
+                },
+                9: {
+                    spawnIntervalMs: 200,
+                    enemySpeedMultiplier: 2.75,
+                    spawnWeightMultipliers: {
+                        M: 1,
+                        F: 1,
+                        B: 1.5,
+                        Boss: 0,
+                    },
+                },
+            },
         },
         punko: {
             damage: PUNKO_BASE_DAMAGE,
@@ -94,6 +193,7 @@ export const offset0WithMetersConfig = {
     values: {
         ...baseConfig.values,
         enemies: {
+            ...baseConfig.values.enemies,
             speed: 10,
             speedVarianceMin: 1.0,
             speedVarianceMax: 1.0,

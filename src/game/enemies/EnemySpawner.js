@@ -4,6 +4,7 @@
 
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
+import { versionsConfig } from "../../config/game-config.js";
 import {
     ENEMY_FIRST_FORCED_SPAWN_CONFIG,
     ENEMY_SPAWN_SELECTION_CONFIG,
@@ -71,7 +72,7 @@ export class EnemySpawner {
         this.startTimeMs = this.scene.time?.now ?? 0;
         this.activeRunElapsedMs = 0;
         this.lastElapsedSampleMs = this.startTimeMs;
-        const delayMs = this.spawnRateMs;
+        const delayMs = this.getSpawnIntervalForCurrentLevel();
         this.timer = this.scene.time.addEvent({
             delay: delayMs,
             loop: true,
@@ -89,7 +90,72 @@ export class EnemySpawner {
         return Number.isFinite(count) ? count : 0;
     }
 
+    getCurrentProgressLevel() {
+        return this.scene.punko?.getProgressLevel?.() ?? 0;
+    }
+
+    getCurrentSpawnLevel() {
+        return Math.max(1, this.getCurrentProgressLevel() + 1);
+    }
+
+    getSpawnByLevelConfig(spawnLevel = this.getCurrentSpawnLevel()) {
+        const spawnByLevel = versionsConfig.values?.enemies?.spawnByLevel;
+        if (!spawnByLevel || typeof spawnByLevel !== "object") {
+            return null;
+        }
+
+        const levelKeys = Object.keys(spawnByLevel)
+            .map(key => Number(key))
+            .filter(Number.isFinite)
+            .sort((a, b) => a - b);
+        if (levelKeys.length === 0) {
+            return null;
+        }
+
+        let matchedLevel = levelKeys[0];
+        for (const levelKey of levelKeys) {
+            if (levelKey <= spawnLevel) {
+                matchedLevel = levelKey;
+            } else {
+                break;
+            }
+        }
+
+        return spawnByLevel[matchedLevel] ?? null;
+    }
+
+    getSpawnIntervalForCurrentLevel() {
+        const levelConfig = this.getSpawnByLevelConfig();
+        const configuredInterval = levelConfig?.spawnIntervalMs;
+        return Number.isFinite(configuredInterval) && configuredInterval > 0
+            ? configuredInterval
+            : this.spawnRateMs;
+    }
+
+    getEnemySpeedMultiplierForCurrentLevel(enemyType = null) {
+        const levelConfig = this.getSpawnByLevelConfig();
+        const configuredGlobalMultiplier = levelConfig?.enemySpeedMultiplier;
+        const globalMultiplier =
+            Number.isFinite(configuredGlobalMultiplier) && configuredGlobalMultiplier > 0
+                ? configuredGlobalMultiplier
+                : 1;
+
+        if (!enemyType) {
+            return globalMultiplier;
+        }
+
+        const configuredEnemyMultiplier = levelConfig?.enemySpeedMultipliersByType?.[enemyType];
+        const enemyMultiplier =
+            Number.isFinite(configuredEnemyMultiplier) && configuredEnemyMultiplier > 0
+                ? configuredEnemyMultiplier
+                : 1;
+
+        return globalMultiplier * enemyMultiplier;
+    }
+
     getWeightedEligibleEnemyTypes() {
+        const levelConfig = this.getSpawnByLevelConfig();
+        const spawnWeightMultipliers = levelConfig?.spawnWeightMultipliers ?? null;
         const elapsedSeconds = this.getRunElapsedSeconds();
         const boosterMenuShows = this.getBoosterMenuShowCount();
         const weightedTypes = [];
@@ -98,7 +164,9 @@ export class EnemySpawner {
             if (!config) continue;
             const minElapsedSeconds = config.minElapsedSeconds ?? 0;
             const minBoosterMenuShows = config.minBoosterMenuShows ?? 0;
-            const weight = config.weight ?? 0;
+            const baseWeight = config.weight ?? 0;
+            const weightMultiplier = spawnWeightMultipliers?.[enemyType] ?? 1;
+            const weight = baseWeight * weightMultiplier;
 
             if (elapsedSeconds < minElapsedSeconds) continue;
             if (boosterMenuShows < minBoosterMenuShows) continue;
@@ -158,6 +226,10 @@ export class EnemySpawner {
     _spawnOneFromTop() {
         this._updateActiveElapsedMs();
         if (this.scene.isPaused) return;
+        const currentInterval = this.getSpawnIntervalForCurrentLevel();
+        if (this.timer && this.timer.delay !== currentInterval) {
+            this.timer.delay = currentInterval;
+        }
         const enemyType = this.getEnemyType();
         const x = this.getSpawnXForEnemyType(enemyType);
         const y = SPAWN_TOP_Y;

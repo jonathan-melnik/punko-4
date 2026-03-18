@@ -70,6 +70,10 @@ export class Punko {
         this.killProgressBar?.onBoostersMenuClosed();
     }
 
+    getProgressLevel() {
+        return this.killProgressBar?.getProgressLevel?.() ?? 0;
+    }
+
     playAppearanceAnimationIfEnabled() {
         if (!versionsConfig.playPunkoAppearanceAnimation) return;
         if (!this.spine?.animationState) return;

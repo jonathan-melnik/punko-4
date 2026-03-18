@@ -161,6 +161,10 @@ export class PunkoKillProgressBar {
         this.setKillProgress(0, { animate: false });
     }
 
+    getProgressLevel() {
+        return Math.max(0, this.progressLevel);
+    }
+
     destroy() {
         if (this.fillTween) {
             this.fillTween.remove();

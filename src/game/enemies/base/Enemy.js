@@ -165,14 +165,19 @@ export class Enemy {
     }
 
     getEffectiveSpeed() {
+        const enemySymbol = typeof this.getEnemySymbol === "function" ? this.getEnemySymbol() : null;
+        const levelSpeedMultiplier =
+            this.scene?.enemySpawner?.getEnemySpeedMultiplierForCurrentLevel?.(enemySymbol) ?? 1;
+        const effectiveBaseSpeed = this.speed * levelSpeedMultiplier;
+
         if (this.isSlowed()) {
-            return this.speed * 0.5;
+            return effectiveBaseSpeed * 0.5;
         }
 
         this.slowPct = 0;
         this.slowUntilMs = 0;
         this.clearSlowEffect();
-        return this.speed;
+        return effectiveBaseSpeed;
     }
 
     isSlowed() {
