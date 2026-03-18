@@ -173,49 +173,32 @@ const baseConfig = {
     // vertical offset for all base-related anchors (Punko, companions, base art, shield, enemy anchor)
     baseAreaOffsetY: 70,
     playCharacterAppearanceAnimation: true,
-};
-
-export const offset100WithoutMetersConfig = {
-    ...baseConfig,
     showManaMeter: false,
     showHealthMeter: false,
 };
 
-export const offset100WithoutMetersStoreOnFifthBoosterPickConfig = {
-    ...offset100WithoutMetersConfig,
+export const lowerBaseConfig = {
+    ...baseConfig,
+    baseAreaOffsetY: 100,
+};
+
+export const storeOnFifthBoosterPickConfig = {
+    ...lowerBaseConfig,
     storeOpenOnBoosterPickCount: 5,
 };
 
-export const offset100WithMetersConfig = {
-    ...baseConfig,
-    showManaMeter: true,
-    showHealthMeter: true,
-};
-
-export const offset0WithMetersConfig = {
-    ...baseConfig,
-    baseAreaOffsetY: 0,
-    showManaMeter: true,
-    showHealthMeter: true,
-    values: {
-        ...baseConfig.values,
-        enemies: {
-            ...baseConfig.values.enemies,
-            speed: 10,
-            speedVarianceMin: 1.0,
-            speedVarianceMax: 1.0,
-        },
-    }
+export const fireballPaffEffects = {
+    ...lowerBaseConfig,
+    useFireballHitDestroyEffect: true,
 };
 
 // Keep backward compatibility for consumers that import defaultConfig.
-export const defaultConfig = offset100WithoutMetersConfig;
+export const defaultConfig = lowerBaseConfig;
 export const debugVersion = versionIds.default;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
 versionConfigMap[versionIds.default] = defaultConfig;
-versionConfigMap[versionIds.offset100WithMeters] = offset100WithMetersConfig;
-versionConfigMap[versionIds.offset100WithoutMeters] = offset100WithoutMetersConfig;
-versionConfigMap[versionIds.offset100WithoutMetersStoreOnFifthBoosterPick] = offset100WithoutMetersStoreOnFifthBoosterPickConfig;
-versionConfigMap[versionIds.offset0WithMeters] = offset0WithMetersConfig;
+versionConfigMap[versionIds.lowerBaseConfig] = lowerBaseConfig;
+versionConfigMap[versionIds.storeOnFifthBoosterPickConfig] = storeOnFifthBoosterPickConfig;
+versionConfigMap[versionIds.fireballPaffEffects] = fireballPaffEffects;
