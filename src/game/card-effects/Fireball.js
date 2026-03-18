@@ -6,11 +6,16 @@ import { ProjectileMovementStraightDirection } from "../projectile-movement/Proj
 import { CardId } from "../../config/card-data.js";
 import { getSpellDamageByLevel } from "../../config/damage-config.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
-import { isProductionBuild } from "../../config/game-config.js";
+import { isProductionBuild, versionsConfig } from "../../config/game-config.js";
 import { soundManager } from "../../managers/sound-manager.js";
 
 const DEFAULT_FIREBALL_DAMAGE = getSpellDamageByLevel(CardId.Fireball, 1);
 const SHOW_DEBUG_AOE_CIRCLE = false && !isProductionBuild;
+const FIREBALL_HIT_ANIMATION_BY_LEVEL = {
+    1: "fireball/mini_fireball_hit",
+    2: "fireball/normal_fireball_hit",
+    3: "fireball/mega_fireball_hit",
+};
 
 export class Fireball {
     constructor(scene, startX, startY, options = {}) {
@@ -154,7 +159,11 @@ export class Fireball {
         if (!this.isActive) {
             return;
         }
-        this.playDestroyEffect();
+        if (versionsConfig.useFireballHitDestroyEffect) {
+            this.playDestroyEffect2();
+        } else {
+            this.playDestroyEffect();
+        }
         if (this.hitRadiusDebugGraphics) {
             this.hitRadiusDebugGraphics.destroy();
             this.hitRadiusDebugGraphics = null;
@@ -168,6 +177,45 @@ export class Fireball {
         this.destroyEffectX = null;
         this.destroyEffectY = null;
         this.isActive = false;
+    }
+
+    playDestroyEffect2() {
+        if (!this.scene?.spineManager) return;
+
+        const effectX = this.destroyEffectX ?? this.x;
+        const effectY = this.destroyEffectY ?? this.y + this.areaScale * 10;
+        const animationName = FIREBALL_HIT_ANIMATION_BY_LEVEL[this.starCount] ?? "fireball/mini_fireball_hit";
+
+        const effect = this.scene.spineManager.createSpine(
+            effectX,
+            effectY,
+            "fireball-hit-effects-data",
+            "all-atlas",
+            animationName,
+            false
+        );
+        effect.setDepth(WORLD_DEPTH.FIREBALL_DESTROY_EFFECT);
+
+        if (this.starCount === 1) {
+            effect.setScale(1);
+        } else if (this.starCount === 2) {
+            effect.setScale(0.9);
+        } else if (this.starCount === 3) {
+            effect.setScale(0.75);
+        }
+
+        const trackEntry = effect.animationState.getCurrent(0);
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: () => {
+                    if (effect?.active) effect.destroy();
+                },
+            };
+        } else {
+            this.scene.time.delayedCall(1000, () => {
+                if (effect?.active) effect.destroy();
+            });
+        }
     }
 
     playDestroyEffect() {

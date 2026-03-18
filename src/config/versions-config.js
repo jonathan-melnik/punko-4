@@ -49,6 +49,10 @@ const baseConfig = {
         2: 0.9,
         3: 0.6,
     },
+    // Fireball destroy visual:
+    // false => use legacy destroy effect (playDestroyEffect)
+    // true => use new Fireball Hit Effects by level (playDestroyEffect2)
+    useFireballHitDestroyEffect: false,
     debugCardIds: [CardId.Punko],
     useDebugCardIds: false,
     values: {
