@@ -52,6 +52,18 @@ export class BoostersMenu {
             return false;
         }
 
+        // Open store on the threshold pick, then every Nth pick after that.
+        // Interval defaults to 1 to preserve current behavior.
+        const configuredInterval = Number(versionsConfig.storeOpenOnBoosterPickInterval);
+        const storeOpenOnBoosterPickInterval = Number.isFinite(configuredInterval) && configuredInterval >= 1
+            ? Math.floor(configuredInterval)
+            : 1;
+        const picksSinceThreshold = this.boosterCardPickCount - storeOpenOnBoosterPickCount;
+        const shouldOpenOnThisPick = picksSinceThreshold % storeOpenOnBoosterPickInterval === 0;
+        if (!shouldOpenOnThisPick) {
+            return false;
+        }
+
         // Production builds must always keep this behavior enabled.
         if (isProductionBuild) {
             return true;

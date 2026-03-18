@@ -32,7 +32,7 @@ let gameConfig = {
         // Debug flag: Show FPS meter (top-left corner)
         showFps: false,
         // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
-        showPerfProfiler: true,
+        showPerfProfiler: false,
         // Debug flag: Show gameplay timer overlay (toggle at runtime with "T")
         showTimer: false,
         // Debug flag: Allow opening the external store URL in non-production.

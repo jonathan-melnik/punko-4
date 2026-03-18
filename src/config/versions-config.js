@@ -26,6 +26,9 @@ const baseConfig = {
     retryButtonOpenStoreLike: true,
     // open store link when this boosters card pick count is reached
     storeOpenOnBoosterPickCount: 4,
+    // after storeOpenOnBoosterPickCount is reached, open store every N booster picks (levels)
+    // 1 = every pick (legacy behavior), 2 = every other pick, 3 = every third pick, etc.
+    storeOpenOnBoosterPickInterval: 3,
     // hide Punko from boosters and auto-level Punko on each boosters pick
     autoLevelPunkoOnBoosterPick: true,
     // optional dedicated Punko level-up path to use when autoLevelPunkoOnBoosterPick is enabled
@@ -95,7 +98,7 @@ const baseConfig = {
                 },
                 4: {
                     spawnIntervalMs: 500,
-                    enemySpeedMultiplier: 1.4,
+                    enemySpeedMultiplier: 1.3,
                     spawnWeightMultipliers: {
                         M: 1,
                         F: 1,
@@ -105,7 +108,7 @@ const baseConfig = {
                 },
                 5: {
                     spawnIntervalMs: 400,
-                    enemySpeedMultiplier: 1.75,
+                    enemySpeedMultiplier: 1.45,
                     spawnWeightMultipliers: {
                         M: 1,
                         F: 1,
@@ -115,7 +118,7 @@ const baseConfig = {
                 },
                 6: {
                     spawnIntervalMs: 400,
-                    enemySpeedMultiplier: 2.0,
+                    enemySpeedMultiplier: 1.75,
                     spawnWeightMultipliers: {
                         M: 1,
                         F: 1,
