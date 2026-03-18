@@ -15,8 +15,8 @@ export class GameState {
         this.levelMultiplier = 1.3; // Multiplier for scaling XP requirements
 
         // Player health tracking
-        this.health = 5;
-        this.maxHealth = 5;
+        this.health = 15;
+        this.maxHealth = 15;
 
         // Booster inventory: cards the player has chosen.
         // Punko is always available in gameplay, so treat him as owned from start.

@@ -15,6 +15,7 @@ export class ButcherZombieBoss extends ZombieCreep {
     constructor(scene, x, y) {
         super(scene, x, y);
         this.id = EnemyIds.boss;
+        this.damagePerHit = 5;
 
         soundManager.playSoundDelayed("sfx/zombie-boss-3", 200, { volume: 1 });
     }
