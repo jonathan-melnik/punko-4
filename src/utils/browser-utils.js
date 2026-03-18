@@ -2,7 +2,7 @@
 // Browser Utils - Browser and window operations
 // -------------------------------------------------
 
-import { gameConfig } from "../config/game-config.js";
+import { gameConfig, isProductionBuild } from "../config/game-config.js";
 
 /**
  * Safely open an external URL using MRAID API when available
@@ -44,6 +44,11 @@ export function openExternalLink(url) {
  * Open the game store link
  */
 export function openStoreLink() {
+    if (!isProductionBuild && gameConfig.debug?.enableStoreLinkOpen !== true) {
+        console.warn("Store link open disabled in non-production build");
+        return;
+    }
+
     openExternalLink(gameConfig.storeUrl);
 }
 
