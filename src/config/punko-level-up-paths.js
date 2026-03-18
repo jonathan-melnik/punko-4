@@ -35,8 +35,8 @@ const NO_UPGRADE_OFFER = Object.freeze(
 export const punkoLevelUpPaths = {
     balanced: createPath("balanced", "Balanced", [
         {},
-        { damageBonusPct: 20, attackSpeedBonusPct: 25 },
-        { parallelShots: 2, damageBonusPct: 15 },
+        { damageBonusPct: 20, attackSpeedBonusPct: 35 },
+        { parallelShots: 2, damageBonusPct: 15, attackSpeedBonusPct: 25 },
         { damageBonusPct: 40, attackSpeedBonusPct: 50, parallelShots: 3 },
     ]),
     autoBoosterPick: createPath("autoBoosterPick", "Auto Booster Pick", [
