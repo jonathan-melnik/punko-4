@@ -46,7 +46,7 @@ let gameConfig = {
         showTimer: false,
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
-        enableStoreLinkOpen: false,
+        enableStoreLinkOpen: true,
         debugLogAllSpellLevelDescriptions: false
     },
     isSoundEnabled: false,

@@ -14,7 +14,8 @@ export class PlayButton {
     }
 
     create() {
-        const initScale = 0.25;
+        const baseScale = 0.25;
+        const initScale = this.playNowButtonBottomCenter ? baseScale * 1.6 : baseScale;
         // Create play button image in screen space
         this.playButton = this.scene.imageManager.addImageWithConfig({
             assetKey: "ui/play-now-button",
@@ -70,7 +71,7 @@ export class PlayButton {
         }
         if (this.playNowButtonBottomCenter) {
             const centerX = screenUtils.getDesignCenterX();
-            const bottomY = screenUtils.getViewportBottomInDesign() - 40;
+            const bottomY = screenUtils.getViewportBottomInDesign() - 50;
             this.playButton.setPosition(centerX, bottomY);
             return;
         }

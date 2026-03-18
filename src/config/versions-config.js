@@ -187,22 +187,22 @@ export const lowerBaseConfig = {
 };
 
 export const storeOnFifthBoosterPickConfig = {
-    ...lowerBaseConfig,
+    ...baseConfig,
     storeOpenOnBoosterPickCount: 5,
 };
 
 export const fireballPaffEffects = {
-    ...lowerBaseConfig,
+    ...baseConfig,
     useFireballHitDestroyEffect: true,
 };
 
 export const noBossConfig = {
-    ...lowerBaseConfig,
+    ...baseConfig,
     allowBossSpawn: false,
 };
 
 export const playButtonBottomCenterConfig = {
-    ...lowerBaseConfig,
+    ...baseConfig,
     playNowButtonBottomCenter: true,
 };
 
