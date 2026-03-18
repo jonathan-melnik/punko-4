@@ -1,5 +1,5 @@
-import { getMaxCardLevel, CardId } from "../config/card-data.js";
-import { gameConfig } from "../config/game-config.js";
+import { getMaxCardLevel, CardId, setPunkoLevelCount } from "../config/card-data.js";
+import { gameConfig, versionsConfig } from "../config/game-config.js";
 import { getPunkoLevelUpOfferForLevel, selectPunkoLevelUpPath } from "../config/punko-level-up-paths.js";
 
 export class GameState {
@@ -29,7 +29,14 @@ export class GameState {
             attackSpeedBonusPct: 0,
             parallelShots: 1,
         };
-        this.selectedPunkoLevelUpPath = selectPunkoLevelUpPath(gameConfig.punkoLevelUpPathId);
+        const preferredPunkoPathId = (
+            versionsConfig.autoLevelPunkoOnBoosterPick
+                ? (versionsConfig.autoLevelPunkoLevelUpPathId || gameConfig.punkoLevelUpPathId)
+                : gameConfig.punkoLevelUpPathId
+        );
+        this.selectedPunkoLevelUpPath = selectPunkoLevelUpPath(preferredPunkoPathId);
+        // Keep Punko max level in sync with the selected level-up path length.
+        setPunkoLevelCount(this.selectedPunkoLevelUpPath?.levels?.length ?? 1);
         this.applyPunkoOffer(this.createPunkoOfferFromTier(this.getCardLevel(CardId.Punko)));
         this.pendingPunkoOffer = null;
     }

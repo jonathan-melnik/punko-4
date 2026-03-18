@@ -35,6 +35,11 @@ export const TowerCardIds = [CardId.Punko];
 /** Default card cooldown: 2 minutes (ms) */
 const CARD_COOLDOWN_DEFAULT_MS = 2 * 60 * 1000;
 
+function createEmptyPunkoLevels(levelCount = 1) {
+    const safeLevelCount = Math.max(1, Math.floor(levelCount || 1));
+    return Array.from({ length: safeLevelCount }, () => ({}));
+}
+
 /**
  * Card data configuration
  * Each card has:
@@ -52,12 +57,8 @@ cardData[CardId.Punko] = {
     manaCost: 4,
     description: "".toUpperCase(),
     assetKey: "punko-card",
-    levels: [
-        { cooldownMs: 450 },
-        { cooldownMs: 350 },
-        { cooldownMs: 300 },
-        { cooldownMs: 300 },
-    ],
+    // Runtime level count is synchronized with selected Punko level-up path.
+    levels: createEmptyPunkoLevels(1),
 };
 cardData[CardId.Fireball] = {
     id: CardId.Fireball,
@@ -122,6 +123,12 @@ export function getMaxCardLevel(cardId) {
     const data = cardData[cardId];
     const levels = data?.levels;
     return levels?.length ?? 0;
+}
+
+export function setPunkoLevelCount(levelCount) {
+    const punkoData = cardData[CardId.Punko];
+    if (!punkoData) return;
+    punkoData.levels = createEmptyPunkoLevels(levelCount);
 }
 
 /**

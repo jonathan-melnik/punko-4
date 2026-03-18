@@ -4,13 +4,14 @@
 
 import { VerticalShooter } from "../projectiles/VerticalShooter.js";
 import { gameState } from "../game-state.js";
-import { CardId, getCardLevelConfig } from "../../config/card-data.js";
 import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import { getPunkoBaseDamage } from "../../config/damage-config.js";
 import { PunkoKillProgressBar } from "./PunkoKillProgressBar.js";
 import { soundManager } from "../../managers/sound-manager.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+
+const PUNKO_BASE_COOLDOWN_MS = 450;
 
 export class Punko {
     constructor(scene, enemyManager) {
@@ -119,10 +120,9 @@ export class Punko {
     }
 
     getCurrentCooldownMs() {
-        const baseCooldown = getCardLevelConfig(CardId.Punko, gameState.getCardLevel(CardId.Punko))?.cooldownMs ?? 1000;
         const abilities = gameState.getPunkoAbilities();
         const speedMultiplier = 1 + (abilities.attackSpeedBonusPct / 100);
-        return Math.max(60, Math.round(baseCooldown / speedMultiplier));
+        return Math.max(60, Math.round(PUNKO_BASE_COOLDOWN_MS / speedMultiplier));
     }
 
     getCurrentProjectileDamage() {

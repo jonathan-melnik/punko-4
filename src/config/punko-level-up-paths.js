@@ -39,6 +39,15 @@ export const punkoLevelUpPaths = {
         { parallelShots: 2, damageBonusPct: 15 },
         { damageBonusPct: 40, attackSpeedBonusPct: 50, parallelShots: 3 },
     ]),
+    autoBoosterPick: createPath("autoBoosterPick", "Auto Booster Pick", [
+        {},
+        { damageBonusPct: 15, attackSpeedBonusPct: 10 },
+        { parallelShots: 2 },
+        { damageBonusPct: 10, attackSpeedBonusPct: 20 },
+        { damageBonusPct: 10, attackSpeedBonusPct: 10 },
+        { parallelShots: 3 },
+        { damageBonusPct: 10, attackSpeedBonusPct: 20 },
+    ]),
     // damageFocus: createPath("damageFocus", "Damage Focus", [
     //     {},
     //     { damageBonusPct: 35, parallelShots: 2 },

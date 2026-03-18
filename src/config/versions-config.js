@@ -27,7 +27,10 @@ const baseConfig = {
     // open store link when this boosters card pick count is reached
     storeOpenOnBoosterPickCount: 4,
     // hide Punko from boosters and auto-level Punko on each boosters pick
-    autoLevelPunkoOnBoosterPick: false,
+    autoLevelPunkoOnBoosterPick: true,
+    // optional dedicated Punko level-up path to use when autoLevelPunkoOnBoosterPick is enabled
+    // set to null/empty to fallback to default/random path selection
+    autoLevelPunkoLevelUpPathId: "autoBoosterPick",
     // non-production only: when true, disable auto-open store on configured boosters card pick
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
