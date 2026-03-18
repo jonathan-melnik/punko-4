@@ -59,6 +59,9 @@ export const versionIds = {
     default: "default",
     lowerBaseConfig: "lower-base-config",
     storeOnFifthBoosterPickConfig: "store-on-fifth-booster-pick-config",
+    fireballPaffEffects: "fireball-paff-effects",
+    noBoss: "no-boss",
+    playButtonBottomCenter: "play-button-bottom-center",
 };
 
 export const EnemyIds = {

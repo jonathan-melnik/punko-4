@@ -98,6 +98,10 @@ export class EnemySpawner {
         return Math.max(1, this.getCurrentProgressLevel() + 1);
     }
 
+    isBossSpawnAllowed() {
+        return versionsConfig.allowBossSpawn !== false;
+    }
+
     getSpawnByLevelConfig(spawnLevel = this.getCurrentSpawnLevel()) {
         const spawnByLevel = versionsConfig.values?.enemies?.spawnByLevel;
         if (!spawnByLevel || typeof spawnByLevel !== "object") {
@@ -162,6 +166,7 @@ export class EnemySpawner {
 
         for (const [enemyType, config] of Object.entries(ENEMY_SPAWN_SELECTION_CONFIG)) {
             if (!config) continue;
+            if (enemyType === "Boss" && !this.isBossSpawnAllowed()) continue;
             const minElapsedSeconds = config.minElapsedSeconds ?? 0;
             const minBoosterMenuShows = config.minBoosterMenuShows ?? 0;
             const baseWeight = config.weight ?? 0;
@@ -184,6 +189,7 @@ export class EnemySpawner {
 
         for (const [enemyType, config] of Object.entries(ENEMY_FIRST_FORCED_SPAWN_CONFIG)) {
             if (!config?.enabled) continue;
+            if (enemyType === "Boss" && !this.isBossSpawnAllowed()) continue;
             if (this.spawnedEnemyTypes.has(enemyType)) continue;
 
             const minElapsedSeconds = config.minElapsedSeconds ?? 0;

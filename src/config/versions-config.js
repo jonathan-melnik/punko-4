@@ -12,6 +12,8 @@ const baseConfig = {
     enemiesStaticUntilAction: false,
     // enable/disable auto redirect to store on fail
     showPlayNowInFailScreen: true,
+    // move top-left Play Now button to bottom-center of the viewport
+    playNowButtonBottomCenter: false,
     // initial mana count at game start (default 6)
     initialMana: 22,
     // mana regen: duration in ms for one mana to fill (default 2000)
@@ -38,6 +40,8 @@ const baseConfig = {
     disableStoreOpenOnFourthBoosterPick: false,
     // show damage numbers on enemies
     showDamageNumbers: false,
+    // globally allow/disallow boss spawns (forced and weighted)
+    allowBossSpawn: true,
     // Fireball level-up behavior:
     // false => increase projectile count per level (legacy)
     // true => keep one projectile and scale it by level (1x, 1.5x, 2.3x)
@@ -192,9 +196,19 @@ export const fireballPaffEffects = {
     useFireballHitDestroyEffect: true,
 };
 
+export const noBossConfig = {
+    ...lowerBaseConfig,
+    allowBossSpawn: false,
+};
+
+export const playButtonBottomCenterConfig = {
+    ...lowerBaseConfig,
+    playNowButtonBottomCenter: true,
+};
+
 // Keep backward compatibility for consumers that import defaultConfig.
 export const defaultConfig = lowerBaseConfig;
-export const debugVersion = versionIds.default;
+export const debugVersion = versionIds.playButtonBottomCenter;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
@@ -202,3 +216,5 @@ versionConfigMap[versionIds.default] = defaultConfig;
 versionConfigMap[versionIds.lowerBaseConfig] = lowerBaseConfig;
 versionConfigMap[versionIds.storeOnFifthBoosterPickConfig] = storeOnFifthBoosterPickConfig;
 versionConfigMap[versionIds.fireballPaffEffects] = fireballPaffEffects;
+versionConfigMap[versionIds.noBoss] = noBossConfig;
+versionConfigMap[versionIds.playButtonBottomCenter] = playButtonBottomCenterConfig;

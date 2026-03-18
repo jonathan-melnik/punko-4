@@ -57,7 +57,9 @@ export class UIManager {
         this.logo = new Logo(this.scene);
         this.logo.create();
 
-        this.playButton = new PlayButton(this.scene);
+        this.playButton = new PlayButton(this.scene, {
+            playNowButtonBottomCenter: versionsConfig.playNowButtonBottomCenter,
+        });
         this.playButton.create();
 
         this.surviveTheZombies = new SurviveTheZombies(this.scene);

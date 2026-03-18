@@ -13,9 +13,18 @@ export const isProductionBuild = explicitProductionFlag ?? (typeof import.meta !
 // Get version from Vite's define (injected at build time), default to defaultConfig
 // When VERSION is not set or empty, use defaultConfig for backward compatibility
 const VERSION = typeof __VERSION__ !== "undefined" ? __VERSION__ : "";
-// Only use debugVersion during development (not during production builds)
-const actualVersion = isProductionBuild ? VERSION : VERSION || debugVersion;
-export const versionsConfig = actualVersion && versionConfigMap[actualVersion] ? versionConfigMap[actualVersion] : defaultConfig;
+const hasConfigFor = (version) => Boolean(version && versionConfigMap[version]);
+// Version selection:
+// - Production: strictly use VERSION when valid, otherwise default.
+// - Development: use VERSION when valid, otherwise fallback to debugVersion when valid.
+const actualVersion = isProductionBuild
+    ? (hasConfigFor(VERSION) ? VERSION : "")
+    : (hasConfigFor(VERSION) ? VERSION : (hasConfigFor(debugVersion) ? debugVersion : ""));
+export const versionsConfig = actualVersion ? versionConfigMap[actualVersion] : defaultConfig;
+
+if (VERSION && !hasConfigFor(VERSION)) {
+    console.warn(`[game-config] VERSION "${VERSION}" not found in versionConfigMap.`);
+}
 
 // Global vertical offset for the whole base area (Punko, base art, shield, enemy anchor).
 const BASE_AREA_OFFSET_Y = versionsConfig.baseAreaOffsetY ?? 100;

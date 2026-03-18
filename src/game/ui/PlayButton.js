@@ -6,10 +6,11 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { openStoreLink } from "../../utils/browser-utils.js";
 
 export class PlayButton {
-    constructor(scene) {
+    constructor(scene, options = {}) {
         this.scene = scene;
         this.playButton = null;
         this.pulseTween = null;
+        this.playNowButtonBottomCenter = options.playNowButtonBottomCenter === true;
     }
 
     create() {
@@ -65,6 +66,12 @@ export class PlayButton {
      */
     layout() {
         if (!this.playButton) {
+            return;
+        }
+        if (this.playNowButtonBottomCenter) {
+            const centerX = screenUtils.getDesignCenterX();
+            const bottomY = screenUtils.getViewportBottomInDesign() - 40;
+            this.playButton.setPosition(centerX, bottomY);
             return;
         }
         const leftEdge = screenUtils.screenToDesignX(0);
