@@ -10,6 +10,17 @@ import { gameConfig, isProductionBuild } from "../config/game-config.js";
  * @param {string} url - The URL to open
  */
 export function openExternalLink(url) {
+    // Google Playable compatibility: use ExitApi.exit() when available.
+    // This must be called directly (not wrapped in window.open) for validator compliance.
+    if (window.ExitApi && typeof window.ExitApi.exit === "function") {
+        try {
+            window.ExitApi.exit();
+            return;
+        } catch (error) {
+            console.warn("ExitApi.exit failed, falling back to MRAID/window open:", error);
+        }
+    }
+
     // MRAID-compliant: use mraid.open() when available (required for ad networks like Applovin)
     if (window.mraid && typeof window.mraid.open === "function") {
         try {

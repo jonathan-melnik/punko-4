@@ -8,16 +8,16 @@ const SKIN = process.env.SKIN || "graveyard";
 
 console.log(`Building all versions for skin: ${SKIN}`);
 console.log(`Found ${versions.length} versions: ${versions.join(", ")}`);
-console.log("Building all versions...\n");
+console.log("Building all versions for targets: standard + google...\n");
 
 // Build each version
 for (const version of versions) {
     console.log(`\n${"=".repeat(60)}`);
-    console.log(`Building version: ${version} (skin: ${SKIN})`);
+    console.log(`Building version: ${version} (skin: ${SKIN}, target: standard)`);
     console.log("=".repeat(60));
 
     try {
-        // Set VERSION environment variable and run build
+        // Build standard target (Unity/AppLovin/etc)
         execSync(
             `node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js && node tools/packer.js`,
             {
@@ -26,7 +26,22 @@ for (const version of versions) {
                 cwd: process.cwd(),
             }
         );
-        console.log(`Successfully built version: ${version}`);
+        console.log(`Successfully built version: ${version} (target: standard)`);
+
+        console.log(`\n${"-".repeat(60)}`);
+        console.log(`Building version: ${version} (skin: ${SKIN}, target: google)`);
+        console.log("-".repeat(60));
+
+        // Build google target (injects exitapi.js + ad.orientation meta)
+        execSync(
+            `node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js`,
+            {
+                env: { ...process.env, SKIN, VERSION: version, AD_PLATFORM: "google" },
+                stdio: "inherit",
+                cwd: process.cwd(),
+            }
+        );
+        console.log(`Successfully built version: ${version} (target: google)`);
     } catch (error) {
         console.error(`Failed to build version: ${version}`);
         console.error(error.message);
@@ -36,5 +51,6 @@ for (const version of versions) {
 
 console.log(`\n${"=".repeat(60)}`);
 console.log(`All versions built successfully!`);
-console.log(`Output directories: ${versions.map(v => `dist/${SKIN}/versions/${v}`).join(", ")}`);
+console.log(`Standard output directories: ${versions.map(v => `dist/${SKIN}/versions/${v}`).join(", ")}`);
+console.log(`Google output directories: ${versions.map(v => `dist/${SKIN}/versions/${v}/google`).join(", ")}`);
 console.log("=".repeat(60));

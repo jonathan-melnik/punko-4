@@ -30,8 +30,19 @@ try {
 const SKIN = process.env.SKIN || "graveyard";
 // Get version from environment variable (empty string means use default defaultConfig)
 const VERSION = process.env.VERSION || "";
-// Determine output directory - use versions subfolder when VERSION is set
-const outDir = VERSION ? `dist/${SKIN}/versions/${VERSION}` : `dist/${SKIN}`;
+// Target ad platform (e.g. "google" for Google Ads playable requirements)
+const AD_PLATFORM = (process.env.AD_PLATFORM || "").toLowerCase();
+const isGoogleBuild = AD_PLATFORM === "google";
+// Determine output directory - keep existing default path for non-google builds,
+// and isolate google builds so both artifacts can be generated in one run.
+const outDir = (() => {
+    if (VERSION) {
+        return isGoogleBuild
+            ? `dist/${SKIN}/versions/${VERSION}/google`
+            : `dist/${SKIN}/versions/${VERSION}`;
+    }
+    return isGoogleBuild ? `dist/${SKIN}/google` : `dist/${SKIN}`;
+})();
 
 const phasermsg = () => {
     return {
@@ -45,6 +56,31 @@ const phasermsg = () => {
             process.stdout.write(`${line}\n${msg}\n${line}\n`);
 
             process.stdout.write(`Merging for production...\n`);
+        },
+    };
+};
+
+const googlePlayableHtml = () => {
+    return {
+        name: "google-playable-html",
+        transformIndexHtml(html) {
+            if (!isGoogleBuild) {
+                return html;
+            }
+
+            const exitApiScript = '<script type="text/javascript" src="https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"></script>';
+            const orientationMeta = '<meta name="ad.orientation" content="portrait,landscape" />';
+
+            if (html.includes("tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js")) {
+                return html;
+            }
+
+            return html.replace(
+                "</head>",
+                `        ${exitApiScript}
+        ${orientationMeta}
+    </head>`
+            );
         },
     };
 };
@@ -81,5 +117,5 @@ export default defineConfig({
     server: {
         port: 8080,
     },
-    plugins: [phasermsg()],
+    plugins: [googlePlayableHtml(), phasermsg()],
 });
