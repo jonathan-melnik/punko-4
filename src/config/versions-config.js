@@ -206,15 +206,22 @@ export const playButtonBottomCenterConfig = {
     playNowButtonBottomCenter: true,
 };
 
+export const noAutomaticStoreOpenConfig = {
+    ...baseConfig,
+    storeOpenOnBoosterPickCount: 99999,
+    playNowButtonBottomCenter: true,
+};
+
 // Keep backward compatibility for consumers that import defaultConfig.
 export const defaultConfig = lowerBaseConfig;
 export const debugVersion = versionIds.playButtonBottomCenter;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
-versionConfigMap[versionIds.default] = defaultConfig;
+versionConfigMap[versionIds.baseConfig] = baseConfig;
 versionConfigMap[versionIds.lowerBaseConfig] = lowerBaseConfig;
 versionConfigMap[versionIds.storeOnFifthBoosterPickConfig] = storeOnFifthBoosterPickConfig;
 versionConfigMap[versionIds.fireballPaffEffects] = fireballPaffEffects;
 versionConfigMap[versionIds.noBoss] = noBossConfig;
 versionConfigMap[versionIds.playButtonBottomCenter] = playButtonBottomCenterConfig;
+versionConfigMap[versionIds.noAutomaticStoreOpen] = noAutomaticStoreOpenConfig;

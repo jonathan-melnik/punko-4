@@ -56,12 +56,13 @@ export const CardId = {
 
 /** Version identifiers for version config map */
 export const versionIds = {
-    default: "default",
+    baseConfig: "base-config",
     lowerBaseConfig: "lower-base-config",
     storeOnFifthBoosterPickConfig: "store-on-fifth-booster-pick-config",
     fireballPaffEffects: "fireball-paff-effects",
     noBoss: "no-boss",
     playButtonBottomCenter: "play-button-bottom-center",
+    noAutomaticStoreOpen: "no-automatic-store-open",
 };
 
 export const EnemyIds = {
