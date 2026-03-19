@@ -75,9 +75,13 @@ let gameConfig = {
     // Y offset from design center to base center (matches BackgroundManager base position)
     baseCenterYOffset: BASE_CENTER_Y_OFFSET + BASE_AREA_OFFSET_Y, // at 188 should be the top of the base, if bigger then the radius of the enemies becomes bigger and they arrive to the base more spread apart
     // Enemy spawn initial config is loaded from embedded assets (common/data/enemy-spawn-config.json) for single-HTML playable.
-    // Store URL for the game
+    // Store URL for the game (single-link mode and fallback)
     storeUrl: "https://punko-io.onelink.me/Ak2p/punko",
+    // When true, always use storeUrl and skip platform-specific store links.
+    preferSingleStoreLink: false,
     // Sound settings - always on in production builds (npm run build / build:all / build:all-versions)
+    androidStoreUrl: "https://play.google.com/store/apps/details?id=com.Agonalea.Punko.io",
+    iosStoreUrl: "https://apps.apple.com/us/app/punko-tower-defense/id6463813666",
 };
 
 if (isProductionBuild) {

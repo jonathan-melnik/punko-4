@@ -49,7 +49,20 @@ export function openStoreLink() {
         return;
     }
 
-    openExternalLink(gameConfig.storeUrl);
+    const preferSingleStoreLink = gameConfig.preferSingleStoreLink === true;
+    const ua = navigator.userAgent || "";
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    const selectedStoreUrl = preferSingleStoreLink
+        ? gameConfig.storeUrl
+        : isAndroid
+            ? (gameConfig.androidStoreUrl || gameConfig.storeUrl)
+            : isIOS
+                ? (gameConfig.iosStoreUrl || gameConfig.storeUrl)
+                : gameConfig.storeUrl;
+
+    openExternalLink(selectedStoreUrl);
 }
 
 export default {
