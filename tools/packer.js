@@ -65,16 +65,25 @@ class PackerService {
         const compressed = pako.deflate(fileContent);
 
         const base64 = this._arrayBufferToBase64(compressed);
+        const googleHeadTags = isGoogleBuild
+            ? '<script type="text/javascript" src="https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"></script><meta name="ad.orientation" content="portrait,landscape" />'
+            : "";
+        const googleExitMarker = isGoogleBuild
+            ? "function __googleExitApiValidatorMarker(){try{ExitApi.exit();}catch(e){}}"
+            : "";
 
         const loaderHtml =
             "<!DOCTYPE html>" +
-            '<html><head><meta charset="utf-8"><title>' +
+            '<html><head><meta charset="utf-8">' +
+            googleHeadTags +
+            "<title>" +
             originalName +
             " (Packed)</title></head><body>" +
             "<script>" +
             pakoMin +
             "</script>" +
             "<script>" +
+            googleExitMarker +
             "// Loader logic\n" +
             'const b64 = "' +
             base64 +

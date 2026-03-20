@@ -7,7 +7,7 @@
         "dev": "node tools/generate-assets-base64.js && vite --config vite/config.dev.mjs",
         "assets": "node tools/generate-assets-base64.js",
         "build": "node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js && node tools/packer.js",
-        "build:google": "AD_PLATFORM=google node tools/generate-assets-base64.js && AD_PLATFORM=google vite build --config vite/config.prod.mjs && AD_PLATFORM=google node tools/inline-bundle.js",
+        "build:google": "AD_PLATFORM=google node tools/generate-assets-base64.js && AD_PLATFORM=google vite build --config vite/config.prod.mjs && AD_PLATFORM=google node tools/inline-bundle.js && AD_PLATFORM=google node tools/packer.js",
         "build:all": "node tools/build-all.js",
         "build:all-versions": "node tools/build-all-versions.js",
         "dist:index": "node tools/generate-dist-index.js",

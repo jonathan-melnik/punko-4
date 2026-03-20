@@ -34,7 +34,7 @@ for (const version of versions) {
 
         // Build google target (injects exitapi.js + ad.orientation meta)
         execSync(
-            `node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js`,
+            `node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js && node tools/packer.js`,
             {
                 env: { ...process.env, SKIN, VERSION: version, AD_PLATFORM: "google" },
                 stdio: "inherit",
