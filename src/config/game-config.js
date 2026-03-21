@@ -55,6 +55,10 @@ let gameConfig = {
     remoteLogUrl: "",
     // Move all base-related anchors up/down in design-space pixels.
     baseAreaOffsetY: BASE_AREA_OFFSET_Y,
+    // Feature toggles for derivative game variants.
+    disablePunkoMovement: true,
+    disablePunkoShooting: true,
+    disableEnemySpawning: true,
     // Mana cost for using cards
     cardManaCost: 2,
     // Optional fixed card IDs for the very first boosters menu shown in a run.

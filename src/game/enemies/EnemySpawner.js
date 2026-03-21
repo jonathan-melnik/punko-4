@@ -4,7 +4,7 @@
 
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getCommonAssetPath } from "../../config/skin-config.js";
-import { versionsConfig } from "../../config/game-config.js";
+import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import {
     ENEMY_FIRST_FORCED_SPAWN_CONFIG,
     ENEMY_SPAWN_SELECTION_CONFIG,
@@ -53,6 +53,11 @@ export class EnemySpawner {
     async start() {
         this.stop();
         this.spawnedEnemyTypes.clear();
+
+        if (gameConfig.disableEnemySpawning) {
+            this.isActive = false;
+            return;
+        }
 
         const config = loadEnemySpawnConfigFromAssets();
         if (config && typeof config === "object" && !Array.isArray(config)) {
@@ -230,6 +235,7 @@ export class EnemySpawner {
      * Spawn one enemy at the top of the game (random X, fixed Y).
      */
     _spawnOneFromTop() {
+        if (gameConfig.disableEnemySpawning) return;
         this._updateActiveElapsedMs();
         if (this.scene.isPaused) return;
         const currentInterval = this.getSpawnIntervalForCurrentLevel();

@@ -230,7 +230,8 @@ export class Punko {
         const punkoPosition = this.getPosition();
         this.killProgressBar?.updatePosition(punkoPosition.x, punkoPosition.y);
         const canInteract = this.scene.isPlayerInteractionAllowed?.() !== false;
-        this.punkoShooter.update(delta, punkoPosition, canInteract && this.shootingEnabled && !this.isInAppearanceAnimation);
+        const canShoot = canInteract && this.shootingEnabled && !this.isInAppearanceAnimation && !gameConfig.disablePunkoShooting;
+        this.punkoShooter.update(delta, punkoPosition, canShoot);
     }
 
     destroy() {

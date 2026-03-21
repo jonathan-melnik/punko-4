@@ -231,7 +231,11 @@ export default class GameScene extends Phaser.Scene {
 
             // Start enemies and show drag tutorial on startup.
             await this.enemySpawner.start();
-            this.startPunkoDragTutorial();
+            if (!gameConfig.disablePunkoMovement) {
+                this.startPunkoDragTutorial();
+            } else {
+                this.completePunkoDragTutorial();
+            }
             this.pauseGameUntilFirstInteraction();
         }
     }
@@ -370,7 +374,7 @@ export default class GameScene extends Phaser.Scene {
     handlePointerMove(pointer) {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerMove(pointer)) return;
-        } else if (this.punko && this.isPlayerInteractionAllowed()) {
+        } else if (this.punko && this.isPlayerInteractionAllowed() && !gameConfig.disablePunkoMovement) {
             const targetX = pointer.worldX ?? pointer.x;
             const beforeX = this.punko.getPosition().x;
             this.punko.setX(targetX);
