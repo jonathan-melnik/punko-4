@@ -13,6 +13,7 @@ const AIM_BURST_COUNT = 3;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
 const MAX_COLLISIONS_PER_UPDATE = 4;
+const AIM_BLOCKER_MAX_HEALTH = 3;
 
 export class PunkoAimingSystem {
     constructor(scene, options = {}) {
@@ -21,7 +22,6 @@ export class PunkoAimingSystem {
         this.isAiming = false;
         this.aimLineGraphics = null;
         this.aimDebugBlockers = [];
-        this.aimDebugBlockerShapes = [];
         this.aimBalls = [];
         this.lastAimDirection = null;
         this.lastAimOrigin = null;
@@ -40,10 +40,9 @@ export class PunkoAimingSystem {
             this.aimLineGraphics.destroy();
             this.aimLineGraphics = null;
         }
-        for (const shape of this.aimDebugBlockerShapes) {
-            shape?.destroy?.();
+        for (const blocker of this.aimDebugBlockers) {
+            blocker?.shape?.destroy?.();
         }
-        this.aimDebugBlockerShapes = [];
         this.aimDebugBlockers = [];
         this.clearAimBalls();
         this.clearPendingBurstEvents();
@@ -72,14 +71,13 @@ export class PunkoAimingSystem {
     update(delta) {
         if (!this.aimBalls.length) return;
         const dt = Math.max(0, delta / 1000);
-        const bounceSegments = this.getBounceSegments();
         for (let i = this.aimBalls.length - 1; i >= 0; i--) {
             const ball = this.aimBalls[i];
             if (!ball?.circle?.active) {
                 this.aimBalls.splice(i, 1);
                 continue;
             }
-            this.updateAimBall(ball, dt, bounceSegments);
+            this.updateAimBall(ball, dt);
             if (ball.remove) {
                 ball.circle.destroy();
                 this.aimBalls.splice(i, 1);
@@ -89,11 +87,9 @@ export class PunkoAimingSystem {
 
     createAimDebugBlockers() {
         this.aimDebugBlockers = [
-            { x: 56, y: 248, width: 92, height: 34 },
-            { x: 208, y: 176, width: 96, height: 42 },
-        ];
-
-        this.aimDebugBlockerShapes = this.aimDebugBlockers.map((blocker) => {
+            { x: 56, y: 248, width: 92, height: 34, health: AIM_BLOCKER_MAX_HEALTH, maxHealth: AIM_BLOCKER_MAX_HEALTH },
+            { x: 208, y: 176, width: 96, height: 42, health: AIM_BLOCKER_MAX_HEALTH, maxHealth: AIM_BLOCKER_MAX_HEALTH },
+        ].map((blocker) => {
             const shape = this.scene.shapeManager.addRectangle({
                 x: blocker.x + blocker.width / 2,
                 y: blocker.y + blocker.height / 2,
@@ -106,7 +102,11 @@ export class PunkoAimingSystem {
             if (typeof shape.setStrokeStyle === "function") {
                 shape.setStrokeStyle(2, 0x3fc5ff, 0.85);
             }
-            return shape;
+            return {
+                ...blocker,
+                shape,
+                destroyed: false,
+            };
         });
     }
 
@@ -120,8 +120,10 @@ export class PunkoAimingSystem {
             { start: { x: width, y: topLimitY }, end: { x: width, y: height }, type: "right" },
         ];
 
-        for (const blocker of this.aimDebugBlockers) {
-            const blockerSegments = getRectangleSegments(blocker).map(segment => ({ ...segment, type: "blocker" }));
+        for (let index = 0; index < this.aimDebugBlockers.length; index++) {
+            const blocker = this.aimDebugBlockers[index];
+            if (!blocker || blocker.destroyed || blocker.health <= 0) continue;
+            const blockerSegments = getRectangleSegments(blocker).map(segment => ({ ...segment, type: "blocker", blockerIndex: index }));
             segments.push(...blockerSegments);
         }
 
@@ -254,7 +256,7 @@ export class PunkoAimingSystem {
         });
     }
 
-    updateAimBall(ball, dt, bounceSegments) {
+    updateAimBall(ball, dt) {
         let remainingTime = dt;
         let collisionLoops = 0;
 
@@ -264,6 +266,7 @@ export class PunkoAimingSystem {
                 x: ball.position.x + ball.velocity.x * remainingTime,
                 y: ball.position.y + ball.velocity.y * remainingTime,
             };
+            const bounceSegments = this.getBounceSegments();
             const hit = this.findNearestCollision(ball.position, segmentEnd, bounceSegments);
             if (!hit) {
                 ball.position = segmentEnd;
@@ -273,6 +276,9 @@ export class PunkoAimingSystem {
             if (hit.segment.type === "base") {
                 ball.remove = true;
                 break;
+            }
+            if (hit.segment.type === "blocker") {
+                this.damageBlocker(hit.segment.blockerIndex);
             }
 
             ball.bounces += 1;
@@ -293,6 +299,29 @@ export class PunkoAimingSystem {
 
         ball.circle.x = ball.position.x;
         ball.circle.y = ball.position.y;
+    }
+
+    damageBlocker(blockerIndex) {
+        const blocker = this.aimDebugBlockers[blockerIndex];
+        if (!blocker || blocker.destroyed || blocker.health <= 0) {
+            return;
+        }
+        blocker.health -= 1;
+        if (blocker.health <= 0) {
+            blocker.destroyed = true;
+            blocker.shape?.destroy?.();
+            blocker.shape = null;
+            return;
+        }
+        const healthRatio = blocker.health / blocker.maxHealth;
+        const nextFillAlpha = 0.08 + healthRatio * 0.24;
+        const nextStrokeAlpha = 0.4 + healthRatio * 0.45;
+        if (typeof blocker.shape?.setFillStyle === "function") {
+            blocker.shape.setFillStyle(0x3fc5ff, nextFillAlpha);
+        }
+        if (typeof blocker.shape?.setStrokeStyle === "function") {
+            blocker.shape.setStrokeStyle(2, 0x3fc5ff, nextStrokeAlpha);
+        }
     }
 
     findNearestCollision(start, end, segments) {
