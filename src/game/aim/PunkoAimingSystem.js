@@ -13,7 +13,13 @@ const AIM_BURST_COUNT = 3;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
 const MAX_COLLISIONS_PER_UPDATE = 4;
-const AIM_BLOCKER_MAX_HEALTH = 3;
+const AIM_BLOCKER_MAX_HEALTH = 2;
+const AIM_BLOCKER_BASE_COLOR = 0x3fc5ff;
+const AIM_BLOCKER_HIT_COLOR = 0xff9a3c;
+const AIM_BLOCKER_HIT_SCALE = 1.14;
+const AIM_BLOCKER_HIT_ANIMATION_MS = 60;
+const MAP_GRID_COLUMNS = 7;
+const MAP_GRID_ROWS = 11;
 
 export class PunkoAimingSystem {
     constructor(scene, options = {}) {
@@ -86,28 +92,66 @@ export class PunkoAimingSystem {
     }
 
     createAimDebugBlockers() {
-        this.aimDebugBlockers = [
-            { x: 56, y: 248, width: 92, height: 34, health: AIM_BLOCKER_MAX_HEALTH, maxHealth: AIM_BLOCKER_MAX_HEALTH },
-            { x: 208, y: 176, width: 96, height: 42, health: AIM_BLOCKER_MAX_HEALTH, maxHealth: AIM_BLOCKER_MAX_HEALTH },
-        ].map((blocker) => {
+        const blockerGridDefs = [
+            { col: 1, row: 4, colSpan: 2, rowSpan: 1 },
+            { col: 4, row: 2, colSpan: 2, rowSpan: 1 },
+        ];
+
+        this.aimDebugBlockers = blockerGridDefs.map((gridDef) => {
+            const blocker = this.getRectFromGridCells(gridDef);
             const shape = this.scene.shapeManager.addRectangle({
                 x: blocker.x + blocker.width / 2,
                 y: blocker.y + blocker.height / 2,
                 width: blocker.width,
                 height: blocker.height,
-                fillColor: 0x3fc5ff,
+                fillColor: AIM_BLOCKER_BASE_COLOR,
                 fillAlpha: 0.2,
                 depth: WORLD_DEPTH.PUNKO,
             });
             if (typeof shape.setStrokeStyle === "function") {
-                shape.setStrokeStyle(2, 0x3fc5ff, 0.85);
+                shape.setStrokeStyle(2, AIM_BLOCKER_BASE_COLOR, 0.85);
             }
             return {
                 ...blocker,
+                grid: gridDef,
+                health: AIM_BLOCKER_MAX_HEALTH,
+                maxHealth: AIM_BLOCKER_MAX_HEALTH,
                 shape,
                 destroyed: false,
+                hitTween: null,
             };
         });
+    }
+
+    getGridMetrics() {
+        const gridLeft = 0;
+        const gridTop = this.aimTopLimitY;
+        const gridWidth = screenUtils.getDesignWidth();
+        const gridHeight = Math.max(1, this.getBaseY() - this.aimTopLimitY);
+        return {
+            gridLeft,
+            gridTop,
+            gridWidth,
+            gridHeight,
+            columns: MAP_GRID_COLUMNS,
+            rows: MAP_GRID_ROWS,
+            cellWidth: gridWidth / MAP_GRID_COLUMNS,
+            cellHeight: gridHeight / MAP_GRID_ROWS,
+        };
+    }
+
+    getRectFromGridCells({ col = 0, row = 0, colSpan = 1, rowSpan = 1 } = {}) {
+        const metrics = this.getGridMetrics();
+        const safeCol = Math.max(0, Math.min(metrics.columns - 1, col));
+        const safeRow = Math.max(0, Math.min(metrics.rows - 1, row));
+        const safeColSpan = Math.max(1, Math.min(metrics.columns - safeCol, colSpan));
+        const safeRowSpan = Math.max(1, Math.min(metrics.rows - safeRow, rowSpan));
+        return {
+            x: metrics.gridLeft + safeCol * metrics.cellWidth,
+            y: metrics.gridTop + safeRow * metrics.cellHeight,
+            width: metrics.cellWidth * safeColSpan,
+            height: metrics.cellHeight * safeRowSpan,
+        };
     }
 
     getAimBlockingSegments() {
@@ -308,20 +352,70 @@ export class PunkoAimingSystem {
         }
         blocker.health -= 1;
         if (blocker.health <= 0) {
-            blocker.destroyed = true;
-            blocker.shape?.destroy?.();
-            blocker.shape = null;
+            this.animateBlockerHit(blocker, () => {
+                blocker.destroyed = true;
+                blocker.shape?.destroy?.();
+                blocker.shape = null;
+                blocker.hitTween = null;
+            });
             return;
         }
+        this.animateBlockerHit(blocker);
+    }
+
+    animateBlockerHit(blocker, onComplete = null) {
+        const shape = blocker.shape;
+        if (!shape || !shape.active) {
+            onComplete?.();
+            return;
+        }
+        blocker.hitTween?.stop?.();
+        shape.setScale(1, 1);
+
         const healthRatio = blocker.health / blocker.maxHealth;
-        const nextFillAlpha = 0.08 + healthRatio * 0.24;
-        const nextStrokeAlpha = 0.4 + healthRatio * 0.45;
-        if (typeof blocker.shape?.setFillStyle === "function") {
-            blocker.shape.setFillStyle(0x3fc5ff, nextFillAlpha);
-        }
-        if (typeof blocker.shape?.setStrokeStyle === "function") {
-            blocker.shape.setStrokeStyle(2, 0x3fc5ff, nextStrokeAlpha);
-        }
+        const baseFillAlpha = 0.08 + healthRatio * 0.24;
+        const baseStrokeAlpha = 0.4 + healthRatio * 0.45;
+        const colorState = { t: 0 };
+
+        blocker.hitTween = this.scene.tweens.add({
+            targets: [shape, colorState],
+            scaleX: AIM_BLOCKER_HIT_SCALE,
+            scaleY: AIM_BLOCKER_HIT_SCALE,
+            t: 1,
+            duration: AIM_BLOCKER_HIT_ANIMATION_MS,
+            ease: "Quad.easeOut",
+            yoyo: true,
+            onUpdate: () => {
+                const currentColor = this.lerpHexColor(AIM_BLOCKER_BASE_COLOR, AIM_BLOCKER_HIT_COLOR, colorState.t);
+                shape.setFillStyle(currentColor, baseFillAlpha);
+                if (typeof shape.setStrokeStyle === "function") {
+                    shape.setStrokeStyle(2, currentColor, baseStrokeAlpha);
+                }
+            },
+            onComplete: () => {
+                shape.setScale(1, 1);
+                shape.setFillStyle(AIM_BLOCKER_BASE_COLOR, baseFillAlpha);
+                if (typeof shape.setStrokeStyle === "function") {
+                    shape.setStrokeStyle(2, AIM_BLOCKER_BASE_COLOR, baseStrokeAlpha);
+                }
+                blocker.hitTween = null;
+                onComplete?.();
+            },
+        });
+    }
+
+    lerpHexColor(fromHex, toHex, t) {
+        const clampedT = Math.max(0, Math.min(1, t));
+        const fromR = (fromHex >> 16) & 255;
+        const fromG = (fromHex >> 8) & 255;
+        const fromB = fromHex & 255;
+        const toR = (toHex >> 16) & 255;
+        const toG = (toHex >> 8) & 255;
+        const toB = toHex & 255;
+        const r = Math.round(fromR + (toR - fromR) * clampedT);
+        const g = Math.round(fromG + (toG - fromG) * clampedT);
+        const b = Math.round(fromB + (toB - fromB) * clampedT);
+        return (r << 16) | (g << 8) | b;
     }
 
     findNearestCollision(start, end, segments) {
@@ -353,6 +447,10 @@ export class PunkoAimingSystem {
     }
 
     clearAimBalls() {
+        for (const blocker of this.aimDebugBlockers) {
+            blocker?.hitTween?.stop?.();
+            blocker.hitTween = null;
+        }
         for (const ball of this.aimBalls) {
             ball?.circle?.destroy?.();
         }
