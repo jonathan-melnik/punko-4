@@ -364,6 +364,12 @@ export default class GameScene extends Phaser.Scene {
             endEffects?.();
         }
 
+        if (this.aimingSystem) {
+            const endAiming = this.debugOverlay?.beginSubsystem("aiming");
+            this.aimingSystem.update(delta);
+            endAiming?.();
+        }
+
         // End profiling the update() call
         if (this.debugOverlay) {
             this.debugOverlay.endUpdateProfile();
