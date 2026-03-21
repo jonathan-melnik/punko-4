@@ -3,8 +3,9 @@ import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getNearestIntersectionOnSegment, getRectangleSegments } from "../../utils/line-intersections.js";
 
-const AIM_TOP_LIMIT_Y = 100;
+const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
+const LINE_START_OFFSET_Y = -35;
 
 export class PunkoAimingSystem {
     constructor(scene, options = {}) {
@@ -119,7 +120,8 @@ export class PunkoAimingSystem {
             return;
         }
 
-        const origin = this.scene.punko.getPosition();
+        const punkoPos = this.scene.punko.getPosition();
+        const origin = { x: punkoPos.x, y: punkoPos.y + LINE_START_OFFSET_Y };
         const pointerX = pointer.worldX ?? pointer.x;
         const pointerY = pointer.worldY ?? pointer.y;
         if (pointerY >= this.getBaseY()) {

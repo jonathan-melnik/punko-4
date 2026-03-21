@@ -374,6 +374,9 @@ export default class GameScene extends Phaser.Scene {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerDown(pointer)) return;
         }
+        if (this.awaitingFirstInteractionToStartGame) {
+            this.resumeGameAfterFirstInteractionIfNeeded();
+        }
         if (this.ignoreNextTapFromUI) {
             return;
         }
