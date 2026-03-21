@@ -30,6 +30,9 @@ import { ErrorMessageManager } from "./ui/ErrorMessageManager.js";
 import { initRemoteLogger, remoteLog } from "../utils/remote-logger.js";
 import { cardData } from "../config/card-data.js";
 import { WORLD_DEPTH } from "../config/depth-config.js";
+import { getNearestIntersectionOnSegment, getRectangleSegments } from "../utils/line-intersections.js";
+
+const AIM_TOP_LIMIT_Y = 100;
 
 // -------------------------------------------------
 // Game Scene - Orchestrates all managers
@@ -81,6 +84,11 @@ export default class GameScene extends Phaser.Scene {
         this.startDragTutorialCompleted = false;
         this.awaitingFirstInteractionToStartGame = false;
         this.pendingBoostersMenuOpenEvent = null;
+        this.isAiming = false;
+        this.aimLineGraphics = null;
+        this.aimDebugBlockers = [];
+        this.aimDebugBlockerShapes = [];
+        this.aimTopLimitY = AIM_TOP_LIMIT_Y;
     }
 
     preload() {
@@ -171,6 +179,7 @@ export default class GameScene extends Phaser.Scene {
 
         // Setup input
         this.inputManager.setup();
+        this.inputManager.setDragCancelCallback(() => this.stopAiming());
 
         // Initialize audio on first user gesture to satisfy browser autoplay policy.
         // This runs regardless of game/UI tap routing so music starts reliably on first touch.
@@ -187,6 +196,7 @@ export default class GameScene extends Phaser.Scene {
         this.uiManager.layout();
 
         this.punko = new Punko(this, this.enemyManager);
+        this.createAimSystem();
 
         // Create red border alert (initially hidden)
         // this.redBorderManager.create();
@@ -369,6 +379,13 @@ export default class GameScene extends Phaser.Scene {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerDown(pointer)) return;
         }
+        if (this.ignoreNextTapFromUI) {
+            return;
+        }
+        if (!this.punko || !this.isPlayerInteractionAllowed()) {
+            return;
+        }
+        this.startAiming(pointer);
     }
 
     handlePointerMove(pointer) {
@@ -383,12 +400,16 @@ export default class GameScene extends Phaser.Scene {
                 this.completePunkoDragTutorial();
             }
         }
+        if (this.isAiming) {
+            this.updateAimLine(pointer);
+        }
     }
 
     handlePointerUp(pointer) {
         if (gameConfig.startOn.id === StartOnIds.enemyPlacement && this.enemyPlacementEditor) {
             if (this.enemyPlacementEditor.handlePointerUp(pointer)) return;
         }
+        this.stopAiming();
         // If a UI element (like the play button) requested to ignore this tap,
         // skip all game tap behavior.
         if (this.ignoreNextTapFromUI) {
@@ -425,6 +446,122 @@ export default class GameScene extends Phaser.Scene {
 
         // Spawn visual effect
         this.effectsManager.spawnRipple(pointer.worldX ?? pointer.x, pointer.worldY ?? pointer.y);
+    }
+
+    createAimSystem() {
+        this.aimLineGraphics = this.add.graphics();
+        this.aimLineGraphics.setDepth(WORLD_DEPTH.PUNKO_KILL_PROGRESS + 2);
+        this.createAimDebugBlockers();
+    }
+
+    createAimDebugBlockers() {
+        this.aimDebugBlockers = [
+            { x: 56, y: 248, width: 92, height: 34 },
+            { x: 208, y: 176, width: 96, height: 42 },
+        ];
+
+        this.aimDebugBlockerShapes = this.aimDebugBlockers.map((blocker) => {
+            const shape = this.shapeManager.addRectangle({
+                x: blocker.x + blocker.width / 2,
+                y: blocker.y + blocker.height / 2,
+                width: blocker.width,
+                height: blocker.height,
+                fillColor: 0x3fc5ff,
+                fillAlpha: 0.2,
+                depth: WORLD_DEPTH.PUNKO,
+            });
+            if (typeof shape.setStrokeStyle === "function") {
+                shape.setStrokeStyle(2, 0x3fc5ff, 0.85);
+            }
+            return shape;
+        });
+    }
+
+    getAimBlockingSegments() {
+        const width = screenUtils.getDesignWidth();
+        const height = screenUtils.getDesignHeight();
+        const topLimitY = this.aimTopLimitY;
+        const segments = [
+            { start: { x: 0, y: topLimitY }, end: { x: width, y: topLimitY } }, // top (limited)
+            { start: { x: 0, y: topLimitY }, end: { x: 0, y: height } }, // left
+            { start: { x: width, y: topLimitY }, end: { x: width, y: height } }, // right
+        ];
+
+        for (const blocker of this.aimDebugBlockers) {
+            segments.push(...getRectangleSegments(blocker));
+        }
+
+        return segments;
+    }
+
+    startAiming(pointer) {
+        const baseY = 560 + gameConfig.baseAreaOffsetY;
+        const pointerY = pointer.worldY ?? pointer.y;
+        if (pointerY >= baseY) {
+            this.stopAiming();
+            return;
+        }
+        this.isAiming = true;
+        this.updateAimLine(pointer);
+    }
+
+    stopAiming() {
+        this.isAiming = false;
+        this.aimLineGraphics?.clear();
+    }
+
+    updateAimLine(pointer) {
+        if (!this.aimLineGraphics || !this.punko) {
+            return;
+        }
+
+        const origin = this.punko.getPosition();
+        const pointerX = pointer.worldX ?? pointer.x;
+        const pointerY = pointer.worldY ?? pointer.y;
+        const baseY = 560 + gameConfig.baseAreaOffsetY;
+        if (pointerY >= baseY) {
+            this.aimLineGraphics.clear();
+            return;
+        }
+        const endPoint = this.computeAimEndPoint(origin, { x: pointerX, y: pointerY });
+        this.drawAimLine(origin, endPoint);
+    }
+
+    computeAimEndPoint(origin, target) {
+        const clampedTargetY = Math.max(this.aimTopLimitY, Math.min(target.y, origin.y - 1));
+        const dx = target.x - origin.x;
+        const dy = clampedTargetY - origin.y;
+        const length = Math.hypot(dx, dy);
+        if (length < 0.001) {
+            return { x: origin.x, y: origin.y };
+        }
+
+        const directionX = dx / length;
+        const directionY = dy / length;
+        const rayDistance = Math.max(screenUtils.getDesignWidth(), screenUtils.getDesignHeight()) * 3;
+        const farPoint = {
+            x: origin.x + directionX * rayDistance,
+            y: origin.y + directionY * rayDistance,
+        };
+
+        const hit = getNearestIntersectionOnSegment(origin, farPoint, this.getAimBlockingSegments());
+        if (hit) {
+            return { x: hit.x, y: hit.y };
+        }
+
+        return farPoint;
+    }
+
+    drawAimLine(start, end) {
+        if (!this.aimLineGraphics) return;
+        this.aimLineGraphics.clear();
+        this.aimLineGraphics.lineStyle(3, 0x72f4ff, 0.95);
+        this.aimLineGraphics.beginPath();
+        this.aimLineGraphics.moveTo(start.x, start.y);
+        this.aimLineGraphics.lineTo(end.x, end.y);
+        this.aimLineGraphics.strokePath();
+        this.aimLineGraphics.fillStyle(0x72f4ff, 1);
+        this.aimLineGraphics.fillCircle(end.x, end.y, 4);
     }
 
     /**
