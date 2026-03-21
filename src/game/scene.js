@@ -30,7 +30,7 @@ import { ErrorMessageManager } from "./ui/ErrorMessageManager.js";
 import { initRemoteLogger, remoteLog } from "../utils/remote-logger.js";
 import { cardData } from "../config/card-data.js";
 import { WORLD_DEPTH } from "../config/depth-config.js";
-import { PunkoAimingSystem } from "./aim/PunkoAimingSystem.js";
+import { PunkoAimingRuntime } from "./aim/PunkoAimingRuntime.js";
 
 // -------------------------------------------------
 // Game Scene - Orchestrates all managers
@@ -190,7 +190,7 @@ export default class GameScene extends Phaser.Scene {
         this.uiManager.layout();
 
         this.punko = new Punko(this, this.enemyManager);
-        this.aimingSystem = new PunkoAimingSystem(this);
+        this.aimingSystem = new PunkoAimingRuntime(this);
         this.aimingSystem.initialize();
 
         // Create red border alert (initially hidden)
