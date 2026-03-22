@@ -213,8 +213,8 @@ export const noAutomaticStoreOpenConfig = {
 };
 
 // Keep backward compatibility for consumers that import defaultConfig.
-export const defaultConfig = lowerBaseConfig;
-export const debugVersion = versionIds.playButtonBottomCenter;
+export const defaultConfig = baseConfig;
+export const debugVersion = versionIds.baseConfig;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
