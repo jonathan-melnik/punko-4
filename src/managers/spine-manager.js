@@ -1,4 +1,4 @@
-import { eventBus, events } from "../game/eventBus.js";
+import { eventBus, events } from "../game/events/eventBus.js";
 export class SpineManager {
     constructor(scene) {
         this.scene = scene;

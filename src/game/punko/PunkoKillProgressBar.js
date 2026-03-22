@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { eventBus, events } from "../eventBus.js";
+import { eventBus, events } from "../events/eventBus.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 const KILL_PROGRESS_KILLS_PER_LEVEL = [1, 5, 10, 15, 20, 25];

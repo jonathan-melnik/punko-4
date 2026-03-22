@@ -3,7 +3,7 @@
 // -------------------------------------------------
 
 import ImageObject from "../objects/ImageObject.js";
-import { eventBus, events } from "../game/eventBus.js";
+import { eventBus, events } from "../game/events/eventBus.js";
 export class ImageManager {
     constructor(scene) {
         this.scene = scene;

@@ -1,4 +1,4 @@
-import { eventBus, events } from "../game/eventBus.js";
+import { eventBus, events } from "../game/events/eventBus.js";
 import { screenUtils } from "../utils/screen-utils.js";
 
 /**

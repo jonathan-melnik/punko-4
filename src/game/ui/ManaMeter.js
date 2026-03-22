@@ -1,7 +1,7 @@
 // -------------------------------------------------
 // ManaMeter - Mana meter with blue fill bar
 // -------------------------------------------------
-import { eventBus, events } from "../eventBus.js";
+import { eventBus, events } from "../events/eventBus.js";
 import { versionsConfig } from "../../config/game-config.js";
 
 export class ManaMeter {

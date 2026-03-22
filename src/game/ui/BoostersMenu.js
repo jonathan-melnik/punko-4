@@ -8,7 +8,7 @@ import { CardSelectButton } from "./CardSelectButton.js";
 import { BoostersMenuMode, CardId } from "../../config/enums.js";
 import { gameConfig, isProductionBuild, versionsConfig } from "../../config/game-config.js";
 import { cardData, getAllSpellLevelDescriptions, getCardData, getCardManaCost, getSpellLevelUpDescription, SpellCardIds } from "../../config/card-data.js";
-import { eventBus, events } from "../eventBus.js";
+import { eventBus, events } from "../events/eventBus.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 import { gameState } from "../game-state.js";
 import { openStoreLink } from "../../utils/browser-utils.js";

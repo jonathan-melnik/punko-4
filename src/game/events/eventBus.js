@@ -1,5 +1,5 @@
 // Event bus - Global event system independent of scene
-import { EventEmitter } from "./scripted-events/EventEmitter.js";
+import { EventEmitter } from "./EventEmitter.js";
 
 export class EventBus extends EventEmitter {
     constructor() {

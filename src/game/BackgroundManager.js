@@ -7,7 +7,7 @@ import { screenUtils } from "../utils/screen-utils.js";
 import { getDecorationsForCurrentSkin } from "../config/background-decoration-config.js";
 import { gameConfig } from "../config/game-config.js";
 import { WORLD_DEPTH } from "../config/depth-config.js";
-import { eventBus, events } from "./eventBus.js";
+import { eventBus, events } from "./events/eventBus.js";
 
 export class BackgroundManager {
     constructor(scene) {

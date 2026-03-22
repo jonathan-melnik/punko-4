@@ -4,7 +4,7 @@
 
 import { getCardData } from "../../config/card-data.js";
 import ImageObject from "../../objects/ImageObject.js";
-import { eventBus, events } from "../eventBus.js";
+import { eventBus, events } from "../events/eventBus.js";
 
 export class Card {
     constructor(config) {

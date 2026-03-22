@@ -2,7 +2,6 @@
 // Punko - Player character that shoots at zombies (TargetedShooter).
 // -------------------------------------------------
 
-import { VerticalShooter } from "../projectiles/VerticalShooter.js";
 import { gameState } from "../game-state.js";
 import { gameConfig, versionsConfig } from "../../config/game-config.js";
 import { getPunkoBaseDamage } from "../../config/damage-config.js";
@@ -14,14 +13,13 @@ import { WORLD_DEPTH } from "../../config/depth-config.js";
 const PUNKO_BASE_COOLDOWN_MS = 450;
 
 export class Punko {
-    constructor(scene, enemyManager) {
+    constructor(scene) {
         this.scale = 0.4;
         // Position in design coordinates (180, 537)
         const punkoX = 180;
         const punkoY = 560 + gameConfig.baseAreaOffsetY;
 
         this.scene = scene;
-        this.enemyManager = enemyManager;
 
         this.spine = scene.spineManager.createSpine(punkoX, punkoY, "punko-data", "all-atlas", "idle_shotgun", true);
         this.spine.setScale(this.scale);
@@ -45,15 +43,7 @@ export class Punko {
                 ? "attack_shotgun_upper_only"
                 : "attack_shotgun";
 
-        this.punkoShooter = new VerticalShooter(scene, enemyManager, {
-            onRequestShoot: opts => this.onRequestShoot(opts),
-            getCooldownMs: () => this.getCurrentCooldownMs(),
-            getProjectileDamage: () => this.getCurrentProjectileDamage(),
-            getParallelShots: () => this.getCurrentParallelShots(),
-            getTraverseEnemies: () => this.getCurrentPiercingEnabled(),
-        });
-
-        this.createKillProgressBar();
+        // this.createKillProgressBar();
         this.playAppearanceAnimationIfEnabled();
     }
 
@@ -121,29 +111,6 @@ export class Punko {
         }
         this.spine.animationState.setAnimation(0, nextAnimationName, true);
         this.baseAnimationName = nextAnimationName;
-    }
-
-    getCurrentCooldownMs() {
-        const abilities = gameState.getPunkoAbilities();
-        const speedMultiplier = 1 + (abilities.attackSpeedBonusPct / 100);
-        return Math.max(60, Math.round(PUNKO_BASE_COOLDOWN_MS / speedMultiplier));
-    }
-
-    getCurrentProjectileDamage() {
-        const baseDamage = getPunkoBaseDamage();
-        const abilities = gameState.getPunkoAbilities();
-        const damageMultiplier = 1 + (abilities.damageBonusPct / 100);
-        return Math.max(1, Math.round(baseDamage * damageMultiplier));
-    }
-
-    getCurrentParallelShots() {
-        const abilities = gameState.getPunkoAbilities();
-        return Math.max(1, Math.min(3, abilities.parallelShots ?? 1));
-    }
-
-    getCurrentPiercingEnabled() {
-        const abilities = gameState.getPunkoAbilities();
-        return abilities.piercing === true;
     }
 
     /**
@@ -229,13 +196,9 @@ export class Punko {
         this.updateBaseAnimation();
         const punkoPosition = this.getPosition();
         this.killProgressBar?.updatePosition(punkoPosition.x, punkoPosition.y);
-        const canInteract = this.scene.isPlayerInteractionAllowed?.() !== false;
-        const canShoot = canInteract && this.shootingEnabled && !this.isInAppearanceAnimation && !gameConfig.disablePunkoShooting;
-        this.punkoShooter.update(delta, punkoPosition, canShoot);
     }
 
     destroy() {
-        this.punkoShooter.destroy();
         this.killProgressBar?.destroy();
         this.killProgressBar = null;
     }

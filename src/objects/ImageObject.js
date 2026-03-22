@@ -1,4 +1,4 @@
-import { eventBus, events } from "../game/eventBus.js";
+import { eventBus, events } from "../game/events/eventBus.js";
 
 /**
  * ImageObject - Extends Phaser.GameObjects.Image with design-space coordinate support

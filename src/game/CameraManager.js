@@ -1,5 +1,5 @@
 import { screenUtils } from "../utils/screen-utils.js";
-import { eventBus, events } from "./eventBus.js";
+import { eventBus, events } from "./events/eventBus.js";
 
 // -------------------------------------------------
 // Camera Manager - Centralized camera control

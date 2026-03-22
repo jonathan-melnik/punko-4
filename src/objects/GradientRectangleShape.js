@@ -1,4 +1,4 @@
-import { eventBus, events } from "../game/eventBus.js";
+import { eventBus, events } from "../game/events/eventBus.js";
 import { screenUtils } from "../utils/screen-utils.js";
 
 /**
@@ -62,8 +62,8 @@ export class GradientRectangleShape extends Phaser.GameObjects.Graphics {
         this.layout =
             cfg.space === "screen"
                 ? self => {
-                      if (self.active && !self._managed) self.performLayout();
-                  }
+                    if (self.active && !self._managed) self.performLayout();
+                }
                 : null;
 
         // Emit event for camera assignment
