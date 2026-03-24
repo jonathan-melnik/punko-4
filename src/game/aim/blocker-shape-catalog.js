@@ -19,6 +19,14 @@ import { getRelativeCellsFingerprint, getVisualZombieCapacityFromRelativeCells }
 const PAD_H = 0.1;
 const PAD_V = 0.12;
 
+/** Nudge zombie spines downward (design px) so they sit slightly below layout anchor. */
+const BLOCKER_ZOMBIE_Y_OFFSET = 10;
+
+function applyBlockerZombieYOffset(positions) {
+    if (!BLOCKER_ZOMBIE_Y_OFFSET) return positions;
+    return positions.map(p => ({ x: p.x, y: p.y + BLOCKER_ZOMBIE_Y_OFFSET }));
+}
+
 /**
  * All blocker footprints and their zombie layouts in one list — add or edit entries here only.
  * @type {BlockerShapeDefinition[]}
@@ -531,8 +539,9 @@ export function getZombieWorldPositions({ shapeId, relativeCells, count, rect, c
         id = getBlockerShapeIdFromCells(relativeCells);
     }
     const layout = BLOCKER_ZOMBIE_LAYOUTS[id];
-    if (!layout) {
-        return fallbackRowOrCol(count, rect);
-    }
-    return resolveFromPositions(layout.positions, count, rect, cellRects, relativeCells);
+    const raw =
+        !layout
+            ? fallbackRowOrCol(count, rect)
+            : resolveFromPositions(layout.positions, count, rect, cellRects, relativeCells);
+    return applyBlockerZombieYOffset(raw);
 }
