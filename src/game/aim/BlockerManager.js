@@ -20,8 +20,8 @@ const CELL_HEALTH_MAX = 3;
  * Tetris-style footprint: `{ col, row, cells: [[dc,dr], ...] }` — deltas from anchor (see `blocker-shapes.js`).
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    // { col: 2, row: 6, colSpan: 1, rowSpan: 1 },
-    // { col: 4, row: 3, colSpan: 1, rowSpan: 2 },
+    { col: 2, row: 6, colSpan: 1, rowSpan: 1 },
+    { col: 4, row: 3, colSpan: 1, rowSpan: 2 },
     { col: 1, row: 4, cells: BLOCK_SHAPE_L },
 ];
 

@@ -37,6 +37,10 @@ export class BlockerEntity {
         this.cellShapes = [];
         this.boundaryLoop = getPrimaryBoundaryLoopFromSegments(boundarySegments);
         this.blockCornerRadius = this.computeCornerRadius();
+        this.shapeOrigin = {
+            x: this.rect.x + this.rect.width / 2,
+            y: this.rect.y + this.rect.height / 2,
+        };
         this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
@@ -48,7 +52,12 @@ export class BlockerEntity {
     }
 
     createShape() {
-        const shape = this.scene.shapeManager.addShape({ depth: WORLD_DEPTH.PUNKO });
+        const shape = this.scene.shapeManager.addShape({
+            depth: WORLD_DEPTH.PUNKO,
+            x: this.shapeOrigin.x,
+            y: this.shapeOrigin.y,
+        });
+        shape.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
         this.cellShapes.push(shape);
         this.renderBlockerShape(BLOCKER_BASE_COLOR, 0.2, BLOCKER_BASE_COLOR, 0.85);
     }
@@ -76,39 +85,52 @@ export class BlockerEntity {
         shape.fillStyle(fillColor, fillAlpha);
         shape.lineStyle(BLOCKER_STROKE_WIDTH, strokeColor, strokeAlpha);
         shape.beginPath();
-        shape.moveTo(corners[0].p2.x, corners[0].p2.y);
+        const firstP2 = this.toShapeLocalPoint(corners[0].p2);
+        shape.moveTo(firstP2.x, firstP2.y);
         for (let i = 1; i < corners.length; i++) {
             const corner = corners[i];
-            shape.lineTo(corner.p1.x, corner.p1.y);
+            const p1 = this.toShapeLocalPoint(corner.p1);
+            const p2 = this.toShapeLocalPoint(corner.p2);
+            shape.lineTo(p1.x, p1.y);
             if (corner.rounded) {
+                const center = this.toShapeLocalPoint(corner.center);
                 shape.arc(
-                    corner.center.x,
-                    corner.center.y,
+                    center.x,
+                    center.y,
                     corner.radius,
                     corner.startAngle,
                     corner.endAngle,
                     corner.anticlockwise,
                 );
             } else {
-                shape.lineTo(corner.p2.x, corner.p2.y);
+                shape.lineTo(p2.x, p2.y);
             }
         }
-        shape.lineTo(corners[0].p1.x, corners[0].p1.y);
+        const firstP1 = this.toShapeLocalPoint(corners[0].p1);
+        shape.lineTo(firstP1.x, firstP1.y);
         if (corners[0].rounded) {
+            const firstCenter = this.toShapeLocalPoint(corners[0].center);
             shape.arc(
-                corners[0].center.x,
-                corners[0].center.y,
+                firstCenter.x,
+                firstCenter.y,
                 corners[0].radius,
                 corners[0].startAngle,
                 corners[0].endAngle,
                 corners[0].anticlockwise,
             );
         } else {
-            shape.lineTo(corners[0].p2.x, corners[0].p2.y);
+            shape.lineTo(firstP2.x, firstP2.y);
         }
         shape.closePath();
         shape.fillPath();
         shape.strokePath();
+    }
+
+    toShapeLocalPoint(point) {
+        return {
+            x: point.x - this.shapeOrigin.x,
+            y: point.y - this.shapeOrigin.y,
+        };
     }
 
     getRoundedCorners(points, baseRadius) {
