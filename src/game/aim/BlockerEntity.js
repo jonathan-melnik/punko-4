@@ -3,6 +3,7 @@ import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
 import { getPrimaryBoundaryLoopFromSegments } from "./blocker-shapes.js";
 import {
     BlockerShapeId,
+    getBlockerHealthLabelOffset,
     getBlockerShapeIdFromCells,
     getZombieLayoutCapacity,
     getZombieWorldPositions,
@@ -222,10 +223,11 @@ export class BlockerEntity {
 
     createHealthLabel() {
         const fontSize = 50;
+        const labelOffset = getBlockerHealthLabelOffset(this.shapeId, this.relativeCells);
         this.healthText = this.scene.textManager.addText({
             text: String(this.health),
-            x: this.rect.x + this.rect.width / 2,
-            y: this.rect.y + fontSize * 0.55,
+            x: this.rect.x + this.rect.width / 2 + labelOffset.x,
+            y: this.rect.y + fontSize * 0.5 + labelOffset.y,
             fontSize: `${fontSize}px`,
             fill: "#ffffff",
             strokeColor: "#000000",

@@ -17,6 +17,6 @@ export const WORLD_DEPTH = Object.freeze({
     RIPPLE_EFFECT: 2,
     BASE: 11.6,
     PUNKO: 12,
-    MAP_FOG: 14,
+    MAP_FOG: 12,
     PUNKO_KILL_PROGRESS: 14,
 });

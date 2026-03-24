@@ -20,6 +20,7 @@
  * @property {string} id — use as `shapeId` on defs; also fingerprint lookup target
  * @property {number[][]} cells
  * @property {object} positions
+ * @property {{ x?: number, y?: number }} [healthLabelOffset] — design px added to default health label position; omitted ⇒ 0,0
  */
 
 import { getRelativeCellsFingerprint, getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
@@ -39,18 +40,44 @@ function applyBlockerZombieYOffset(positions) {
     return positions.map(p => ({ x: p.x, y: p.y + BLOCKER_ZOMBIE_Y_OFFSET }));
 }
 
+/** Values must match {@link BLOCKER_SHAPE_CATALOG} `id` fields. */
+export const BlockerShapeId = Object.freeze({
+    CELL_1x1: "cell_1x1",
+    ROW_2: "row_2",
+    ROW_3: "row_3",
+    ROW_4: "row_4",
+    ROW_5: "row_5",
+    COL_2: "col_2",
+    COL_3: "col_3",
+    COL_4: "col_4",
+    CORNER_R0: "corner_r0",
+    CORNER_R1: "corner_r1",
+    CORNER_R2: "corner_r2",
+    CORNER_R3: "corner_r3",
+    S_ZIG_13: "s_zig_13",
+    S_ZIG_14: "s_zig_14",
+    T_15: "t_15",
+    T_16: "t_16",
+    L_4_R0: "l_4_r0",
+    L_4_R1: "l_4_r1",
+    SQUARE_2x2: "square_2x2",
+    EL_3x2: "el_3x2",
+    UNKNOWN: "unknown",
+});
+
+
 /**
  * All blocker footprints and their zombie layouts in one list — add or edit entries here only.
  * @type {BlockerShapeDefinition[]}
  */
 export const BLOCKER_SHAPE_CATALOG = [
     {
-        id: "cell_1x1",
+        id: BlockerShapeId.CELL_1x1,
         cells: [[0, 0]],
         positions: { kind: "slots", items: [{ type: "bbox", u: 0.5, v: 0.55 }] },
     },
     {
-        id: "row_2",
+        id: BlockerShapeId.ROW_2,
         cells: [
             [0, 0],
             [1, 0],
@@ -64,7 +91,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "row_3",
+        id: BlockerShapeId.ROW_3,
         cells: [
             [0, 0],
             [1, 0],
@@ -79,7 +106,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "row_4",
+        id: BlockerShapeId.ROW_4,
         cells: [
             [0, 0],
             [1, 0],
@@ -95,7 +122,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "row_5",
+        id: BlockerShapeId.ROW_5,
         cells: [
             [0, 0],
             [1, 0],
@@ -112,7 +139,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "col_2",
+        id: BlockerShapeId.COL_2,
         cells: [
             [0, 0],
             [0, 1],
@@ -124,9 +151,10 @@ export const BLOCKER_SHAPE_CATALOG = [
             padV: PAD_V,
             zigZagX: ZIGZAG_COL_RANGE,
         },
+        healthLabelOffset: { y: 15 }
     },
     {
-        id: "col_3",
+        id: BlockerShapeId.COL_3,
         cells: [
             [0, 0],
             [0, 1],
@@ -141,7 +169,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "col_4",
+        id: BlockerShapeId.COL_4,
         cells: [
             [0, 0],
             [0, 1],
@@ -157,7 +185,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "corner_r0",
+        id: BlockerShapeId.CORNER_R0,
         cells: [
             [0, 0],
             [0, 1],
@@ -173,7 +201,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "corner_r1",
+        id: BlockerShapeId.CORNER_R1,
         cells: [
             [0, 0],
             [1, 0],
@@ -189,7 +217,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "corner_r2",
+        id: BlockerShapeId.CORNER_R2,
         cells: [
             [0, 0],
             [1, 0],
@@ -205,7 +233,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "corner_r3",
+        id: BlockerShapeId.CORNER_R3,
         cells: [
             [1, 0],
             [0, 1],
@@ -221,7 +249,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "s_zig_13",
+        id: BlockerShapeId.S_ZIG_13,
         cells: [
             [0, 0],
             [0, 1],
@@ -239,7 +267,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "s_zig_14",
+        id: BlockerShapeId.S_ZIG_14,
         cells: [
             [1, 0],
             [0, 1],
@@ -257,7 +285,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "t_15",
+        id: BlockerShapeId.T_15,
         cells: [
             [0, 0],
             [1, 0],
@@ -275,7 +303,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "t_16",
+        id: BlockerShapeId.T_16,
         cells: [
             [1, 0],
             [0, 1],
@@ -293,7 +321,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "l_4_r0",
+        id: BlockerShapeId.L_4_R0,
         cells: [
             [0, 0],
             [0, 1],
@@ -329,7 +357,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         },
     },
     {
-        id: "square_2x2",
+        id: BlockerShapeId.SQUARE_2x2,
         cells: [
             [0, 0],
             [1, 0],
@@ -339,7 +367,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         positions: { kind: "bbox_grid", cols: 3, rows: 3, maxZombies: 9, padH: 0.08, padV: 0.1 },
     },
     {
-        id: "el_3x2",
+        id: BlockerShapeId.EL_3x2,
         cells: [
             [0, 0],
             [1, 0],
@@ -390,30 +418,7 @@ for (const d of BLOCKER_SHAPE_CATALOG) {
     getMaxZombiesFromPositions(d.positions);
 }
 
-/** Values must match {@link BLOCKER_SHAPE_CATALOG} `id` fields. */
-export const BlockerShapeId = Object.freeze({
-    CELL_1x1: "cell_1x1",
-    ROW_2: "row_2",
-    ROW_3: "row_3",
-    ROW_4: "row_4",
-    ROW_5: "row_5",
-    COL_2: "col_2",
-    COL_3: "col_3",
-    COL_4: "col_4",
-    CORNER_R0: "corner_r0",
-    CORNER_R1: "corner_r1",
-    CORNER_R2: "corner_r2",
-    CORNER_R3: "corner_r3",
-    S_ZIG_13: "s_zig_13",
-    S_ZIG_14: "s_zig_14",
-    T_15: "t_15",
-    T_16: "t_16",
-    L_4_R0: "l_4_r0",
-    L_4_R1: "l_4_r1",
-    SQUARE_2x2: "square_2x2",
-    EL_3x2: "el_3x2",
-    UNKNOWN: "unknown",
-});
+
 
 const _catalogIds = new Set(BLOCKER_SHAPE_CATALOG.map(d => d.id));
 for (const v of Object.values(BlockerShapeId)) {
@@ -441,9 +446,22 @@ export function getBlockerCatalogCells(id) {
     return d.cells;
 }
 
-/** @type {Record<string, { positions: object }>} */
+function normalizeHealthLabelOffset(offset) {
+    if (!offset || typeof offset !== "object") return { x: 0, y: 0 };
+    const x = Number(offset.x);
+    const y = Number(offset.y);
+    return {
+        x: Number.isFinite(x) ? x : 0,
+        y: Number.isFinite(y) ? y : 0,
+    };
+}
+
+/** @type {Record<string, { positions: object, healthLabelOffset: { x: number, y: number } }>} */
 export const BLOCKER_ZOMBIE_LAYOUTS = Object.fromEntries(
-    BLOCKER_SHAPE_CATALOG.map(d => [d.id, { positions: d.positions }]),
+    BLOCKER_SHAPE_CATALOG.map(d => [
+        d.id,
+        { positions: d.positions, healthLabelOffset: normalizeHealthLabelOffset(d.healthLabelOffset) },
+    ]),
 );
 
 /**
@@ -453,6 +471,22 @@ export const BLOCKER_ZOMBIE_LAYOUTS = Object.fromEntries(
 export function getBlockerShapeIdFromCells(relativeCells) {
     const key = getRelativeCellsFingerprint(relativeCells);
     return FINGERPRINT_TO_ID.get(key) ?? BlockerShapeId.UNKNOWN;
+}
+
+/**
+ * Health label position tweak for a blocker shape (catalog or fingerprint).
+ * @param {string | null | undefined} shapeId
+ * @param {number[][]} relativeCells
+ * @returns {{ x: number, y: number }}
+ */
+export function getBlockerHealthLabelOffset(shapeId, relativeCells) {
+    let id = shapeId;
+    if (!id || !BLOCKER_ZOMBIE_LAYOUTS[id]) {
+        id = getBlockerShapeIdFromCells(relativeCells);
+    }
+    const layout = BLOCKER_ZOMBIE_LAYOUTS[id];
+    if (!layout?.healthLabelOffset) return { x: 0, y: 0 };
+    return layout.healthLabelOffset;
 }
 
 const DEFAULT_PAD_H = 0.1;
