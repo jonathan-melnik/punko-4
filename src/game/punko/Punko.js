@@ -115,9 +115,10 @@ export class Punko {
 
     /**
      * Called by shooters when they want to fire: set facing and play attack animation.
+     * Set playShootSound false to retrigger only the anim (e.g. extra pellets in a burst).
      */
-    onRequestShoot({ facingRight, playAttackAnimation }) {
-        if (!this.spine || this.isInAppearanceAnimation) return;
+    onRequestShoot({ facingRight, playAttackAnimation, playShootSound = true }) {
+        if (!this.spine || this.isInAppearanceAnimation || this.isDead || !this.shootingEnabled) return;
         if (typeof facingRight === "boolean") {
             this.setFacingDirection(facingRight);
         }
@@ -127,7 +128,9 @@ export class Punko {
             if (typeof this.spine.animationState.addEmptyAnimation === "function") {
                 this.spine.animationState.addEmptyAnimation(1, 0.08, 0);
             }
-            soundManager.playSound("sfx/punko/shoot-8", { volume: 0.2 })
+            if (playShootSound) {
+                soundManager.playSound("sfx/punko/shoot-8", { volume: 0.2 });
+            }
         }
     }
 

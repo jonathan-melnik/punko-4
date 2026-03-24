@@ -9,6 +9,26 @@ const BLOCKER_HIT_ANIMATION_MS = 60;
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B"];
 
+/**
+ * Max zombie visuals for a grid (layout capacity).
+ * 1x1 → 1, 2x1 → 3, 3x1 → 5, 2x2 → 9, etc.: (2*colSpan - 1) * (2*rowSpan - 1)
+ */
+function getVisualZombieCapacity(grid) {
+    const colSpan = Math.max(1, grid?.colSpan ?? 1);
+    const rowSpan = Math.max(1, grid?.rowSpan ?? 1);
+    return (2 * colSpan - 1) * (2 * rowSpan - 1);
+}
+
+/**
+ * How many zombies should stand given current health. Last zombie remains until health hits 0.
+ * Linear map: ceil(health / maxHealth * capacity), clamped to [0, capacity]; at health > 0 at least 1.
+ */
+function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
+    if (health <= 0 || maxHealth <= 0 || capacity <= 0) return 0;
+    const scaled = (health / maxHealth) * capacity;
+    return Math.min(capacity, Math.max(1, Math.ceil(scaled)));
+}
+
 export class BlockerEntity {
     constructor(scene, { rect, grid, cellHealth, index }) {
         this.scene = scene;
@@ -21,10 +41,13 @@ export class BlockerEntity {
         this.destroyed = false;
         this.hitTween = null;
         this.shape = null;
+        this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
+        this.visualZombieCapacity = getVisualZombieCapacity(this.grid);
 
         this.createShape();
+        this.createHealthLabel();
         this.createZombieStack();
     }
 
@@ -41,10 +64,33 @@ export class BlockerEntity {
         this.shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, 0.85);
     }
 
+    createHealthLabel() {
+        const fontSize = 50
+        this.healthText = this.scene.textManager.addText({
+            text: String(this.health),
+            x: this.rect.x + this.rect.width / 2,
+            y: this.rect.y + fontSize * 0.55,
+            fontSize: `${fontSize}px`,
+            fill: "#ffffff",
+            strokeColor: "#000000",
+            strokeThickness: Math.max(3, Math.round(fontSize * 0.15)),
+            align: "center",
+            origin: { x: 0.5, y: 0.5 },
+            depth: WORLD_DEPTH.PUNKO + 0.5,
+            scale: 0.5,
+        });
+    }
+
+    updateHealthLabel() {
+        if (this.healthText && this.healthText.active) {
+            this.healthText.setText(String(this.health));
+        }
+    }
+
     createZombieStack() {
-        const zombieCount = Math.max(0, this.health);
+        const zombieCount = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
         if (zombieCount <= 0) return;
-        const positions = this.getZombiePositions(zombieCount);
+        const positions = this.getZombiePositionsSingleRow(zombieCount);
         for (const position of positions) {
             const zombie = new BlockerZombieVisual(this.scene, {
                 x: position.x,
@@ -55,24 +101,41 @@ export class BlockerEntity {
         }
     }
 
-    getZombiePositions(count) {
+    /** One horizontal row of zombies, vertically centered in the padded rect. */
+    getZombiePositionsSingleRow(count) {
         const positions = [];
-        const aspect = this.rect.width / Math.max(1, this.rect.height);
-        const cols = Math.max(1, Math.ceil(Math.sqrt(count * aspect)));
-        const rows = Math.max(1, Math.ceil(count / cols));
         const horizontalPadding = Math.max(6, this.rect.width * 0.1);
         const verticalPadding = Math.max(6, this.rect.height * 0.12);
         const usableWidth = Math.max(1, this.rect.width - horizontalPadding * 2);
         const usableHeight = Math.max(1, this.rect.height - verticalPadding * 2);
+        const y = this.rect.y + verticalPadding + usableHeight * 0.5;
 
         for (let i = 0; i < count; i++) {
-            const row = Math.floor(i / cols);
-            const col = i % cols;
-            const x = this.rect.x + horizontalPadding + ((col + 0.5) / cols) * usableWidth;
-            const y = this.rect.y + verticalPadding + ((row + 0.5) / rows) * usableHeight;
+            const x = this.rect.x + horizontalPadding + ((i + 0.5) / count) * usableWidth;
             positions.push({ x, y });
         }
         return positions;
+    }
+
+    /** Drops zombie visuals until count matches health ratio (may remove several in one hit). */
+    syncZombiesToHealth() {
+        const target = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
+        while (true) {
+            const active = this.zombies.filter(z => z && !z.destroyed && !z.isDying);
+            if (active.length <= target) break;
+            let removed = false;
+            for (let i = this.zombies.length - 1; i >= 0; i--) {
+                const z = this.zombies[i];
+                if (z && !z.destroyed && !z.isDying) {
+                    z.playDieAndDestroy(() => {
+                        this.zombies = this.zombies.filter(item => item !== z);
+                    });
+                    removed = true;
+                    break;
+                }
+            }
+            if (!removed) break;
+        }
     }
 
     pickZombieType() {
@@ -111,29 +174,21 @@ export class BlockerEntity {
         if (!damaged) return { destroyed: this.destroyed, damaged: false };
 
         this.health = this.sumCellHealth();
-        this.removeOneZombie();
+        this.updateHealthLabel();
+        this.syncZombiesToHealth();
         if (this.health <= 0) {
             this.animateHit(() => {
                 this.destroyed = true;
                 this.shape?.destroy?.();
                 this.shape = null;
+                this.healthText?.destroy?.();
+                this.healthText = null;
                 this.hitTween = null;
             });
             return { destroyed: true, damaged: true };
         }
         this.animateHit();
         return { destroyed: false, damaged: true };
-    }
-
-    removeOneZombie() {
-        for (let i = this.zombies.length - 1; i >= 0; i--) {
-            const zombie = this.zombies[i];
-            if (!zombie || zombie.destroyed || zombie.isDying) continue;
-            zombie.playDieAndDestroy(() => {
-                this.zombies = this.zombies.filter(item => item !== zombie);
-            });
-            return;
-        }
     }
 
     getCellIndexForHit(hitPoint) {
@@ -210,6 +265,8 @@ export class BlockerEntity {
         this.hitTween = null;
         this.shape?.destroy?.();
         this.shape = null;
+        this.healthText?.destroy?.();
+        this.healthText = null;
         for (const zombie of this.zombies) {
             zombie?.destroy?.();
         }

@@ -189,10 +189,17 @@ export class PunkoAimingRuntime {
         if (!this.lastAimDirection || !this.lastAimOrigin) {
             return;
         }
+        const punko = this.scene.punko;
+        const facingRight = this.lastAimDirection.x > 0;
         this.clearPendingBurstEvents();
         for (let i = 0; i < AIM_BURST_COUNT; i++) {
             const delayMs = i * AIM_BURST_SHOT_INTERVAL_MS;
             const event = this.scene.time.delayedCall(delayMs, () => {
+                punko?.onRequestShoot?.({
+                    facingRight,
+                    playAttackAnimation: true,
+                    playShootSound: i === 0,
+                });
                 this.spawnAimBall(this.lastAimOrigin, this.lastAimDirection);
             });
             this.pendingBurstEvents.push(event);
