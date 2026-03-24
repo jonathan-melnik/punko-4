@@ -353,17 +353,25 @@ const FINGERPRINT_TO_ID = new Map(
     BLOCKER_SHAPE_CATALOG.map(d => [getRelativeCellsFingerprint(d.cells), d.id]),
 );
 
+const CATALOG_BY_ID = new Map(BLOCKER_SHAPE_CATALOG.map(d => [d.id, d]));
+
+/**
+ * Footprint `cells` for a grid def — use with `{ col, row, cells: getBlockerCatalogCells(BlockerShapeId.…) }`.
+ * @param {string} id — catalog entry id (e.g. {@link BlockerShapeId.EL_3x2})
+ * @returns {number[][]}
+ */
+export function getBlockerCatalogCells(id) {
+    const d = CATALOG_BY_ID.get(id);
+    if (!d) {
+        throw new Error(`Unknown blocker catalog id: ${id}`);
+    }
+    return d.cells;
+}
+
 /** @type {Record<string, { capacity: number, positions: object }>} */
 export const BLOCKER_ZOMBIE_LAYOUTS = Object.fromEntries(
     BLOCKER_SHAPE_CATALOG.map(d => [d.id, { capacity: d.capacity, positions: d.positions }]),
 );
-
-function catalogById(id) {
-    return BLOCKER_SHAPE_CATALOG.find(d => d.id === id);
-}
-
-/** `cells` for grid defs — classic aim L (### / ..#). Same as catalog entry `el_3x2`. */
-export const BLOCK_SHAPE_L = catalogById(BlockerShapeId.EL_3x2).cells;
 
 /**
  * @param {number[][]} relativeCells

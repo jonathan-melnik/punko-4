@@ -39,31 +39,23 @@ export function getRelativeCellsFingerprint(cells) {
 
 /**
  * Expand a grid def into relative [dc, dr] cells.
- * - New: `{ col, row, cells: [[dc,dr], ...] }`
- * - Legacy: `{ col, row, colSpan, rowSpan }` filled row-major
+ * Requires `{ col, row, cells: [[dc,dr], ...] }`. Use `getBlockerCatalogCells(BlockerShapeId.*)` from
+ * `blocker-shape-catalog.js` for `cells`.
  * @returns {{ anchorCol: number, anchorRow: number, relativeCells: number[][] }}
  */
 export function expandBlockerCells(def) {
-    if (def?.cells && Array.isArray(def.cells) && def.cells.length > 0) {
-        return {
-            anchorCol: def.col ?? 0,
-            anchorRow: def.row ?? 0,
-            relativeCells: def.cells.map(c =>
-                Array.isArray(c) ? [Number(c[0]), Number(c[1])] : [Number(c.dc), Number(c.dr)],
-            ),
-        };
+    if (!def?.cells || !Array.isArray(def.cells) || def.cells.length === 0) {
+        throw new Error(
+            "Blocker grid def needs non-empty `cells`. Use getBlockerCatalogCells(BlockerShapeId.*) from blocker-shape-catalog.js (no colSpan/rowSpan).",
+        );
     }
-    const col = def?.col ?? 0;
-    const row = def?.row ?? 0;
-    const colSpan = Math.max(1, def?.colSpan ?? 1);
-    const rowSpan = Math.max(1, def?.rowSpan ?? 1);
-    const relativeCells = [];
-    for (let dr = 0; dr < rowSpan; dr++) {
-        for (let dc = 0; dc < colSpan; dc++) {
-            relativeCells.push([dc, dr]);
-        }
-    }
-    return { anchorCol: col, anchorRow: row, relativeCells };
+    return {
+        anchorCol: def.col ?? 0,
+        anchorRow: def.row ?? 0,
+        relativeCells: def.cells.map(c =>
+            Array.isArray(c) ? [Number(c[0]), Number(c[1])] : [Number(c.dc), Number(c.dr)],
+        ),
+    };
 }
 
 /** Absolute grid coordinates for each cell */
