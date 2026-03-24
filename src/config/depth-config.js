@@ -8,7 +8,8 @@
  */
 export const WORLD_DEPTH = Object.freeze({
     BACKGROUND: 0,
-    ENEMY_LAYER: 0,
+    SHAPES: 0,
+    ENEMY_LAYER: 1,
     PROJECTILE: 1,
     DAMAGE_NUMBER: 1,
     HIT_EFFECT: 1.5,

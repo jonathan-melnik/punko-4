@@ -18,7 +18,7 @@ export class BlockerZombieVisual {
         const config = ZOMBIE_TYPE_CONFIG[type] ?? ZOMBIE_TYPE_CONFIG.M;
         this.spine = this.scene.spineManager.createSpine(x, y, config.skeletonKey, "all-atlas", "walk", true);
         this.spine.setScale(config.scale);
-        this.spine.setDepth(WORLD_DEPTH.PUNKO + 0.2);
+        this.spine.setDepth(WORLD_DEPTH.ENEMY_LAYER + 0.2);
         this.spine.skeleton.setSkinByName("color");
     }
 

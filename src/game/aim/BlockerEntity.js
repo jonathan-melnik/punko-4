@@ -64,7 +64,7 @@ export class BlockerEntity {
 
     createShape() {
         const shape = this.scene.shapeManager.addShape({
-            depth: WORLD_DEPTH.PUNKO,
+            depth: WORLD_DEPTH.SHAPES,
             x: this.shapeOrigin.x,
             y: this.shapeOrigin.y,
         });
@@ -232,7 +232,7 @@ export class BlockerEntity {
             strokeThickness: Math.max(3, Math.round(fontSize * 0.15)),
             align: "center",
             origin: { x: 0.5, y: 0.5 },
-            depth: WORLD_DEPTH.PUNKO + 0.5,
+            depth: WORLD_DEPTH.ENEMY_LAYER + 0.5,
             scale: 0.5,
         });
     }
