@@ -1,8 +1,8 @@
 import { screenUtils } from "../../utils/screen-utils.js";
 import { MapGrid } from "./MapGrid.js";
 import { BlockerEntity } from "./BlockerEntity.js";
+import { BLOCK_SHAPE_L } from "./blocker-shape-catalog.js";
 import {
-    BLOCK_SHAPE_L,
     expandBlockerCells,
     toAbsoluteOccupiedCells,
     unionBoundingRect,
@@ -18,6 +18,7 @@ const CELL_HEALTH_MAX = 3;
  * Blocker placement on the aim grid (`col`/`row` = anchor cell, 0-based).
  * Legacy rectangle: `{ col, row, colSpan, rowSpan }`.
  * Tetris-style footprint: `{ col, row, cells: [[dc,dr], ...] }` — deltas from anchor (see `blocker-shapes.js`).
+ * Optional `shapeId` from `blocker-shape-catalog.js` (`BlockerShapeId`) overrides fingerprinting for layouts.
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
     { col: 2, row: 6, colSpan: 1, rowSpan: 1 },
@@ -55,6 +56,7 @@ export class BlockerManager {
                 cellHealth,
                 boundarySegments,
                 index,
+                shapeId: gridDef.shapeId,
             });
         });
     }

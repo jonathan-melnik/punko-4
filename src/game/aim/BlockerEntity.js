@@ -1,6 +1,7 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
-import { getPrimaryBoundaryLoopFromSegments, getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
+import { getPrimaryBoundaryLoopFromSegments } from "./blocker-shapes.js";
+import { getZombieLayoutCapacity, getZombieWorldPositions } from "./blocker-shape-catalog.js";
 
 const BLOCKER_BASE_COLOR = 0x40ff00;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
@@ -22,11 +23,12 @@ function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
 }
 
 export class BlockerEntity {
-    constructor(scene, { rect, cellRects, relativeCells, cellHealth, boundarySegments, index }) {
+    constructor(scene, { rect, cellRects, relativeCells, cellHealth, boundarySegments, index, shapeId }) {
         this.scene = scene;
         this.rect = rect;
         this.cellRects = cellRects;
         this.relativeCells = relativeCells;
+        this.shapeId = shapeId ?? null;
         this.boundarySegments = boundarySegments;
         this.index = index;
         this.cellHealth = [...cellHealth];
@@ -44,7 +46,7 @@ export class BlockerEntity {
         this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
-        this.visualZombieCapacity = getVisualZombieCapacityFromRelativeCells(relativeCells);
+        this.visualZombieCapacity = getZombieLayoutCapacity(this.shapeId, relativeCells);
 
         this.createShape();
         this.createHealthLabel();
@@ -221,7 +223,13 @@ export class BlockerEntity {
     createZombieStack() {
         const zombieCount = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
         if (zombieCount <= 0) return;
-        const positions = this.getZombiePositions(zombieCount);
+        const positions = getZombieWorldPositions({
+            shapeId: this.shapeId,
+            relativeCells: this.relativeCells,
+            count: zombieCount,
+            rect: this.rect,
+            cellRects: this.cellRects,
+        });
         for (const position of positions) {
             const zombie = new BlockerZombieVisual(this.scene, {
                 x: position.x,
@@ -230,35 +238,6 @@ export class BlockerEntity {
             });
             this.zombies.push(zombie);
         }
-    }
-
-    /**
-     * Wide / landscape rects: one horizontal row. Tall / portrait (e.g. 1×2): one vertical column.
-     */
-    getZombiePositions(count) {
-        const positions = [];
-        const horizontalPadding = Math.max(6, this.rect.width * 0.1);
-        const verticalPadding = Math.max(6, this.rect.height * 0.12);
-        const usableWidth = Math.max(1, this.rect.width - horizontalPadding * 2);
-        const usableHeight = Math.max(1, this.rect.height - verticalPadding * 2);
-        const aspect = this.rect.width / Math.max(1e-6, this.rect.height);
-        const useColumn = count > 1 && aspect < 1;
-
-        if (useColumn) {
-            const x = this.rect.x + horizontalPadding + usableWidth * 0.5;
-            for (let i = 0; i < count; i++) {
-                const y = this.rect.y + verticalPadding + ((i + 0.5) / count) * usableHeight;
-                positions.push({ x, y });
-            }
-            return positions;
-        }
-
-        const y = this.rect.y + verticalPadding + usableHeight * 0.5;
-        for (let i = 0; i < count; i++) {
-            const x = this.rect.x + horizontalPadding + ((i + 0.5) / count) * usableWidth;
-            positions.push({ x, y });
-        }
-        return positions;
     }
 
     /** Drops zombie visuals until count matches health ratio (may remove several in one hit). */

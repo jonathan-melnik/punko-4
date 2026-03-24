@@ -1,0 +1,519 @@
+/**
+ * Blocker shape catalog — one object per shape: footprint (`cells`) + zombie layout (`capacity`, `positions`).
+ * Match at runtime is by fingerprint of `cells` (order-independent), or set `shapeId` on the grid def.
+ *
+ * `cells`: [dc, dr][] from anchor (same as grid `cells` in defs).
+ * `positions`:
+ *   - { kind: 'slots', items } — bbox { u,v } or cell { dc, dr, u?, v? }
+ *   - { kind: 'bbox_row' | 'bbox_col', padH?, padV? }
+ *   - { kind: 'bbox_grid', cols, rows, padH?, padV? }
+ *
+ * @typedef {object} BlockerShapeDefinition
+ * @property {string} id — use as `shapeId` on defs; also fingerprint lookup target
+ * @property {number[][]} cells
+ * @property {number} capacity — max zombies (health scaling)
+ * @property {object} positions
+ */
+
+import { getRelativeCellsFingerprint, getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
+
+const PAD_H = 0.1;
+const PAD_V = 0.12;
+
+/**
+ * All blocker footprints and their zombie layouts in one list — add or edit entries here only.
+ * @type {BlockerShapeDefinition[]}
+ */
+export const BLOCKER_SHAPE_CATALOG = [
+    {
+        id: "cell_1x1",
+        cells: [[0, 0]],
+        capacity: 1,
+        positions: { kind: "slots", items: [{ type: "bbox", u: 0.5, v: 0.55 }] },
+    },
+    {
+        id: "row_2",
+        cells: [
+            [0, 0],
+            [1, 0],
+        ],
+        capacity: 3,
+        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "row_3",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+        ],
+        capacity: 5,
+        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "row_4",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [3, 0],
+        ],
+        capacity: 7,
+        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "row_5",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [3, 0],
+            [4, 0],
+        ],
+        capacity: 9,
+        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "col_2",
+        cells: [
+            [0, 0],
+            [0, 1],
+        ],
+        capacity: 3,
+        positions: { kind: "bbox_col", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "col_3",
+        cells: [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+        ],
+        capacity: 5,
+        positions: { kind: "bbox_col", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "col_4",
+        cells: [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [0, 3],
+        ],
+        capacity: 7,
+        positions: { kind: "bbox_col", padH: PAD_H, padV: PAD_V },
+    },
+    {
+        id: "corner_r0",
+        cells: [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+        ],
+        capacity: 3,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: "corner_r1",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+        ],
+        capacity: 3,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 1, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: "corner_r2",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+        ],
+        capacity: 3,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: "corner_r3",
+        cells: [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+        ],
+        capacity: 3,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: "s_zig_13",
+        cells: [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [0, 2],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 0, dr: 2 },
+            ],
+        },
+    },
+    {
+        id: "s_zig_14",
+        cells: [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+            [1, 2],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 1, dr: 2 },
+            ],
+        },
+    },
+    {
+        id: "t_15",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [1, 1],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 2, dr: 0 },
+                { type: "cell", dc: 1, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: "t_16",
+        cells: [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+            [2, 1],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 2, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: "l_4_r0",
+        cells: [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 2],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 0, dr: 2 },
+                { type: "cell", dc: 1, dr: 2 },
+            ],
+        },
+    },
+    {
+        id: "l_4_r1",
+        cells: [
+            [1, 0],
+            [1, 1],
+            [1, 2],
+            [0, 2],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 1, dr: 2 },
+                { type: "cell", dc: 0, dr: 2 },
+            ],
+        },
+    },
+    {
+        id: "square_2x2",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+        ],
+        capacity: 9,
+        positions: { kind: "bbox_grid", cols: 3, rows: 3, padH: 0.08, padV: 0.1 },
+    },
+    {
+        id: "el_3x2",
+        cells: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [2, 1],
+        ],
+        capacity: 4,
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 2, dr: 0 },
+                { type: "cell", dc: 2, dr: 1 },
+            ],
+        },
+    },
+];
+
+/** Values must match {@link BLOCKER_SHAPE_CATALOG} `id` fields. */
+export const BlockerShapeId = Object.freeze({
+    CELL_1x1: "cell_1x1",
+    ROW_2: "row_2",
+    ROW_3: "row_3",
+    ROW_4: "row_4",
+    ROW_5: "row_5",
+    COL_2: "col_2",
+    COL_3: "col_3",
+    COL_4: "col_4",
+    CORNER_R0: "corner_r0",
+    CORNER_R1: "corner_r1",
+    CORNER_R2: "corner_r2",
+    CORNER_R3: "corner_r3",
+    S_ZIG_13: "s_zig_13",
+    S_ZIG_14: "s_zig_14",
+    T_15: "t_15",
+    T_16: "t_16",
+    L_4_R0: "l_4_r0",
+    L_4_R1: "l_4_r1",
+    SQUARE_2x2: "square_2x2",
+    EL_3x2: "el_3x2",
+    UNKNOWN: "unknown",
+});
+
+const _catalogIds = new Set(BLOCKER_SHAPE_CATALOG.map(d => d.id));
+for (const v of Object.values(BlockerShapeId)) {
+    if (v !== BlockerShapeId.UNKNOWN && !_catalogIds.has(v)) {
+        throw new Error(`blocker-shape-catalog: BlockerShapeId references missing catalog id "${v}"`);
+    }
+}
+
+const FINGERPRINT_TO_ID = new Map(
+    BLOCKER_SHAPE_CATALOG.map(d => [getRelativeCellsFingerprint(d.cells), d.id]),
+);
+
+/** @type {Record<string, { capacity: number, positions: object }>} */
+export const BLOCKER_ZOMBIE_LAYOUTS = Object.fromEntries(
+    BLOCKER_SHAPE_CATALOG.map(d => [d.id, { capacity: d.capacity, positions: d.positions }]),
+);
+
+function catalogById(id) {
+    return BLOCKER_SHAPE_CATALOG.find(d => d.id === id);
+}
+
+/** `cells` for grid defs — classic aim L (### / ..#). Same as catalog entry `el_3x2`. */
+export const BLOCK_SHAPE_L = catalogById(BlockerShapeId.EL_3x2).cells;
+
+/**
+ * @param {number[][]} relativeCells
+ * @returns {string}
+ */
+export function getBlockerShapeIdFromCells(relativeCells) {
+    const key = getRelativeCellsFingerprint(relativeCells);
+    return FINGERPRINT_TO_ID.get(key) ?? BlockerShapeId.UNKNOWN;
+}
+
+const DEFAULT_PAD_H = 0.1;
+const DEFAULT_PAD_V = 0.12;
+
+function clampPad(rect, padHFrac, padVFrac) {
+    const horizontalPadding = Math.max(6, rect.width * padHFrac);
+    const verticalPadding = Math.max(6, rect.height * padVFrac);
+    return { horizontalPadding, verticalPadding };
+}
+
+function expandBboxRow(count, rect, padHFrac = DEFAULT_PAD_H, padVFrac = DEFAULT_PAD_V) {
+    const { horizontalPadding, verticalPadding } = clampPad(rect, padHFrac, padVFrac);
+    const usableWidth = Math.max(1, rect.width - horizontalPadding * 2);
+    const usableHeight = Math.max(1, rect.height - verticalPadding * 2);
+    const y = rect.y + verticalPadding + usableHeight * 0.5;
+    const positions = [];
+    for (let i = 0; i < count; i++) {
+        const x = rect.x + horizontalPadding + ((i + 0.5) / count) * usableWidth;
+        positions.push({ x, y });
+    }
+    return positions;
+}
+
+function expandBboxCol(count, rect, padHFrac = DEFAULT_PAD_H, padVFrac = DEFAULT_PAD_V) {
+    const { horizontalPadding, verticalPadding } = clampPad(rect, padHFrac, padVFrac);
+    const usableWidth = Math.max(1, rect.width - horizontalPadding * 2);
+    const usableHeight = Math.max(1, rect.height - verticalPadding * 2);
+    const x = rect.x + horizontalPadding + usableWidth * 0.5;
+    const positions = [];
+    for (let i = 0; i < count; i++) {
+        const y = rect.y + verticalPadding + ((i + 0.5) / count) * usableHeight;
+        positions.push({ x, y });
+    }
+    return positions;
+}
+
+function expandBboxGrid(count, rect, cols, rows, padHFrac = DEFAULT_PAD_H, padVFrac = DEFAULT_PAD_V) {
+    const { horizontalPadding, verticalPadding } = clampPad(rect, padHFrac, padVFrac);
+    const usableWidth = Math.max(1, rect.width - horizontalPadding * 2);
+    const usableHeight = Math.max(1, rect.height - verticalPadding * 2);
+    const positions = [];
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            positions.push({
+                x: rect.x + horizontalPadding + ((c + 0.5) / cols) * usableWidth,
+                y: rect.y + verticalPadding + ((r + 0.5) / rows) * usableHeight,
+            });
+        }
+    }
+    return positions.slice(0, count);
+}
+
+function fallbackRowOrCol(count, rect) {
+    const aspect = rect.width / Math.max(1e-6, rect.height);
+    const useColumn = count > 1 && aspect < 1;
+    return useColumn ? expandBboxCol(count, rect) : expandBboxRow(count, rect);
+}
+
+function slotToWorld(slot, rect, cellRects, relativeCells) {
+    const uInCell = slot.u ?? 0.5;
+    const vInCell = slot.v ?? 0.5;
+    if (slot.type === "bbox") {
+        return {
+            x: rect.x + slot.u * rect.width,
+            y: rect.y + slot.v * rect.height,
+        };
+    }
+    if (slot.type === "cell") {
+        const idx = relativeCells.findIndex(([dc, dr]) => dc === slot.dc && dr === slot.dr);
+        if (idx >= 0 && cellRects[idx]) {
+            const cr = cellRects[idx];
+            return {
+                x: cr.x + uInCell * cr.width,
+                y: cr.y + vInCell * cr.height,
+            };
+        }
+        return {
+            x: rect.x + 0.5 * rect.width,
+            y: rect.y + 0.5 * rect.height,
+        };
+    }
+    return { x: rect.x + rect.width * 0.5, y: rect.y + rect.height * 0.5 };
+}
+
+function resolveFromPositions(positions, count, rect, cellRects, relativeCells) {
+    if (count <= 0) return [];
+    if (positions.kind === "slots") {
+        const items = positions.items;
+        const n = Math.min(count, items.length);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+            out.push(slotToWorld(items[i], rect, cellRects, relativeCells));
+        }
+        return out;
+    }
+    if (positions.kind === "bbox_row") {
+        return expandBboxRow(count, rect, positions.padH ?? DEFAULT_PAD_H, positions.padV ?? DEFAULT_PAD_V);
+    }
+    if (positions.kind === "bbox_col") {
+        return expandBboxCol(count, rect, positions.padH ?? DEFAULT_PAD_H, positions.padV ?? DEFAULT_PAD_V);
+    }
+    if (positions.kind === "bbox_grid") {
+        return expandBboxGrid(
+            count,
+            rect,
+            positions.cols,
+            positions.rows,
+            positions.padH ?? DEFAULT_PAD_H,
+            positions.padV ?? DEFAULT_PAD_V,
+        );
+    }
+    return fallbackRowOrCol(count, rect);
+}
+
+/**
+ * Max zombies for health scaling. Uses catalog when shape is known; otherwise legacy formula.
+ * @param {string} shapeId
+ * @param {number[][]} relativeCells
+ */
+export function getZombieLayoutCapacity(shapeId, relativeCells) {
+    let id = shapeId;
+    if (!id || !BLOCKER_ZOMBIE_LAYOUTS[id]) {
+        id = getBlockerShapeIdFromCells(relativeCells);
+    }
+    const layout = BLOCKER_ZOMBIE_LAYOUTS[id];
+    if (layout?.capacity != null) return layout.capacity;
+    return getVisualZombieCapacityFromRelativeCells(relativeCells);
+}
+
+/**
+ * @param {{ shapeId?: string, relativeCells: number[][], count: number, rect: object, cellRects: object[], }} params
+ * @returns {{ x: number, y: number }[]}
+ */
+export function getZombieWorldPositions({ shapeId, relativeCells, count, rect, cellRects }) {
+    let id = shapeId;
+    if (!id || !BLOCKER_ZOMBIE_LAYOUTS[id]) {
+        id = getBlockerShapeIdFromCells(relativeCells);
+    }
+    const layout = BLOCKER_ZOMBIE_LAYOUTS[id];
+    if (!layout) {
+        return fallbackRowOrCol(count, rect);
+    }
+    return resolveFromPositions(layout.positions, count, rect, cellRects, relativeCells);
+}

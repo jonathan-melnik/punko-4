@@ -2,34 +2,40 @@
  * Tetris-style blocker footprints: each entry is [dc, dr] (delta col, delta row) from the anchor cell.
  * Anchor is the top-left of the shape's bounding box in offset space (min dc, min dr) should be 0,0
  * so the first cell in the list is the anchor on the grid.
+ *
+ * Named footprints and zombie layouts live in `blocker-shape-catalog.js` (`BLOCKER_SHAPE_CATALOG`).
  */
-
-/** Single cell */
-export const BLOCK_SHAPE_1x1 = [[0, 0]];
-
-/** Two cells stacked (1 column × 2 rows) */
-export const BLOCK_SHAPE_1x2 = [
-    [0, 0],
-    [0, 1],
-];
-
-/** 2×1 horizontal bar */
-export const BLOCK_SHAPE_2x1 = [
-    [0, 0],
-    [1, 0],
-];
 
 /**
- * L shape (3 wide top, stem down on the right):
- * ###
- * ..#
+ * Translate so min(dc), min(dr) is 0,0 then sort lexicographically.
+ * Use for stable fingerprints independent of anchor / cell order.
+ * @param {number[][]} cells
+ * @returns {number[][]}
  */
-export const BLOCK_SHAPE_L = [
-    [0, 0],
-    [1, 0],
-    [2, 0],
-    [2, 1],
-];
+export function normalizeRelativeCells(cells) {
+    if (!cells?.length) return [];
+    let minDc = Infinity;
+    let minDr = Infinity;
+    for (const c of cells) {
+        const dc = Number(c[0]);
+        const dr = Number(c[1]);
+        minDc = Math.min(minDc, dc);
+        minDr = Math.min(minDr, dr);
+    }
+    return cells
+        .map(c => [Number(c[0]) - minDc, Number(c[1]) - minDr])
+        .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+
+/**
+ * Stable string key for a set of relative cells (order-independent).
+ * @param {number[][]} cells
+ */
+export function getRelativeCellsFingerprint(cells) {
+    return normalizeRelativeCells(cells)
+        .map(p => `${p[0]},${p[1]}`)
+        .join("|");
+}
 
 /**
  * Expand a grid def into relative [dc, dr] cells.
