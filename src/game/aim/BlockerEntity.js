@@ -1,11 +1,13 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
-import { getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
+import { getPrimaryBoundaryLoopFromSegments, getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
 
 const BLOCKER_BASE_COLOR = 0x3fc5ff;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
 const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
+const BLOCKER_STROKE_WIDTH = 2;
+const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B"];
 
@@ -33,6 +35,8 @@ export class BlockerEntity {
         this.destroyed = false;
         this.hitTween = null;
         this.cellShapes = [];
+        this.boundaryLoop = getPrimaryBoundaryLoopFromSegments(boundarySegments);
+        this.blockCornerRadius = this.computeCornerRadius();
         this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
@@ -44,19 +48,129 @@ export class BlockerEntity {
     }
 
     createShape() {
-        for (const cr of this.cellRects) {
-            const shape = this.scene.shapeManager.addRectangle({
-                x: cr.x + cr.width / 2,
-                y: cr.y + cr.height / 2,
-                width: cr.width,
-                height: cr.height,
-                fillColor: BLOCKER_BASE_COLOR,
-                fillAlpha: 0.2,
-                depth: WORLD_DEPTH.PUNKO,
-            });
-            shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, 0.85);
-            this.cellShapes.push(shape);
+        const shape = this.scene.shapeManager.addShape({ depth: WORLD_DEPTH.PUNKO });
+        this.cellShapes.push(shape);
+        this.renderBlockerShape(BLOCKER_BASE_COLOR, 0.2, BLOCKER_BASE_COLOR, 0.85);
+    }
+
+    computeCornerRadius() {
+        if (!this.cellRects.length) return 0;
+        let minSize = Infinity;
+        for (const cellRect of this.cellRects) {
+            minSize = Math.min(minSize, cellRect.width, cellRect.height);
         }
+        if (!Number.isFinite(minSize)) return 0;
+        return Math.max(1, minSize * BLOCKER_CORNER_RADIUS_FACTOR);
+    }
+
+    renderBlockerShape(fillColor, fillAlpha, strokeColor, strokeAlpha) {
+        const shape = this.cellShapes[0];
+        if (!shape || !shape.active) return;
+        shape.clear();
+        const points = this.boundaryLoop;
+        if (!points || points.length < 3) return;
+
+        const corners = this.getRoundedCorners(points, this.blockCornerRadius);
+        if (!corners.length) return;
+
+        shape.fillStyle(fillColor, fillAlpha);
+        shape.lineStyle(BLOCKER_STROKE_WIDTH, strokeColor, strokeAlpha);
+        shape.beginPath();
+        shape.moveTo(corners[0].p2.x, corners[0].p2.y);
+        for (let i = 1; i < corners.length; i++) {
+            const corner = corners[i];
+            shape.lineTo(corner.p1.x, corner.p1.y);
+            if (corner.rounded) {
+                shape.arc(
+                    corner.center.x,
+                    corner.center.y,
+                    corner.radius,
+                    corner.startAngle,
+                    corner.endAngle,
+                    corner.anticlockwise,
+                );
+            } else {
+                shape.lineTo(corner.p2.x, corner.p2.y);
+            }
+        }
+        shape.lineTo(corners[0].p1.x, corners[0].p1.y);
+        if (corners[0].rounded) {
+            shape.arc(
+                corners[0].center.x,
+                corners[0].center.y,
+                corners[0].radius,
+                corners[0].startAngle,
+                corners[0].endAngle,
+                corners[0].anticlockwise,
+            );
+        } else {
+            shape.lineTo(corners[0].p2.x, corners[0].p2.y);
+        }
+        shape.closePath();
+        shape.fillPath();
+        shape.strokePath();
+    }
+
+    getRoundedCorners(points, baseRadius) {
+        const corners = [];
+        const orientation = this.getPolygonSignedArea(points) >= 0 ? 1 : -1;
+        for (let i = 0; i < points.length; i++) {
+            const prev = points[(i - 1 + points.length) % points.length];
+            const curr = points[i];
+            const next = points[(i + 1) % points.length];
+            const inDx = curr.x - prev.x;
+            const inDy = curr.y - prev.y;
+            const outDx = next.x - curr.x;
+            const outDy = next.y - curr.y;
+            const inLen = Math.hypot(inDx, inDy);
+            const outLen = Math.hypot(outDx, outDy);
+            if (inLen < 1e-6 || outLen < 1e-6) {
+                corners.push({ corner: curr, p1: curr, p2: curr, rounded: false });
+                continue;
+            }
+            const inUx = inDx / inLen;
+            const inUy = inDy / inLen;
+            const outUx = outDx / outLen;
+            const outUy = outDy / outLen;
+            const cross = inUx * outUy - inUy * outUx;
+            const isCollinear = Math.abs(cross) < 1e-6;
+            const isConvexForLoop = cross * orientation > 0;
+            if (isCollinear || !isConvexForLoop || baseRadius <= 0) {
+                corners.push({ corner: curr, p1: curr, p2: curr, rounded: false });
+                continue;
+            }
+            const radius = Math.min(baseRadius, inLen * 0.5, outLen * 0.5);
+            const p1 = { x: curr.x - inUx * radius, y: curr.y - inUy * radius };
+            const p2 = { x: curr.x + outUx * radius, y: curr.y + outUy * radius };
+            const center = {
+                x: curr.x + (-inUx + outUx) * radius,
+                y: curr.y + (-inUy + outUy) * radius,
+            };
+            const startAngle = Math.atan2(p1.y - center.y, p1.x - center.x);
+            const endAngle = Math.atan2(p2.y - center.y, p2.x - center.x);
+            corners.push({
+                corner: curr,
+                p1,
+                p2,
+                center,
+                radius,
+                startAngle,
+                endAngle,
+                anticlockwise: cross < 0,
+                rounded: radius > 1e-6,
+            });
+        }
+        return corners;
+    }
+
+    getPolygonSignedArea(points) {
+        let area2 = 0;
+        for (let i = 0; i < points.length; i++) {
+            const a = points[i];
+            const b = points[(i + 1) % points.length];
+            area2 += a.x * b.y - b.x * a.y;
+        }
+        return area2 / 2;
     }
 
     createHealthLabel() {
@@ -248,8 +362,7 @@ export class BlockerEntity {
                 const color = this.lerpHexColor(BLOCKER_BASE_COLOR, BLOCKER_HIT_COLOR, colorState.t);
                 for (const shape of shapes) {
                     if (shape.active) {
-                        shape.setFillStyle(color, baseFillAlpha);
-                        shape.setStrokeStyle?.(2, color, baseStrokeAlpha);
+                        this.renderBlockerShape(color, baseFillAlpha, color, baseStrokeAlpha);
                     }
                 }
             },
@@ -257,8 +370,7 @@ export class BlockerEntity {
                 for (const shape of shapes) {
                     if (shape.active) {
                         shape.setScale(1, 1);
-                        shape.setFillStyle(BLOCKER_BASE_COLOR, baseFillAlpha);
-                        shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, baseStrokeAlpha);
+                        this.renderBlockerShape(BLOCKER_BASE_COLOR, baseFillAlpha, BLOCKER_BASE_COLOR, baseStrokeAlpha);
                     }
                 }
                 this.hitTween = null;

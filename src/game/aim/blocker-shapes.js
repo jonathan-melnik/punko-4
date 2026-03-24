@@ -118,6 +118,101 @@ export function getOccupiedCellsBoundarySegments(grid, absoluteCells) {
 }
 
 /**
+ * Build a single closed boundary loop from unordered boundary segments.
+ * If multiple loops exist (e.g. disjoint outlines), returns the largest by area.
+ * @param {{ start: {x:number,y:number}, end: {x:number,y:number} }[]} segments
+ * @returns {{x:number,y:number}[]}
+ */
+export function getPrimaryBoundaryLoopFromSegments(segments) {
+    if (!Array.isArray(segments) || segments.length === 0) return [];
+
+    const vertexKey = (p) => `${p.x},${p.y}`;
+    const edgeKey = (aKey, bKey) => (aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`);
+    const parseKey = (key) => {
+        const [x, y] = key.split(",").map(Number);
+        return { x, y };
+    };
+
+    const adjacency = new Map();
+    for (const segment of segments) {
+        const aKey = vertexKey(segment.start);
+        const bKey = vertexKey(segment.end);
+        if (!adjacency.has(aKey)) adjacency.set(aKey, new Set());
+        if (!adjacency.has(bKey)) adjacency.set(bKey, new Set());
+        adjacency.get(aKey).add(bKey);
+        adjacency.get(bKey).add(aKey);
+    }
+
+    const visitedEdges = new Set();
+    const loops = [];
+
+    for (const [startKey, neighbors] of adjacency) {
+        for (const nextKey of neighbors) {
+            const startEdge = edgeKey(startKey, nextKey);
+            if (visitedEdges.has(startEdge)) continue;
+
+            const loopKeys = [startKey];
+            let prevKey = startKey;
+            let currentKey = nextKey;
+            visitedEdges.add(startEdge);
+
+            let guard = 0;
+            const maxSteps = Math.max(16, segments.length * 4);
+            while (guard < maxSteps) {
+                guard += 1;
+                loopKeys.push(currentKey);
+                if (currentKey === startKey) break;
+
+                const nextNeighbors = adjacency.get(currentKey);
+                if (!nextNeighbors || nextNeighbors.size === 0) break;
+
+                let candidate = null;
+                for (const candidateKey of nextNeighbors) {
+                    if (candidateKey !== prevKey) {
+                        candidate = candidateKey;
+                        break;
+                    }
+                }
+                if (!candidate) break;
+
+                visitedEdges.add(edgeKey(currentKey, candidate));
+                prevKey = currentKey;
+                currentKey = candidate;
+            }
+
+            if (loopKeys.length >= 4 && loopKeys[0] === loopKeys[loopKeys.length - 1]) {
+                loopKeys.pop(); // Keep vertices unique; loop is implicitly closed.
+                loops.push(loopKeys.map(parseKey));
+            }
+        }
+    }
+
+    if (!loops.length) return [];
+
+    const polygonSignedArea = (points) => {
+        let area2 = 0;
+        for (let i = 0; i < points.length; i++) {
+            const a = points[i];
+            const b = points[(i + 1) % points.length];
+            area2 += a.x * b.y - b.x * a.y;
+        }
+        return area2 / 2;
+    };
+
+    let bestLoop = loops[0];
+    let bestAbsArea = Math.abs(polygonSignedArea(bestLoop));
+    for (let i = 1; i < loops.length; i++) {
+        const area = Math.abs(polygonSignedArea(loops[i]));
+        if (area > bestAbsArea) {
+            bestLoop = loops[i];
+            bestAbsArea = area;
+        }
+    }
+
+    return bestLoop;
+}
+
+/**
  * Max zombie visuals: full rectangles use (2*w-1)*(2*h-1) on the bbox (1×1→1, 2×1→3, …).
  * Polyominoes (L, T, …) only occupy part of the bbox — using the bbox alone would overcount
  * (e.g. L in a 3×2 box would be 15). In that case capacity = number of occupied cells.
