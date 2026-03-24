@@ -1,17 +1,16 @@
 /**
- * Blocker shape catalog — one object per shape: footprint (`cells`) + zombie layout (`capacity`, `positions`).
+ * Blocker shape catalog — one object per shape: footprint (`cells`) + zombie layout (`positions` only).
  * Match at runtime is by fingerprint of `cells` (order-independent), or set `shapeId` on the grid def.
  *
  * `cells`: [dc, dr][] from anchor (same as grid `cells` in defs).
  * `positions`:
- *   - { kind: 'slots', items } — bbox { u,v } or cell { dc, dr, u?, v? }
- *   - { kind: 'bbox_row' | 'bbox_col', padH?, padV? }
- *   - { kind: 'bbox_grid', cols, rows, padH?, padV? }
+ *   - { kind: 'slots', items } — max zombies = `items.length`; bbox { u,v } or cell { dc, dr, u?, v? }
+ *   - { kind: 'bbox_row' | 'bbox_col', maxZombies, padH?, padV? }
+ *   - { kind: 'bbox_grid', cols, rows, maxZombies, padH?, padV? }
  *
  * @typedef {object} BlockerShapeDefinition
  * @property {string} id — use as `shapeId` on defs; also fingerprint lookup target
  * @property {number[][]} cells
- * @property {number} capacity — max zombies (health scaling)
  * @property {object} positions
  */
 
@@ -28,7 +27,6 @@ export const BLOCKER_SHAPE_CATALOG = [
     {
         id: "cell_1x1",
         cells: [[0, 0]],
-        capacity: 1,
         positions: { kind: "slots", items: [{ type: "bbox", u: 0.5, v: 0.55 }] },
     },
     {
@@ -37,8 +35,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 0],
             [1, 0],
         ],
-        capacity: 3,
-        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_row", maxZombies: 3, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "row_3",
@@ -47,8 +44,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 0],
             [2, 0],
         ],
-        capacity: 5,
-        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_row", maxZombies: 5, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "row_4",
@@ -58,8 +54,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [2, 0],
             [3, 0],
         ],
-        capacity: 7,
-        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_row", maxZombies: 7, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "row_5",
@@ -70,8 +65,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [3, 0],
             [4, 0],
         ],
-        capacity: 9,
-        positions: { kind: "bbox_row", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_row", maxZombies: 9, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "col_2",
@@ -79,8 +73,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 0],
             [0, 1],
         ],
-        capacity: 3,
-        positions: { kind: "bbox_col", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_col", maxZombies: 3, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "col_3",
@@ -89,8 +82,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 1],
             [0, 2],
         ],
-        capacity: 5,
-        positions: { kind: "bbox_col", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_col", maxZombies: 5, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "col_4",
@@ -100,8 +92,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 2],
             [0, 3],
         ],
-        capacity: 7,
-        positions: { kind: "bbox_col", padH: PAD_H, padV: PAD_V },
+        positions: { kind: "bbox_col", maxZombies: 7, padH: PAD_H, padV: PAD_V },
     },
     {
         id: "corner_r0",
@@ -110,7 +101,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 1],
             [1, 1],
         ],
-        capacity: 3,
         positions: {
             kind: "slots",
             items: [
@@ -127,7 +117,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 0],
             [1, 1],
         ],
-        capacity: 3,
         positions: {
             kind: "slots",
             items: [
@@ -144,7 +133,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 0],
             [0, 1],
         ],
-        capacity: 3,
         positions: {
             kind: "slots",
             items: [
@@ -161,7 +149,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 1],
             [1, 1],
         ],
-        capacity: 3,
         positions: {
             kind: "slots",
             items: [
@@ -179,7 +166,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 1],
             [0, 2],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
@@ -198,7 +184,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 1],
             [1, 2],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
@@ -217,7 +202,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [2, 0],
             [1, 1],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
@@ -236,7 +220,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 1],
             [2, 1],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
@@ -255,7 +238,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 2],
             [1, 2],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
@@ -274,7 +256,6 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 2],
             [0, 2],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
@@ -293,8 +274,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 1],
             [1, 1],
         ],
-        capacity: 9,
-        positions: { kind: "bbox_grid", cols: 3, rows: 3, padH: 0.08, padV: 0.1 },
+        positions: { kind: "bbox_grid", cols: 3, rows: 3, maxZombies: 9, padH: 0.08, padV: 0.1 },
     },
     {
         id: "el_3x2",
@@ -304,18 +284,49 @@ export const BLOCKER_SHAPE_CATALOG = [
             [2, 0],
             [2, 1],
         ],
-        capacity: 4,
         positions: {
             kind: "slots",
             items: [
                 { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 0, dr: 0, u: 1 },
                 { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 1, dr: 0, u: 1 },
                 { type: "cell", dc: 2, dr: 0 },
+                { type: "cell", dc: 2, dr: 0, v: 1 },
                 { type: "cell", dc: 2, dr: 1 },
             ],
         },
     },
 ];
+
+/**
+ * Max zombies for health scaling from a layout spec.
+ * - `slots`: `items.length`
+ * - `bbox_row` / `bbox_col` / `bbox_grid`: `maxZombies`
+ * @param {object} positions
+ */
+export function getMaxZombiesFromPositions(positions) {
+    if (!positions?.kind) return 0;
+    if (positions.kind === "slots") {
+        const n = positions.items?.length ?? 0;
+        if (n < 1) {
+            throw new Error('blocker positions: kind "slots" requires at least one item');
+        }
+        return n;
+    }
+    if (positions.kind === "bbox_row" || positions.kind === "bbox_col" || positions.kind === "bbox_grid") {
+        const n = positions.maxZombies;
+        if (typeof n !== "number" || n < 1 || !Number.isFinite(n)) {
+            throw new Error(`blocker positions (${positions.kind}) requires finite maxZombies >= 1`);
+        }
+        return Math.floor(n);
+    }
+    return 0;
+}
+
+for (const d of BLOCKER_SHAPE_CATALOG) {
+    getMaxZombiesFromPositions(d.positions);
+}
 
 /** Values must match {@link BLOCKER_SHAPE_CATALOG} `id` fields. */
 export const BlockerShapeId = Object.freeze({
@@ -368,9 +379,9 @@ export function getBlockerCatalogCells(id) {
     return d.cells;
 }
 
-/** @type {Record<string, { capacity: number, positions: object }>} */
+/** @type {Record<string, { positions: object }>} */
 export const BLOCKER_ZOMBIE_LAYOUTS = Object.fromEntries(
-    BLOCKER_SHAPE_CATALOG.map(d => [d.id, { capacity: d.capacity, positions: d.positions }]),
+    BLOCKER_SHAPE_CATALOG.map(d => [d.id, { positions: d.positions }]),
 );
 
 /**
@@ -506,7 +517,7 @@ export function getZombieLayoutCapacity(shapeId, relativeCells) {
         id = getBlockerShapeIdFromCells(relativeCells);
     }
     const layout = BLOCKER_ZOMBIE_LAYOUTS[id];
-    if (layout?.capacity != null) return layout.capacity;
+    if (layout?.positions) return getMaxZombiesFromPositions(layout.positions);
     return getVisualZombieCapacityFromRelativeCells(relativeCells);
 }
 
