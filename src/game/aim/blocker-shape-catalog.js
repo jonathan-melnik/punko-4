@@ -5,7 +5,10 @@
  * `cells`: [dc, dr][] from anchor (same as grid `cells` in defs).
  * `positions`:
  *   - { kind: 'slots', items } — max zombies = `items.length`; bbox { u,v } or cell { dc, dr, u?, v? }
- *   - { kind: 'bbox_row' | 'bbox_col', maxZombies, padH?, padV? }
+ *   - { kind: 'bbox_row', maxZombies, padH?, padV?, zigZagY?: { min, max } }
+ *       — optional alternating Y (design px): each blocker spawn picks random magnitude in [min,max]
+ *         and random which parity is + / − (still zig-zag: 0,2,4 vs 1,3,5).
+ *   - { kind: 'bbox_col', …, zigZagX?: { min, max } } — same for X on columns
  *   - { kind: 'bbox_grid', cols, rows, maxZombies, padH?, padV? }
  *
  * @typedef {object} BlockerShapeDefinition
@@ -18,6 +21,10 @@ import { getRelativeCellsFingerprint, getVisualZombieCapacityFromRelativeCells }
 
 const PAD_H = 0.1;
 const PAD_V = 0.12;
+
+/** Zig-zag strength range (design px); actual offset is random per blocker when positions are built. */
+const ZIGZAG_ROW_RANGE = { min: 4, max: 10 };
+const ZIGZAG_COL_RANGE = { min: 4, max: 10 };
 
 /** Nudge zombie spines downward (design px) so they sit slightly below layout anchor. */
 const BLOCKER_ZOMBIE_Y_OFFSET = 10;
@@ -43,7 +50,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 0],
             [1, 0],
         ],
-        positions: { kind: "bbox_row", maxZombies: 3, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_row",
+            maxZombies: 3,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagY: ZIGZAG_ROW_RANGE,
+        },
     },
     {
         id: "row_3",
@@ -52,7 +65,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 0],
             [2, 0],
         ],
-        positions: { kind: "bbox_row", maxZombies: 5, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_row",
+            maxZombies: 5,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagY: ZIGZAG_ROW_RANGE,
+        },
     },
     {
         id: "row_4",
@@ -62,7 +81,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [2, 0],
             [3, 0],
         ],
-        positions: { kind: "bbox_row", maxZombies: 7, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_row",
+            maxZombies: 7,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagY: ZIGZAG_ROW_RANGE,
+        },
     },
     {
         id: "row_5",
@@ -73,7 +98,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [3, 0],
             [4, 0],
         ],
-        positions: { kind: "bbox_row", maxZombies: 9, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_row",
+            maxZombies: 9,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagY: ZIGZAG_ROW_RANGE,
+        },
     },
     {
         id: "col_2",
@@ -81,7 +112,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 0],
             [0, 1],
         ],
-        positions: { kind: "bbox_col", maxZombies: 3, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_col",
+            maxZombies: 3,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagX: ZIGZAG_COL_RANGE,
+        },
     },
     {
         id: "col_3",
@@ -90,7 +127,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 1],
             [0, 2],
         ],
-        positions: { kind: "bbox_col", maxZombies: 5, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_col",
+            maxZombies: 5,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagX: ZIGZAG_COL_RANGE,
+        },
     },
     {
         id: "col_4",
@@ -100,7 +143,13 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 2],
             [0, 3],
         ],
-        positions: { kind: "bbox_col", maxZombies: 7, padH: PAD_H, padV: PAD_V },
+        positions: {
+            kind: "bbox_col",
+            maxZombies: 7,
+            padH: PAD_H,
+            padV: PAD_V,
+            zigZagX: ZIGZAG_COL_RANGE,
+        },
     },
     {
         id: "corner_r0",
@@ -410,26 +459,66 @@ function clampPad(rect, padHFrac, padVFrac) {
     return { horizontalPadding, verticalPadding };
 }
 
-function expandBboxRow(count, rect, padHFrac = DEFAULT_PAD_H, padVFrac = DEFAULT_PAD_V) {
+/**
+ * One random zig-zag pair per call: [+m, −m] with m ∈ [min,max] and random sign flip
+ * (so parity 0 vs 1 can be “up first” or “down first”).
+ * @param {{ min: number, max: number } | null | undefined} spec
+ * @returns {[number, number] | null}
+ */
+function sampleRandomZigZagPair(spec) {
+    if (!spec || typeof spec !== "object") return null;
+    const min = Number(spec.min);
+    const max = Number(spec.max);
+    if (!Number.isFinite(min) || !Number.isFinite(max)) return null;
+    const lo = Math.min(min, max);
+    const hi = Math.max(min, max);
+    const magnitude = lo + Math.random() * (hi - lo);
+    const flip = Math.random() < 0.5 ? 1 : -1;
+    const first = flip * magnitude;
+    return [first, -first];
+}
+
+function alternatingZigZagOffset(pair, index) {
+    if (!pair || pair.length < 2) return 0;
+    return pair[index % 2];
+}
+
+function expandBboxRow(
+    count,
+    rect,
+    padHFrac = DEFAULT_PAD_H,
+    padVFrac = DEFAULT_PAD_V,
+    zigZagY = null,
+) {
+    const zigPair = sampleRandomZigZagPair(zigZagY);
     const { horizontalPadding, verticalPadding } = clampPad(rect, padHFrac, padVFrac);
     const usableWidth = Math.max(1, rect.width - horizontalPadding * 2);
     const usableHeight = Math.max(1, rect.height - verticalPadding * 2);
-    const y = rect.y + verticalPadding + usableHeight * 0.5;
+    const baseY = rect.y + verticalPadding + usableHeight * 0.5;
     const positions = [];
     for (let i = 0; i < count; i++) {
         const x = rect.x + horizontalPadding + ((i + 0.5) / count) * usableWidth;
+        const y = baseY + alternatingZigZagOffset(zigPair, i);
         positions.push({ x, y });
     }
     return positions;
 }
 
-function expandBboxCol(count, rect, padHFrac = DEFAULT_PAD_H, padVFrac = DEFAULT_PAD_V) {
+function expandBboxCol(
+    count,
+    rect,
+    padHFrac = DEFAULT_PAD_H,
+    padVFrac = DEFAULT_PAD_V,
+    zigZagX = null,
+) {
+    const zigPair = sampleRandomZigZagPair(zigZagX);
     const { horizontalPadding, verticalPadding } = clampPad(rect, padHFrac, padVFrac);
     const usableWidth = Math.max(1, rect.width - horizontalPadding * 2);
     const usableHeight = Math.max(1, rect.height - verticalPadding * 2);
-    const x = rect.x + horizontalPadding + usableWidth * 0.5;
+    const baseX = rect.x + horizontalPadding + usableWidth * 0.5;
     const positions = [];
     for (let i = 0; i < count; i++) {
+        const x = baseX + alternatingZigZagOffset(zigPair, i);
         const y = rect.y + verticalPadding + ((i + 0.5) / count) * usableHeight;
         positions.push({ x, y });
     }
@@ -496,10 +585,22 @@ function resolveFromPositions(positions, count, rect, cellRects, relativeCells) 
         return out;
     }
     if (positions.kind === "bbox_row") {
-        return expandBboxRow(count, rect, positions.padH ?? DEFAULT_PAD_H, positions.padV ?? DEFAULT_PAD_V);
+        return expandBboxRow(
+            count,
+            rect,
+            positions.padH ?? DEFAULT_PAD_H,
+            positions.padV ?? DEFAULT_PAD_V,
+            positions.zigZagY ?? null,
+        );
     }
     if (positions.kind === "bbox_col") {
-        return expandBboxCol(count, rect, positions.padH ?? DEFAULT_PAD_H, positions.padV ?? DEFAULT_PAD_V);
+        return expandBboxCol(
+            count,
+            rect,
+            positions.padH ?? DEFAULT_PAD_H,
+            positions.padV ?? DEFAULT_PAD_V,
+            positions.zigZagX ?? null,
+        );
     }
     if (positions.kind === "bbox_grid") {
         return expandBboxGrid(
