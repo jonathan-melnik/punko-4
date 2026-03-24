@@ -4,7 +4,12 @@
  *
  * `cells`: [dc, dr][] from anchor (same as grid `cells` in defs).
  * `positions`:
- *   - { kind: 'slots', items } — max zombies = `items.length`; bbox { u,v } or cell { dc, dr, u?, v? }
+ *   - { kind: 'slots', items, zzVRange?, zzHRange? } — max zombies = `items.length`
+ *       • bbox: { type:'bbox', u, v }
+ *       • cell: { type:'cell', dc, dr, u?, v?, zz?: 'v'|'h' } — `zz` only on `cell`; at most one tag
+ *         — `zz:'v'`: column-style zig-zag on **X** among tagged cells in slot order (random like bbox_col)
+ *         — `zz:'h'`: row-style zig-zag on **Y** among tagged cells in slot order (random like bbox_row)
+ *       Optional `zzVRange` / `zzHRange` `{ min, max }` override defaults for those groups.
  *   - { kind: 'bbox_row', maxZombies, padH?, padV?, zigZagY?: { min, max } }
  *       — optional alternating Y (design px): each blocker spawn picks random magnitude in [min,max]
  *         and random which parity is + / − (still zig-zag: 0,2,4 vs 1,3,5).
@@ -23,8 +28,8 @@ const PAD_H = 0.1;
 const PAD_V = 0.12;
 
 /** Zig-zag strength range (design px); actual offset is random per blocker when positions are built. */
-const ZIGZAG_ROW_RANGE = { min: 4, max: 10 };
-const ZIGZAG_COL_RANGE = { min: 4, max: 10 };
+const ZIGZAG_ROW_RANGE = { min: 4, max: 6 };
+const ZIGZAG_COL_RANGE = { min: 4, max: 6 };
 
 /** Nudge zombie spines downward (design px) so they sit slightly below layout anchor. */
 const BLOCKER_ZOMBIE_Y_OFFSET = 10;
@@ -344,13 +349,13 @@ export const BLOCKER_SHAPE_CATALOG = [
         positions: {
             kind: "slots",
             items: [
-                { type: "cell", dc: 0, dr: 0 },
-                { type: "cell", dc: 0, dr: 0, u: 1 },
-                { type: "cell", dc: 1, dr: 0 },
-                { type: "cell", dc: 1, dr: 0, u: 1 },
-                { type: "cell", dc: 2, dr: 0 },
+                { type: "cell", dc: 0, dr: 0, zz: "h" },
+                { type: "cell", dc: 0, dr: 0, u: 1, zz: "h" },
+                { type: "cell", dc: 1, dr: 0, zz: "h" },
+                { type: "cell", dc: 1, dr: 0, u: 1, zz: "h" },
+                { type: "cell", dc: 2, dr: 0, zz: "h" },
                 { type: "cell", dc: 2, dr: 0, v: 1 },
-                { type: "cell", dc: 2, dr: 1 },
+                { type: "cell", dc: 2, dr: 1, zz: "v" },
             ],
         },
     },
@@ -547,6 +552,41 @@ function fallbackRowOrCol(count, rect) {
     return useColumn ? expandBboxCol(count, rect) : expandBboxRow(count, rect);
 }
 
+/**
+ * @param {object[]} items
+ * @param {number} n
+ * @param {{ zzVRange?: object, zzHRange?: object }} positionsSpec
+ * @param {{ x: number, y: number }[]} basePositions
+ */
+function applyCellSlotZigZag(items, n, positionsSpec, basePositions) {
+    let needV = false;
+    let needH = false;
+    for (let i = 0; i < n; i++) {
+        const s = items[i];
+        if (s?.type !== "cell") continue;
+        if (s.zz === "v") needV = true;
+        else if (s.zz === "h") needH = true;
+    }
+    const vPair = needV ? sampleRandomZigZagPair(positionsSpec.zzVRange ?? ZIGZAG_COL_RANGE) : null;
+    const hPair = needH ? sampleRandomZigZagPair(positionsSpec.zzHRange ?? ZIGZAG_ROW_RANGE) : null;
+    let vRank = 0;
+    let hRank = 0;
+    const out = [];
+    for (let i = 0; i < n; i++) {
+        const s = items[i];
+        let { x, y } = basePositions[i];
+        if (s?.type === "cell" && s.zz === "v") {
+            x += alternatingZigZagOffset(vPair, vRank);
+            vRank += 1;
+        } else if (s?.type === "cell" && s.zz === "h") {
+            y += alternatingZigZagOffset(hPair, hRank);
+            hRank += 1;
+        }
+        out.push({ x, y });
+    }
+    return out;
+}
+
 function slotToWorld(slot, rect, cellRects, relativeCells) {
     const uInCell = slot.u ?? 0.5;
     const vInCell = slot.v ?? 0.5;
@@ -578,11 +618,11 @@ function resolveFromPositions(positions, count, rect, cellRects, relativeCells) 
     if (positions.kind === "slots") {
         const items = positions.items;
         const n = Math.min(count, items.length);
-        const out = [];
+        const base = [];
         for (let i = 0; i < n; i++) {
-            out.push(slotToWorld(items[i], rect, cellRects, relativeCells));
+            base.push(slotToWorld(items[i], rect, cellRects, relativeCells));
         }
-        return out;
+        return applyCellSlotZigZag(items, n, positions, base);
     }
     if (positions.kind === "bbox_row") {
         return expandBboxRow(
