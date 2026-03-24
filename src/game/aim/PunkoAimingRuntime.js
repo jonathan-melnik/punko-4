@@ -13,6 +13,10 @@ const AIM_BALL_MAX_BOUNCES = 10;
 const AIM_BURST_COUNT = 3;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
+/** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
+const AIM_BALL_OFFSCREEN_MARGIN_PX = 8;
+/** Kill balls stuck in endless bounce loops. */
+const AIM_BALL_MAX_LIFETIME_MS = 10_000;
 const MAX_COLLISIONS_PER_UPDATE = 4;
 
 export class PunkoAimingRuntime {
@@ -25,6 +29,8 @@ export class PunkoAimingRuntime {
         this.lastAimDirection = null;
         this.lastAimOrigin = null;
         this.pendingBurstEvents = [];
+        /** After a burst, walk once `aimBalls` is empty (all balls resolved or off-screen). */
+        this.pendingBaseWalkAfterBallsClear = false;
         this.blockerManager = null;
     }
 
@@ -46,10 +52,28 @@ export class PunkoAimingRuntime {
         this.blockerManager = null;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
+        this.clearPendingBaseWalk();
+    }
+
+    hasActiveAimBalls() {
+        return this.aimBalls.length > 0;
+    }
+
+    isBallOutsideDesignView(pos) {
+        const m = AIM_BALL_RADIUS + AIM_BALL_OFFSCREEN_MARGIN_PX;
+        const w = screenUtils.getDesignWidth();
+        const h = screenUtils.getDesignHeight();
+        return pos.x < -m || pos.x > w + m || pos.y < -m || pos.y > h + m;
     }
 
     handlePointerDown(pointer) {
         if (!this.scene.punko || !this.scene.isPlayerInteractionAllowed()) {
+            return;
+        }
+        if (this.scene.punko.isWalkingInBase?.()) {
+            return;
+        }
+        if (this.hasActiveAimBalls()) {
             return;
         }
         this.startAiming(pointer);
@@ -69,20 +93,35 @@ export class PunkoAimingRuntime {
     }
 
     update(delta) {
-        if (!this.aimBalls.length) return;
-        const dt = Math.max(0, delta / 1000);
-        for (let i = this.aimBalls.length - 1; i >= 0; i--) {
-            const ball = this.aimBalls[i];
-            if (!ball?.circle?.active) {
-                this.aimBalls.splice(i, 1);
-                continue;
-            }
-            this.updateAimBall(ball, dt);
-            if (ball.remove) {
-                ball.circle.destroy();
-                this.aimBalls.splice(i, 1);
+        if (this.aimBalls.length) {
+            const dt = Math.max(0, delta / 1000);
+            for (let i = this.aimBalls.length - 1; i >= 0; i--) {
+                const ball = this.aimBalls[i];
+                if (!ball?.circle?.active) {
+                    this.aimBalls.splice(i, 1);
+                    continue;
+                }
+                ball.ageMs = (ball.ageMs ?? 0) + delta;
+                if (ball.ageMs >= AIM_BALL_MAX_LIFETIME_MS) {
+                    ball.remove = true;
+                } else {
+                    this.updateAimBall(ball, dt);
+                }
+                if (ball.remove) {
+                    ball.circle.destroy();
+                    this.aimBalls.splice(i, 1);
+                }
             }
         }
+        this.maybeBeginWalkAfterBallsClear();
+    }
+
+    maybeBeginWalkAfterBallsClear() {
+        if (!this.pendingBaseWalkAfterBallsClear || this.aimBalls.length > 0) {
+            return;
+        }
+        this.pendingBaseWalkAfterBallsClear = false;
+        this.scene.punko?.beginWalkToRandomBasePosition?.();
     }
 
     getBaseY() {
@@ -201,6 +240,9 @@ export class PunkoAimingRuntime {
                     playShootSound: i === 0,
                 });
                 this.spawnAimBall(this.lastAimOrigin, this.lastAimDirection);
+                if (i === AIM_BURST_COUNT - 1) {
+                    this.pendingBaseWalkAfterBallsClear = true;
+                }
             });
             this.pendingBurstEvents.push(event);
         }
@@ -218,6 +260,7 @@ export class PunkoAimingRuntime {
             },
             bounces: 0,
             remove: false,
+            ageMs: 0,
         });
     }
 
@@ -264,6 +307,10 @@ export class PunkoAimingRuntime {
 
         ball.circle.x = ball.position.x;
         ball.circle.y = ball.position.y;
+
+        if (!ball.remove && this.isBallOutsideDesignView(ball.position)) {
+            ball.remove = true;
+        }
     }
 
     findNearestCollision(start, end, segments) {
@@ -299,6 +346,7 @@ export class PunkoAimingRuntime {
             ball?.circle?.destroy?.();
         }
         this.aimBalls = [];
+        this.pendingBaseWalkAfterBallsClear = false;
     }
 
     clearPendingBurstEvents() {
@@ -306,5 +354,9 @@ export class PunkoAimingRuntime {
             event?.remove?.(false);
         }
         this.pendingBurstEvents = [];
+    }
+
+    clearPendingBaseWalk() {
+        this.pendingBaseWalkAfterBallsClear = false;
     }
 }

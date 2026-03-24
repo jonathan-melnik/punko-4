@@ -38,6 +38,10 @@ export class Punko {
         this.shootLowerBodyHoldDurationMs = 140;
         this.isFacingRight = false;
         this.lastX = punkoX;
+        /** After a 3-shot burst, Punko walks to this design X; null when idle. */
+        this.walkTargetX = null;
+        this.baseWalkSpeedPxPerSec = 300;
+        this.baseWalkEdgePaddingPx = 28;
         this.attackOverlayAnimationName =
             this.getAnimationDurationMs("attack_shotgun_upper_only") > 0
                 ? "attack_shotgun_upper_only"
@@ -90,6 +94,7 @@ export class Punko {
     }
 
     getDesiredBaseAnimationName() {
+        if (this.walkTargetX !== null) return "walk_lower_only";
         if (this.movementAnimationHoldMs > 0) return "walk_lower_only";
         if (this.shootLowerBodyHoldMs > 0) return "attack_shotgun_lower_only";
         return "idle_shotgun";
@@ -149,8 +154,52 @@ export class Punko {
     /**
      * Set Punko's X position (follows touch/mouse). Y stays fixed.
      */
-    setX(designX) {
+    isWalkingInBase() {
+        return this.walkTargetX !== null;
+    }
+
+    /**
+     * Walk smoothly to a random X along the base (design space). No-op if already there.
+     */
+    beginWalkToRandomBasePosition() {
         if (!this.spine || this.isDead) return;
+        const w = screenUtils.getDesignWidth();
+        const pad = this.baseWalkEdgePaddingPx;
+        const minX = pad;
+        const maxX = Math.max(pad, w - pad);
+        let targetX = minX + Math.random() * (maxX - minX);
+        const currentX = this.spine.x;
+        if (Math.abs(targetX - currentX) < 4) {
+            targetX = currentX < w * 0.5 ? maxX : minX;
+        }
+        this.walkTargetX = targetX;
+        this.setFacingDirection(targetX > currentX);
+        this.updateBaseAnimation();
+    }
+
+    updateWalkInBase(delta) {
+        if (this.walkTargetX === null || !this.spine || this.isDead) return;
+        const targetX = this.walkTargetX;
+        const currentX = this.spine.x;
+        const dx = targetX - currentX;
+        const dt = Math.max(0, delta / 1000);
+        const step = this.baseWalkSpeedPxPerSec * dt;
+        if (Math.abs(dx) <= step) {
+            this.spine.x = targetX;
+            this.lastX = targetX;
+            this.walkTargetX = null;
+        } else {
+            const nextX = currentX + Math.sign(dx) * step;
+            this.spine.x = nextX;
+            this.lastX = nextX;
+            this.setFacingDirection(dx > 0);
+        }
+        this.movementAnimationHoldMs = this.movementAnimationHoldDurationMs;
+        this.killProgressBar?.updatePosition(this.spine.x, this.spine.y);
+    }
+
+    setX(designX) {
+        if (!this.spine || this.isDead || this.walkTargetX !== null) return;
         const minX = 0;
         const maxX = screenUtils.getDesignWidth();
         const clampedX = Math.max(minX, Math.min(maxX, designX));
@@ -196,6 +245,7 @@ export class Punko {
         if (this.shootLowerBodyHoldMs > 0) {
             this.shootLowerBodyHoldMs = Math.max(0, this.shootLowerBodyHoldMs - delta);
         }
+        this.updateWalkInBase(delta);
         this.updateBaseAnimation();
         const punkoPosition = this.getPosition();
         this.killProgressBar?.updatePosition(punkoPosition.x, punkoPosition.y);

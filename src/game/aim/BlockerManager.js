@@ -1,15 +1,28 @@
 import { screenUtils } from "../../utils/screen-utils.js";
 import { MapGrid } from "./MapGrid.js";
 import { BlockerEntity } from "./BlockerEntity.js";
+import {
+    BLOCK_SHAPE_L,
+    expandBlockerCells,
+    toAbsoluteOccupiedCells,
+    unionBoundingRect,
+    getOccupiedCellsBoundarySegments,
+} from "./blocker-shapes.js";
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 11;
 const CELL_HEALTH_MIN = 1;
 const CELL_HEALTH_MAX = 3;
 
+/**
+ * Blocker placement on the aim grid (`col`/`row` = anchor cell, 0-based).
+ * Legacy rectangle: `{ col, row, colSpan, rowSpan }`.
+ * Tetris-style footprint: `{ col, row, cells: [[dc,dr], ...] }` — deltas from anchor (see `blocker-shapes.js`).
+ */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    { col: 1, row: 4, colSpan: 2, rowSpan: 1 },
-    { col: 4, row: 2, colSpan: 2, rowSpan: 1 },
+    // { col: 2, row: 6, colSpan: 1, rowSpan: 1 },
+    // { col: 4, row: 3, colSpan: 1, rowSpan: 2 },
+    { col: 1, row: 4, cells: BLOCK_SHAPE_L },
 ];
 
 export class BlockerManager {
@@ -27,12 +40,20 @@ export class BlockerManager {
 
     initialize() {
         this.blockers = this.blockerGridDefs.map((gridDef, index) => {
-            const rect = this.grid.getRectFromCells(gridDef);
-            const cellHealth = this.createRandomCellHealth(gridDef.colSpan, gridDef.rowSpan);
+            const { anchorCol, anchorRow, relativeCells } = expandBlockerCells(gridDef);
+            const absoluteCells = toAbsoluteOccupiedCells(anchorCol, anchorRow, relativeCells);
+            const cellRects = absoluteCells.map(({ col, row }) =>
+                this.grid.getRectFromCells({ col, row, colSpan: 1, rowSpan: 1 }),
+            );
+            const rect = unionBoundingRect(cellRects);
+            const cellHealth = this.createRandomCellHealth(relativeCells.length);
+            const boundarySegments = getOccupiedCellsBoundarySegments(this.grid, absoluteCells);
             return new BlockerEntity(this.scene, {
                 rect,
-                grid: gridDef,
+                cellRects,
+                relativeCells,
                 cellHealth,
+                boundarySegments,
                 index,
             });
         });
@@ -68,8 +89,8 @@ export class BlockerManager {
         this.blockers = [];
     }
 
-    createRandomCellHealth(colSpan = 1, rowSpan = 1) {
-        const totalCells = Math.max(1, colSpan * rowSpan);
+    createRandomCellHealth(cellCount = 1) {
+        const totalCells = Math.max(1, cellCount);
         const values = [];
         for (let i = 0; i < totalCells; i++) {
             values.push(CELL_HEALTH_MIN + Math.floor(Math.random() * (CELL_HEALTH_MAX - CELL_HEALTH_MIN + 1)));

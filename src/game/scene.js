@@ -272,11 +272,17 @@ export default class GameScene extends Phaser.Scene {
         if (!this.punko || !this.isPlayerInteractionAllowed()) {
             return;
         }
+        if (this.punko.isWalkingInBase?.()) {
+            return;
+        }
+        if (this.aimingSystem?.hasActiveAimBalls?.()) {
+            return;
+        }
         this.aimingSystem?.handlePointerDown(pointer);
     }
 
     handlePointerMove(pointer) {
-        if (this.punko && this.isPlayerInteractionAllowed() && !gameConfig.disablePunkoMovement) {
+        if (this.punko && this.isPlayerInteractionAllowed() && !gameConfig.disablePunkoMovement && !this.punko.isWalkingInBase?.()) {
             const targetX = pointer.worldX ?? pointer.x;
             const beforeX = this.punko.getPosition().x;
             this.punko.setX(targetX);

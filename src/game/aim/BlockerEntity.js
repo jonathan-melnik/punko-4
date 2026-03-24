@@ -1,6 +1,6 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
-import { getRectangleSegments } from "../../utils/line-intersections.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
+import { getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
 
 const BLOCKER_BASE_COLOR = 0x3fc5ff;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
@@ -8,16 +8,6 @@ const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B"];
-
-/**
- * Max zombie visuals for a grid (layout capacity).
- * 1x1 → 1, 2x1 → 3, 3x1 → 5, 2x2 → 9, etc.: (2*colSpan - 1) * (2*rowSpan - 1)
- */
-function getVisualZombieCapacity(grid) {
-    const colSpan = Math.max(1, grid?.colSpan ?? 1);
-    const rowSpan = Math.max(1, grid?.rowSpan ?? 1);
-    return (2 * colSpan - 1) * (2 * rowSpan - 1);
-}
 
 /**
  * How many zombies should stand given current health. Last zombie remains until health hits 0.
@@ -30,21 +20,23 @@ function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
 }
 
 export class BlockerEntity {
-    constructor(scene, { rect, grid, cellHealth, index }) {
+    constructor(scene, { rect, cellRects, relativeCells, cellHealth, boundarySegments, index }) {
         this.scene = scene;
         this.rect = rect;
-        this.grid = grid;
+        this.cellRects = cellRects;
+        this.relativeCells = relativeCells;
+        this.boundarySegments = boundarySegments;
         this.index = index;
         this.cellHealth = [...cellHealth];
         this.health = this.sumCellHealth();
         this.maxHealth = this.health;
         this.destroyed = false;
         this.hitTween = null;
-        this.shape = null;
+        this.cellShapes = [];
         this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
-        this.visualZombieCapacity = getVisualZombieCapacity(this.grid);
+        this.visualZombieCapacity = getVisualZombieCapacityFromRelativeCells(relativeCells);
 
         this.createShape();
         this.createHealthLabel();
@@ -52,20 +44,23 @@ export class BlockerEntity {
     }
 
     createShape() {
-        this.shape = this.scene.shapeManager.addRectangle({
-            x: this.rect.x + this.rect.width / 2,
-            y: this.rect.y + this.rect.height / 2,
-            width: this.rect.width,
-            height: this.rect.height,
-            fillColor: BLOCKER_BASE_COLOR,
-            fillAlpha: 0.2,
-            depth: WORLD_DEPTH.PUNKO,
-        });
-        this.shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, 0.85);
+        for (const cr of this.cellRects) {
+            const shape = this.scene.shapeManager.addRectangle({
+                x: cr.x + cr.width / 2,
+                y: cr.y + cr.height / 2,
+                width: cr.width,
+                height: cr.height,
+                fillColor: BLOCKER_BASE_COLOR,
+                fillAlpha: 0.2,
+                depth: WORLD_DEPTH.PUNKO,
+            });
+            shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, 0.85);
+            this.cellShapes.push(shape);
+        }
     }
 
     createHealthLabel() {
-        const fontSize = 50
+        const fontSize = 50;
         this.healthText = this.scene.textManager.addText({
             text: String(this.health),
             x: this.rect.x + this.rect.width / 2,
@@ -90,7 +85,7 @@ export class BlockerEntity {
     createZombieStack() {
         const zombieCount = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
         if (zombieCount <= 0) return;
-        const positions = this.getZombiePositionsSingleRow(zombieCount);
+        const positions = this.getZombiePositions(zombieCount);
         for (const position of positions) {
             const zombie = new BlockerZombieVisual(this.scene, {
                 x: position.x,
@@ -101,15 +96,28 @@ export class BlockerEntity {
         }
     }
 
-    /** One horizontal row of zombies, vertically centered in the padded rect. */
-    getZombiePositionsSingleRow(count) {
+    /**
+     * Wide / landscape rects: one horizontal row. Tall / portrait (e.g. 1×2): one vertical column.
+     */
+    getZombiePositions(count) {
         const positions = [];
         const horizontalPadding = Math.max(6, this.rect.width * 0.1);
         const verticalPadding = Math.max(6, this.rect.height * 0.12);
         const usableWidth = Math.max(1, this.rect.width - horizontalPadding * 2);
         const usableHeight = Math.max(1, this.rect.height - verticalPadding * 2);
-        const y = this.rect.y + verticalPadding + usableHeight * 0.5;
+        const aspect = this.rect.width / Math.max(1e-6, this.rect.height);
+        const useColumn = count > 1 && aspect < 1;
 
+        if (useColumn) {
+            const x = this.rect.x + horizontalPadding + usableWidth * 0.5;
+            for (let i = 0; i < count; i++) {
+                const y = this.rect.y + verticalPadding + ((i + 0.5) / count) * usableHeight;
+                positions.push({ x, y });
+            }
+            return positions;
+        }
+
+        const y = this.rect.y + verticalPadding + usableHeight * 0.5;
         for (let i = 0; i < count; i++) {
             const x = this.rect.x + horizontalPadding + ((i + 0.5) / count) * usableWidth;
             positions.push({ x, y });
@@ -145,7 +153,7 @@ export class BlockerEntity {
 
     getCollisionSegments() {
         if (this.destroyed || this.health <= 0) return [];
-        return getRectangleSegments(this.rect).map(segment => ({
+        return this.boundarySegments.map(segment => ({
             ...segment,
             type: "blocker",
             blockerIndex: this.index,
@@ -158,7 +166,7 @@ export class BlockerEntity {
         }
         const cellIndex = this.getCellIndexForHit(hitPoint);
         let damaged = false;
-        if (Number.isInteger(cellIndex) && this.cellHealth[cellIndex] > 0) {
+        if (Number.isInteger(cellIndex) && cellIndex >= 0 && this.cellHealth[cellIndex] > 0) {
             this.cellHealth[cellIndex] -= 1;
             damaged = true;
         } else {
@@ -179,8 +187,7 @@ export class BlockerEntity {
         if (this.health <= 0) {
             this.animateHit(() => {
                 this.destroyed = true;
-                this.shape?.destroy?.();
-                this.shape = null;
+                this.destroyCellShapes();
                 this.healthText?.destroy?.();
                 this.healthText = null;
                 this.hitTween = null;
@@ -192,33 +199,45 @@ export class BlockerEntity {
     }
 
     getCellIndexForHit(hitPoint) {
-        if (!hitPoint || !this.grid) return -1;
-        const { colSpan = 1, rowSpan = 1 } = this.grid;
-        const localX = hitPoint.x - this.rect.x;
-        const localY = hitPoint.y - this.rect.y;
-        if (localX < 0 || localY < 0 || this.rect.width <= 0 || this.rect.height <= 0) {
-            return -1;
+        if (!hitPoint) return -1;
+        for (let i = 0; i < this.cellRects.length; i++) {
+            const r = this.cellRects[i];
+            if (
+                hitPoint.x >= r.x &&
+                hitPoint.x <= r.x + r.width &&
+                hitPoint.y >= r.y &&
+                hitPoint.y <= r.y + r.height
+            ) {
+                return i;
+            }
         }
-        const cellX = Math.min(colSpan - 1, Math.max(0, Math.floor((localX / this.rect.width) * colSpan)));
-        const cellY = Math.min(rowSpan - 1, Math.max(0, Math.floor((localY / this.rect.height) * rowSpan)));
-        return cellY * colSpan + cellX;
+        return -1;
+    }
+
+    destroyCellShapes() {
+        for (const shape of this.cellShapes) {
+            shape?.destroy?.();
+        }
+        this.cellShapes = [];
     }
 
     animateHit(onComplete = null) {
-        const shape = this.shape;
-        if (!shape || !shape.active) {
+        const shapes = this.cellShapes.filter(s => s && s.active);
+        if (!shapes.length) {
             onComplete?.();
             return;
         }
         this.hitTween?.stop?.();
-        shape.setScale(1, 1);
+        for (const shape of shapes) {
+            shape.setScale(1, 1);
+        }
         const healthRatio = this.maxHealth > 0 ? this.health / this.maxHealth : 0;
         const baseFillAlpha = 0.08 + healthRatio * 0.24;
         const baseStrokeAlpha = 0.4 + healthRatio * 0.45;
         const colorState = { t: 0 };
 
         this.hitTween = this.scene.tweens.add({
-            targets: [shape, colorState],
+            targets: [...shapes, colorState],
             scaleX: BLOCKER_HIT_SCALE,
             scaleY: BLOCKER_HIT_SCALE,
             t: 1,
@@ -227,13 +246,21 @@ export class BlockerEntity {
             yoyo: true,
             onUpdate: () => {
                 const color = this.lerpHexColor(BLOCKER_BASE_COLOR, BLOCKER_HIT_COLOR, colorState.t);
-                shape.setFillStyle(color, baseFillAlpha);
-                shape.setStrokeStyle?.(2, color, baseStrokeAlpha);
+                for (const shape of shapes) {
+                    if (shape.active) {
+                        shape.setFillStyle(color, baseFillAlpha);
+                        shape.setStrokeStyle?.(2, color, baseStrokeAlpha);
+                    }
+                }
             },
             onComplete: () => {
-                shape.setScale(1, 1);
-                shape.setFillStyle(BLOCKER_BASE_COLOR, baseFillAlpha);
-                shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, baseStrokeAlpha);
+                for (const shape of shapes) {
+                    if (shape.active) {
+                        shape.setScale(1, 1);
+                        shape.setFillStyle(BLOCKER_BASE_COLOR, baseFillAlpha);
+                        shape.setStrokeStyle?.(2, BLOCKER_BASE_COLOR, baseStrokeAlpha);
+                    }
+                }
                 this.hitTween = null;
                 onComplete?.();
             },
@@ -263,8 +290,7 @@ export class BlockerEntity {
         this.destroyed = true;
         this.hitTween?.stop?.();
         this.hitTween = null;
-        this.shape?.destroy?.();
-        this.shape = null;
+        this.destroyCellShapes();
         this.healthText?.destroy?.();
         this.healthText = null;
         for (const zombie of this.zombies) {
