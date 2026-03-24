@@ -1,7 +1,12 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
 import { getPrimaryBoundaryLoopFromSegments } from "./blocker-shapes.js";
-import { getZombieLayoutCapacity, getZombieWorldPositions } from "./blocker-shape-catalog.js";
+import {
+    BlockerShapeId,
+    getBlockerShapeIdFromCells,
+    getZombieLayoutCapacity,
+    getZombieWorldPositions,
+} from "./blocker-shape-catalog.js";
 
 const BLOCKER_BASE_COLOR = 0x40ff00;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
@@ -9,6 +14,9 @@ const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
 const BLOCKER_STROKE_WIDTH = 2;
 const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
+
+/** Footprints drawn as a circle (inscribed in union `rect`), not rounded polyline + arc corners. */
+const BLOCKER_CIRCLE_VISUAL_SHAPE_IDS = new Set([BlockerShapeId.CELL_1x1, BlockerShapeId.SQUARE_2x2]);
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B"];
 
@@ -47,6 +55,7 @@ export class BlockerEntity {
         this.zombieType = this.pickZombieType();
         this.zombies = [];
         this.visualZombieCapacity = getZombieLayoutCapacity(this.shapeId, relativeCells);
+        this.blockerVisualShapeId = getBlockerShapeIdFromCells(relativeCells);
 
         this.createShape();
         this.createHealthLabel();
@@ -78,6 +87,10 @@ export class BlockerEntity {
         const shape = this.cellShapes[0];
         if (!shape || !shape.active) return;
         shape.clear();
+        if (BLOCKER_CIRCLE_VISUAL_SHAPE_IDS.has(this.blockerVisualShapeId)) {
+            this.renderBlockerCircle(shape, fillColor, fillAlpha, strokeColor, strokeAlpha);
+            return;
+        }
         const points = this.boundaryLoop;
         if (!points || points.length < 3) return;
 
@@ -126,6 +139,16 @@ export class BlockerEntity {
         shape.closePath();
         shape.fillPath();
         shape.strokePath();
+    }
+
+    /** Circle centered on `shapeOrigin` (local 0,0), radius inscribed in `this.rect`. */
+    renderBlockerCircle(shape, fillColor, fillAlpha, strokeColor, strokeAlpha) {
+        const radius = Math.min(this.rect.width, this.rect.height) / 2;
+        if (radius < 1) return;
+        shape.fillStyle(fillColor, fillAlpha);
+        shape.lineStyle(BLOCKER_STROKE_WIDTH, strokeColor, strokeAlpha);
+        shape.fillCircle(0, 0, radius);
+        shape.strokeCircle(0, 0, radius);
     }
 
     toShapeLocalPoint(point) {
