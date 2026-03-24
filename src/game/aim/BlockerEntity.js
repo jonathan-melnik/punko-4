@@ -2,7 +2,7 @@ import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
 import { getPrimaryBoundaryLoopFromSegments, getVisualZombieCapacityFromRelativeCells } from "./blocker-shapes.js";
 
-const BLOCKER_BASE_COLOR = 0x3fc5ff;
+const BLOCKER_BASE_COLOR = 0x40ff00;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
 const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
@@ -59,7 +59,7 @@ export class BlockerEntity {
         });
         shape.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
         this.cellShapes.push(shape);
-        this.renderBlockerShape(BLOCKER_BASE_COLOR, 0.2, BLOCKER_BASE_COLOR, 0.85);
+        this.renderBlockerShape(BLOCKER_BASE_COLOR, 0.3, BLOCKER_BASE_COLOR, 0.8);
     }
 
     computeCornerRadius() {
