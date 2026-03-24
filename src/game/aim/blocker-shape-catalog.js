@@ -15,6 +15,8 @@
  *         and random which parity is + / − (still zig-zag: 0,2,4 vs 1,3,5).
  *   - { kind: 'bbox_col', …, zigZagX?: { min, max } } — same for X on columns
  *   - { kind: 'bbox_grid', cols, rows, maxZombies, padH?, padV? }
+ *   - { kind: 'bbox_ring', maxZombies, padH?, padV? } — ring + center at full count:
+ *       count 1 ⇒ center; 2–8 ⇒ evenly on a circle; 9 ⇒ eight on circle + one center (center last)
  *
  * @typedef {object} BlockerShapeDefinition
  * @property {string} id — use as `shapeId` on defs; also fingerprint lookup target
@@ -364,7 +366,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [0, 1],
             [1, 1],
         ],
-        positions: { kind: "bbox_grid", cols: 3, rows: 3, maxZombies: 9, padH: 0.08, padV: 0.1 },
+        positions: { kind: "bbox_ring", maxZombies: 9, padH: 0.08, padV: 0.1 },
     },
     {
         id: BlockerShapeId.EL_3x2,
@@ -392,7 +394,7 @@ export const BLOCKER_SHAPE_CATALOG = [
 /**
  * Max zombies for health scaling from a layout spec.
  * - `slots`: `items.length`
- * - `bbox_row` / `bbox_col` / `bbox_grid`: `maxZombies`
+ * - `bbox_row` / `bbox_col` / `bbox_grid` / `bbox_ring`: `maxZombies`
  * @param {object} positions
  */
 export function getMaxZombiesFromPositions(positions) {
@@ -404,7 +406,12 @@ export function getMaxZombiesFromPositions(positions) {
         }
         return n;
     }
-    if (positions.kind === "bbox_row" || positions.kind === "bbox_col" || positions.kind === "bbox_grid") {
+    if (
+        positions.kind === "bbox_row" ||
+        positions.kind === "bbox_col" ||
+        positions.kind === "bbox_grid" ||
+        positions.kind === "bbox_ring"
+    ) {
         const n = positions.maxZombies;
         if (typeof n !== "number" || n < 1 || !Number.isFinite(n)) {
             throw new Error(`blocker positions (${positions.kind}) requires finite maxZombies >= 1`);
@@ -580,6 +587,45 @@ function expandBboxGrid(count, rect, cols, rows, padHFrac = DEFAULT_PAD_H, padVF
     return positions.slice(0, count);
 }
 
+/** Ring in padded bbox; uniform circle radius from min(usable w,h). Top at index 0 (−π/2). */
+function expandBboxRing(count, rect, padHFrac = DEFAULT_PAD_H, padVFrac = DEFAULT_PAD_V) {
+    const { horizontalPadding, verticalPadding } = clampPad(rect, padHFrac, padVFrac);
+    const usableWidth = Math.max(1, rect.width - horizontalPadding * 2);
+    const usableHeight = Math.max(1, rect.height - verticalPadding * 2);
+    const cx = rect.x + horizontalPadding + usableWidth * 0.5;
+    const cy = rect.y + verticalPadding + usableHeight * 0.5;
+    const maxR = Math.min(usableWidth, usableHeight) * 0.5;
+    const r = maxR * 0.74;
+
+    if (count <= 0) return [];
+    if (count === 1) {
+        return [{ x: cx, y: cy }];
+    }
+
+    const positions = [];
+    if (count === 9) {
+        for (let i = 0; i < 8; i++) {
+            const angle = -Math.PI / 2 + (2 * Math.PI * i) / 8;
+            positions.push({
+                x: cx + r * Math.cos(angle),
+                y: cy + r * Math.sin(angle),
+            });
+        }
+        positions.push({ x: cx, y: cy });
+        return positions;
+    }
+
+    const n = count;
+    for (let i = 0; i < n; i++) {
+        const angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        positions.push({
+            x: cx + r * Math.cos(angle),
+            y: cy + r * Math.sin(angle),
+        });
+    }
+    return positions;
+}
+
 function fallbackRowOrCol(count, rect) {
     const aspect = rect.width / Math.max(1e-6, rect.height);
     const useColumn = count > 1 && aspect < 1;
@@ -685,6 +731,9 @@ function resolveFromPositions(positions, count, rect, cellRects, relativeCells) 
             positions.padH ?? DEFAULT_PAD_H,
             positions.padV ?? DEFAULT_PAD_V,
         );
+    }
+    if (positions.kind === "bbox_ring") {
+        return expandBboxRing(count, rect, positions.padH ?? DEFAULT_PAD_H, positions.padV ?? DEFAULT_PAD_V);
     }
     return fallbackRowOrCol(count, rect);
 }
