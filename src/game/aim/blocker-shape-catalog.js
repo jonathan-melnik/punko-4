@@ -367,6 +367,7 @@ export const BLOCKER_SHAPE_CATALOG = [
             [1, 1],
         ],
         positions: { kind: "bbox_ring", maxZombies: 9, padH: 0.08, padV: 0.1 },
+        healthLabelOffset: { y: 15 },
     },
     {
         id: BlockerShapeId.EL_3x2,
