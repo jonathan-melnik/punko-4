@@ -59,6 +59,11 @@ let gameConfig = {
     disablePunkoMovement: true,
     disablePunkoShooting: true,
     disableEnemySpawning: true,
+    // When enabled, blockers and their zombie stacks drift downward continuously.
+    blockersMoveDown: {
+        enabled: true,
+        speedPxPerSec: 10,
+    },
     // Mana cost for using cards
     cardManaCost: 2,
     // Optional fixed card IDs for the very first boosters menu shown in a run.

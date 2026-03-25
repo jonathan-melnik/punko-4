@@ -2,6 +2,7 @@ import { gameConfig } from "../../config/game-config.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getNearestIntersectionOnSegment, intersectLineSegments } from "../../utils/line-intersections.js";
+import { eventBus, events } from "../events/eventBus.js";
 import { BlockerManager } from "./BlockerManager.js";
 
 const AIM_TOP_LIMIT_Y = 60;
@@ -32,6 +33,7 @@ export class PunkoAimingRuntime {
         /** After a burst, walk once `aimBalls` is empty (all balls resolved or off-screen). */
         this.pendingBaseWalkAfterBallsClear = false;
         this.blockerManager = null;
+        this.blockerBreachFailed = false;
     }
 
     initialize() {
@@ -93,6 +95,13 @@ export class PunkoAimingRuntime {
     }
 
     update(delta) {
+        const blockerUpdateResult = this.blockerManager?.update?.(delta) ?? { reachedBase: false };
+        if (blockerUpdateResult.reachedBase) {
+            this.triggerFailFromBlockerBreach();
+        }
+        if (this.blockerBreachFailed) {
+            return;
+        }
         if (this.aimBalls.length) {
             const dt = Math.max(0, delta / 1000);
             for (let i = this.aimBalls.length - 1; i >= 0; i--) {
@@ -114,6 +123,20 @@ export class PunkoAimingRuntime {
             }
         }
         this.maybeBeginWalkAfterBallsClear();
+    }
+
+    triggerFailFromBlockerBreach() {
+        if (this.blockerBreachFailed) return;
+        this.blockerBreachFailed = true;
+        this.stopAiming({ fireBurst: false });
+        this.clearAimBalls();
+        this.clearPendingBurstEvents();
+        this.clearPendingBaseWalk();
+        this.scene.isGameOver = true;
+        this.scene.isPaused = true;
+        this.scene.punko?.playDieAnimation?.();
+        this.scene.uiManager?.showFailScreen?.();
+        eventBus.emit(events.game.gamePaused);
     }
 
     maybeBeginWalkAfterBallsClear() {

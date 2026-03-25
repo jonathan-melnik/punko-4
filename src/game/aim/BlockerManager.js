@@ -1,4 +1,5 @@
 import { screenUtils } from "../../utils/screen-utils.js";
+import { gameConfig } from "../../config/game-config.js";
 import { MapGrid } from "./MapGrid.js";
 import { BlockerEntity } from "./BlockerEntity.js";
 import { BlockerShapeId, getBlockerCatalogCells } from "./blocker-shape-catalog.js";
@@ -29,6 +30,7 @@ const DEFAULT_BLOCKER_GRID_DEFS = [
 export class BlockerManager {
     constructor(scene, { topY, getBaseY, blockerGridDefs = DEFAULT_BLOCKER_GRID_DEFS } = {}) {
         this.scene = scene;
+        this.getBaseY = getBaseY;
         this.grid = new MapGrid({
             columns: GRID_COLUMNS,
             rows: GRID_ROWS,
@@ -59,6 +61,35 @@ export class BlockerManager {
                 shapeId: gridDef.shapeId,
             });
         });
+    }
+
+    update(deltaMs) {
+        const movementConfig = gameConfig.blockersMoveDown;
+        if (!movementConfig?.enabled) return { reachedBase: false };
+        const speedPxPerSec = Number(movementConfig.speedPxPerSec);
+        if (!Number.isFinite(speedPxPerSec) || speedPxPerSec <= 0) return { reachedBase: false };
+        const dtSec = Math.max(0, deltaMs / 1000);
+        let dy = speedPxPerSec * dtSec;
+        if (dy <= 0) return { reachedBase: false };
+        const baseY = typeof this.getBaseY === "function" ? this.getBaseY() : Number.POSITIVE_INFINITY;
+        let reachedBase = false;
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0) continue;
+            const remainingToBase = baseY - blocker.getBottomY();
+            if (remainingToBase <= 0) {
+                reachedBase = true;
+                dy = 0;
+                break;
+            }
+            if (remainingToBase < dy) {
+                reachedBase = true;
+                dy = remainingToBase;
+            }
+        }
+        for (const blocker of this.blockers) {
+            blocker?.translateBy?.(dy);
+        }
+        return { reachedBase };
     }
 
     getCollisionSegments() {

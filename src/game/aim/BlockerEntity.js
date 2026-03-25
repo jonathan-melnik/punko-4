@@ -293,6 +293,38 @@ export class BlockerEntity {
         return BLOCKER_ZOMBIE_TYPES[index] ?? "M";
     }
 
+    getBottomY() {
+        return this.rect.y + this.rect.height;
+    }
+
+    translateBy(dy) {
+        if (!Number.isFinite(dy) || Math.abs(dy) < 1e-6 || this.destroyed) return;
+        this.rect.y += dy;
+        for (const cellRect of this.cellRects) {
+            cellRect.y += dy;
+        }
+        for (const segment of this.boundarySegments) {
+            segment.start.y += dy;
+            segment.end.y += dy;
+        }
+        for (const point of this.boundaryLoop) {
+            point.y += dy;
+        }
+        this.shapeOrigin.y += dy;
+        for (const shape of this.cellShapes) {
+            shape?.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
+        }
+        if (this.healthText?.active) {
+            this.healthText.y += dy;
+        }
+        for (const zombie of this.zombies) {
+            const spine = zombie?.spine;
+            if (spine?.active) {
+                spine.y += dy;
+            }
+        }
+    }
+
     getCollisionSegments() {
         if (this.destroyed || this.health <= 0) return [];
         return this.boundarySegments.map(segment => ({
