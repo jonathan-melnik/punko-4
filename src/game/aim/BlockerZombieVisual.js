@@ -16,9 +16,11 @@ export class BlockerZombieVisual {
         this.destroyed = false;
         this.destroyEvent = null;
         const config = ZOMBIE_TYPE_CONFIG[type] ?? ZOMBIE_TYPE_CONFIG.M;
-        this.spine = this.scene.spineManager.createSpine(x, y, config.skeletonKey, "all-atlas", "walk", true);
+        const enemyLayer = this.scene.enemyLayer;
+        this.spine = this.scene.spineManager.createSpine(x, y, config.skeletonKey, "all-atlas", "walk", true, {
+            parent: enemyLayer,
+        });
         this.spine.setScale(config.scale);
-        this.spine.setDepth(WORLD_DEPTH.ENEMY_LAYER + 0.2);
         this.spine.skeleton.setSkinByName("color");
     }
 

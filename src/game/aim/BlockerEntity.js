@@ -10,6 +10,8 @@ import {
 } from "./blocker-shape-catalog.js";
 
 const BLOCKER_BASE_COLOR = 0x40ff00;
+const BLOCKER_FILL_ALPHA = 0.3;
+const BLOCKER_STROKE_ALPHA = 0.8;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
 const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
@@ -71,7 +73,7 @@ export class BlockerEntity {
         });
         shape.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
         this.cellShapes.push(shape);
-        this.renderBlockerShape(BLOCKER_BASE_COLOR, 0.3, BLOCKER_BASE_COLOR, 0.8);
+        this.renderBlockerShape(BLOCKER_BASE_COLOR, BLOCKER_FILL_ALPHA, BLOCKER_BASE_COLOR, BLOCKER_STROKE_ALPHA);
     }
 
     computeCornerRadius() {
@@ -371,9 +373,6 @@ export class BlockerEntity {
         for (const shape of shapes) {
             shape.setScale(1, 1);
         }
-        const healthRatio = this.maxHealth > 0 ? this.health / this.maxHealth : 0;
-        const baseFillAlpha = 0.08 + healthRatio * 0.24;
-        const baseStrokeAlpha = 0.4 + healthRatio * 0.45;
         const colorState = { t: 0 };
 
         this.hitTween = this.scene.tweens.add({
@@ -388,7 +387,7 @@ export class BlockerEntity {
                 const color = this.lerpHexColor(BLOCKER_BASE_COLOR, BLOCKER_HIT_COLOR, colorState.t);
                 for (const shape of shapes) {
                     if (shape.active) {
-                        this.renderBlockerShape(color, baseFillAlpha, color, baseStrokeAlpha);
+                        this.renderBlockerShape(color, BLOCKER_FILL_ALPHA, color, BLOCKER_STROKE_ALPHA);
                     }
                 }
             },
@@ -396,7 +395,12 @@ export class BlockerEntity {
                 for (const shape of shapes) {
                     if (shape.active) {
                         shape.setScale(1, 1);
-                        this.renderBlockerShape(BLOCKER_BASE_COLOR, baseFillAlpha, BLOCKER_BASE_COLOR, baseStrokeAlpha);
+                        this.renderBlockerShape(
+                            BLOCKER_BASE_COLOR,
+                            BLOCKER_FILL_ALPHA,
+                            BLOCKER_BASE_COLOR,
+                            BLOCKER_STROKE_ALPHA,
+                        );
                     }
                 }
                 this.hitTween = null;

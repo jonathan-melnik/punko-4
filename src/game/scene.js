@@ -143,7 +143,7 @@ export default class GameScene extends Phaser.Scene {
         // Create backgrounds (base, fog, and misc fillers)
         this.backgroundManager.create();
 
-        // Layer for enemies: y-sorted so lower-on-screen enemies render on top
+        // Blocker (and other) enemy spines are parented here; y-order via enemyLayer.sort('y') in update.
         this.enemyLayer = this.add.layer();
         this.enemyLayer.setDepth(WORLD_DEPTH.ENEMY_LAYER);
 
@@ -235,6 +235,10 @@ export default class GameScene extends Phaser.Scene {
         }
         if (this.errorMessageManager) {
             this.errorMessageManager.update(delta);
+        }
+
+        if (this.enemyLayer?.list?.length > 0) {
+            this.enemyLayer.sort("y", (a, b) => a.y - b.y || a.x - b.x);
         }
 
         // Don't update if paused
