@@ -4,15 +4,108 @@ import { versionsConfig } from "../../config/game-config.js";
 const JACK_SCALE = 0.4;
 const JACK_DEPTH = WORLD_DEPTH.PUNKO;
 const JACK_SHOT_DAMAGE = 1;
-const JACK_INITIAL_SHOT_DELAY_MS = 1200;
-const JACK_SHOT_COOLDOWN_MS = 2800;
-const JACK_LOCK_DURATION_MS = 1200;
+const JACK_INITIAL_SHOT_DELAY_MS = 900;
+const JACK_SHOT_COOLDOWN_MS = 1000;
+const JACK_LOCK_DURATION_MS = 2000;
+const JACK_FIRST_LOCK_DURATION_MS = 500;
 const MUZZLE_OFFSET_X = 5;
 const MUZZLE_OFFSET_Y = -20;
 const TRACER_WIDTH = 2;
 const TRACER_COLOR = 0xffff00;
 const TRACER_ALPHA = 0.7;
 const TRACER_DURATION_MS = 120;
+const JACK_BULLET_ASSET_KEY = "bullet";
+const JACK_BULLET_SCALE = 0.28;
+const JACK_BULLET_SPEED_PX_PER_SEC = 1500;
+const JACK_BULLET_DEPTH = WORLD_DEPTH.PROJECTILE + 0.25;
+const JACK_BULLET_ANGLE_OFFSET_RAD = Math.PI / 2;
+
+class JackBulletProjectile {
+    constructor(scene, { from, to, hitCheckpoints = [], onCheckpointHit = null }) {
+        this.scene = scene;
+        this.from = { x: from.x, y: from.y };
+        this.to = { x: to.x, y: to.y };
+        this.onCheckpointHit = onCheckpointHit;
+        this.destroyed = false;
+        this.sprite = null;
+        this.circle = null;
+        this.progress = 0;
+        this.distance = Math.hypot(this.to.x - this.from.x, this.to.y - this.from.y);
+        this.durationMs = this.distance > 0
+            ? Math.max(40, (this.distance / JACK_BULLET_SPEED_PX_PER_SEC) * 1000)
+            : 40;
+        this.dx = this.to.x - this.from.x;
+        this.dy = this.to.y - this.from.y;
+        this.hitCheckpoints = [...hitCheckpoints]
+            .map((entry) => ({
+                ...entry,
+                distanceFromStart: Math.hypot(entry.hitPoint.x - this.from.x, entry.hitPoint.y - this.from.y),
+            }))
+            .sort((a, b) => a.distanceFromStart - b.distanceFromStart);
+        this.nextCheckpointIndex = 0;
+
+        const hasBulletSprite = this.scene.assets?.hasAsset?.(JACK_BULLET_ASSET_KEY) === true;
+        if (hasBulletSprite) {
+            this.sprite = this.scene.imageManager?.addImageWithConfig?.({
+                assetKey: JACK_BULLET_ASSET_KEY,
+                x: from.x,
+                y: from.y,
+                origin: { x: 0.5, y: 0.5 },
+                depth: JACK_BULLET_DEPTH,
+                scale: JACK_BULLET_SCALE,
+            }) ?? null;
+            if (this.sprite?.active) {
+                this.sprite.rotation = Math.atan2(this.dy, this.dx) + JACK_BULLET_ANGLE_OFFSET_RAD;
+            }
+        }
+        if (!this.sprite) {
+            this.circle = this.scene.add.circle(from.x, from.y, 2.5, TRACER_COLOR, 0.95);
+            this.circle.setDepth(JACK_BULLET_DEPTH);
+        }
+    }
+
+    update(deltaMs) {
+        if (this.destroyed) return;
+        const previousDistance = this.distance * Math.max(0, Math.min(1, this.progress));
+        this.progress += deltaMs / this.durationMs;
+        const t = Math.max(0, Math.min(1, this.progress));
+        const x = this.from.x + this.dx * t;
+        const y = this.from.y + this.dy * t;
+        const currentDistance = this.distance * t;
+
+        while (this.nextCheckpointIndex < this.hitCheckpoints.length) {
+            const checkpoint = this.hitCheckpoints[this.nextCheckpointIndex];
+            if (checkpoint.distanceFromStart > currentDistance + 1e-6) {
+                break;
+            }
+            if (checkpoint.distanceFromStart >= previousDistance - 1e-6) {
+                this.onCheckpointHit?.(checkpoint);
+            }
+            this.nextCheckpointIndex += 1;
+        }
+
+        if (this.sprite?.active) {
+            this.sprite.x = x;
+            this.sprite.y = y;
+        }
+        if (this.circle?.active) {
+            this.circle.x = x;
+            this.circle.y = y;
+        }
+        if (t >= 1) {
+            this.destroy();
+        }
+    }
+
+    destroy() {
+        if (this.destroyed) return;
+        this.destroyed = true;
+        this.scene.imageManager?.destroyImage?.(this.sprite);
+        this.sprite = null;
+        this.circle?.destroy?.();
+        this.circle = null;
+    }
+}
 
 export class JackCompanion {
     constructor(scene, { x, y, initialFacingRight = false, atlasKey = "all-atlas", getRandomTarget, getTargetPosition, getPiercingHits, onDamage }) {
@@ -29,6 +122,8 @@ export class JackCompanion {
         this.state = "idle";
         this.lockTimerMs = 0;
         this.lockTarget = null;
+        this.hasCompletedFirstAttackCycle = false;
+        this.projectiles = [];
 
         this.tracerGraphics = this.scene.add.graphics();
         this.tracerGraphics.setDepth(WORLD_DEPTH.PUNKO_KILL_PROGRESS - 1);
@@ -174,10 +269,21 @@ export class JackCompanion {
         if (!shot) {
             return;
         }
+        this.hasCompletedFirstAttackCycle = true;
+        this.spawnBulletProjectile(muzzle, shot.endPoint, shot.hits ?? []);
         this.drawTracer(muzzle, shot.endPoint);
-        for (const hit of shot.hits ?? []) {
-            this.onDamage?.(hit.blockerIndex, hit.hitPoint, JACK_SHOT_DAMAGE);
-        }
+    }
+
+    spawnBulletProjectile(from, to, hits) {
+        const projectile = new JackBulletProjectile(this.scene, {
+            from,
+            to,
+            hitCheckpoints: hits,
+            onCheckpointHit: (checkpoint) => {
+                this.onDamage?.(checkpoint.blockerIndex, checkpoint.hitPoint, JACK_SHOT_DAMAGE);
+            },
+        });
+        this.projectiles.push(projectile);
     }
 
     updateLocking(deltaMs) {
@@ -200,7 +306,7 @@ export class JackCompanion {
         this.drawLockLine(muzzle, targetPosition);
 
         this.lockTimerMs += deltaMs;
-        if (this.lockTimerMs < JACK_LOCK_DURATION_MS) {
+        if (this.lockTimerMs < this.getCurrentLockDurationMs()) {
             return;
         }
 
@@ -224,6 +330,15 @@ export class JackCompanion {
 
     update(deltaMs) {
         this.updateAppearanceState(deltaMs);
+
+        for (let i = this.projectiles.length - 1; i >= 0; i--) {
+            const projectile = this.projectiles[i];
+            projectile?.update?.(deltaMs);
+            if (projectile?.destroyed) {
+                this.projectiles.splice(i, 1);
+            }
+        }
+
         if (!this.spine?.active) return;
         if (this.isInAppearanceAnimation) return;
         if (this.state === "locking") {
@@ -255,9 +370,17 @@ export class JackCompanion {
 
     destroy() {
         this.clearLineNow();
+        for (const projectile of this.projectiles) {
+            projectile?.destroy?.();
+        }
+        this.projectiles = [];
         this.tracerGraphics?.destroy?.();
         this.tracerGraphics = null;
         this.spine?.destroy?.();
         this.spine = null;
+    }
+
+    getCurrentLockDurationMs() {
+        return this.hasCompletedFirstAttackCycle ? JACK_LOCK_DURATION_MS : Math.min(JACK_FIRST_LOCK_DURATION_MS, JACK_LOCK_DURATION_MS);
     }
 }

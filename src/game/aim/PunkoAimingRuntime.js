@@ -240,6 +240,7 @@ export class PunkoAimingRuntime {
             atlasKey: companionsAtlasKey,
             getRandomTarget: () => this.getRandomCompanionTargetBlocker(),
             getTargetPosition: (blockerIndex) => this.getCompanionTargetPosition(blockerIndex),
+            getCollisionSegments: () => this.getAimBlockingSegments(),
             onHitDamage: (blockerIndex, hitPoint) => this.applyCompanionDamage(blockerIndex, hitPoint, RAZOR_MISSILE_DAMAGE),
         });
     }

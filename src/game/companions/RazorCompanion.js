@@ -1,6 +1,7 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { versionsConfig } from "../../config/game-config.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
+import { intersectLineSegments } from "../../utils/line-intersections.js";
 
 const RAZOR_SCALE = 0.4;
 const RAZOR_DEPTH = WORLD_DEPTH.PUNKO;
@@ -31,10 +32,11 @@ const MISSILE_ARC_OFFSET_MAX_RAD = 0.35;
 const MISSILE_MEDIUM_RANGE_PX = 180;
 
 class RazorMissile {
-    constructor(scene, { x, y, blockerIndex, getTargetPosition, onHit, initialHeadingOffsetRad = 0 }) {
+    constructor(scene, { x, y, blockerIndex, getTargetPosition, getCollisionSegments, onHit, initialHeadingOffsetRad = 0 }) {
         this.scene = scene;
         this.blockerIndex = blockerIndex;
         this.getTargetPosition = getTargetPosition;
+        this.getCollisionSegments = getCollisionSegments;
         this.onHit = onHit;
         this.position = { x, y };
         this.destroyed = false;
@@ -165,8 +167,30 @@ class RazorMissile {
             return;
         }
 
-        this.position.x += this.directionX * step;
-        this.position.y += this.directionY * step;
+        const nextPosition = {
+            x: this.position.x + this.directionX * step,
+            y: this.position.y + this.directionY * step,
+        };
+        const blockerHit = this.findNearestBlockerCollision(this.position, nextPosition);
+        if (blockerHit) {
+            this.position.x = blockerHit.x;
+            this.position.y = blockerHit.y;
+            if (this.sprite?.active) {
+                this.sprite.x = blockerHit.x;
+                this.sprite.y = blockerHit.y;
+            }
+            if (this.circle?.active) {
+                this.circle.x = blockerHit.x;
+                this.circle.y = blockerHit.y;
+            }
+            this.trail?.update?.(deltaMs, blockerHit.x, blockerHit.y);
+            this.onHit?.(blockerHit.segment.blockerIndex, { x: blockerHit.x, y: blockerHit.y });
+            this.destroy();
+            return;
+        }
+
+        this.position.x = nextPosition.x;
+        this.position.y = nextPosition.y;
         if (this.sprite?.active) {
             this.sprite.x = this.position.x;
             this.sprite.y = this.position.y;
@@ -183,6 +207,20 @@ class RazorMissile {
         }
     }
 
+    findNearestBlockerCollision(start, end) {
+        const segments = this.getCollisionSegments?.() ?? [];
+        let nearest = null;
+        for (const segment of segments) {
+            if (segment?.type !== "blocker") continue;
+            const hit = intersectLineSegments(start, end, segment.start, segment.end);
+            if (!hit) continue;
+            if (!nearest || hit.t < nearest.t) {
+                nearest = { ...hit, segment };
+            }
+        }
+        return nearest;
+    }
+
     destroy() {
         if (this.destroyed) return;
         this.destroyed = true;
@@ -196,10 +234,11 @@ class RazorMissile {
 }
 
 export class RazorCompanion {
-    constructor(scene, { x, y, initialFacingRight = false, atlasKey = "all-atlas", getRandomTarget, getTargetPosition, onHitDamage }) {
+    constructor(scene, { x, y, initialFacingRight = false, atlasKey = "all-atlas", getRandomTarget, getTargetPosition, getCollisionSegments, onHitDamage }) {
         this.scene = scene;
         this.getRandomTarget = getRandomTarget;
         this.getTargetPosition = getTargetPosition;
+        this.getCollisionSegments = getCollisionSegments;
         this.onHitDamage = onHitDamage;
         this.scale = RAZOR_SCALE;
         this.nextShotInMs = RAZOR_INITIAL_SHOT_DELAY_MS;
@@ -286,6 +325,7 @@ export class RazorCompanion {
             y: muzzle.y,
             blockerIndex: target.blockerIndex,
             getTargetPosition: this.getTargetPosition,
+            getCollisionSegments: this.getCollisionSegments,
             onHit: (blockerIndex, hitPoint) => this.onHitDamage?.(blockerIndex, hitPoint),
             initialHeadingOffsetRad,
         });
