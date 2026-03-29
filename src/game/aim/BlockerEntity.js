@@ -359,12 +359,13 @@ export class BlockerEntity {
         }));
     }
 
-    applyHit(hitPoint) {
+    applyHit(hitPoint, damage = 1) {
         void hitPoint;
         if (this.destroyed || this.health <= 0) {
             return { destroyed: this.destroyed, damaged: false, isPrize: this.isPrize };
         }
-        this.health = Math.max(0, this.health - 1);
+        const appliedDamage = Math.max(1, Math.floor(Number(damage) || 1));
+        this.health = Math.max(0, this.health - appliedDamage);
         this.updateHealthLabel();
         this.syncZombiesToHealth();
         if (this.health <= 0) {

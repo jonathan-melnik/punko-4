@@ -594,6 +594,7 @@ export default class GameScene extends Phaser.Scene {
         if (this.punko && this.punko.spine && this.punko.spine.animationState) {
             this.punko.spine.animationState.timeScale = 0;
         }
+        this.aimingSystem?.pauseSpineAnimations?.();
     }
 
     /**
@@ -604,6 +605,7 @@ export default class GameScene extends Phaser.Scene {
         if (this.punko && this.punko.spine && this.punko.spine.animationState) {
             this.punko.spine.animationState.timeScale = 1;
         }
+        this.aimingSystem?.resumeSpineAnimations?.();
     }
 
     async onGameComplete() {

@@ -118,10 +118,40 @@ export class BlockerManager {
         return segments;
     }
 
-    applyBlockerHit(blockerIndex, hitPoint) {
+    applyBlockerHit(blockerIndex, hitPoint, damage = 1) {
         const blocker = this.blockers[blockerIndex];
         if (!blocker) return { destroyed: false, damaged: false };
-        return blocker.applyHit(hitPoint);
+        return blocker.applyHit(hitPoint, damage);
+    }
+
+    getBlockerCenter(blockerIndex) {
+        const blocker = this.blockers[blockerIndex];
+        if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.rect) {
+            return null;
+        }
+        return {
+            x: blocker.rect.x + blocker.rect.width / 2,
+            y: blocker.rect.y + blocker.rect.height / 2,
+        };
+    }
+
+    getRandomActiveBlockerTarget() {
+        const candidates = [];
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.rect) {
+                continue;
+            }
+            candidates.push({
+                blockerIndex: blocker.index,
+                x: blocker.rect.x + blocker.rect.width / 2,
+                y: blocker.rect.y + blocker.rect.height / 2,
+            });
+        }
+        if (candidates.length === 0) {
+            return null;
+        }
+        const randomIndex = Math.floor(Math.random() * candidates.length);
+        return candidates[randomIndex] ?? null;
     }
 
     destroy() {

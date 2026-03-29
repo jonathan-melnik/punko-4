@@ -69,6 +69,8 @@ export class AssetManager {
     }
 
     preload() {
+        this.scene.registry?.set?.("__razorAtlasKey", null);
+
         // Load sprite sheet atlas (TexturePacker format with multiple texture sheets)
         // Use custom loader that handles multi-texture format from base64. Atlas keys are derived from the JSON (index + image name).
         this.scene.load.texturePackerAtlas64(getSkinAssetPath("spritesheets/textures.json"));
@@ -94,8 +96,36 @@ export class AssetManager {
             }
         }
 
+        // Companion spine assets from punko-2 import folder.
+        const razorAtlasPath = getSkinAssetPath("spine-punko-2/All.atlas");
+        const razorAtlasAsset = typeof window !== "undefined" ? window?.assets?.[razorAtlasPath] : null;
+        let hasPunko2RazorAtlas = false;
+        if (razorAtlasAsset?.data) {
+            this.scene.load.spineAtlas64("all-atlas-punko-2", razorAtlasPath, false);
+            hasPunko2RazorAtlas = true;
+        } else {
+            console.warn(`[AssetManager] Missing Razor atlas at "${razorAtlasPath}". Razor companion is disabled.`);
+        }
+
         // Common spine assets (loaded from common folder, same across all skins)
         this.scene.load.spineJson64("punko-data", getSkinAssetPath("spine/Punko.json"));
+        const razorJsonPathCandidates = [
+            getSkinAssetPath("spine-punko-2/Razor.json"),
+            getSkinAssetPath("spine/Razor.json"),
+        ];
+        const razorJsonPath = razorJsonPathCandidates.find(path => {
+            const asset = typeof window !== "undefined" ? window?.assets?.[path] : null;
+            return Boolean(asset?.data);
+        });
+        if (razorJsonPath && hasPunko2RazorAtlas && razorJsonPath.includes("spine-punko-2/")) {
+            this.scene.load.spineJson64("razor-data", razorJsonPath);
+            this.scene.registry?.set?.("__razorAtlasKey", "all-atlas-punko-2");
+        } else if (razorJsonPath && !razorJsonPath.includes("spine-punko-2/")) {
+            this.scene.load.spineJson64("razor-data", razorJsonPath);
+            this.scene.registry?.set?.("__razorAtlasKey", "all-atlas");
+        } else {
+            console.warn("[AssetManager] Missing Razor spine JSON. Razor companion is disabled.");
+        }
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
         this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));
         this.scene.load.spineJson64("fireball-hit-effects-data", getSkinAssetPath("spine/Fireball Hit Effects.json"));

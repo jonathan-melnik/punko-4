@@ -5,6 +5,7 @@ import { getNearestIntersectionOnSegment, intersectLineSegments } from "../../ut
 import { eventBus, events } from "../events/eventBus.js";
 import { BlockerManager } from "./BlockerManager.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
+import { RazorCompanion } from "../companions/RazorCompanion.js";
 
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
@@ -25,6 +26,9 @@ const AIM_BALL_OFFSCREEN_MARGIN_PX = 8;
 /** Kill balls stuck in endless bounce loops. */
 const AIM_BALL_MAX_LIFETIME_MS = 10_000;
 const MAX_COLLISIONS_PER_UPDATE = 4;
+const RAZOR_SLOT_OFFSET_X = 100;
+const RAZOR_SLOT_Y = 557;
+const RAZOR_MISSILE_DAMAGE = 2;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -40,6 +44,7 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.blockerManager = null;
         this.blockerBreachFailed = false;
+        this.razorCompanion = null;
     }
 
     initialize() {
@@ -58,6 +63,8 @@ export class PunkoAimingRuntime {
         this.aimLineGraphics = null;
         this.blockerManager?.destroy?.();
         this.blockerManager = null;
+        this.razorCompanion?.destroy?.();
+        this.razorCompanion = null;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
@@ -131,6 +138,7 @@ export class PunkoAimingRuntime {
                 }
             }
         }
+        this.razorCompanion?.update?.(delta);
         this.maybeBeginWalkAfterBallsClear();
     }
 
@@ -158,6 +166,43 @@ export class PunkoAimingRuntime {
 
     getBaseY() {
         return PUNKO_BASE_DESIGN_Y + gameConfig.baseAreaOffsetY;
+    }
+
+    getRandomCompanionTargetBlocker() {
+        return this.blockerManager?.getRandomActiveBlockerTarget?.() ?? null;
+    }
+
+    getCompanionTargetPosition(blockerIndex) {
+        return this.blockerManager?.getBlockerCenter?.(blockerIndex) ?? null;
+    }
+
+    applyCompanionDamage(blockerIndex, hitPoint, damage) {
+        return this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
+    }
+
+    spawnRazorCompanionFromPrizeBlock() {
+        if (this.razorCompanion) return;
+        if (!this.scene?.cache?.json?.exists?.("razor-data")) {
+            console.warn("[RazorCompanion] Missing razor-data spine asset; cannot spawn Razor.");
+            return;
+        }
+        const centerX = screenUtils.getDesignCenterX();
+        const slots = [
+            { x: centerX - RAZOR_SLOT_OFFSET_X, y: RAZOR_SLOT_Y + gameConfig.baseAreaOffsetY },
+            { x: centerX + RAZOR_SLOT_OFFSET_X, y: RAZOR_SLOT_Y + gameConfig.baseAreaOffsetY },
+        ];
+        const slot = slots[Math.floor(Math.random() * slots.length)] ?? slots[0];
+        const initialFacingRight = slot.x < centerX;
+        const razorAtlasKey = this.scene?.registry?.get?.("__razorAtlasKey") || "all-atlas";
+        this.razorCompanion = new RazorCompanion(this.scene, {
+            x: slot.x,
+            y: slot.y,
+            initialFacingRight,
+            atlasKey: razorAtlasKey,
+            getRandomTarget: () => this.getRandomCompanionTargetBlocker(),
+            getTargetPosition: (blockerIndex) => this.getCompanionTargetPosition(blockerIndex),
+            onHitDamage: (blockerIndex, hitPoint) => this.applyCompanionDamage(blockerIndex, hitPoint, RAZOR_MISSILE_DAMAGE),
+        });
     }
 
     getAimBlockingSegments() {
@@ -336,7 +381,7 @@ export class PunkoAimingRuntime {
             if (hit.segment.type === "blocker") {
                 const hitResult = this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
                 if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isPrize) {
-                    this.scene.showPrizeBlockBoostersMenu?.();
+                    this.spawnRazorCompanionFromPrizeBlock();
                 }
                 // Timeout is inactivity-based: any blocker hit refreshes it.
                 ball.ageMs = 0;
@@ -459,5 +504,13 @@ export class PunkoAimingRuntime {
 
     clearPendingBaseWalk() {
         this.pendingBaseWalkAfterBallsClear = false;
+    }
+
+    pauseSpineAnimations() {
+        this.razorCompanion?.pauseSpineAnimations?.();
+    }
+
+    resumeSpineAnimations() {
+        this.razorCompanion?.resumeSpineAnimations?.();
     }
 }
