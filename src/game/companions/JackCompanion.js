@@ -246,11 +246,13 @@ export class JackCompanion {
         this.playLockAnimation();
     }
 
-    leaveLockState() {
+    leaveLockState({ playIdle = true } = {}) {
         this.lockTarget = null;
         this.lockTimerMs = 0;
         this.state = "idle";
-        this.playIdleAnimation();
+        if (playIdle) {
+            this.playIdleAnimation();
+        }
         this.clearLineNow();
     }
 
@@ -303,7 +305,9 @@ export class JackCompanion {
         const facingRight = targetPosition.x >= position.x;
         this.setFacing(facingRight);
         const muzzle = this.getMuzzlePosition(facingRight);
-        this.drawLockLine(muzzle, targetPosition);
+        const lockShot = this.getPiercingHits?.(muzzle, targetPosition);
+        const lockEndPoint = lockShot?.targetHitPoint ?? targetPosition;
+        this.drawLockLine(muzzle, lockEndPoint);
 
         this.lockTimerMs += deltaMs;
         if (this.lockTimerMs < this.getCurrentLockDurationMs()) {
@@ -311,7 +315,8 @@ export class JackCompanion {
         }
 
         this.tryShoot();
-        this.leaveLockState();
+        // Preserve shoot animation; tryShoot() already queues idle after attack.
+        this.leaveLockState({ playIdle: false });
         this.nextShotInMs = JACK_SHOT_COOLDOWN_MS;
     }
 

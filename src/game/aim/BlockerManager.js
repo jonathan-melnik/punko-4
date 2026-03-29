@@ -11,6 +11,7 @@ import {
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 11;
+const BLOCKER_SPEED_GAIN_PER_DESTROYED_SHOT_BALL = 0.1;
 
 export class BlockerManager {
     constructor(scene, { topY, getBaseY, blockerGridDefs = DEFAULT_BLOCKER_GRID_DEFS } = {}) {
@@ -28,6 +29,7 @@ export class BlockerManager {
         this.scrollOffsetY = 0;
         this.freezeVisualsUntilMovement = true;
         this.isExternallyPaused = false;
+        this.destroyedShotBallCount = 0;
     }
 
     initialize() {
@@ -53,6 +55,7 @@ export class BlockerManager {
         this.scrollOffsetY = 0;
         this.freezeVisualsUntilMovement = true;
         this.isExternallyPaused = false;
+        this.destroyedShotBallCount = 0;
         this.spawnReadyBlockers();
         this.applyVisualPauseState();
     }
@@ -60,8 +63,9 @@ export class BlockerManager {
     update(deltaMs) {
         const movementConfig = gameConfig.blockersMoveDown;
         if (!movementConfig?.enabled) return { reachedBase: false };
-        const speedPxPerSec = Number(movementConfig.speedPxPerSec);
-        if (!Number.isFinite(speedPxPerSec) || speedPxPerSec <= 0) return { reachedBase: false };
+        const baseSpeedPxPerSec = Number(movementConfig.speedPxPerSec);
+        if (!Number.isFinite(baseSpeedPxPerSec) || baseSpeedPxPerSec <= 0) return { reachedBase: false };
+        const speedPxPerSec = baseSpeedPxPerSec * this.getCurrentMoveSpeedMultiplier();
         const dtSec = Math.max(0, deltaMs / 1000);
         let dy = speedPxPerSec * dtSec;
         if (dy <= 0) return { reachedBase: false };
@@ -168,6 +172,15 @@ export class BlockerManager {
         this.scrollOffsetY = 0;
         this.freezeVisualsUntilMovement = true;
         this.isExternallyPaused = false;
+        this.destroyedShotBallCount = 0;
+    }
+
+    onShotBallDestroyed() {
+        this.destroyedShotBallCount += 1;
+    }
+
+    getCurrentMoveSpeedMultiplier() {
+        return 1 + this.destroyedShotBallCount * BLOCKER_SPEED_GAIN_PER_DESTROYED_SHOT_BALL;
     }
 
     spawnReadyBlockers() {

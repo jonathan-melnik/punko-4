@@ -7,6 +7,7 @@ import { BlockerManager } from "./BlockerManager.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { RazorCompanion } from "../companions/RazorCompanion.js";
 import { JackCompanion } from "../companions/JackCompanion.js";
+import { CardId } from "../../config/enums.js";
 
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
@@ -51,6 +52,7 @@ export class PunkoAimingRuntime {
         this.jackCompanion = null;
         this.companionSlots = null;
         this.nextCompanionSlotIndex = 0;
+        this._onBoostersMenuCardSelected = null;
     }
 
     initialize() {
@@ -61,9 +63,11 @@ export class PunkoAimingRuntime {
             getBaseY: () => this.getBaseY(),
         });
         this.blockerManager.initialize();
+        this.subscribeToBoostersMenuEvents();
     }
 
     destroy() {
+        this.unsubscribeFromBoostersMenuEvents();
         this.stopAiming();
         this.aimLineGraphics?.destroy?.();
         this.aimLineGraphics = null;
@@ -75,9 +79,32 @@ export class PunkoAimingRuntime {
         this.jackCompanion = null;
         this.companionSlots = null;
         this.nextCompanionSlotIndex = 0;
+        this._onBoostersMenuCardSelected = null;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
+    }
+
+    subscribeToBoostersMenuEvents() {
+        if (this._onBoostersMenuCardSelected) {
+            return;
+        }
+        this._onBoostersMenuCardSelected = (cardId) => {
+            if (cardId === CardId.Jack) {
+                this.spawnJackCompanionFromPrizeBlock();
+            } else if (cardId === CardId.Razor) {
+                this.spawnRazorCompanionFromPrizeBlock();
+            }
+        };
+        eventBus.on(events.boostersMenu.cardSelected, this._onBoostersMenuCardSelected);
+    }
+
+    unsubscribeFromBoostersMenuEvents() {
+        if (!this._onBoostersMenuCardSelected) {
+            return;
+        }
+        eventBus.removeListener(events.boostersMenu.cardSelected, this._onBoostersMenuCardSelected);
+        this._onBoostersMenuCardSelected = null;
     }
 
     hasActiveAimBalls() {
@@ -130,8 +157,7 @@ export class PunkoAimingRuntime {
             for (let i = this.aimBalls.length - 1; i >= 0; i--) {
                 const ball = this.aimBalls[i];
                 if (!ball?.circle?.active) {
-                    ball?.trail?.destroy?.();
-                    this.aimBalls.splice(i, 1);
+                    this.destroyAimBallAtIndex(i);
                     continue;
                 }
                 ball.ageMs = (ball.ageMs ?? 0) + delta;
@@ -142,9 +168,7 @@ export class PunkoAimingRuntime {
                     this.updateAimBall(ball, dt);
                 }
                 if (ball.remove) {
-                    ball?.trail?.destroy?.();
-                    ball.circle.destroy();
-                    this.aimBalls.splice(i, 1);
+                    this.destroyAimBallAtIndex(i);
                 }
             }
         }
@@ -255,6 +279,7 @@ export class PunkoAimingRuntime {
         if (len < 0.001) {
             return null;
         }
+        const targetBlockerIndex = Number.isInteger(target?.blockerIndex) ? target.blockerIndex : null;
         const directionX = dx / len;
         const directionY = dy / len;
         const rayDistance = Math.max(screenUtils.getDesignWidth(), screenUtils.getDesignHeight()) * 3;
@@ -288,9 +313,13 @@ export class PunkoAimingRuntime {
         const hits = [...hitsByBlockerIndex.values()]
             .filter(hit => hit.t >= 0 && hit.t <= nearestBoundaryHit.t + 1e-6)
             .sort((a, b) => a.t - b.t);
+        const targetHit = targetBlockerIndex === null
+            ? null
+            : hits.find(hit => hit.blockerIndex === targetBlockerIndex) ?? null;
         return {
             hits,
             endPoint: { x: nearestBoundaryHit.x, y: nearestBoundaryHit.y },
+            targetHitPoint: targetHit?.hitPoint ?? null,
         };
     }
 
@@ -318,7 +347,7 @@ export class PunkoAimingRuntime {
     }
 
     openBoostersFromPrizeBlock() {
-        this.scene?.showPrizeBlockBoostersMenu?.();
+        this.scene?.scheduleBoostersMenuOpenAfterPrizeBlock?.();
     }
 
     handleDestroyedPrizeBlock(prize) {
@@ -642,6 +671,15 @@ export class PunkoAimingRuntime {
         }
         this.aimBalls = [];
         this.pendingBaseWalkAfterBallsClear = false;
+    }
+
+    destroyAimBallAtIndex(ballIndex) {
+        const ball = this.aimBalls[ballIndex];
+        if (!ball) return;
+        ball?.trail?.destroy?.();
+        ball?.circle?.destroy?.();
+        this.aimBalls.splice(ballIndex, 1);
+        this.blockerManager?.onShotBallDestroyed?.();
     }
 
     clearPendingBurstEvents() {

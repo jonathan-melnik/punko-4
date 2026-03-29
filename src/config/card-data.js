@@ -112,6 +112,32 @@ cardData[CardId.Snowball] = {
         { damage: getSpellDamageByLevel(CardId.Snowball, 3), slowStrength: 1, slowDurationMs: 14000 },
     ],
 };
+cardData[CardId.Razor] = {
+    id: CardId.Razor,
+    name: "Razor".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Cuts enemies in half".toUpperCase(),
+    assetKey: "razor-card",
+    levels: [
+        { damage: getSpellDamageByLevel(CardId.Razor, 1), radius: 35 },
+        { damage: getSpellDamageByLevel(CardId.Razor, 2), radius: 45 },
+        { damage: getSpellDamageByLevel(CardId.Razor, 3), radius: 55 },
+    ],
+};
+cardData[CardId.Jack] = {
+    id: CardId.Jack,
+    name: "Jack".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Punches enemies".toUpperCase(),
+    assetKey: "jack-card",
+    levels: [
+        { damage: getSpellDamageByLevel(CardId.Jack, 1), radius: 35 },
+        { damage: getSpellDamageByLevel(CardId.Jack, 2), radius: 45 },
+        { damage: getSpellDamageByLevel(CardId.Jack, 3), radius: 55 },
+    ],
+};
 export { cardData };
 
 /**

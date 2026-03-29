@@ -34,6 +34,7 @@ export default class GameScene extends Phaser.Scene {
     constructor() {
         super({ key: "GameScene" });
         this.BOOSTERS_MENU_LEVEL_UP_DELAY_MS = 800;
+        this.BOOSTERS_MENU_PRIZE_BLOCK_DELAY_MS = 2000;
 
         // Managers
         this.uiManager = null;
@@ -72,6 +73,7 @@ export default class GameScene extends Phaser.Scene {
         this.startDragTutorialCompleted = false;
         this.awaitingFirstInteractionToStartGame = false;
         this.pendingBoostersMenuOpenEvent = null;
+        this.pendingPrizeBlockBoostersMenuOpenEvent = null;
         this.aimingSystem = null;
     }
 
@@ -367,6 +369,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     showPrizeBlockBoostersMenu() {
+        this.clearPendingBoostersMenuOpen();
         if (this.isGameOver || !this.boostersMenu || this.boostersMenu.isVisible) {
             return false;
         }
@@ -396,12 +399,29 @@ export default class GameScene extends Phaser.Scene {
         );
     }
 
-    clearPendingBoostersMenuOpen() {
-        if (!this.pendingBoostersMenuOpenEvent) {
+    scheduleBoostersMenuOpenAfterPrizeBlock() {
+        if (this.pendingPrizeBlockBoostersMenuOpenEvent || this.isGameOver) {
             return;
         }
-        this.pendingBoostersMenuOpenEvent.remove(false);
-        this.pendingBoostersMenuOpenEvent = null;
+
+        this.pendingPrizeBlockBoostersMenuOpenEvent = this.time.delayedCall(
+            this.BOOSTERS_MENU_PRIZE_BLOCK_DELAY_MS,
+            () => {
+                this.pendingPrizeBlockBoostersMenuOpenEvent = null;
+                this.showPrizeBlockBoostersMenu();
+            }
+        );
+    }
+
+    clearPendingBoostersMenuOpen() {
+        if (this.pendingBoostersMenuOpenEvent) {
+            this.pendingBoostersMenuOpenEvent.remove(false);
+            this.pendingBoostersMenuOpenEvent = null;
+        }
+        if (this.pendingPrizeBlockBoostersMenuOpenEvent) {
+            this.pendingPrizeBlockBoostersMenuOpenEvent.remove(false);
+            this.pendingPrizeBlockBoostersMenuOpenEvent = null;
+        }
     }
 
     startPunkoDragTutorial() {

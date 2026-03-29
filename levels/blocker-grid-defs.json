@@ -1,7 +1,31 @@
 [
   {
+    "col": 0,
+    "row": -10,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "health": 9,
+    "shapeId": "l_4_r0"
+  },
+  {
     "col": 5,
-    "row": -7,
+    "row": -9,
     "cells": [
       [
         0,
@@ -16,33 +40,76 @@
         1
       ]
     ],
-    "health": 10,
+    "health": 7,
+    "shapeId": "corner_r1"
+  },
+  {
+    "col": 2,
+    "row": -6,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "health": 12,
+    "shapeId": "row_4"
+  },
+  {
+    "col": 0,
+    "row": -4,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "health": 9,
+    "shapeId": "corner_r0"
+  },
+  {
+    "col": 5,
+    "row": -4,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "health": 8,
     "shapeId": "corner_r1"
   },
   {
     "col": 1,
     "row": -1,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        1
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 5,
-    "prize": "razor",
-    "shapeId": "corner_r2"
-  },
-  {
-    "col": 3,
-    "row": 3,
     "cells": [
       [
         0,
@@ -61,13 +128,48 @@
         1
       ]
     ],
-    "health": 3,
-    "prize": "jack",
+    "health": 6,
     "shapeId": "t_16"
   },
   {
-    "col": 4,
-    "row": 6,
+    "col": 5,
+    "row": 1,
+    "cells": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "health": 5,
+    "shapeId": "corner_r3"
+  },
+  {
+    "col": 1,
+    "row": 3,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 4,
+    "shapeId": "row_2"
+  },
+  {
+    "col": 5,
+    "row": 4,
     "cells": [
       [
         0,
@@ -76,17 +178,46 @@
       [
         0,
         1
-      ],
+      ]
+    ],
+    "health": 3,
+    "shapeId": "col_2"
+  },
+  {
+    "col": 1,
+    "row": 6,
+    "cells": [
       [
         0,
-        2
+        0
       ],
       [
         1,
-        2
+        0
+      ],
+      [
+        2,
+        0
       ]
     ],
-    "health": 4,
-    "shapeId": "l_4_r0"
+    "health": 2,
+    "shapeId": "row_3"
+  },
+  {
+    "col": 4,
+    "row": 7,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 1,
+    "prize": "boosters",
+    "shapeId": "row_2"
   }
 ]

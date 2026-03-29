@@ -6,6 +6,10 @@ export class AssetManager {
     constructor(scene) {
         this.scene = scene;
         this._textureAtlasKeys = null;
+        this._textureAtlasSpecs = [
+            { jsonPath: getSkinAssetPath("spritesheets/textures.json"), keyPrefix: `${getSkinAssetPath("spritesheets/textures.json")}::` },
+            { jsonPath: getSkinAssetPath("spritesheets-punko-2/textures.json"), keyPrefix: `${getSkinAssetPath("spritesheets-punko-2/textures.json")}::` },
+        ];
         // Initialize sound manager with the scene
         soundManager.initialize(scene);
     }
@@ -16,23 +20,22 @@ export class AssetManager {
      */
     getTextureAtlasKeys() {
         if (this._textureAtlasKeys) return this._textureAtlasKeys;
-        const jsonPath = getSkinAssetPath("spritesheets/textures.json");
-        const asset = typeof window !== "undefined" && window.assets && window.assets[jsonPath];
-        if (!asset || !asset.data) {
-            this._textureAtlasKeys = [];
-            return this._textureAtlasKeys;
-        }
-        try {
-            const jsonData = JSON.parse(atob(asset.data));
-            const textures = jsonData.textures || [];
-            this._textureAtlasKeys = textures.map((tex, i) =>
-                `${i}-${tex.image}`
-            );
-            return this._textureAtlasKeys;
-        } catch {
-            this._textureAtlasKeys = [];
-            return this._textureAtlasKeys;
-        }
+        const keys = [];
+        this._textureAtlasSpecs.forEach(({ jsonPath, keyPrefix }) => {
+            const asset = typeof window !== "undefined" && window.assets && window.assets[jsonPath];
+            if (!asset?.data) return;
+            try {
+                const jsonData = JSON.parse(atob(asset.data));
+                const textures = jsonData.textures || [];
+                textures.forEach((tex, i) => {
+                    keys.push(`${keyPrefix}${i}-${tex.image}`);
+                });
+            } catch {
+                // Ignore malformed atlas and continue with others.
+            }
+        });
+        this._textureAtlasKeys = keys;
+        return this._textureAtlasKeys;
     }
 
     /**
@@ -75,7 +78,13 @@ export class AssetManager {
 
         // Load sprite sheet atlas (TexturePacker format with multiple texture sheets)
         // Use custom loader that handles multi-texture format from base64. Atlas keys are derived from the JSON (index + image name).
-        this.scene.load.texturePackerAtlas64(getSkinAssetPath("spritesheets/textures.json"));
+        this._textureAtlasSpecs.forEach(({ jsonPath, keyPrefix }) => {
+            const atlasAsset = typeof window !== "undefined" ? window?.assets?.[jsonPath] : null;
+            if (!atlasAsset?.data) {
+                return;
+            }
+            this.scene.load.texturePackerAtlas64(jsonPath, keyPrefix);
+        });
 
         // All these assets are now loaded from the textures-atlas sprite sheet
         // Individual loads removed - they're in the atlas

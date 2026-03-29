@@ -718,8 +718,15 @@ export class BoostersMenu {
             this.resolveSelection = null;
         }
 
+        // Emit selected-card event for all boosters picks, including prize-block picks
+        // where applySelectionEffects is false. Companion unlocks listen to this signal.
+        eventBus.emit(events.boostersMenu.cardSelected, cardId, {
+            starCount: selectedStarCount,
+            applySelectionEffects: this.applySelectionEffects,
+            treasurePick: this.isTreasurePick,
+        });
+
         if (this.applySelectionEffects) {
-            eventBus.emit(events.boostersMenu.cardSelected, cardId, { starCount: selectedStarCount });
             eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
         }
 
