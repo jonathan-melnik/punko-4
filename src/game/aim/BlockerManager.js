@@ -19,7 +19,7 @@ const GRID_ROWS = 11;
  * Optional `shapeId` (`BlockerShapeId`) if you need to override fingerprinting (rare).
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    { col: 2, row: 9, cells: getBlockerCatalogCells(BlockerShapeId.ROW_2), health: 10, prize: "razor" },
+    // { col: 2, row: 9, cells: getBlockerCatalogCells(BlockerShapeId.ROW_2), health: 10, prize: "razor" },
     { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2), health: 2 },
     { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2), health: 3 },
     { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2), health: 4 },
