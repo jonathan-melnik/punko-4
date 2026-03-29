@@ -71,6 +71,7 @@ export class AssetManager {
     preload() {
         this.scene.registry?.set?.("__razorAtlasKey", null);
         this.scene.registry?.set?.("__companionsAtlasKey", null);
+        this.scene.registry?.set?.("__lootboxAtlasKey", null);
 
         // Load sprite sheet atlas (TexturePacker format with multiple texture sheets)
         // Use custom loader that handles multi-texture format from base64. Atlas keys are derived from the JSON (index + image name).
@@ -147,6 +148,19 @@ export class AssetManager {
             }
         } else {
             console.warn("[AssetManager] Missing Jack spine JSON. Jack companion is disabled.");
+        }
+        const lootboxJsonPath = getSkinAssetPath("spine/Lootbox.json");
+        const lootboxAtlasPath = getSkinAssetPath("spine/Lootbox.atlas");
+        const lootboxJsonAsset = typeof window !== "undefined" ? window?.assets?.[lootboxJsonPath] : null;
+        const lootboxAtlasAsset = typeof window !== "undefined" ? window?.assets?.[lootboxAtlasPath] : null;
+        if (lootboxJsonAsset?.data && lootboxAtlasAsset?.data) {
+            this.scene.load.spineJson64("lootbox-data", lootboxJsonPath);
+            this.scene.load.spineAtlas64("lootbox-atlas", lootboxAtlasPath, false);
+            this.scene.registry?.set?.("__lootboxAtlasKey", "lootbox-atlas");
+        } else {
+            console.warn(
+                `[AssetManager] Missing Lootbox spine assets at "${lootboxJsonPath}" / "${lootboxAtlasPath}". Prize lootbox visuals are disabled.`,
+            );
         }
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
         this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));

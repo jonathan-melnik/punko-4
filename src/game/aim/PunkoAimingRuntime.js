@@ -656,11 +656,13 @@ export class PunkoAimingRuntime {
     }
 
     pauseSpineAnimations() {
+        this.blockerManager?.pauseSpineAnimations?.();
         this.razorCompanion?.pauseSpineAnimations?.();
         this.jackCompanion?.pauseSpineAnimations?.();
     }
 
     resumeSpineAnimations() {
+        this.blockerManager?.resumeSpineAnimations?.();
         this.razorCompanion?.resumeSpineAnimations?.();
         this.jackCompanion?.resumeSpineAnimations?.();
     }

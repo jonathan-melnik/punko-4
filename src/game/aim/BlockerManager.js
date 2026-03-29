@@ -19,7 +19,7 @@ const GRID_ROWS = 11;
  * Optional `shapeId` (`BlockerShapeId`) if you need to override fingerprinting (rare).
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1), health: 1, prize: "razor" },
+    { col: 2, row: 9, cells: getBlockerCatalogCells(BlockerShapeId.ROW_2), health: 10, prize: "razor" },
     { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2), health: 2 },
     { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2), health: 3 },
     { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2), health: 4 },
@@ -43,6 +43,8 @@ export class BlockerManager {
         this.blockers = [];
         this.pendingSpawnEntries = [];
         this.scrollOffsetY = 0;
+        this.freezeVisualsUntilMovement = true;
+        this.isExternallyPaused = false;
     }
 
     initialize() {
@@ -66,7 +68,10 @@ export class BlockerManager {
             };
         });
         this.scrollOffsetY = 0;
+        this.freezeVisualsUntilMovement = true;
+        this.isExternallyPaused = false;
         this.spawnReadyBlockers();
+        this.applyVisualPauseState();
     }
 
     update(deltaMs) {
@@ -96,6 +101,10 @@ export class BlockerManager {
             blocker?.translateBy?.(dy);
         }
         if (dy > 0) {
+            if (this.freezeVisualsUntilMovement) {
+                this.freezeVisualsUntilMovement = false;
+                this.applyVisualPauseState();
+            }
             this.scrollOffsetY += dy;
             this.spawnReadyBlockers();
         }
@@ -162,6 +171,8 @@ export class BlockerManager {
         this.blockers = [];
         this.pendingSpawnEntries = [];
         this.scrollOffsetY = 0;
+        this.freezeVisualsUntilMovement = true;
+        this.isExternallyPaused = false;
     }
 
     spawnReadyBlockers() {
@@ -202,7 +213,37 @@ export class BlockerManager {
         if (this.scrollOffsetY > 0) {
             blocker.translateBy(this.scrollOffsetY);
         }
+        if (this.shouldPauseVisuals()) {
+            blocker.pauseSpineAnimations?.();
+        } else {
+            blocker.resumeSpineAnimations?.();
+        }
         return blocker;
+    }
+
+    shouldPauseVisuals() {
+        return this.freezeVisualsUntilMovement || this.isExternallyPaused;
+    }
+
+    applyVisualPauseState() {
+        const shouldPause = this.shouldPauseVisuals();
+        for (const blocker of this.blockers) {
+            if (shouldPause) {
+                blocker?.pauseSpineAnimations?.();
+            } else {
+                blocker?.resumeSpineAnimations?.();
+            }
+        }
+    }
+
+    pauseSpineAnimations() {
+        this.isExternallyPaused = true;
+        this.applyVisualPauseState();
+    }
+
+    resumeSpineAnimations() {
+        this.isExternallyPaused = false;
+        this.applyVisualPauseState();
     }
 
     getCellRectFromGridCoords(col, row) {

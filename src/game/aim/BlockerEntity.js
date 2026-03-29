@@ -1,6 +1,7 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { gameConfig } from "../../config/game-config.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
+import { BlockerPrizeVisual } from "./BlockerPrizeVisual.js";
 import { getPrimaryBoundaryLoopFromSegments } from "./blocker-shapes.js";
 import {
     BlockerShapeId,
@@ -271,6 +272,9 @@ export class BlockerEntity {
     }
 
     createZombieStack() {
+        if (this.isPrize) {
+            if (this.createPrizeVisual()) return;
+        }
         const zombieCount = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
         if (zombieCount <= 0) return;
         const positions = getZombieWorldPositions({
@@ -288,6 +292,28 @@ export class BlockerEntity {
             });
             this.zombies.push(zombie);
         }
+    }
+
+    createPrizeVisual() {
+        const atlasKey = this.getLootboxAtlasKey();
+        if (!this.scene?.cache?.json?.exists?.("lootbox-data") || !atlasKey) {
+            return false;
+        }
+        const center = {
+            x: this.rect.x + this.rect.width / 2,
+            y: this.rect.y + this.rect.height / 2,
+        };
+        const lootbox = new BlockerPrizeVisual(this.scene, {
+            x: center.x,
+            y: center.y,
+            atlasKey,
+        });
+        this.zombies.push(lootbox);
+        return true;
+    }
+
+    getLootboxAtlasKey() {
+        return this.scene?.registry?.get?.("__lootboxAtlasKey") || null;
     }
 
     /** Drops zombie visuals until count matches health ratio (may remove several in one hit). */
@@ -463,5 +489,21 @@ export class BlockerEntity {
             zombie?.destroy?.();
         }
         this.zombies = [];
+    }
+
+    pauseSpineAnimations() {
+        for (const visual of this.zombies) {
+            if (visual?.spine?.animationState) {
+                visual.spine.animationState.timeScale = 0;
+            }
+        }
+    }
+
+    resumeSpineAnimations() {
+        for (const visual of this.zombies) {
+            if (visual?.spine?.animationState) {
+                visual.spine.animationState.timeScale = 1;
+            }
+        }
     }
 }
