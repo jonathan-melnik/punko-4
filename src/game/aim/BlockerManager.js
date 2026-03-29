@@ -2,7 +2,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { gameConfig } from "../../config/game-config.js";
 import { MapGrid } from "./MapGrid.js";
 import { BlockerEntity } from "./BlockerEntity.js";
-import { BlockerShapeId, getBlockerCatalogCells } from "./blocker-shape-catalog.js";
+import DEFAULT_BLOCKER_GRID_DEFS from "./BlockerDefinition.js";
 import {
     expandBlockerCells,
     toAbsoluteOccupiedCells,
@@ -11,23 +11,6 @@ import {
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 11;
-
-/**
- * Blocker placement on the aim grid (`col`/`row` = anchor cell, 0-based).
- * Each def: `{ col, row, cells, health, prize? }` where `cells` is from the shape catalog (`getBlockerCatalogCells`).
- * `prize` can be: `"boosters" | "jack" | "razor"`.
- * Optional `shapeId` (`BlockerShapeId`) if you need to override fingerprinting (rare).
- */
-const DEFAULT_BLOCKER_GRID_DEFS = [
-    // { col: 2, row: 9, cells: getBlockerCatalogCells(BlockerShapeId.ROW_2), health: 10, prize: "razor" },
-    { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2), health: 2 },
-    { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2), health: 3 },
-    { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2), health: 4 },
-    // Deferred spawns: negative rows are created once accumulated downward scroll reaches them.
-    { col: 4, row: -1, cells: getBlockerCatalogCells(BlockerShapeId.ROW_3), health: 5 },
-    { col: 0, row: -2, cells: getBlockerCatalogCells(BlockerShapeId.L_4_R0), health: 8 },
-    { col: 5, row: -3, cells: getBlockerCatalogCells(BlockerShapeId.CORNER_R2), health: 10 },
-];
 
 export class BlockerManager {
     constructor(scene, { topY, getBaseY, blockerGridDefs = DEFAULT_BLOCKER_GRID_DEFS } = {}) {

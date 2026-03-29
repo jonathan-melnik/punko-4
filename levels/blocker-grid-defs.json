@@ -1,5 +1,46 @@
 [
   {
+    "col": 5,
+    "row": -7,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "health": 10,
+    "shapeId": "corner_r1"
+  },
+  {
+    "col": 1,
+    "row": -1,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 5,
+    "prize": "razor",
+    "shapeId": "corner_r2"
+  },
+  {
     "col": 3,
     "row": 3,
     "cells": [
@@ -20,7 +61,8 @@
         1
       ]
     ],
-    "health": 1,
+    "health": 3,
+    "prize": "jack",
     "shapeId": "t_16"
   },
   {
@@ -44,7 +86,7 @@
         2
       ]
     ],
-    "health": 1,
+    "health": 4,
     "shapeId": "l_4_r0"
   }
 ]
