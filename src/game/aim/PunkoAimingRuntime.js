@@ -31,6 +31,7 @@ const RAZOR_SLOT_OFFSET_X = 100;
 const RAZOR_SLOT_Y = 557;
 const RAZOR_MISSILE_DAMAGE = 2;
 const JACK_SHOT_DAMAGE = 1;
+const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -171,7 +172,9 @@ export class PunkoAimingRuntime {
             return;
         }
         this.pendingBaseWalkAfterBallsClear = false;
-        this.scene.punko?.beginWalkToRandomBasePosition?.();
+        this.scene.punko?.beginWalkToRandomBasePosition?.({
+            blockedXIntervals: this.getPunkoCompanionBlockedXIntervals(),
+        });
     }
 
     getBaseY() {
@@ -317,6 +320,23 @@ export class PunkoAimingRuntime {
     spawnCompanionsFromPrizeBlock() {
         this.spawnRazorCompanionFromPrizeBlock();
         this.spawnJackCompanionFromPrizeBlock();
+    }
+
+    getPunkoCompanionBlockedXIntervals() {
+        const intervals = [];
+        const addCompanionInterval = (companion) => {
+            if (!companion?.spine?.active) return;
+            const position = companion.getPosition?.();
+            const x = Number(position?.x);
+            if (!Number.isFinite(x)) return;
+            intervals.push({
+                minX: x - COMPANION_PUNKO_EXCLUSION_RADIUS_PX,
+                maxX: x + COMPANION_PUNKO_EXCLUSION_RADIUS_PX,
+            });
+        };
+        addCompanionInterval(this.razorCompanion);
+        addCompanionInterval(this.jackCompanion);
+        return intervals;
     }
 
     getAimBlockingSegments() {

@@ -158,19 +158,121 @@ export class Punko {
         return this.walkTargetX !== null;
     }
 
+    normalizeBlockedXIntervals(blockedXIntervals, minX, maxX) {
+        if (!Array.isArray(blockedXIntervals) || blockedXIntervals.length === 0) {
+            return [];
+        }
+        const normalized = blockedXIntervals
+            .map((interval) => {
+                const rawStart = Number(interval?.minX);
+                const rawEnd = Number(interval?.maxX);
+                if (!Number.isFinite(rawStart) || !Number.isFinite(rawEnd)) return null;
+                const start = Math.max(minX, Math.min(maxX, Math.min(rawStart, rawEnd)));
+                const end = Math.max(minX, Math.min(maxX, Math.max(rawStart, rawEnd)));
+                if (end <= start) return null;
+                return { minX: start, maxX: end };
+            })
+            .filter(Boolean)
+            .sort((a, b) => a.minX - b.minX);
+        if (normalized.length === 0) {
+            return [];
+        }
+        const merged = [normalized[0]];
+        for (let i = 1; i < normalized.length; i++) {
+            const current = normalized[i];
+            const last = merged[merged.length - 1];
+            if (current.minX <= last.maxX) {
+                last.maxX = Math.max(last.maxX, current.maxX);
+            } else {
+                merged.push(current);
+            }
+        }
+        return merged;
+    }
+
+    getAllowedWalkSegments(minX, maxX, blockedXIntervals) {
+        const blocked = this.normalizeBlockedXIntervals(blockedXIntervals, minX, maxX);
+        if (blocked.length === 0) {
+            return [{ minX, maxX }];
+        }
+        const segments = [];
+        let cursor = minX;
+        for (const interval of blocked) {
+            if (interval.minX > cursor) {
+                segments.push({ minX: cursor, maxX: interval.minX });
+            }
+            cursor = Math.max(cursor, interval.maxX);
+        }
+        if (cursor < maxX) {
+            segments.push({ minX: cursor, maxX });
+        }
+        return segments.filter(segment => segment.maxX > segment.minX);
+    }
+
+    pickRandomXFromSegments(segments) {
+        if (!Array.isArray(segments) || segments.length === 0) {
+            return null;
+        }
+        const totalLength = segments.reduce((sum, segment) => sum + Math.max(0, segment.maxX - segment.minX), 0);
+        if (totalLength <= 0) {
+            return null;
+        }
+        let cursor = Math.random() * totalLength;
+        for (const segment of segments) {
+            const length = Math.max(0, segment.maxX - segment.minX);
+            if (cursor <= length) {
+                return segment.minX + cursor;
+            }
+            cursor -= length;
+        }
+        const fallback = segments[segments.length - 1];
+        return fallback.maxX;
+    }
+
+    getFarthestAllowedXFrom(currentX, segments) {
+        if (!Array.isArray(segments) || segments.length === 0) {
+            return null;
+        }
+        let bestX = null;
+        let bestDistance = -1;
+        for (const segment of segments) {
+            for (const candidate of [segment.minX, segment.maxX]) {
+                const distance = Math.abs(candidate - currentX);
+                if (distance > bestDistance) {
+                    bestDistance = distance;
+                    bestX = candidate;
+                }
+            }
+        }
+        return bestX;
+    }
+
     /**
      * Walk smoothly to a random X along the base (design space). No-op if already there.
      */
-    beginWalkToRandomBasePosition() {
+    beginWalkToRandomBasePosition(options = {}) {
         if (!this.spine || this.isDead) return;
         const w = screenUtils.getDesignWidth();
         const pad = this.baseWalkEdgePaddingPx;
         const minX = pad;
         const maxX = Math.max(pad, w - pad);
-        let targetX = minX + Math.random() * (maxX - minX);
+        const allowedSegments = this.getAllowedWalkSegments(minX, maxX, options.blockedXIntervals);
+        if (allowedSegments.length === 0) {
+            return;
+        }
+        let targetX = this.pickRandomXFromSegments(allowedSegments);
+        if (!Number.isFinite(targetX)) {
+            return;
+        }
         const currentX = this.spine.x;
         if (Math.abs(targetX - currentX) < 4) {
-            targetX = currentX < w * 0.5 ? maxX : minX;
+            const fallbackTarget = this.getFarthestAllowedXFrom(currentX, allowedSegments);
+            if (Number.isFinite(fallbackTarget)) {
+                targetX = fallbackTarget;
+            }
+        }
+        if (Math.abs(targetX - currentX) < 0.5) {
+            return;
         }
         this.walkTargetX = targetX;
         this.setFacingDirection(targetX > currentX);
