@@ -5,6 +5,7 @@
  *
  * Named footprints and zombie layouts live in `blocker-shape-catalog.js` (`BLOCKER_SHAPE_CATALOG`).
  */
+const BOUNDARY_KEY_PRECISION = 1e-4;
 
 /**
  * Translate so min(dc), min(dr) is 0,0 then sort lexicographically.
@@ -124,7 +125,8 @@ export function getOccupiedCellsBoundarySegments(grid, absoluteCells) {
 export function getPrimaryBoundaryLoopFromSegments(segments) {
     if (!Array.isArray(segments) || segments.length === 0) return [];
 
-    const vertexKey = (p) => `${p.x},${p.y}`;
+    const quantize = (value) => Math.round(value / BOUNDARY_KEY_PRECISION) * BOUNDARY_KEY_PRECISION;
+    const vertexKey = (p) => `${quantize(p.x)},${quantize(p.y)}`;
     const edgeKey = (aKey, bKey) => (aKey < bKey ? `${aKey}|${bKey}` : `${bKey}|${aKey}`);
     const parseKey = (key) => {
         const [x, y] = key.split(",").map(Number);
