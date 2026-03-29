@@ -366,6 +366,18 @@ export default class GameScene extends Phaser.Scene {
         return false;
     }
 
+    showPrizeBlockBoostersMenu() {
+        if (this.isGameOver || !this.boostersMenu || this.boostersMenu.isVisible) {
+            return false;
+        }
+        this.completePunkoDragTutorial();
+        this.boostersMenu.show(null, {
+            treasurePick: true,
+            applySelectionEffects: false,
+        });
+        return true;
+    }
+
     scheduleBoostersMenuOpenAfterLevelUp() {
         if (this.pendingBoostersMenuOpenEvent || this.isGameOver) {
             return;

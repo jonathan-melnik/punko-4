@@ -334,7 +334,10 @@ export class PunkoAimingRuntime {
             }
 
             if (hit.segment.type === "blocker") {
-                this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
+                const hitResult = this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
+                if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isPrize) {
+                    this.scene.showPrizeBlockBoostersMenu?.();
+                }
                 // Timeout is inactivity-based: any blocker hit refreshes it.
                 ball.ageMs = 0;
             }

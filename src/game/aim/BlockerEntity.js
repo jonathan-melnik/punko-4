@@ -11,9 +11,11 @@ import {
 } from "./blocker-shape-catalog.js";
 
 const BLOCKER_BASE_COLOR = 0x40ff00;
+const PRIZE_BLOCKER_BASE_COLOR = 0xff8c00;
 const BLOCKER_FILL_ALPHA = 0.3;
 const BLOCKER_STROKE_ALPHA = 0.8;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
+const PRIZE_BLOCKER_HIT_COLOR = 0xffb347;
 const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
 const BLOCKER_STROKE_WIDTH = 2;
@@ -35,7 +37,7 @@ function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
 }
 
 export class BlockerEntity {
-    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId }) {
+    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId, isPrize = false }) {
         this.scene = scene;
         this.rect = rect;
         this.cellRects = cellRects;
@@ -43,6 +45,7 @@ export class BlockerEntity {
         this.shapeId = shapeId ?? null;
         this.boundarySegments = boundarySegments;
         this.index = index;
+        this.isPrize = isPrize === true;
         this.health = Math.max(1, Math.floor(Number(health) || 1));
         this.maxHealth = this.health;
         this.destroyed = false;
@@ -73,7 +76,15 @@ export class BlockerEntity {
         });
         shape.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
         this.cellShapes.push(shape);
-        this.renderBlockerShape(BLOCKER_BASE_COLOR, BLOCKER_FILL_ALPHA, BLOCKER_BASE_COLOR, BLOCKER_STROKE_ALPHA);
+        this.renderBlockerShape(this.getBaseColor(), BLOCKER_FILL_ALPHA, this.getBaseColor(), BLOCKER_STROKE_ALPHA);
+    }
+
+    getBaseColor() {
+        return this.isPrize ? PRIZE_BLOCKER_BASE_COLOR : BLOCKER_BASE_COLOR;
+    }
+
+    getHitColor() {
+        return this.isPrize ? PRIZE_BLOCKER_HIT_COLOR : BLOCKER_HIT_COLOR;
     }
 
     computeCornerRadius() {
@@ -341,7 +352,7 @@ export class BlockerEntity {
     applyHit(hitPoint) {
         void hitPoint;
         if (this.destroyed || this.health <= 0) {
-            return { destroyed: this.destroyed, damaged: false };
+            return { destroyed: this.destroyed, damaged: false, isPrize: this.isPrize };
         }
         this.health = Math.max(0, this.health - 1);
         this.updateHealthLabel();
@@ -354,10 +365,10 @@ export class BlockerEntity {
                 this.healthText = null;
                 this.hitTween = null;
             });
-            return { destroyed: true, damaged: true };
+            return { destroyed: true, damaged: true, isPrize: this.isPrize };
         }
         this.animateHit();
-        return { destroyed: false, damaged: true };
+        return { destroyed: false, damaged: true, isPrize: this.isPrize };
     }
 
     destroyCellShapes() {
@@ -388,7 +399,7 @@ export class BlockerEntity {
             ease: "Quad.easeOut",
             yoyo: true,
             onUpdate: () => {
-                const color = this.lerpHexColor(BLOCKER_BASE_COLOR, BLOCKER_HIT_COLOR, colorState.t);
+                const color = this.lerpHexColor(this.getBaseColor(), this.getHitColor(), colorState.t);
                 for (const shape of shapes) {
                     if (shape.active) {
                         this.renderBlockerShape(color, BLOCKER_FILL_ALPHA, color, BLOCKER_STROKE_ALPHA);
@@ -400,9 +411,9 @@ export class BlockerEntity {
                     if (shape.active) {
                         shape.setScale(1, 1);
                         this.renderBlockerShape(
-                            BLOCKER_BASE_COLOR,
+                            this.getBaseColor(),
                             BLOCKER_FILL_ALPHA,
-                            BLOCKER_BASE_COLOR,
+                            this.getBaseColor(),
                             BLOCKER_STROKE_ALPHA,
                         );
                     }

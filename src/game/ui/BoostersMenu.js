@@ -22,6 +22,7 @@ export class BoostersMenu {
         this.scene = scene;
         this.isVisible = false;
         this.isTreasurePick = false;
+        this.applySelectionEffects = true;
         this.boosterCardPickCount = 0;
 
         // UI elements
@@ -195,6 +196,7 @@ export class BoostersMenu {
         }
 
         this.isTreasurePick = options.treasurePick === true;
+        this.applySelectionEffects = options.applySelectionEffects !== false;
 
         let idsToShow;
         if (cardIds === null) {
@@ -669,20 +671,22 @@ export class BoostersMenu {
 
         const selectedStarCount = gameState.getNextCardLevel(cardId);
 
-        this.boosterCardPickCount += 1;
-
         let leveledUp = false;
-        if (!gameState.inventoryCardIds.includes(cardId)) {
-            gameState.addCardToInventory(cardId);
-        } else {
-            leveledUp = gameState.levelUpCard(cardId);
-        }
+        if (this.applySelectionEffects) {
+            this.boosterCardPickCount += 1;
 
-        if (!this.isTreasurePick) {
-            const manaCost = getCardManaCost(cardId);
-            const manaMeter = this.scene.uiManager?.manaMeter;
-            if (manaMeter) {
-                manaMeter.consumeMana(manaCost);
+            if (!gameState.inventoryCardIds.includes(cardId)) {
+                gameState.addCardToInventory(cardId);
+            } else {
+                leveledUp = gameState.levelUpCard(cardId);
+            }
+
+            if (!this.isTreasurePick) {
+                const manaCost = getCardManaCost(cardId);
+                const manaMeter = this.scene.uiManager?.manaMeter;
+                if (manaMeter) {
+                    manaMeter.consumeMana(manaCost);
+                }
             }
         }
 
@@ -695,6 +699,8 @@ export class BoostersMenu {
         }
 
         if (
+            this.applySelectionEffects
+            &&
             versionsConfig.autoLevelPunkoOnBoosterPick
             && cardId !== CardId.Punko
             && !gameState.isCardAtMaxLevel(CardId.Punko)
@@ -712,10 +718,12 @@ export class BoostersMenu {
             this.resolveSelection = null;
         }
 
-        eventBus.emit(events.boostersMenu.cardSelected, cardId, { starCount: selectedStarCount });
-        eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
+        if (this.applySelectionEffects) {
+            eventBus.emit(events.boostersMenu.cardSelected, cardId, { starCount: selectedStarCount });
+            eventBus.emit(events.cardDragManager.cardUsed, cardId, null);
+        }
 
-        if (this.shouldOpenStoreOnConfiguredBoosterPick()) {
+        if (this.applySelectionEffects && this.shouldOpenStoreOnConfiguredBoosterPick()) {
             openStoreLink();
         } else {
             soundManager.playSound("sfx/click-boosters-menu-1")
