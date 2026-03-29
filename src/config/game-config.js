@@ -61,8 +61,14 @@ let gameConfig = {
     disableEnemySpawning: true,
     // When enabled, blockers and their zombie stacks drift downward continuously.
     blockersMoveDown: {
-        enabled: false,
+        enabled: true,
         speedPxPerSec: 10,
+    },
+    // Zombie death behavior for blocker damage:
+    // - true: zombies die progressively as blocker health drops
+    // - false: zombies stay alive until blocker health reaches 0
+    blockerZombieDeaths: {
+        killOnAnyBlockerHealthLoss: false,
     },
     // Mana cost for using cards
     cardManaCost: 2,

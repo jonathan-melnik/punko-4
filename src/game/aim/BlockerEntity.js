@@ -1,4 +1,5 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
+import { gameConfig } from "../../config/game-config.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
 import { getPrimaryBoundaryLoopFromSegments } from "./blocker-shapes.js";
 import {
@@ -269,6 +270,10 @@ export class BlockerEntity {
 
     /** Drops zombie visuals until count matches health ratio (may remove several in one hit). */
     syncZombiesToHealth() {
+        const killZombiesOnAnyHealthLoss = gameConfig.blockerZombieDeaths?.killOnAnyBlockerHealthLoss !== false;
+        if (!killZombiesOnAnyHealthLoss && this.health > 0) {
+            return;
+        }
         const target = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
         while (true) {
             const active = this.zombies.filter(z => z && !z.destroyed && !z.isDying);
