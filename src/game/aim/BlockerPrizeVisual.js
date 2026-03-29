@@ -5,18 +5,26 @@ const DEFAULT_DIE_DURATION_MS = 600;
 const PREFERRED_SKINS = ["Legandary", "Legendary"];
 
 export class BlockerPrizeVisual {
-    constructor(scene, { x, y, skeletonKey = "lootbox-data", atlasKey = "lootbox-atlas" }) {
+    constructor(scene, { x, y, skeletonKey = "lootbox-data", atlasKey = "lootbox-atlas", facingRight = false }) {
         this.scene = scene;
+        this.isFacingRight = Boolean(facingRight);
         this.isDying = false;
         this.destroyed = false;
         this.destroyEvent = null;
+        this.baseScale = DEFAULT_SCALE;
         const enemyLayer = this.scene.enemyLayer;
         this.spine = this.scene.spineManager.createSpine(x, y + 10, skeletonKey, atlasKey, "walk", true, {
             parent: enemyLayer,
         });
-        this.spine.setScale(DEFAULT_SCALE);
+        this.setFacingDirection(this.isFacingRight);
         this.spine.setDepth(WORLD_DEPTH.ENEMY_LAYER + 0.1);
         this.applyPreferredSkin();
+    }
+
+    setFacingDirection(facingRight) {
+        if (!this.spine) return;
+        this.isFacingRight = Boolean(facingRight);
+        this.spine.setScale(this.isFacingRight ? -this.baseScale : this.baseScale, this.baseScale);
     }
 
     applyPreferredSkin() {

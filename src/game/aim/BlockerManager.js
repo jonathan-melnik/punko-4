@@ -86,6 +86,7 @@ export class BlockerManager {
         let reachedBase = false;
         for (const blocker of this.blockers) {
             if (!blocker || blocker.destroyed || blocker.health <= 0) continue;
+            if (blocker.isPrize) continue;
             const remainingToBase = baseY - blocker.getBottomY();
             if (remainingToBase <= 0) {
                 reachedBase = true;
@@ -100,6 +101,7 @@ export class BlockerManager {
         for (const blocker of this.blockers) {
             blocker?.translateBy?.(dy);
         }
+        this.consumePrizeBlockersAtBase(baseY);
         if (dy > 0) {
             if (this.freezeVisualsUntilMovement) {
                 this.freezeVisualsUntilMovement = false;
@@ -109,6 +111,16 @@ export class BlockerManager {
             this.spawnReadyBlockers();
         }
         return { reachedBase };
+    }
+
+    consumePrizeBlockersAtBase(baseY) {
+        if (!Number.isFinite(baseY)) return;
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.isPrize) continue;
+            if (blocker.getBottomY() >= baseY) {
+                blocker.destroy();
+            }
+        }
     }
 
     getCollisionSegments() {

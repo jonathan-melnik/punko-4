@@ -9,19 +9,27 @@ const ZOMBIE_TYPE_CONFIG = {
 const DEFAULT_DIE_DURATION_MS = 600;
 
 export class BlockerZombieVisual {
-    constructor(scene, { x, y, type }) {
+    constructor(scene, { x, y, type, facingRight = false }) {
         this.scene = scene;
         this.type = type;
+        this.isFacingRight = Boolean(facingRight);
         this.isDying = false;
         this.destroyed = false;
         this.destroyEvent = null;
         const config = ZOMBIE_TYPE_CONFIG[type] ?? ZOMBIE_TYPE_CONFIG.M;
+        this.baseScale = config.scale;
         const enemyLayer = this.scene.enemyLayer;
         this.spine = this.scene.spineManager.createSpine(x, y, config.skeletonKey, "all-atlas", "walk", true, {
             parent: enemyLayer,
         });
-        this.spine.setScale(config.scale);
+        this.setFacingDirection(this.isFacingRight);
         this.spine.skeleton.setSkinByName("color");
+    }
+
+    setFacingDirection(facingRight) {
+        if (!this.spine) return;
+        this.isFacingRight = Boolean(facingRight);
+        this.spine.setScale(this.isFacingRight ? -this.baseScale : this.baseScale, this.baseScale);
     }
 
     playDieAndDestroy(onComplete = null) {

@@ -1,5 +1,6 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { gameConfig } from "../../config/game-config.js";
+import { screenUtils } from "../../utils/screen-utils.js";
 import { BlockerZombieVisual } from "./BlockerZombieVisual.js";
 import { BlockerPrizeVisual } from "./BlockerPrizeVisual.js";
 import { getPrimaryBoundaryLoopFromSegments } from "./blocker-shapes.js";
@@ -272,8 +273,9 @@ export class BlockerEntity {
     }
 
     createZombieStack() {
+        const facingRight = false;//this.isBlockOnRightSide();
         if (this.isPrize) {
-            if (this.createPrizeVisual()) return;
+            if (this.createPrizeVisual(facingRight)) return;
         }
         const zombieCount = getTargetZombieCountFromHealth(this.health, this.maxHealth, this.visualZombieCapacity);
         if (zombieCount <= 0) return;
@@ -289,12 +291,13 @@ export class BlockerEntity {
                 x: position.x,
                 y: position.y,
                 type: this.zombieType,
+                facingRight,
             });
             this.zombies.push(zombie);
         }
     }
 
-    createPrizeVisual() {
+    createPrizeVisual(facingRight) {
         const atlasKey = this.getLootboxAtlasKey();
         if (!this.scene?.cache?.json?.exists?.("lootbox-data") || !atlasKey) {
             return false;
@@ -307,6 +310,7 @@ export class BlockerEntity {
             x: center.x,
             y: center.y,
             atlasKey,
+            facingRight,
         });
         this.zombies.push(lootbox);
         return true;
@@ -314,6 +318,12 @@ export class BlockerEntity {
 
     getLootboxAtlasKey() {
         return this.scene?.registry?.get?.("__lootboxAtlasKey") || null;
+    }
+
+    isBlockOnRightSide() {
+        const blockerCenterX = this.rect.x + this.rect.width / 2;
+        const screenCenterX = screenUtils.getDesignWidth() / 2;
+        return blockerCenterX >= screenCenterX;
     }
 
     /** Drops zombie visuals until count matches health ratio (may remove several in one hit). */
@@ -351,7 +361,7 @@ export class BlockerEntity {
     }
 
     translateBy(dy) {
-        if (!Number.isFinite(dy) || Math.abs(dy) < 1e-6 || this.destroyed) return;
+        if (!Number.isFinite(dy) || Math.abs(dy) < 1e-6 || this.destroyed || this.health <= 0) return;
         this.rect.y += dy;
         for (const cellRect of this.cellRects) {
             cellRect.y += dy;
