@@ -24,14 +24,19 @@ body {
 #editor-app {
     width: 100vw;
     height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 12px;
+    overflow: auto;
 }
 
 .editor-shell {
     display: grid;
-    grid-template-columns: 280px minmax(640px, 1fr) 340px;
+    grid-template-columns: 280px auto 340px;
     gap: 12px;
-    height: 100%;
-    padding: 12px;
+    width: max-content;
+    min-height: calc(100vh - 24px);
 }
 
 .panel {
@@ -67,6 +72,7 @@ body {
     grid-template-rows: auto 1fr auto;
     padding: 10px;
     min-height: 0;
+    width: max-content;
 }
 
 .map-toolbar {
@@ -106,12 +112,21 @@ button:hover {
 }
 
 .map-stage {
-    display: grid;
-    grid-template-columns: 72px 1fr;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
     border: 1px solid #33485d;
     border-radius: 8px;
     overflow: hidden;
     min-height: 0;
+    width: max-content;
+}
+
+.map-stage-inner {
+    display: grid;
+    grid-template-columns: 72px auto;
+    width: max-content;
+    height: 100%;
 }
 
 #row-gutter-canvas,

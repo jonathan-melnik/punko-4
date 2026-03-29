@@ -7,9 +7,9 @@ import {
 } from "../game/aim/blocker-shapes.js";
 
 const GRID_COLUMNS = 7;
-const DEFAULT_CELL_SIZE = 44;
+const DEFAULT_CELL_SIZE = 28;
 const MAX_CAMERA_ROW_OFFSET = 11;
-const MAX_CELL_SIZE = 30;
+const GUTTER_WIDTH_PX = 72;
 const PRIZE_OPTIONS = ["", "boosters", "jack", "razor"];
 const PRIZE_SET = new Set(PRIZE_OPTIONS.filter(Boolean));
 
@@ -34,9 +34,11 @@ app.innerHTML = `
                 </label>
                 <span class="hint">Wheel/drag to scroll rows</span>
             </header>
-            <section class="map-stage">
-                <canvas id="row-gutter-canvas"></canvas>
-                <canvas id="map-canvas"></canvas>
+            <section id="map-stage" class="map-stage">
+                <div id="map-stage-inner" class="map-stage-inner">
+                    <canvas id="row-gutter-canvas"></canvas>
+                    <canvas id="map-canvas"></canvas>
+                </div>
             </section>
             <footer class="status-row">
                 <span id="map-stats"></span>
@@ -59,6 +61,7 @@ app.innerHTML = `
 
 const refs = {
     palette: document.getElementById("shape-palette"),
+    mapStageInner: document.getElementById("map-stage-inner"),
     mapCanvas: document.getElementById("map-canvas"),
     gutterCanvas: document.getElementById("row-gutter-canvas"),
     inspector: document.getElementById("inspector-content"),
@@ -79,7 +82,8 @@ const shapeById = new Map(BLOCKER_SHAPE_CATALOG.map(shape => [shape.id, shape]))
 const state = {
     gridColumns: GRID_COLUMNS,
     cellSize: DEFAULT_CELL_SIZE,
-    cameraRowOffset: -2,
+    mapHeight: 0,
+    cameraRowOffset: 0,
     placements: [],
     selectedPlacementId: null,
     preventOverlaps: true,
@@ -203,29 +207,38 @@ function getCellAtCanvasPoint(x, y) {
 }
 
 function clampCameraRowOffset(value) {
-    return Math.min(MAX_CAMERA_ROW_OFFSET, Number(value) || 0);
+    const safeValue = Number(value) || 0;
+    const cell = Math.max(1, state.cellSize);
+    // Use state.mapHeight (set in resizeCanvases) so this is always consistent.
+    const viewportRows = state.mapHeight > 0 ? (state.mapHeight / cell) : (MAX_CAMERA_ROW_OFFSET + 1);
+    // row 11 is the bottom-most visible row: its bottom edge must sit at or within the canvas.
+    const maxTopRow = MAX_CAMERA_ROW_OFFSET + 1 - viewportRows;
+    return Math.min(maxTopRow, safeValue);
 }
 
 function resizeCanvases() {
     const dpr = window.devicePixelRatio || 1;
-    const stage = refs.mapCanvas.parentElement;
-    if (!stage) return;
-    const stageRect = stage.getBoundingClientRect();
-    const gutterWidth = 72;
-    const mapWidth = Math.max(1, stageRect.width - gutterWidth);
-    const mapHeight = Math.max(1, stageRect.height);
+    // Derive height from how many rows we need to show (0..MAX_CAMERA_ROW_OFFSET).
+    // This avoids depending on the container height, which may be 0 on initial load.
+    const mapWidth = Math.max(1, Math.round(state.cellSize * state.gridColumns));
+    const mapHeight = Math.round((MAX_CAMERA_ROW_OFFSET + 1) * state.cellSize);
+    state.mapHeight = mapHeight;
+    const innerWidth = GUTTER_WIDTH_PX + mapWidth;
 
-    refs.gutterCanvas.style.width = `${gutterWidth}px`;
+    if (refs.mapStageInner) {
+        refs.mapStageInner.style.width = `${innerWidth}px`;
+    }
+
+    refs.gutterCanvas.style.width = `${GUTTER_WIDTH_PX}px`;
     refs.gutterCanvas.style.height = `${mapHeight}px`;
-    refs.gutterCanvas.width = Math.floor(gutterWidth * dpr);
+    refs.gutterCanvas.width = Math.floor(GUTTER_WIDTH_PX * dpr);
     refs.gutterCanvas.height = Math.floor(mapHeight * dpr);
 
     refs.mapCanvas.style.width = `${mapWidth}px`;
     refs.mapCanvas.style.height = `${mapHeight}px`;
     refs.mapCanvas.width = Math.floor(mapWidth * dpr);
     refs.mapCanvas.height = Math.floor(mapHeight * dpr);
-
-    state.cellSize = Math.min(MAX_CELL_SIZE, mapWidth / state.gridColumns);
+    state.cameraRowOffset = clampCameraRowOffset(state.cameraRowOffset);
 }
 
 function renderPalette() {
@@ -800,6 +813,7 @@ function bindEvents() {
 function init() {
     bindEvents();
     resizeCanvases();
+    state.cameraRowOffset = clampCameraRowOffset(state.cameraRowOffset);
     renderAll();
 }
 
