@@ -36,6 +36,7 @@ body {
     grid-template-columns: 280px auto 340px;
     gap: 12px;
     width: max-content;
+    max-width: 100%;
     min-height: calc(100vh - 24px);
 }
 
@@ -72,7 +73,9 @@ body {
     grid-template-rows: auto 1fr auto;
     padding: 10px;
     min-height: 0;
-    width: max-content;
+    min-width: 0;
+    width: 500px;
+    max-width: 100%;
 }
 
 .map-toolbar {
@@ -119,7 +122,7 @@ button:hover {
     border-radius: 8px;
     overflow: hidden;
     min-height: 0;
-    width: max-content;
+    width: 100%;
 }
 
 .map-stage-inner {
@@ -139,8 +142,9 @@ button:hover {
 
 .status-row {
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
     margin-top: 10px;
     font-size: 12px;
     color: var(--muted);

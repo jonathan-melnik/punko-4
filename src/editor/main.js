@@ -8,7 +8,10 @@ import {
 
 const GRID_COLUMNS = 7;
 const DEFAULT_CELL_SIZE = 28;
-const MAX_CAMERA_ROW_OFFSET = 11;
+/** Last row index that has grid lines and gutter labels (row 12+ is empty canvas when scrolled). */
+const MAX_GRID_ROW = 11;
+/** Last row index used for camera clamp — can pan further to see empty space below the grid. */
+const MAX_SCROLL_ROW = 12;
 const GUTTER_WIDTH_PX = 72;
 const PRIZE_OPTIONS = ["", "boosters", "jack", "razor"];
 const PRIZE_SET = new Set(PRIZE_OPTIONS.filter(Boolean));
@@ -61,6 +64,7 @@ app.innerHTML = `
 
 const refs = {
     palette: document.getElementById("shape-palette"),
+    mapStage: document.getElementById("map-stage"),
     mapStageInner: document.getElementById("map-stage-inner"),
     mapCanvas: document.getElementById("map-canvas"),
     gutterCanvas: document.getElementById("row-gutter-canvas"),
@@ -209,19 +213,16 @@ function getCellAtCanvasPoint(x, y) {
 function clampCameraRowOffset(value) {
     const safeValue = Number(value) || 0;
     const cell = Math.max(1, state.cellSize);
-    // Use state.mapHeight (set in resizeCanvases) so this is always consistent.
-    const viewportRows = state.mapHeight > 0 ? (state.mapHeight / cell) : (MAX_CAMERA_ROW_OFFSET + 1);
-    // row 11 is the bottom-most visible row: its bottom edge must sit at or within the canvas.
-    const maxTopRow = MAX_CAMERA_ROW_OFFSET + 1 - viewportRows;
-    return Math.min(maxTopRow, safeValue);
+    const viewportRows = state.mapHeight > 0 ? (state.mapHeight / cell) : 30;
+    const maxOffset = (MAX_SCROLL_ROW + 1) - viewportRows;
+    return Math.min(maxOffset, safeValue);
 }
 
 function resizeCanvases() {
     const dpr = window.devicePixelRatio || 1;
-    // Derive height from how many rows we need to show (0..MAX_CAMERA_ROW_OFFSET).
-    // This avoids depending on the container height, which may be 0 on initial load.
+    const stageRect = refs.mapStage?.getBoundingClientRect();
     const mapWidth = Math.max(1, Math.round(state.cellSize * state.gridColumns));
-    const mapHeight = Math.round((MAX_CAMERA_ROW_OFFSET + 1) * state.cellSize);
+    const mapHeight = Math.max(1, stageRect?.height ?? 600);
     state.mapHeight = mapHeight;
     const innerWidth = GUTTER_WIDTH_PX + mapWidth;
 
@@ -384,8 +385,10 @@ function renderMap() {
 
     const firstVisibleRow = Math.floor(state.cameraRowOffset);
     const visibleRows = Math.ceil(height / cell) + 2;
+    const gridBottomY = Math.round(((MAX_GRID_ROW + 1) - state.cameraRowOffset) * cell);
 
     for (let r = firstVisibleRow - 1; r <= firstVisibleRow + visibleRows; r++) {
+        if (r > MAX_GRID_ROW + 1) break;
         const y = Math.round((r - state.cameraRowOffset) * cell) + 0.5;
         const major = r % 5 === 0;
         mapCtx.strokeStyle = major ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.14)";
@@ -394,19 +397,22 @@ function renderMap() {
         mapCtx.lineTo(width, y);
         mapCtx.stroke();
 
-        gutterCtx.fillStyle = major ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.7)";
-        gutterCtx.font = major ? "600 14px monospace" : "400 13px monospace";
-        gutterCtx.textAlign = "right";
-        gutterCtx.textBaseline = "middle";
-        gutterCtx.fillText(String(r), gutterWidth - 10, y + (cell * 0.5));
+        if (r <= MAX_GRID_ROW) {
+            gutterCtx.fillStyle = major ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.7)";
+            gutterCtx.font = major ? "600 14px monospace" : "400 13px monospace";
+            gutterCtx.textAlign = "right";
+            gutterCtx.textBaseline = "middle";
+            gutterCtx.fillText(String(r), gutterWidth - 10, y + (cell * 0.5));
+        }
     }
 
+    const colLineBottom = Math.max(0, Math.min(gridBottomY, height));
     for (let c = 0; c <= state.gridColumns; c++) {
         const x = Math.round(c * cell) + 0.5;
         mapCtx.strokeStyle = c % 2 === 0 ? "rgba(255,255,255,0.24)" : "rgba(255,255,255,0.16)";
         mapCtx.beginPath();
         mapCtx.moveTo(x, 0);
-        mapCtx.lineTo(x, height);
+        mapCtx.lineTo(x, colLineBottom);
         mapCtx.stroke();
     }
 
@@ -478,7 +484,7 @@ function renderStats() {
     const maxRow = state.placements.length
         ? Math.max(...state.placements.map(item => item.row + Math.max(...item.cells.map(([, dr]) => dr))))
         : 0;
-    refs.stats.textContent = `Blocks: ${state.placements.length} | Rows in use: ${minRow}..${maxRow} | Camera row: ${state.cameraRowOffset.toFixed(2)}`;
+    refs.stats.textContent = `Blocks: ${state.placements.length} | Rows in use: ${minRow}..${maxRow}`;
 }
 
 function renderAll() {
