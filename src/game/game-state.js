@@ -186,6 +186,7 @@ export class GameState {
     isCardAtMaxLevel(cardId) {
         const maxLevel = getMaxCardLevel(cardId);
         if (maxLevel === 0) return true;
+        if (!this.inventoryCardIds.includes(cardId)) return false;
         return this.getCardLevel(cardId) >= maxLevel;
     }
 

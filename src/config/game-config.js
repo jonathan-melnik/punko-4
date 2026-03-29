@@ -75,7 +75,7 @@ let gameConfig = {
     // Optional fixed card IDs for the very first boosters menu shown in a run.
     // Set to null to keep fully random behavior.
     // Example: [CardId.Punko, CardId.Fireball, CardId.LightningBolt]
-    boostersMenuFirstCardIds: [CardId.Razor, CardId.Jack],
+    boostersMenuFirstCardIds: [CardId.DoubleBalls, CardId.Razor, CardId.Jack],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
     boostersMenuAlwaysCardIds: [],

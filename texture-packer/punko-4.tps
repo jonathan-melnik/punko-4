@@ -233,6 +233,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">common/cards/double-ball-card.png</key>
             <key type="filename">common/cards/fireball-card.png</key>
             <key type="filename">common/cards/lightning-bolt-card.png</key>
             <key type="filename">common/cards/volley-of-arrows-card.png</key>

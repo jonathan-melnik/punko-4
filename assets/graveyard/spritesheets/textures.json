@@ -985,7 +985,7 @@
 					}
 				},
 				{
-					"filename": "fireball-card.png",
+					"filename": "double-ball-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1135,7 +1135,7 @@
 					}
 				},
 				{
-					"filename": "lightning-bolt-card.png",
+					"filename": "fireball-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1160,7 +1160,7 @@
 					}
 				},
 				{
-					"filename": "volley-of-arrows-card.png",
+					"filename": "lightning-bolt-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1235,24 +1235,24 @@
 					}
 				},
 				{
-					"filename": "snowball-card.png",
+					"filename": "volley-of-arrows-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
 						"w": 135,
-						"h": 172
+						"h": 173
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
 						"w": 135,
-						"h": 172
+						"h": 173
 					},
 					"frame": {
 						"x": 147,
 						"y": 1769,
 						"w": 135,
-						"h": 172
+						"h": 173
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1310,24 +1310,24 @@
 					}
 				},
 				{
-					"filename": "kills-meter.png",
+					"filename": "snowball-card.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-						"w": 96,
-						"h": 34
+						"w": 135,
+						"h": 172
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-						"w": 96,
-						"h": 34
+						"w": 135,
+						"h": 172
 					},
 					"frame": {
 						"x": 4,
-						"y": 1713,
-						"w": 96,
-						"h": 34
+						"y": 1575,
+						"w": 135,
+						"h": 172
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1349,7 +1349,7 @@
 						"h": 113
 					},
 					"frame": {
-						"x": 4,
+						"x": 147,
 						"y": 1575,
 						"w": 126,
 						"h": 113
@@ -1357,6 +1357,31 @@
 					"anchor": {
 						"x": 0.539683,
 						"y": 0.513274
+					}
+				},
+				{
+					"filename": "kills-meter.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 96,
+						"h": 34
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 96,
+						"h": 34
+					},
+					"frame": {
+						"x": 147,
+						"y": 1713,
+						"w": 96,
+						"h": 34
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
 					}
 				},
 				{
@@ -1375,7 +1400,7 @@
 					},
 					"frame": {
 						"x": 184,
-						"y": 1949,
+						"y": 1950,
 						"w": 74,
 						"h": 74
 					},
@@ -1399,39 +1424,14 @@
 						"h": 113
 					},
 					"frame": {
-						"x": 138,
-						"y": 1575,
+						"x": 290,
+						"y": 1713,
 						"w": 118,
 						"h": 113
 					},
 					"anchor": {
 						"x": 0.449153,
 						"y": 0.477876
-					}
-				},
-				{
-					"filename": "laser-hit-10.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 108,
-						"h": 96
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 108,
-						"h": 96
-					},
-					"frame": {
-						"x": 290,
-						"y": 1713,
-						"w": 108,
-						"h": 96
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.5
 					}
 				},
 				{
@@ -1449,7 +1449,7 @@
 						"h": 104
 					},
 					"frame": {
-						"x": 406,
+						"x": 416,
 						"y": 1713,
 						"w": 95,
 						"h": 104
@@ -1475,7 +1475,7 @@
 					},
 					"frame": {
 						"x": 290,
-						"y": 1817,
+						"y": 1834,
 						"w": 85,
 						"h": 109
 					},
@@ -1499,10 +1499,35 @@
 						"h": 103
 					},
 					"frame": {
-						"x": 290,
-						"y": 1934,
+						"x": 383,
+						"y": 1834,
 						"w": 64,
 						"h": 103
+					},
+					"anchor": {
+						"x": 0.5,
+						"y": 0.5
+					}
+				},
+				{
+					"filename": "laser-hit-10.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+						"w": 108,
+						"h": 96
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 108,
+						"h": 96
+					},
+					"frame": {
+						"x": 383,
+						"y": 1945,
+						"w": 108,
+						"h": 96
 					},
 					"anchor": {
 						"x": 0.5,
@@ -1524,8 +1549,8 @@
 						"h": 102
 					},
 					"frame": {
-						"x": 362,
-						"y": 1934,
+						"x": 455,
+						"y": 1825,
 						"w": 79,
 						"h": 102
 					},
@@ -1549,8 +1574,8 @@
 						"h": 101
 					},
 					"frame": {
-						"x": 383,
-						"y": 1825,
+						"x": 499,
+						"y": 1935,
 						"w": 79,
 						"h": 101
 					},
@@ -1574,8 +1599,8 @@
 						"h": 96
 					},
 					"frame": {
-						"x": 449,
-						"y": 1934,
+						"x": 542,
+						"y": 1769,
 						"w": 85,
 						"h": 96
 					},
@@ -1590,6 +1615,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:b9b9467d6389a227e3cfa782ddc9fdbb:6194e5709bad6a56ba4386cdea5bf97d:ec9e78938c11793d4f4d7c54db86b20a$"
+		"smartupdate": "$TexturePacker:SmartUpdate:f15619eb763a11b09a8012397495c40c:7e67562bf642b19a5d5104598524a247:ec9e78938c11793d4f4d7c54db86b20a$"
 	}
 }

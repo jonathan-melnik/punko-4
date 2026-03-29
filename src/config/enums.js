@@ -45,6 +45,7 @@ export const HandPointerDirection = {
 /** Card IDs - use these instead of string literals */
 export const CardId = {
     Jack: "jack",
+    DoubleBalls: "double-balls",
     Alien: "alien",
     Punko: "punko",
     Razor: "razor",

@@ -138,6 +138,18 @@ cardData[CardId.Jack] = {
         { damage: getSpellDamageByLevel(CardId.Jack, 3), radius: 55 },
     ],
 };
+cardData[CardId.DoubleBalls] = {
+    id: CardId.DoubleBalls,
+    name: "Double Balls".toUpperCase(),
+    manaCost: 4,
+    cooldownMs: 5000,
+    description: "Shoots two balls".toUpperCase(),
+    assetKey: "double-ball-card",
+    levels: [
+        { balls: 2 },
+        { balls: 3 },
+    ],
+};
 export { cardData };
 
 /**
