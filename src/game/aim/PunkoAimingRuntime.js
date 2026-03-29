@@ -4,11 +4,12 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { getNearestIntersectionOnSegment, intersectLineSegments } from "../../utils/line-intersections.js";
 import { eventBus, events } from "../events/eventBus.js";
 import { BlockerManager } from "./BlockerManager.js";
+import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
 const LINE_START_OFFSET_Y = -35;
-const AIM_BALL_RADIUS = 3;
+const AIM_BALL_RADIUS = 4.5;
 const AIM_BALL_SPEED_PX_PER_SEC = 540;
 const AIM_BALL_MAX_BOUNCES = 10;
 const AIM_BURST_COUNT = 3;
@@ -107,6 +108,7 @@ export class PunkoAimingRuntime {
             for (let i = this.aimBalls.length - 1; i >= 0; i--) {
                 const ball = this.aimBalls[i];
                 if (!ball?.circle?.active) {
+                    ball?.trail?.destroy?.();
                     this.aimBalls.splice(i, 1);
                     continue;
                 }
@@ -117,6 +119,7 @@ export class PunkoAimingRuntime {
                     this.updateAimBall(ball, dt);
                 }
                 if (ball.remove) {
+                    ball?.trail?.destroy?.();
                     ball.circle.destroy();
                     this.aimBalls.splice(i, 1);
                 }
@@ -274,8 +277,21 @@ export class PunkoAimingRuntime {
     spawnAimBall(origin, direction) {
         const circle = this.scene.add.circle(origin.x, origin.y, AIM_BALL_RADIUS, 0x72f4ff, 0.95);
         circle.setDepth(WORLD_DEPTH.PROJECTILE + 0.1);
+        const trail = new ProjectileTrail({
+            scene: this.scene,
+            depth: WORLD_DEPTH.PROJECTILE_TRAIL_MAGIC,
+            color: 0x072f4ff,
+            alpha: 0.7,
+            updateInterval: 14,
+            pointLifetime: 7,
+            decayRate: 0.55 * 60,
+            tailWidth: 0.8,
+            bodyWidth: AIM_BALL_RADIUS * 0.9,
+            headWidth: AIM_BALL_RADIUS * 1.35,
+        });
         this.aimBalls.push({
             circle,
+            trail,
             position: { x: origin.x, y: origin.y },
             velocity: {
                 x: direction.x * AIM_BALL_SPEED_PX_PER_SEC,
@@ -330,6 +346,7 @@ export class PunkoAimingRuntime {
 
         ball.circle.x = ball.position.x;
         ball.circle.y = ball.position.y;
+        ball.trail?.update?.(dt * 1000, ball.position.x, ball.position.y);
 
         if (!ball.remove && this.isBallOutsideDesignView(ball.position)) {
             ball.remove = true;
@@ -366,6 +383,7 @@ export class PunkoAimingRuntime {
 
     clearAimBalls() {
         for (const ball of this.aimBalls) {
+            ball?.trail?.destroy?.();
             ball?.circle?.destroy?.();
         }
         this.aimBalls = [];

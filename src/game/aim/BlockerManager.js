@@ -22,9 +22,9 @@ const CELL_HEALTH_MAX = 3;
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
     { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1) },
-    { col: 4, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2) },
+    { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2) },
     { col: 1, row: 4, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2) },
-    { col: 1, row: 2, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2) },
+    { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2) },
 ];
 
 export class BlockerManager {
