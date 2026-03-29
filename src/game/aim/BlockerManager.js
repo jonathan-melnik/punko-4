@@ -11,22 +11,20 @@ import {
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 11;
-const CELL_HEALTH_MIN = 1;
-const CELL_HEALTH_MAX = 3;
 
 /**
  * Blocker placement on the aim grid (`col`/`row` = anchor cell, 0-based).
- * Each def: `{ col, row, cells }` where `cells` is from the shape catalog (`getBlockerCatalogCells`).
+ * Each def: `{ col, row, cells, health }` where `cells` is from the shape catalog (`getBlockerCatalogCells`).
  * Optional `shapeId` (`BlockerShapeId`) if you need to override fingerprinting (rare).
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    // { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1) },
-    // { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2) },
-    // { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2) },
-    // { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2) },
+    { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1), health: 1 },
+    { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2), health: 2 },
+    { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2), health: 3 },
+    { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2), health: 4 },
     // Deferred spawns: negative rows are created once accumulated downward scroll reaches them.
     // { col: 4, row: -1, cells: getBlockerCatalogCells(BlockerShapeId.ROW_3) },
-    { col: 0, row: -2, cells: getBlockerCatalogCells(BlockerShapeId.L_4_R0) },
+    { col: 0, row: -2, cells: getBlockerCatalogCells(BlockerShapeId.L_4_R0), health: 8 },
     // { col: 5, row: -3, cells: getBlockerCatalogCells(BlockerShapeId.CORNER_R2) },
 ];
 
@@ -49,11 +47,18 @@ export class BlockerManager {
     initialize() {
         this.blockers = [];
         this.pendingSpawnEntries = this.blockerGridDefs.map((gridDef, order) => {
+            const health = Number(gridDef.health);
+            if (!Number.isFinite(health) || health <= 0) {
+                throw new Error(
+                    `Blocker grid def at index ${order} is missing valid "health" (> 0). Received: ${gridDef.health}`,
+                );
+            }
             const { anchorCol, anchorRow, relativeCells } = expandBlockerCells(gridDef);
             return {
                 anchorCol,
                 anchorRow,
                 relativeCells,
+                health: Math.floor(health),
                 shapeId: gridDef.shapeId,
                 order,
             };
@@ -127,15 +132,6 @@ export class BlockerManager {
         this.scrollOffsetY = 0;
     }
 
-    createRandomCellHealth(cellCount = 1) {
-        const totalCells = Math.max(1, cellCount);
-        const values = [];
-        for (let i = 0; i < totalCells; i++) {
-            values.push(CELL_HEALTH_MIN + Math.floor(Math.random() * (CELL_HEALTH_MAX - CELL_HEALTH_MIN + 1)));
-        }
-        return values;
-    }
-
     spawnReadyBlockers() {
         if (!this.pendingSpawnEntries.length) return;
         const cellHeight = this.grid.getMetrics().cellHeight;
@@ -160,13 +156,12 @@ export class BlockerManager {
         const absoluteCells = toAbsoluteOccupiedCells(entry.anchorCol, entry.anchorRow, entry.relativeCells);
         const cellRects = absoluteCells.map(({ col, row }) => this.getCellRectFromGridCoords(col, row));
         const rect = unionBoundingRect(cellRects);
-        const cellHealth = this.createRandomCellHealth(entry.relativeCells.length);
         const boundarySegments = this.buildBoundarySegments(absoluteCells, cellRects);
         const blocker = new BlockerEntity(this.scene, {
             rect,
             cellRects,
             relativeCells: entry.relativeCells,
-            cellHealth,
+            health: entry.health,
             boundarySegments,
             index: this.blockers.length,
             shapeId: entry.shapeId,

@@ -35,7 +35,7 @@ function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
 }
 
 export class BlockerEntity {
-    constructor(scene, { rect, cellRects, relativeCells, cellHealth, boundarySegments, index, shapeId }) {
+    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId }) {
         this.scene = scene;
         this.rect = rect;
         this.cellRects = cellRects;
@@ -43,8 +43,7 @@ export class BlockerEntity {
         this.shapeId = shapeId ?? null;
         this.boundarySegments = boundarySegments;
         this.index = index;
-        this.cellHealth = [...cellHealth];
-        this.health = this.sumCellHealth();
+        this.health = Math.max(1, Math.floor(Number(health) || 1));
         this.maxHealth = this.health;
         this.destroyed = false;
         this.hitTween = null;
@@ -340,27 +339,11 @@ export class BlockerEntity {
     }
 
     applyHit(hitPoint) {
+        void hitPoint;
         if (this.destroyed || this.health <= 0) {
             return { destroyed: this.destroyed, damaged: false };
         }
-        const cellIndex = this.getCellIndexForHit(hitPoint);
-        let damaged = false;
-        if (Number.isInteger(cellIndex) && cellIndex >= 0 && this.cellHealth[cellIndex] > 0) {
-            this.cellHealth[cellIndex] -= 1;
-            damaged = true;
-        } else {
-            for (let i = 0; i < this.cellHealth.length; i++) {
-                if (this.cellHealth[i] > 0) {
-                    this.cellHealth[i] -= 1;
-                    damaged = true;
-                    break;
-                }
-            }
-        }
-
-        if (!damaged) return { destroyed: this.destroyed, damaged: false };
-
-        this.health = this.sumCellHealth();
+        this.health = Math.max(0, this.health - 1);
         this.updateHealthLabel();
         this.syncZombiesToHealth();
         if (this.health <= 0) {
@@ -375,22 +358,6 @@ export class BlockerEntity {
         }
         this.animateHit();
         return { destroyed: false, damaged: true };
-    }
-
-    getCellIndexForHit(hitPoint) {
-        if (!hitPoint) return -1;
-        for (let i = 0; i < this.cellRects.length; i++) {
-            const r = this.cellRects[i];
-            if (
-                hitPoint.x >= r.x &&
-                hitPoint.x <= r.x + r.width &&
-                hitPoint.y >= r.y &&
-                hitPoint.y <= r.y + r.height
-            ) {
-                return i;
-            }
-        }
-        return -1;
     }
 
     destroyCellShapes() {
@@ -458,10 +425,6 @@ export class BlockerEntity {
         const g = Math.round(fromG + (toG - fromG) * clampedT);
         const b = Math.round(fromB + (toB - fromB) * clampedT);
         return (r << 16) | (g << 8) | b;
-    }
-
-    sumCellHealth() {
-        return this.cellHealth.reduce((sum, value) => sum + Math.max(0, value || 0), 0);
     }
 
     destroy() {
