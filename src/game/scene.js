@@ -12,7 +12,6 @@ import { TextManager } from "../managers/text-manager.js";
 import { soundManager } from "../managers/sound-manager.js";
 import { gameConfig } from "../config/game-config.js";
 import { StartOnIds } from "../config/enums.js";
-import { versionsConfig } from "../config/game-config.js";
 import { Punko } from "./punko/Punko.js";
 import { BoostersMenu } from "./ui/BoostersMenu.js";
 import { CameraTransitionManager } from "./CameraTransitionManager.js";
@@ -331,10 +330,6 @@ export default class GameScene extends Phaser.Scene {
         // Play zombie death sound (throttled to max once per 200ms)
         soundManager.playRandomSound(["sfx/048_creep_dies1", "sfx/049_creep_dies2"], {}, 200);
 
-        // Increment kills meter
-        if (this.uiManager && this.uiManager.incrementKills) {
-            this.uiManager.incrementKills();
-        }
         if (this.punko && this.punko.onZombieKilled) {
             const progressCompleted = this.punko.onZombieKilled();
             if (progressCompleted) {
@@ -351,18 +346,7 @@ export default class GameScene extends Phaser.Scene {
 
         // Add XP to player state
         if (xpGained > 0) {
-            const leveledUp = gameState.addXP(xpGained);
-
-            // Update level meter with new XP values
-            if (this.uiManager && this.uiManager.levelMeter) {
-                const xpForNextLevel = gameState.xpForNextLevel(gameState.level);
-                this.uiManager.levelMeter.updateFromXP(
-                    gameState.currentXP,
-                    xpForNextLevel,
-                    gameState.level,
-                    true // animate
-                );
-            }
+            gameState.addXP(xpGained);
         }
     }
 
@@ -626,29 +610,5 @@ export default class GameScene extends Phaser.Scene {
                 this.punko.playLevelUpAnimation();
             });
         }
-
-        // Show YOU WIN! screen after delay
-        this.time.delayedCall(4600, () => {
-            if (this.uiManager) {
-                // Check if we should show rewards screen first
-                if (versionsConfig.showRewardsAtEnd) {
-                    // Show rewards screen first
-                    this.uiManager.showRewardsScreen();
-
-                    // Play now button no longer hides the rewards screen - it stays visible
-                } else {
-                    // Original flow: show win screen directly
-                    this.uiManager.showWinScreen();
-
-                    // After win screen, show you win screen (only if play now button is not enabled)
-                    if (!versionsConfig.showPlayNowInWinScreen) {
-                        this.time.delayedCall(2500, () => {
-                            this.uiManager.hideWinScreen();
-                            this.uiManager.showYouWinScreen();
-                        });
-                    }
-                }
-            }
-        });
     }
 }

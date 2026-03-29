@@ -33,23 +33,6 @@ export function intersectLineSegments(aStart, aEnd, bStart, bEnd, epsilon = EPSI
     };
 }
 
-/**
- * Rectangle format: { x, y, width, height } where (x, y) is top-left.
- */
-export function getRectangleSegments(rect) {
-    const left = rect.x;
-    const right = rect.x + rect.width;
-    const top = rect.y;
-    const bottom = rect.y + rect.height;
-
-    return [
-        { start: { x: left, y: top }, end: { x: right, y: top } },
-        { start: { x: right, y: top }, end: { x: right, y: bottom } },
-        { start: { x: right, y: bottom }, end: { x: left, y: bottom } },
-        { start: { x: left, y: bottom }, end: { x: left, y: top } },
-    ];
-}
-
 export function getNearestIntersectionOnSegment(start, end, segments = []) {
     let nearest = null;
 

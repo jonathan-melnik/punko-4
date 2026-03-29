@@ -19,14 +19,10 @@ export class UIManager {
         this.topContainer = null;
         this.bottomContainer = null;
         this.surviveTheZombies = null;
-        this.coinsMeter = null;
-        this.killsMeter = null;
         this.pauseButton = null;
         this.logo = null;
         this.playButton = null;
-        this.timeMeter = null;
         this.failScreen = null;
-        this.winScreen = null;
     }
 
     create() {
@@ -75,12 +71,6 @@ export class UIManager {
 
     }
 
-    incrementKills() {
-        if (this.killsMeter) {
-            this.killsMeter.incrementKills();
-        }
-    }
-
     showSurviveTheZombies(fadeDuration = 500) {
         if (this.surviveTheZombies) {
             this.surviveTheZombies.show(fadeDuration);
@@ -104,20 +94,6 @@ export class UIManager {
             this.failScreen.hide(fadeDuration);
         }
     }
-
-    showWinScreen(fadeDuration = 300) {
-        if (this.winScreen) {
-            this.winScreen.show(fadeDuration);
-        }
-    }
-
-    hideWinScreen(fadeDuration = 300) {
-        if (this.winScreen) {
-            this.winScreen.hide(fadeDuration);
-        }
-    }
-
-
 
     setHealth(percentage, animate = true) {
         if (this.healthMeter) {
