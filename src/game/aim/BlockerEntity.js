@@ -451,7 +451,7 @@ export class BlockerEntity {
                 const color = this.lerpHexColor(this.getBaseColor(), this.getHitColor(), colorState.t);
                 for (const shape of shapes) {
                     if (shape.active) {
-                        this.renderBlockerShape(color, BLOCKER_FILL_ALPHA, color, BLOCKER_STROKE_ALPHA);
+                        this.renderBlockerShape(color, this.getFillAlpha(), color, this.getStrokeAlpha());
                     }
                 }
             },
@@ -461,9 +461,9 @@ export class BlockerEntity {
                         shape.setScale(1, 1);
                         this.renderBlockerShape(
                             this.getBaseColor(),
-                            BLOCKER_FILL_ALPHA,
+                            this.getFillAlpha(),
                             this.getBaseColor(),
-                            BLOCKER_STROKE_ALPHA,
+                            this.getStrokeAlpha(),
                         );
                     }
                 }

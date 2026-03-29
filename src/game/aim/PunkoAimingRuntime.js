@@ -25,7 +25,7 @@ const BOUNCE_POSITION_EPSILON = 0.5;
 /** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
 const AIM_BALL_OFFSCREEN_MARGIN_PX = 8;
 /** Kill balls stuck in endless bounce loops. */
-const AIM_BALL_MAX_LIFETIME_MS = 10_000;
+const AIM_BALL_MAX_LIFETIME_MS = 4_000;
 const MAX_COLLISIONS_PER_UPDATE = 4;
 const RAZOR_SLOT_OFFSET_X = 100;
 const RAZOR_SLOT_Y = 557;
