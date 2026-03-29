@@ -27,6 +27,7 @@ const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
 const BLOCKER_CIRCLE_VISUAL_SHAPE_IDS = new Set([BlockerShapeId.CELL_1x1, BlockerShapeId.SQUARE_2x2]);
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B"];
+const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor"]);
 
 /**
  * How many zombies should stand given current health. Last zombie remains until health hits 0.
@@ -39,7 +40,7 @@ function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
 }
 
 export class BlockerEntity {
-    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId, isPrize = false }) {
+    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId, prize = null }) {
         this.scene = scene;
         this.rect = rect;
         this.cellRects = cellRects;
@@ -47,7 +48,8 @@ export class BlockerEntity {
         this.shapeId = shapeId ?? null;
         this.boundarySegments = boundarySegments;
         this.index = index;
-        this.isPrize = isPrize === true;
+        this.prize = BLOCKER_PRIZE_TYPES.has(prize) ? prize : null;
+        this.isPrize = this.prize !== null;
         this.health = Math.max(1, Math.floor(Number(health) || 1));
         this.maxHealth = this.health;
         this.destroyed = false;
@@ -362,7 +364,7 @@ export class BlockerEntity {
     applyHit(hitPoint, damage = 1) {
         void hitPoint;
         if (this.destroyed || this.health <= 0) {
-            return { destroyed: this.destroyed, damaged: false, isPrize: this.isPrize };
+            return { destroyed: this.destroyed, damaged: false, prize: this.prize };
         }
         const appliedDamage = Math.max(1, Math.floor(Number(damage) || 1));
         this.health = Math.max(0, this.health - appliedDamage);
@@ -376,10 +378,10 @@ export class BlockerEntity {
                 this.healthText = null;
                 this.hitTween = null;
             });
-            return { destroyed: true, damaged: true, isPrize: this.isPrize };
+            return { destroyed: true, damaged: true, prize: this.prize };
         }
         this.animateHit();
-        return { destroyed: false, damaged: true, isPrize: this.isPrize };
+        return { destroyed: false, damaged: true, prize: this.prize };
     }
 
     destroyCellShapes() {

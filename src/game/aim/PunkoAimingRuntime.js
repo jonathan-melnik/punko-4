@@ -191,8 +191,8 @@ export class PunkoAimingRuntime {
 
     applyCompanionDamage(blockerIndex, hitPoint, damage) {
         const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
-        if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isPrize) {
-            this.spawnCompanionsFromPrizeBlock();
+        if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
+            this.handleDestroyedPrizeBlock(hitResult.prize);
         }
         return hitResult;
     }
@@ -317,9 +317,24 @@ export class PunkoAimingRuntime {
         });
     }
 
-    spawnCompanionsFromPrizeBlock() {
-        this.spawnRazorCompanionFromPrizeBlock();
-        this.spawnJackCompanionFromPrizeBlock();
+    openBoostersFromPrizeBlock() {
+        this.scene?.showPrizeBlockBoostersMenu?.();
+    }
+
+    handleDestroyedPrizeBlock(prize) {
+        switch (prize) {
+            case "boosters":
+                this.openBoostersFromPrizeBlock();
+                break;
+            case "jack":
+                this.spawnJackCompanionFromPrizeBlock();
+                break;
+            case "razor":
+                this.spawnRazorCompanionFromPrizeBlock();
+                break;
+            default:
+                break;
+        }
     }
 
     getPunkoCompanionBlockedXIntervals() {
@@ -514,8 +529,8 @@ export class PunkoAimingRuntime {
 
             if (hit.segment.type === "blocker") {
                 const hitResult = this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
-                if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isPrize) {
-                    this.spawnCompanionsFromPrizeBlock();
+                if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
+                    this.handleDestroyedPrizeBlock(hitResult.prize);
                 }
                 // Timeout is inactivity-based: any blocker hit refreshes it.
                 ball.ageMs = 0;

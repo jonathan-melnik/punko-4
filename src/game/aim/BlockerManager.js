@@ -14,11 +14,12 @@ const GRID_ROWS = 11;
 
 /**
  * Blocker placement on the aim grid (`col`/`row` = anchor cell, 0-based).
- * Each def: `{ col, row, cells, health, isPrize? }` where `cells` is from the shape catalog (`getBlockerCatalogCells`).
+ * Each def: `{ col, row, cells, health, prize? }` where `cells` is from the shape catalog (`getBlockerCatalogCells`).
+ * `prize` can be: `"boosters" | "jack" | "razor"`.
  * Optional `shapeId` (`BlockerShapeId`) if you need to override fingerprinting (rare).
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1), health: 1, isPrize: true },
+    { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1), health: 1, prize: "razor" },
     { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2), health: 2 },
     { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2), health: 3 },
     { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2), health: 4 },
@@ -60,7 +61,7 @@ export class BlockerManager {
                 relativeCells,
                 health: Math.floor(health),
                 shapeId: gridDef.shapeId,
-                isPrize: gridDef.isPrize === true,
+                prize: gridDef.prize,
                 order,
             };
         });
@@ -196,7 +197,7 @@ export class BlockerManager {
             boundarySegments,
             index: this.blockers.length,
             shapeId: entry.shapeId,
-            isPrize: entry.isPrize,
+            prize: entry.prize,
         });
         if (this.scrollOffsetY > 0) {
             blocker.translateBy(this.scrollOffsetY);
