@@ -11,10 +11,12 @@ import {
 } from "./blocker-shape-catalog.js";
 
 const BLOCKER_BASE_COLOR = 0x40ff00;
-const PRIZE_BLOCKER_BASE_COLOR = 0xff8c00;
 const BLOCKER_FILL_ALPHA = 0.3;
 const BLOCKER_STROKE_ALPHA = 0.8;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
+const PRIZE_BLOCKER_BASE_COLOR = 0xFFAE00;
+const PRIZE_BLOCKER_FILL_ALPHA = 0.6;
+const PRIZE_BLOCKER_STROKE_ALPHA = 1;
 const PRIZE_BLOCKER_HIT_COLOR = 0xffb347;
 const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
@@ -76,11 +78,19 @@ export class BlockerEntity {
         });
         shape.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
         this.cellShapes.push(shape);
-        this.renderBlockerShape(this.getBaseColor(), BLOCKER_FILL_ALPHA, this.getBaseColor(), BLOCKER_STROKE_ALPHA);
+        this.renderBlockerShape(this.getBaseColor(), this.getFillAlpha(), this.getBaseColor(), this.getStrokeAlpha());
     }
 
     getBaseColor() {
         return this.isPrize ? PRIZE_BLOCKER_BASE_COLOR : BLOCKER_BASE_COLOR;
+    }
+
+    getFillAlpha() {
+        return this.isPrize ? PRIZE_BLOCKER_FILL_ALPHA : BLOCKER_FILL_ALPHA;
+    }
+
+    getStrokeAlpha() {
+        return this.isPrize ? PRIZE_BLOCKER_STROKE_ALPHA : BLOCKER_STROKE_ALPHA;
     }
 
     getHitColor() {
