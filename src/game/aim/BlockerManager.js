@@ -20,14 +20,14 @@ const CELL_HEALTH_MAX = 3;
  * Optional `shapeId` (`BlockerShapeId`) if you need to override fingerprinting (rare).
  */
 const DEFAULT_BLOCKER_GRID_DEFS = [
-    { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1) },
-    { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2) },
-    { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2) },
+    // { col: 2, row: 6, cells: getBlockerCatalogCells(BlockerShapeId.CELL_1x1) },
+    // { col: 5, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.COL_2) },
+    // { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2) },
     // { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2) },
     // Deferred spawns: negative rows are created once accumulated downward scroll reaches them.
-    { col: 4, row: -1, cells: getBlockerCatalogCells(BlockerShapeId.ROW_3) },
+    // { col: 4, row: -1, cells: getBlockerCatalogCells(BlockerShapeId.ROW_3) },
     { col: 0, row: -2, cells: getBlockerCatalogCells(BlockerShapeId.L_4_R0) },
-    { col: 5, row: -3, cells: getBlockerCatalogCells(BlockerShapeId.CORNER_R2) },
+    // { col: 5, row: -3, cells: getBlockerCatalogCells(BlockerShapeId.CORNER_R2) },
 ];
 
 export class BlockerManager {
@@ -141,7 +141,10 @@ export class BlockerManager {
         const cellHeight = this.grid.getMetrics().cellHeight;
         const remaining = [];
         for (const entry of this.pendingSpawnEntries) {
-            const spawnAtScrollY = Math.max(0, -entry.anchorRow * cellHeight);
+            // Spawn when any occupied cell reaches grid row 0 (enters the map).
+            const maxRelativeRow = entry.relativeCells.reduce((maxRow, [, dr]) => Math.max(maxRow, Number(dr) || 0), 0);
+            const firstVisibleRow = entry.anchorRow + maxRelativeRow;
+            const spawnAtScrollY = Math.max(0, -firstVisibleRow * cellHeight);
             const shouldSpawn = this.scrollOffsetY + 1e-6 >= spawnAtScrollY;
             if (shouldSpawn) {
                 const blocker = this.createBlockerFromEntry(entry);
