@@ -23,9 +23,9 @@ const DEFAULT_BLOCKER_GRID_DEFS = [
     { col: 1, row: 3, cells: getBlockerCatalogCells(BlockerShapeId.EL_3x2), health: 3 },
     { col: 1, row: 1, cells: getBlockerCatalogCells(BlockerShapeId.SQUARE_2x2), health: 4 },
     // Deferred spawns: negative rows are created once accumulated downward scroll reaches them.
-    // { col: 4, row: -1, cells: getBlockerCatalogCells(BlockerShapeId.ROW_3) },
+    { col: 4, row: -1, cells: getBlockerCatalogCells(BlockerShapeId.ROW_3), health: 5 },
     { col: 0, row: -2, cells: getBlockerCatalogCells(BlockerShapeId.L_4_R0), health: 8 },
-    // { col: 5, row: -3, cells: getBlockerCatalogCells(BlockerShapeId.CORNER_R2) },
+    { col: 5, row: -3, cells: getBlockerCatalogCells(BlockerShapeId.CORNER_R2), health: 10 },
 ];
 
 export class BlockerManager {

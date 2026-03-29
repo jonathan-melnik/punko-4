@@ -11,8 +11,13 @@ const PUNKO_BASE_DESIGN_Y = 530;
 const LINE_START_OFFSET_Y = -35;
 const AIM_BALL_RADIUS = 4.5;
 const AIM_BALL_SPEED_PX_PER_SEC = 540;
+const AIM_BALL_SPEED_GAIN_PER_BOUNCE = 0.1;
+const AIM_BALL_BOUNCES_TO_MAX_EFFECT = 10;
 const AIM_BALL_MAX_BOUNCES = 10;
-const AIM_BURST_COUNT = 3;
+const AIM_BALL_COLOR_START = 0xffffff;
+const AIM_BALL_COLOR_END = 0xff0000;
+const AIM_BALL_ALPHA = 0.95;
+const AIM_BURST_COUNT = 1;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
 /** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
@@ -114,6 +119,7 @@ export class PunkoAimingRuntime {
                 }
                 ball.ageMs = (ball.ageMs ?? 0) + delta;
                 if (ball.ageMs >= AIM_BALL_MAX_LIFETIME_MS) {
+                    console.log("ball.ageMs >= AIM_BALL_MAX_LIFETIME_MS", ball.ageMs);
                     ball.remove = true;
                 } else {
                     this.updateAimBall(ball, dt);
@@ -275,12 +281,12 @@ export class PunkoAimingRuntime {
     }
 
     spawnAimBall(origin, direction) {
-        const circle = this.scene.add.circle(origin.x, origin.y, AIM_BALL_RADIUS, 0x72f4ff, 0.95);
+        const circle = this.scene.add.circle(origin.x, origin.y, AIM_BALL_RADIUS, AIM_BALL_COLOR_START, AIM_BALL_ALPHA);
         circle.setDepth(WORLD_DEPTH.PROJECTILE + 0.1);
         const trail = new ProjectileTrail({
             scene: this.scene,
             depth: WORLD_DEPTH.PROJECTILE_TRAIL_MAGIC,
-            color: 0x072f4ff,
+            color: AIM_BALL_COLOR_START,
             alpha: 0.7,
             updateInterval: 14,
             pointLifetime: 7,
@@ -297,10 +303,12 @@ export class PunkoAimingRuntime {
                 x: direction.x * AIM_BALL_SPEED_PX_PER_SEC,
                 y: direction.y * AIM_BALL_SPEED_PX_PER_SEC,
             },
+            initialSpeedPxPerSec: AIM_BALL_SPEED_PX_PER_SEC,
             bounces: 0,
             remove: false,
             ageMs: 0,
         });
+        this.updateBallColorForBounceProgress(this.aimBalls[this.aimBalls.length - 1]);
     }
 
     updateAimBall(ball, dt) {
@@ -321,27 +329,30 @@ export class PunkoAimingRuntime {
 
             if (hit.segment.type === "base") {
                 ball.remove = true;
+                console.log("ball.remove = true from base");
                 break;
             }
 
             if (hit.segment.type === "blocker") {
                 this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
+                // Timeout is inactivity-based: any blocker hit refreshes it.
+                ball.ageMs = 0;
             }
 
             ball.bounces += 1;
-            if (ball.bounces > AIM_BALL_MAX_BOUNCES) {
-                ball.remove = true;
-                break;
-            }
+            this.updateBallColorForBounceProgress(ball);
 
             const reflectedVelocity = this.reflectVelocity(ball.velocity, hit.segment);
+            const speedAfterBounce = this.getSpeedForBounceProgress(ball, ball.bounces);
+            const spedUpVelocity = this.setVelocityMagnitude(reflectedVelocity, speedAfterBounce);
             const travelBeforeHit = Math.max(0, Math.min(1, hit.t));
             remainingTime *= (1 - travelBeforeHit);
+            const speedForEpsilon = Math.max(0.001, Math.hypot(spedUpVelocity.x, spedUpVelocity.y));
             ball.position = {
-                x: hit.x + (reflectedVelocity.x / AIM_BALL_SPEED_PX_PER_SEC) * BOUNCE_POSITION_EPSILON,
-                y: hit.y + (reflectedVelocity.y / AIM_BALL_SPEED_PX_PER_SEC) * BOUNCE_POSITION_EPSILON,
+                x: hit.x + (spedUpVelocity.x / speedForEpsilon) * BOUNCE_POSITION_EPSILON,
+                y: hit.y + (spedUpVelocity.y / speedForEpsilon) * BOUNCE_POSITION_EPSILON,
             };
-            ball.velocity = reflectedVelocity;
+            ball.velocity = spedUpVelocity;
         }
 
         ball.circle.x = ball.position.x;
@@ -350,6 +361,7 @@ export class PunkoAimingRuntime {
 
         if (!ball.remove && this.isBallOutsideDesignView(ball.position)) {
             ball.remove = true;
+            console.log("ball.remove = true from outside design view");
         }
     }
 
@@ -379,6 +391,51 @@ export class PunkoAimingRuntime {
             x: velocity.x - 2 * dot * nx,
             y: velocity.y - 2 * dot * ny,
         };
+    }
+
+    setVelocityMagnitude(velocity, targetMagnitude) {
+        const currentMagnitude = Math.hypot(velocity.x, velocity.y);
+        if (currentMagnitude < 0.001) {
+            return { x: 0, y: -targetMagnitude };
+        }
+        const scale = targetMagnitude / currentMagnitude;
+        return {
+            x: velocity.x * scale,
+            y: velocity.y * scale,
+        };
+    }
+
+    getBounceProgress(bounces) {
+        const clampedBounces = Math.max(0, Math.min(AIM_BALL_BOUNCES_TO_MAX_EFFECT, bounces));
+        return clampedBounces / AIM_BALL_BOUNCES_TO_MAX_EFFECT;
+    }
+
+    getSpeedForBounceProgress(ball, bounces) {
+        const clampedBounces = Math.max(0, Math.min(AIM_BALL_BOUNCES_TO_MAX_EFFECT, bounces));
+        return ball.initialSpeedPxPerSec * (1 + clampedBounces * AIM_BALL_SPEED_GAIN_PER_BOUNCE);
+    }
+
+    updateBallColorForBounceProgress(ball) {
+        const progress = this.getBounceProgress(ball.bounces ?? 0);
+        const color = this.interpolateColor(AIM_BALL_COLOR_START, AIM_BALL_COLOR_END, progress);
+        ball.circle?.setFillStyle?.(color, AIM_BALL_ALPHA);
+        if (ball.trail) {
+            ball.trail.color = color;
+        }
+    }
+
+    interpolateColor(startColor, endColor, t) {
+        const clampedT = Math.max(0, Math.min(1, t));
+        const sr = (startColor >> 16) & 0xff;
+        const sg = (startColor >> 8) & 0xff;
+        const sb = startColor & 0xff;
+        const er = (endColor >> 16) & 0xff;
+        const eg = (endColor >> 8) & 0xff;
+        const eb = endColor & 0xff;
+        const r = Math.round(sr + (er - sr) * clampedT);
+        const g = Math.round(sg + (eg - sg) * clampedT);
+        const b = Math.round(sb + (eb - sb) * clampedT);
+        return (r << 16) | (g << 8) | b;
     }
 
     clearAimBalls() {
