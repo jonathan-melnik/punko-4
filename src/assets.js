@@ -70,6 +70,7 @@ export class AssetManager {
 
     preload() {
         this.scene.registry?.set?.("__razorAtlasKey", null);
+        this.scene.registry?.set?.("__companionsAtlasKey", null);
 
         // Load sprite sheet atlas (TexturePacker format with multiple texture sheets)
         // Use custom loader that handles multi-texture format from base64. Atlas keys are derived from the JSON (index + image name).
@@ -120,11 +121,32 @@ export class AssetManager {
         if (razorJsonPath && hasPunko2RazorAtlas && razorJsonPath.includes("spine-punko-2/")) {
             this.scene.load.spineJson64("razor-data", razorJsonPath);
             this.scene.registry?.set?.("__razorAtlasKey", "all-atlas-punko-2");
+            this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas-punko-2");
         } else if (razorJsonPath && !razorJsonPath.includes("spine-punko-2/")) {
             this.scene.load.spineJson64("razor-data", razorJsonPath);
             this.scene.registry?.set?.("__razorAtlasKey", "all-atlas");
+            this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas");
         } else {
             console.warn("[AssetManager] Missing Razor spine JSON. Razor companion is disabled.");
+        }
+        const jackJsonPathCandidates = [
+            getSkinAssetPath("spine-punko-2/Jack.json"),
+            getSkinAssetPath("spine/Jack.json"),
+        ];
+        const jackJsonPath = jackJsonPathCandidates.find(path => {
+            const asset = typeof window !== "undefined" ? window?.assets?.[path] : null;
+            return Boolean(asset?.data);
+        });
+        if (jackJsonPath && hasPunko2RazorAtlas && jackJsonPath.includes("spine-punko-2/")) {
+            this.scene.load.spineJson64("jack-data", jackJsonPath);
+            this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas-punko-2");
+        } else if (jackJsonPath && !jackJsonPath.includes("spine-punko-2/")) {
+            this.scene.load.spineJson64("jack-data", jackJsonPath);
+            if (!this.scene.registry?.get?.("__companionsAtlasKey")) {
+                this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas");
+            }
+        } else {
+            console.warn("[AssetManager] Missing Jack spine JSON. Jack companion is disabled.");
         }
         this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
         this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));

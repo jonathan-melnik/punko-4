@@ -6,6 +6,7 @@ import { eventBus, events } from "../events/eventBus.js";
 import { BlockerManager } from "./BlockerManager.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { RazorCompanion } from "../companions/RazorCompanion.js";
+import { JackCompanion } from "../companions/JackCompanion.js";
 
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
@@ -29,6 +30,7 @@ const MAX_COLLISIONS_PER_UPDATE = 4;
 const RAZOR_SLOT_OFFSET_X = 100;
 const RAZOR_SLOT_Y = 557;
 const RAZOR_MISSILE_DAMAGE = 2;
+const JACK_SHOT_DAMAGE = 1;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -45,6 +47,9 @@ export class PunkoAimingRuntime {
         this.blockerManager = null;
         this.blockerBreachFailed = false;
         this.razorCompanion = null;
+        this.jackCompanion = null;
+        this.companionSlots = null;
+        this.nextCompanionSlotIndex = 0;
     }
 
     initialize() {
@@ -65,6 +70,10 @@ export class PunkoAimingRuntime {
         this.blockerManager = null;
         this.razorCompanion?.destroy?.();
         this.razorCompanion = null;
+        this.jackCompanion?.destroy?.();
+        this.jackCompanion = null;
+        this.companionSlots = null;
+        this.nextCompanionSlotIndex = 0;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
@@ -139,6 +148,7 @@ export class PunkoAimingRuntime {
             }
         }
         this.razorCompanion?.update?.(delta);
+        this.jackCompanion?.update?.(delta);
         this.maybeBeginWalkAfterBallsClear();
     }
 
@@ -177,7 +187,39 @@ export class PunkoAimingRuntime {
     }
 
     applyCompanionDamage(blockerIndex, hitPoint, damage) {
-        return this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
+        const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
+        if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isPrize) {
+            this.spawnCompanionsFromPrizeBlock();
+        }
+        return hitResult;
+    }
+
+    initializeCompanionSlotsIfNeeded() {
+        if (Array.isArray(this.companionSlots) && this.companionSlots.length > 0) {
+            return;
+        }
+        const centerX = screenUtils.getDesignCenterX();
+        this.companionSlots = [
+            { x: centerX - RAZOR_SLOT_OFFSET_X, y: RAZOR_SLOT_Y + gameConfig.baseAreaOffsetY },
+            { x: centerX + RAZOR_SLOT_OFFSET_X, y: RAZOR_SLOT_Y + gameConfig.baseAreaOffsetY },
+        ].sort(() => Math.random() - 0.5);
+        this.nextCompanionSlotIndex = 0;
+    }
+
+    acquireCompanionSlot() {
+        this.initializeCompanionSlotsIfNeeded();
+        const slot = this.companionSlots[this.nextCompanionSlotIndex];
+        if (slot) {
+            this.nextCompanionSlotIndex += 1;
+            return slot;
+        }
+        return this.companionSlots[0] ?? null;
+    }
+
+    getCompanionsAtlasKey() {
+        return this.scene?.registry?.get?.("__companionsAtlasKey")
+            || this.scene?.registry?.get?.("__razorAtlasKey")
+            || "all-atlas";
     }
 
     spawnRazorCompanionFromPrizeBlock() {
@@ -186,23 +228,94 @@ export class PunkoAimingRuntime {
             console.warn("[RazorCompanion] Missing razor-data spine asset; cannot spawn Razor.");
             return;
         }
+        const slot = this.acquireCompanionSlot();
+        if (!slot) return;
         const centerX = screenUtils.getDesignCenterX();
-        const slots = [
-            { x: centerX - RAZOR_SLOT_OFFSET_X, y: RAZOR_SLOT_Y + gameConfig.baseAreaOffsetY },
-            { x: centerX + RAZOR_SLOT_OFFSET_X, y: RAZOR_SLOT_Y + gameConfig.baseAreaOffsetY },
-        ];
-        const slot = slots[Math.floor(Math.random() * slots.length)] ?? slots[0];
         const initialFacingRight = slot.x < centerX;
-        const razorAtlasKey = this.scene?.registry?.get?.("__razorAtlasKey") || "all-atlas";
+        const companionsAtlasKey = this.getCompanionsAtlasKey();
         this.razorCompanion = new RazorCompanion(this.scene, {
             x: slot.x,
             y: slot.y,
             initialFacingRight,
-            atlasKey: razorAtlasKey,
+            atlasKey: companionsAtlasKey,
             getRandomTarget: () => this.getRandomCompanionTargetBlocker(),
             getTargetPosition: (blockerIndex) => this.getCompanionTargetPosition(blockerIndex),
             onHitDamage: (blockerIndex, hitPoint) => this.applyCompanionDamage(blockerIndex, hitPoint, RAZOR_MISSILE_DAMAGE),
         });
+    }
+
+    getJackPiercingShotResult(from, target) {
+        const dx = target.x - from.x;
+        const dy = target.y - from.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 0.001) {
+            return null;
+        }
+        const directionX = dx / len;
+        const directionY = dy / len;
+        const rayDistance = Math.max(screenUtils.getDesignWidth(), screenUtils.getDesignHeight()) * 3;
+        const farPoint = {
+            x: from.x + directionX * rayDistance,
+            y: from.y + directionY * rayDistance,
+        };
+        const segments = this.blockerManager?.getCollisionSegments?.() ?? [];
+        const nearestBoundaryHit = { t: 1, x: farPoint.x, y: farPoint.y };
+        const hitsByBlockerIndex = new Map();
+        for (const segment of segments) {
+            const hit = intersectLineSegments(from, farPoint, segment.start, segment.end);
+            if (!hit) continue;
+            if (segment.type === "blocker") {
+                const existing = hitsByBlockerIndex.get(segment.blockerIndex);
+                if (!existing || hit.t < existing.t) {
+                    hitsByBlockerIndex.set(segment.blockerIndex, {
+                        blockerIndex: segment.blockerIndex,
+                        hitPoint: { x: hit.x, y: hit.y },
+                        t: hit.t,
+                    });
+                }
+                continue;
+            }
+            if ((segment.type === "top" || segment.type === "left" || segment.type === "right") && hit.t < nearestBoundaryHit.t) {
+                nearestBoundaryHit.t = hit.t;
+                nearestBoundaryHit.x = hit.x;
+                nearestBoundaryHit.y = hit.y;
+            }
+        }
+        const hits = [...hitsByBlockerIndex.values()]
+            .filter(hit => hit.t >= 0 && hit.t <= nearestBoundaryHit.t + 1e-6)
+            .sort((a, b) => a.t - b.t);
+        return {
+            hits,
+            endPoint: { x: nearestBoundaryHit.x, y: nearestBoundaryHit.y },
+        };
+    }
+
+    spawnJackCompanionFromPrizeBlock() {
+        if (this.jackCompanion) return;
+        if (!this.scene?.cache?.json?.exists?.("jack-data")) {
+            console.warn("[JackCompanion] Missing jack-data spine asset; cannot spawn Jack.");
+            return;
+        }
+        const slot = this.acquireCompanionSlot();
+        if (!slot) return;
+        const centerX = screenUtils.getDesignCenterX();
+        const initialFacingRight = slot.x < centerX;
+        const companionsAtlasKey = this.getCompanionsAtlasKey();
+        this.jackCompanion = new JackCompanion(this.scene, {
+            x: slot.x,
+            y: slot.y,
+            initialFacingRight,
+            atlasKey: companionsAtlasKey,
+            getRandomTarget: () => this.getRandomCompanionTargetBlocker(),
+            getTargetPosition: (blockerIndex) => this.getCompanionTargetPosition(blockerIndex),
+            getPiercingHits: (from, target) => this.getJackPiercingShotResult(from, target),
+            onDamage: (blockerIndex, hitPoint) => this.applyCompanionDamage(blockerIndex, hitPoint, JACK_SHOT_DAMAGE),
+        });
+    }
+
+    spawnCompanionsFromPrizeBlock() {
+        this.spawnRazorCompanionFromPrizeBlock();
+        this.spawnJackCompanionFromPrizeBlock();
     }
 
     getAimBlockingSegments() {
@@ -381,7 +494,7 @@ export class PunkoAimingRuntime {
             if (hit.segment.type === "blocker") {
                 const hitResult = this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
                 if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isPrize) {
-                    this.spawnRazorCompanionFromPrizeBlock();
+                    this.spawnCompanionsFromPrizeBlock();
                 }
                 // Timeout is inactivity-based: any blocker hit refreshes it.
                 ball.ageMs = 0;
@@ -508,9 +621,11 @@ export class PunkoAimingRuntime {
 
     pauseSpineAnimations() {
         this.razorCompanion?.pauseSpineAnimations?.();
+        this.jackCompanion?.pauseSpineAnimations?.();
     }
 
     resumeSpineAnimations() {
         this.razorCompanion?.resumeSpineAnimations?.();
+        this.jackCompanion?.resumeSpineAnimations?.();
     }
 }
