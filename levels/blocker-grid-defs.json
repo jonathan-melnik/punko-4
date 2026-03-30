@@ -184,6 +184,23 @@
     "shapeId": "col_2"
   },
   {
+    "col": 3,
+    "row": 5,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 1,
+    "prize": "boosters",
+    "shapeId": "row_2"
+  },
+  {
     "col": 1,
     "row": 6,
     "cells": [
@@ -202,22 +219,5 @@
     ],
     "health": 2,
     "shapeId": "row_3"
-  },
-  {
-    "col": 4,
-    "row": 7,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 1,
-    "prize": "boosters",
-    "shapeId": "row_2"
   }
 ]

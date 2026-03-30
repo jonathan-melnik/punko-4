@@ -9,8 +9,12 @@ export class BlockerPrizeVisual {
         this.scene = scene;
         this.isFacingRight = Boolean(facingRight);
         this.isDying = false;
+        this.dieCompleted = false;
         this.destroyed = false;
         this.destroyEvent = null;
+        this._dieCompletionPromise = null;
+        this._resolveDieCompletion = null;
+        this._dieCompletionCallbacks = [];
         this.baseScale = DEFAULT_SCALE;
         const enemyLayer = this.scene.enemyLayer;
         this.spine = this.scene.spineManager.createSpine(x, y + 10, skeletonKey, atlasKey, "walk", true, {
@@ -41,17 +45,64 @@ export class BlockerPrizeVisual {
     }
 
     playDieAndDestroy(onComplete = null) {
-        if (!this.spine || this.isDying || this.destroyed) return;
+        if (onComplete) {
+            this.onDieComplete(onComplete);
+        }
+        if (!this.spine || this.destroyed) return;
+        if (this.isDying) return;
         this.isDying = true;
         const dieAnimation = this.getAvailableDieAnimation();
-        if (dieAnimation && this.spine.animationState) {
-            this.spine.animationState.setAnimation(0, dieAnimation, false);
+        const animationState = this.spine.animationState;
+        let trackEntry = null;
+        if (dieAnimation && animationState) {
+            trackEntry = animationState.setAnimation(0, dieAnimation, false);
         }
-        const durationMs = this.getAnimationDurationMs(dieAnimation) || DEFAULT_DIE_DURATION_MS;
-        this.destroyEvent = this.scene.time.delayedCall(durationMs, () => {
+        let completionHandled = false;
+        const handleDieComplete = () => {
+            if (completionHandled || this.destroyed) return;
+            completionHandled = true;
+            this.dieCompleted = true;
             this.destroy();
-            onComplete?.();
-        });
+        };
+        const durationMs = this.getAnimationDurationMs(dieAnimation) || DEFAULT_DIE_DURATION_MS;
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: handleDieComplete,
+            };
+            this.destroyEvent = this.scene.time.delayedCall(durationMs + 50, handleDieComplete);
+        } else {
+            this.destroyEvent = this.scene.time.delayedCall(durationMs, handleDieComplete);
+        }
+    }
+
+    waitForDieCompletion() {
+        if (this.dieCompleted || this.destroyed || !this.isDying) {
+            return Promise.resolve();
+        }
+        if (!this._dieCompletionPromise) {
+            this._dieCompletionPromise = new Promise((resolve) => {
+                this._resolveDieCompletion = resolve;
+            });
+        }
+        return this._dieCompletionPromise;
+    }
+
+    onDieComplete(callback) {
+        if (typeof callback !== "function") return;
+        if (this.dieCompleted || this.destroyed) {
+            callback();
+            return;
+        }
+        this._dieCompletionCallbacks.push(callback);
+    }
+
+    flushDieCompletion() {
+        const callbacks = this._dieCompletionCallbacks.splice(0);
+        for (const callback of callbacks) {
+            callback?.();
+        }
+        this._resolveDieCompletion?.();
+        this._resolveDieCompletion = null;
     }
 
     getAvailableDieAnimation() {
@@ -79,5 +130,6 @@ export class BlockerPrizeVisual {
             this.spine.destroy();
             this.spine = null;
         }
+        this.flushDieCompletion();
     }
 }

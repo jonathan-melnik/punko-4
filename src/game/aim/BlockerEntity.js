@@ -351,6 +351,28 @@ export class BlockerEntity {
         }
     }
 
+    getBoostersPrizeOpenCompletionPromises() {
+        if (this.prize !== "boosters" || this.health > 0) {
+            return [];
+        }
+        const pendingPromises = [];
+        for (const visual of this.zombies) {
+            if (!(visual instanceof BlockerPrizeVisual)) {
+                continue;
+            }
+            if (visual.destroyed || visual.dieCompleted) {
+                continue;
+            }
+            if (!visual.isDying) {
+                visual.playDieAndDestroy(() => {
+                    this.zombies = this.zombies.filter(item => item !== visual);
+                });
+            }
+            pendingPromises.push(visual.waitForDieCompletion());
+        }
+        return pendingPromises;
+    }
+
     pickZombieType() {
         const index = Math.floor(Math.random() * BLOCKER_ZOMBIE_TYPES.length);
         return BLOCKER_ZOMBIE_TYPES[index] ?? "M";
@@ -501,8 +523,12 @@ export class BlockerEntity {
         this.zombies = [];
     }
 
-    pauseSpineAnimations() {
+    pauseSpineAnimations(options = null) {
+        const keepPrizeAnimations = options?.keepPrizeAnimations === true;
         for (const visual of this.zombies) {
+            if (keepPrizeAnimations && visual instanceof BlockerPrizeVisual) {
+                continue;
+            }
             if (visual?.spine?.animationState) {
                 visual.spine.animationState.timeScale = 0;
             }

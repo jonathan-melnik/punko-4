@@ -49,6 +49,12 @@ export class PunkoAimingRuntime {
         this.pendingBurstEvents = [];
         /** After a burst, walk once `aimBalls` is empty (all balls resolved or off-screen). */
         this.pendingBaseWalkAfterBallsClear = false;
+        /** Open prize-block boosters menu only after the current shot turn fully ends. */
+        this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
+        /** Resume pending base-walk once prize-block boosters menu closes. */
+        this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        /** Invalidate stale async prize-open waits after reset/fail. */
+        this.pendingPrizeBlockBoostersMenuAwaitToken = 0;
         this.blockerManager = null;
         this.blockerBreachFailed = false;
         this.razorCompanion = null;
@@ -56,6 +62,7 @@ export class PunkoAimingRuntime {
         this.companionSlots = null;
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
+        this._onBoostersMenuClosed = null;
         this.doubleBallsEnabled = false;
     }
 
@@ -85,6 +92,7 @@ export class PunkoAimingRuntime {
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
         this.doubleBallsEnabled = false;
+        this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
@@ -103,15 +111,26 @@ export class PunkoAimingRuntime {
                 this.doubleBallsEnabled = true;
             }
         };
+        this._onBoostersMenuClosed = () => {
+            if (!this.pendingWalkAfterPrizeBlockBoostersMenuClose) {
+                return;
+            }
+            this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+            this.beginPunkoBaseWalk();
+        };
         eventBus.on(events.boostersMenu.cardSelected, this._onBoostersMenuCardSelected);
+        eventBus.on(events.boostersMenu.closed, this._onBoostersMenuClosed);
     }
 
     unsubscribeFromBoostersMenuEvents() {
-        if (!this._onBoostersMenuCardSelected) {
-            return;
+        if (this._onBoostersMenuCardSelected) {
+            eventBus.removeListener(events.boostersMenu.cardSelected, this._onBoostersMenuCardSelected);
+            this._onBoostersMenuCardSelected = null;
         }
-        eventBus.removeListener(events.boostersMenu.cardSelected, this._onBoostersMenuCardSelected);
-        this._onBoostersMenuCardSelected = null;
+        if (this._onBoostersMenuClosed) {
+            eventBus.removeListener(events.boostersMenu.closed, this._onBoostersMenuClosed);
+            this._onBoostersMenuClosed = null;
+        }
     }
 
     hasActiveAimBalls() {
@@ -203,6 +222,53 @@ export class PunkoAimingRuntime {
             return;
         }
         this.pendingBaseWalkAfterBallsClear = false;
+        if (this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd) {
+            this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
+            const startedOpening = this.startPrizeBlockBoostersMenuOpenSequenceAfterVisuals();
+            if (startedOpening) {
+                return;
+            }
+        }
+        this.beginPunkoBaseWalk();
+    }
+
+    startPrizeBlockBoostersMenuOpenSequenceAfterVisuals() {
+        if (this.scene?.isGameOver) {
+            return false;
+        }
+        const pendingOpenPromises = this.blockerManager?.getPendingBoostersPrizeOpenPromises?.() ?? [];
+        if (pendingOpenPromises.length === 0) {
+            const openedImmediately = this.scene?.showPrizeBlockBoostersMenu?.() === true;
+            if (openedImmediately) {
+                this.pendingWalkAfterPrizeBlockBoostersMenuClose = true;
+                return true;
+            }
+            return false;
+        }
+        this.scene.isPaused = true;
+        eventBus.emit(events.game.gamePaused, { keepPrizeAnimations: true });
+        this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
+        const waitToken = this.pendingPrizeBlockBoostersMenuAwaitToken;
+        Promise.allSettled(pendingOpenPromises).then(() => {
+            if (waitToken !== this.pendingPrizeBlockBoostersMenuAwaitToken) {
+                return;
+            }
+            if (this.scene?.isGameOver) {
+                return;
+            }
+            const opened = this.scene?.showPrizeBlockBoostersMenu?.() === true;
+            if (opened) {
+                this.pendingWalkAfterPrizeBlockBoostersMenuClose = true;
+                return;
+            }
+            this.scene.isPaused = false;
+            eventBus.emit(events.game.gameUnpaused);
+            this.beginPunkoBaseWalk();
+        });
+        return true;
+    }
+
+    beginPunkoBaseWalk() {
         this.scene.punko?.beginWalkToRandomBasePosition?.({
             blockedXIntervals: this.getPunkoCompanionBlockedXIntervals(),
         });
@@ -354,7 +420,7 @@ export class PunkoAimingRuntime {
     }
 
     openBoostersFromPrizeBlock() {
-        this.scene?.scheduleBoostersMenuOpenAfterPrizeBlock?.();
+        this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = true;
     }
 
     handleDestroyedPrizeBlock(prize) {
@@ -697,6 +763,9 @@ export class PunkoAimingRuntime {
         }
         this.aimBalls = [];
         this.pendingBaseWalkAfterBallsClear = false;
+        this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
+        this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
     }
 
     destroyAimBallAtIndex(ballIndex) {
@@ -717,10 +786,13 @@ export class PunkoAimingRuntime {
 
     clearPendingBaseWalk() {
         this.pendingBaseWalkAfterBallsClear = false;
+        this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
+        this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
     }
 
-    pauseSpineAnimations() {
-        this.blockerManager?.pauseSpineAnimations?.();
+    pauseSpineAnimations(options = null) {
+        this.blockerManager?.pauseSpineAnimations?.(options);
         this.razorCompanion?.pauseSpineAnimations?.();
         this.jackCompanion?.pauseSpineAnimations?.();
     }

@@ -85,9 +85,9 @@ export default class GameScene extends Phaser.Scene {
 
     async create() {
         // Set up pause/unpause handlers: stop scene update (enemies, etc.) and spine animations
-        eventBus.on(events.game.gamePaused, () => {
+        eventBus.on(events.game.gamePaused, (pauseOptions = null) => {
             this.isPaused = true;
-            this.pauseSpineAnimations();
+            this.pauseSpineAnimations(pauseOptions);
         });
         eventBus.on(events.game.gameUnpaused, () => {
             this.isPaused = false;
@@ -609,12 +609,12 @@ export default class GameScene extends Phaser.Scene {
     /**
      * Pause all spine animations in the game
      */
-    pauseSpineAnimations() {
+    pauseSpineAnimations(options = null) {
         // Pause Punko's spine animation
         if (this.punko && this.punko.spine && this.punko.spine.animationState) {
             this.punko.spine.animationState.timeScale = 0;
         }
-        this.aimingSystem?.pauseSpineAnimations?.();
+        this.aimingSystem?.pauseSpineAnimations?.(options);
     }
 
     /**

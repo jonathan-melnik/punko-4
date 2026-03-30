@@ -141,6 +141,15 @@ export class BlockerManager {
         return blocker.applyHit(hitPoint, damage);
     }
 
+    getPendingBoostersPrizeOpenPromises() {
+        const pendingPromises = [];
+        for (const blocker of this.blockers) {
+            if (!blocker?.getBoostersPrizeOpenCompletionPromises) continue;
+            pendingPromises.push(...blocker.getBoostersPrizeOpenCompletionPromises());
+        }
+        return pendingPromises;
+    }
+
     getBlockerCenter(blockerIndex) {
         const blocker = this.blockers[blockerIndex];
         if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.rect) {
@@ -241,20 +250,20 @@ export class BlockerManager {
         return this.freezeVisualsUntilMovement || this.isExternallyPaused;
     }
 
-    applyVisualPauseState() {
+    applyVisualPauseState(options = null) {
         const shouldPause = this.shouldPauseVisuals();
         for (const blocker of this.blockers) {
             if (shouldPause) {
-                blocker?.pauseSpineAnimations?.();
+                blocker?.pauseSpineAnimations?.(options);
             } else {
                 blocker?.resumeSpineAnimations?.();
             }
         }
     }
 
-    pauseSpineAnimations() {
+    pauseSpineAnimations(options = null) {
         this.isExternallyPaused = true;
-        this.applyVisualPauseState();
+        this.applyVisualPauseState(options);
     }
 
     resumeSpineAnimations() {
