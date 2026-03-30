@@ -105,6 +105,14 @@ export class BlockerManager {
         for (const blocker of this.blockers) {
             if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.isPrize) continue;
             if (blocker.getBottomY() >= baseY) {
+                const prizeVisual = blocker.zombies?.find((visual) => visual?.spine?.active);
+                const effectX = Number.isFinite(prizeVisual?.spine?.x)
+                    ? prizeVisual.spine.x
+                    : blocker.rect?.x + (blocker.rect?.width ?? 0) / 2;
+                const effectY = Number.isFinite(prizeVisual?.spine?.y)
+                    ? prizeVisual.spine.y + 40
+                    : blocker.rect?.y + (blocker.rect?.height ?? 0) / 2;
+                this.scene?.effectsManager?.playNormalTurnOffEffect?.(effectX, effectY);
                 blocker.destroy();
             }
         }

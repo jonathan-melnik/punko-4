@@ -128,4 +128,40 @@ export class EffectsManager {
             }
         });
     }
+
+    playNormalTurnOffEffect(x, y, depth = WORLD_DEPTH.ENEMY_LAYER + 0.2) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !this.scene?.spineManager) {
+            return;
+        }
+        const effect = this.scene.spineManager.createSpine(
+            x,
+            y,
+            "effects-data",
+            "all-atlas",
+            null,
+            false
+        );
+        if (!effect?.animationState) {
+            effect?.destroy?.();
+            return;
+        }
+        effect.setDepth(depth);
+        effect.animationState.setAnimation(0, "normal_turn_off_effect", false);
+        const trackEntry = effect.animationState.getCurrent(0);
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: () => {
+                    if (effect?.active) {
+                        effect.destroy();
+                    }
+                },
+            };
+            return;
+        }
+        this.scene.time.delayedCall(1000, () => {
+            if (effect?.active) {
+                effect.destroy();
+            }
+        });
+    }
 }

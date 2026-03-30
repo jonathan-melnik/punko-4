@@ -62,7 +62,7 @@ let gameConfig = {
     // When enabled, blockers and their zombie stacks drift downward continuously.
     blockersMoveDown: {
         enabled: true,
-        speedPxPerSec: 10,
+        speedPxPerSec: 20,
     },
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
