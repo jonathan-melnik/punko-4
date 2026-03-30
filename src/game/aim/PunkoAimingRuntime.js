@@ -6,7 +6,7 @@ import { getNearestIntersectionOnSegment, intersectLineSegments } from "../../ut
 import { eventBus, events } from "../events/eventBus.js";
 import { gameState } from "../game-state.js";
 import { BlockerManager } from "./BlockerManager.js";
-import { ProjectileTrail } from "../fx/ProjectileTrail.js";
+import { UniformProjectileTrail } from "../fx/UniformProjectileTrail.js";
 import { RazorCompanion } from "../companions/RazorCompanion.js";
 import { JackCompanion } from "../companions/JackCompanion.js";
 import { CardId } from "../../config/enums.js";
@@ -14,7 +14,7 @@ import { CardId } from "../../config/enums.js";
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
 const LINE_START_OFFSET_Y = -35;
-const AIM_BALL_RADIUS = 4.5;
+const AIM_BALL_RADIUS = 4;
 const AIM_BALL_SPEED_PX_PER_SEC = 540;
 const AIM_BALL_SPEED_GAIN_PER_BOUNCE = 0.1;
 const AIM_BALL_BOUNCES_TO_MAX_EFFECT = 10;
@@ -22,6 +22,7 @@ const AIM_BALL_MAX_BOUNCES = 10;
 const AIM_BALL_COLOR_START = 0xffffff;
 const AIM_BALL_COLOR_END = 0xff0000;
 const AIM_BALL_ALPHA = 0.95;
+const AIM_BALL_TRAIL_WIDTH = AIM_BALL_RADIUS * 2;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
 /** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
@@ -529,17 +530,17 @@ export class PunkoAimingRuntime {
     spawnAimBall(origin, direction) {
         const circle = this.scene.add.circle(origin.x, origin.y, AIM_BALL_RADIUS, AIM_BALL_COLOR_START, AIM_BALL_ALPHA);
         circle.setDepth(WORLD_DEPTH.PROJECTILE + 0.1);
-        const trail = new ProjectileTrail({
+        const trail = new UniformProjectileTrail({
             scene: this.scene,
             depth: WORLD_DEPTH.PROJECTILE_TRAIL_MAGIC,
             color: AIM_BALL_COLOR_START,
-            alpha: 0.7,
+            alpha: 1,
             updateInterval: 14,
-            pointLifetime: 7,
-            decayRate: 0.55 * 60,
-            tailWidth: 0.8,
-            bodyWidth: AIM_BALL_RADIUS * 0.9,
-            headWidth: AIM_BALL_RADIUS * 1.35,
+            // Short trail + constant width from head to tail.
+            pointLifetime: 2.5,
+            decayRate: 0.8 * 60,
+            width: AIM_BALL_TRAIL_WIDTH,
+            roundCaps: true,
         });
         this.aimBalls.push({
             circle,
