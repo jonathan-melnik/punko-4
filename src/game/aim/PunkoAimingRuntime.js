@@ -1,8 +1,10 @@
 import { gameConfig } from "../../config/game-config.js";
+import { getCardLevelConfig } from "../../config/card-data.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
 import { getNearestIntersectionOnSegment, intersectLineSegments } from "../../utils/line-intersections.js";
 import { eventBus, events } from "../events/eventBus.js";
+import { gameState } from "../game-state.js";
 import { BlockerManager } from "./BlockerManager.js";
 import { ProjectileTrail } from "../fx/ProjectileTrail.js";
 import { RazorCompanion } from "../companions/RazorCompanion.js";
@@ -20,7 +22,6 @@ const AIM_BALL_MAX_BOUNCES = 10;
 const AIM_BALL_COLOR_START = 0xffffff;
 const AIM_BALL_COLOR_END = 0xff0000;
 const AIM_BALL_ALPHA = 0.95;
-const AIM_BURST_COUNT = 1;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
 /** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
@@ -53,6 +54,7 @@ export class PunkoAimingRuntime {
         this.companionSlots = null;
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
+        this.doubleBallsEnabled = false;
     }
 
     initialize() {
@@ -80,6 +82,7 @@ export class PunkoAimingRuntime {
         this.companionSlots = null;
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
+        this.doubleBallsEnabled = false;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
@@ -94,6 +97,8 @@ export class PunkoAimingRuntime {
                 this.spawnJackCompanionFromPrizeBlock();
             } else if (cardId === CardId.Razor) {
                 this.spawnRazorCompanionFromPrizeBlock();
+            } else if (cardId === CardId.DoubleBalls) {
+                this.doubleBallsEnabled = true;
             }
         };
         eventBus.on(events.boostersMenu.cardSelected, this._onBoostersMenuCardSelected);
@@ -483,10 +488,11 @@ export class PunkoAimingRuntime {
         if (!this.lastAimDirection || !this.lastAimOrigin) {
             return;
         }
+        const burstCount = this.getPunkoBurstCount();
         const punko = this.scene.punko;
         const facingRight = this.lastAimDirection.x > 0;
         this.clearPendingBurstEvents();
-        for (let i = 0; i < AIM_BURST_COUNT; i++) {
+        for (let i = 0; i < burstCount; i++) {
             const delayMs = i * AIM_BURST_SHOT_INTERVAL_MS;
             const event = this.scene.time.delayedCall(delayMs, () => {
                 punko?.onRequestShoot?.({
@@ -495,12 +501,29 @@ export class PunkoAimingRuntime {
                     playShootSound: i === 0,
                 });
                 this.spawnAimBall(this.lastAimOrigin, this.lastAimDirection);
-                if (i === AIM_BURST_COUNT - 1) {
+                if (i === burstCount - 1) {
                     this.pendingBaseWalkAfterBallsClear = true;
                 }
             });
             this.pendingBurstEvents.push(event);
         }
+    }
+
+    getPunkoBurstCount() {
+        if (this.doubleBallsEnabled) {
+            return 2;
+        }
+        // Backward compatibility for existing runs where the card may already be in inventory.
+        if (gameState.inventoryCardIds.includes(CardId.DoubleBalls)) {
+            const doubleBallsLevel = gameState.getCardLevel(CardId.DoubleBalls);
+            const levelConfig = getCardLevelConfig(CardId.DoubleBalls, doubleBallsLevel);
+            const configuredBalls = Number(levelConfig?.balls);
+            if (Number.isFinite(configuredBalls)) {
+                return Math.max(1, Math.floor(configuredBalls));
+            }
+            return 2;
+        }
+        return 1;
     }
 
     spawnAimBall(origin, direction) {
