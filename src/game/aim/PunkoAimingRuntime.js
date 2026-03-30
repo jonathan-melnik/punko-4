@@ -23,6 +23,7 @@ const AIM_BALL_COLOR_START = 0xffffff;
 const AIM_BALL_COLOR_END = 0xff0000;
 const AIM_BALL_ALPHA = 0.95;
 const AIM_BALL_TRAIL_WIDTH = AIM_BALL_RADIUS * 2;
+const AIM_BALL_TRAIL_MAX_LENGTH_PX = 32;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
 const BOUNCE_POSITION_EPSILON = 0.5;
 /** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
@@ -537,9 +538,10 @@ export class PunkoAimingRuntime {
             alpha: 1,
             updateInterval: 14,
             // Short trail + constant width from head to tail.
-            pointLifetime: 2.5,
+            pointLifetime: 3.5,
             decayRate: 0.8 * 60,
             width: AIM_BALL_TRAIL_WIDTH,
+            maxLengthPx: AIM_BALL_TRAIL_MAX_LENGTH_PX,
             roundCaps: true,
         });
         this.aimBalls.push({
