@@ -351,11 +351,11 @@ export class BlockerEntity {
         }
     }
 
-    getBoostersPrizeOpenCompletionPromises() {
+    getBoostersPrizeOpenRemainingDelayMs() {
         if (this.prize !== "boosters" || this.health > 0) {
-            return [];
+            return 0;
         }
-        const pendingPromises = [];
+        let maxRemainingMs = 0;
         for (const visual of this.zombies) {
             if (!(visual instanceof BlockerPrizeVisual)) {
                 continue;
@@ -368,9 +368,12 @@ export class BlockerEntity {
                     this.zombies = this.zombies.filter(item => item !== visual);
                 });
             }
-            pendingPromises.push(visual.waitForDieCompletion());
+            const remainingMs = Number(visual.getRemainingMsUntilBoostersReveal?.() ?? 0);
+            if (Number.isFinite(remainingMs)) {
+                maxRemainingMs = Math.max(maxRemainingMs, remainingMs);
+            }
         }
-        return pendingPromises;
+        return maxRemainingMs;
     }
 
     pickZombieType() {

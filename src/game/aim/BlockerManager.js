@@ -141,13 +141,16 @@ export class BlockerManager {
         return blocker.applyHit(hitPoint, damage);
     }
 
-    getPendingBoostersPrizeOpenPromises() {
-        const pendingPromises = [];
+    getPendingBoostersPrizeOpenDelayMs() {
+        let maxRemainingMs = 0;
         for (const blocker of this.blockers) {
-            if (!blocker?.getBoostersPrizeOpenCompletionPromises) continue;
-            pendingPromises.push(...blocker.getBoostersPrizeOpenCompletionPromises());
+            if (!blocker?.getBoostersPrizeOpenRemainingDelayMs) continue;
+            const remainingMs = Number(blocker.getBoostersPrizeOpenRemainingDelayMs());
+            if (Number.isFinite(remainingMs)) {
+                maxRemainingMs = Math.max(maxRemainingMs, remainingMs);
+            }
         }
-        return pendingPromises;
+        return maxRemainingMs;
     }
 
     getBlockerCenter(blockerIndex) {

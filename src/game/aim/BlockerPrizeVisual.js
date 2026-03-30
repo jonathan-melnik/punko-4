@@ -2,6 +2,7 @@ import { WORLD_DEPTH } from "../../config/depth-config.js";
 
 const DEFAULT_SCALE = 0.12;
 const DEFAULT_DIE_DURATION_MS = 600;
+const BOOSTERS_MENU_REVEAL_DELAY_MS = 2000;
 const PREFERRED_SKINS = ["Legandary", "Legendary"];
 
 export class BlockerPrizeVisual {
@@ -12,6 +13,7 @@ export class BlockerPrizeVisual {
         this.dieCompleted = false;
         this.destroyed = false;
         this.destroyEvent = null;
+        this.dieStartedAtMs = null;
         this._dieCompletionPromise = null;
         this._resolveDieCompletion = null;
         this._dieCompletionCallbacks = [];
@@ -51,6 +53,7 @@ export class BlockerPrizeVisual {
         if (!this.spine || this.destroyed) return;
         if (this.isDying) return;
         this.isDying = true;
+        this.dieStartedAtMs = this.getNowMs();
         const dieAnimation = this.getAvailableDieAnimation();
         const animationState = this.spine.animationState;
         let trackEntry = null;
@@ -85,6 +88,24 @@ export class BlockerPrizeVisual {
             });
         }
         return this._dieCompletionPromise;
+    }
+
+    getNowMs() {
+        if (typeof performance !== "undefined" && typeof performance.now === "function") {
+            return performance.now();
+        }
+        return Date.now();
+    }
+
+    getRemainingMsUntilBoostersReveal() {
+        if (this.destroyed || this.dieCompleted) {
+            return 0;
+        }
+        if (!this.isDying || !Number.isFinite(this.dieStartedAtMs)) {
+            return BOOSTERS_MENU_REVEAL_DELAY_MS;
+        }
+        const elapsedMs = Math.max(0, this.getNowMs() - this.dieStartedAtMs);
+        return Math.max(0, BOOSTERS_MENU_REVEAL_DELAY_MS - elapsedMs);
     }
 
     onDieComplete(callback) {

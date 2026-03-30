@@ -53,6 +53,8 @@ export class PunkoAimingRuntime {
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         /** Resume pending base-walk once prize-block boosters menu closes. */
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        /** Timer to wait remaining reveal delay from lootbox animation start. */
+        this.pendingPrizeBlockBoostersMenuDelayEvent = null;
         /** Invalidate stale async prize-open waits after reset/fail. */
         this.pendingPrizeBlockBoostersMenuAwaitToken = 0;
         this.blockerManager = null;
@@ -92,6 +94,7 @@ export class PunkoAimingRuntime {
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
         this.doubleBallsEnabled = false;
+        this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
         this.clearAimBalls();
         this.clearPendingBurstEvents();
@@ -236,8 +239,8 @@ export class PunkoAimingRuntime {
         if (this.scene?.isGameOver) {
             return false;
         }
-        const pendingOpenPromises = this.blockerManager?.getPendingBoostersPrizeOpenPromises?.() ?? [];
-        if (pendingOpenPromises.length === 0) {
+        const remainingDelayMs = Number(this.blockerManager?.getPendingBoostersPrizeOpenDelayMs?.() ?? 0);
+        if (!Number.isFinite(remainingDelayMs) || remainingDelayMs <= 0) {
             const openedImmediately = this.scene?.showPrizeBlockBoostersMenu?.() === true;
             if (openedImmediately) {
                 this.pendingWalkAfterPrizeBlockBoostersMenuClose = true;
@@ -247,9 +250,11 @@ export class PunkoAimingRuntime {
         }
         this.scene.isPaused = true;
         eventBus.emit(events.game.gamePaused, { keepPrizeAnimations: true });
+        this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
         const waitToken = this.pendingPrizeBlockBoostersMenuAwaitToken;
-        Promise.allSettled(pendingOpenPromises).then(() => {
+        this.pendingPrizeBlockBoostersMenuDelayEvent = this.scene.time.delayedCall(remainingDelayMs, () => {
+            this.pendingPrizeBlockBoostersMenuDelayEvent = null;
             if (waitToken !== this.pendingPrizeBlockBoostersMenuAwaitToken) {
                 return;
             }
@@ -765,6 +770,7 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
     }
 
@@ -788,7 +794,13 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
+    }
+
+    clearPendingPrizeBlockBoostersMenuDelayEvent() {
+        this.pendingPrizeBlockBoostersMenuDelayEvent?.remove?.(false);
+        this.pendingPrizeBlockBoostersMenuDelayEvent = null;
     }
 
     pauseSpineAnimations(options = null) {
