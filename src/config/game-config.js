@@ -59,9 +59,11 @@ let gameConfig = {
     disablePunkoMovement: true,
     disablePunkoShooting: true,
     disableEnemySpawning: true,
-    // When enabled, blockers and their zombie stacks drift downward continuously.
+    // Movement modes:
+    // - enabled: true  => blockers drift downward continuously
+    // - enabled: false => blockers step down by one cell after each completed shot turn
     blockersMoveDown: {
-        enabled: true,
+        enabled: false,
         speedPxPerSec: 10,
     },
     // Zombie death behavior for blocker damage:

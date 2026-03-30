@@ -12,6 +12,7 @@ import {
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 11;
 const BLOCKER_SPEED_GAIN_PER_DESTROYED_SHOT_BALL = 0.1;
+const DISCRETE_MOVE_DURATION_MS = 220;
 
 export class BlockerManager {
     constructor(scene, { topY, getBaseY, blockerGridDefs = DEFAULT_BLOCKER_GRID_DEFS } = {}) {
@@ -30,6 +31,7 @@ export class BlockerManager {
         this.freezeVisualsUntilMovement = true;
         this.isExternallyPaused = false;
         this.destroyedShotBallCount = 0;
+        this.discreteMoveTween = null;
     }
 
     initialize() {
@@ -53,9 +55,12 @@ export class BlockerManager {
             };
         });
         this.scrollOffsetY = 0;
-        this.freezeVisualsUntilMovement = true;
+        // In discrete turn-based mode we want blockers alive from startup.
+        this.freezeVisualsUntilMovement = gameConfig.blockersMoveDown?.enabled === true;
         this.isExternallyPaused = false;
         this.destroyedShotBallCount = 0;
+        this.discreteMoveTween?.remove?.();
+        this.discreteMoveTween = null;
         this.spawnReadyBlockers();
         this.applyVisualPauseState();
     }
@@ -98,6 +103,79 @@ export class BlockerManager {
             this.spawnReadyBlockers();
         }
         return { reachedBase };
+    }
+
+    moveDownOneCell() {
+        const cellHeight = this.grid.getMetrics().cellHeight;
+        if (!Number.isFinite(cellHeight) || cellHeight <= 0) {
+            return { reachedBase: false };
+        }
+        let dy = cellHeight;
+        const baseY = typeof this.getBaseY === "function" ? this.getBaseY() : Number.POSITIVE_INFINITY;
+        let reachedBase = false;
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0) continue;
+            if (blocker.isPrize) continue;
+            const remainingToBase = baseY - blocker.getBottomY();
+            if (remainingToBase <= 0) {
+                reachedBase = true;
+                dy = 0;
+                break;
+            }
+            if (remainingToBase < dy) {
+                reachedBase = true;
+                dy = remainingToBase;
+            }
+        }
+        if (dy > 0) {
+            if (this.freezeVisualsUntilMovement) {
+                this.freezeVisualsUntilMovement = false;
+                this.applyVisualPauseState();
+            }
+            this.startDiscreteMoveTween(dy, baseY);
+        }
+        return { reachedBase };
+    }
+
+    startDiscreteMoveTween(totalDy, baseY) {
+        if (!Number.isFinite(totalDy) || totalDy <= 0) return;
+        this.discreteMoveTween?.remove?.();
+        this.discreteMoveTween = null;
+        let previousDy = 0;
+        const applyDy = (nextDy) => {
+            const deltaDy = nextDy - previousDy;
+            if (!Number.isFinite(deltaDy) || Math.abs(deltaDy) < 1e-6) {
+                previousDy = nextDy;
+                return;
+            }
+            previousDy = nextDy;
+            for (const blocker of this.blockers) {
+                blocker?.translateBy?.(deltaDy);
+            }
+        };
+        const tweenManager = this.scene?.tweens;
+        if (!tweenManager?.addCounter) {
+            applyDy(totalDy);
+            this.consumePrizeBlockersAtBase(baseY);
+            this.scrollOffsetY += totalDy;
+            this.spawnReadyBlockers();
+            return;
+        }
+        this.discreteMoveTween = tweenManager.addCounter({
+            from: 0,
+            to: totalDy,
+            duration: DISCRETE_MOVE_DURATION_MS,
+            ease: "Sine.easeInOut",
+            onUpdate: (tween) => {
+                applyDy(tween.getValue());
+            },
+            onComplete: () => {
+                this.consumePrizeBlockersAtBase(baseY);
+                this.scrollOffsetY += totalDy;
+                this.spawnReadyBlockers();
+                this.discreteMoveTween = null;
+            },
+        });
     }
 
     consumePrizeBlockersAtBase(baseY) {
@@ -184,6 +262,8 @@ export class BlockerManager {
     }
 
     destroy() {
+        this.discreteMoveTween?.remove?.();
+        this.discreteMoveTween = null;
         for (const blocker of this.blockers) {
             blocker?.destroy?.();
         }

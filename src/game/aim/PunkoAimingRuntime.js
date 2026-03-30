@@ -225,6 +225,13 @@ export class PunkoAimingRuntime {
             return;
         }
         this.pendingBaseWalkAfterBallsClear = false;
+        if (gameConfig.blockersMoveDown?.enabled !== true) {
+            const blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? { reachedBase: false };
+            if (blockerStepResult.reachedBase) {
+                this.triggerFailFromBlockerBreach();
+                return;
+            }
+        }
         if (this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd) {
             this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
             const startedOpening = this.startPrizeBlockBoostersMenuOpenSequenceAfterVisuals();
