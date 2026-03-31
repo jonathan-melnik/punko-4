@@ -66,7 +66,6 @@ export class PunkoAimingRuntime {
         this._onBoostersMenuCardSelected = null;
         this._onBoostersMenuClosed = null;
         this.doubleBallsEnabled = false;
-        this.blockerStepCounterText = null;
     }
 
     initialize() {
@@ -77,8 +76,6 @@ export class PunkoAimingRuntime {
             getBaseY: () => this.getBaseY(),
         });
         this.blockerManager.initialize();
-        this.createBlockerStepCounterText();
-        this.updateBlockerStepCounterText();
         this.subscribeToBoostersMenuEvents();
     }
 
@@ -89,8 +86,6 @@ export class PunkoAimingRuntime {
         this.aimLineGraphics = null;
         this.blockerManager?.destroy?.();
         this.blockerManager = null;
-        this.blockerStepCounterText?.destroy?.();
-        this.blockerStepCounterText = null;
         this.razorCompanion?.destroy?.();
         this.razorCompanion = null;
         this.jackCompanion?.destroy?.();
@@ -237,9 +232,6 @@ export class PunkoAimingRuntime {
         } else if (gameMode === "levels") {
             blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? blockerStepResult;
         }
-        if (blockerStepResult?.movedDown) {
-            this.updateBlockerStepCounterText();
-        }
         if (blockerStepResult.reachedBase) {
             this.triggerFailFromBlockerBreach();
             return;
@@ -300,40 +292,6 @@ export class PunkoAimingRuntime {
 
     getBaseY() {
         return PUNKO_BASE_DESIGN_Y + gameConfig.baseAreaOffsetY;
-    }
-
-    createBlockerStepCounterText() {
-        if (this.blockerStepCounterText) {
-            return;
-        }
-        this.blockerStepCounterText = this.scene.add.text(0, 0, "", {
-            fontFamily: "Arial",
-            fontSize: "20px",
-            color: "#ffffff",
-            stroke: "#000000",
-            strokeThickness: 4,
-        });
-        this.blockerStepCounterText.setDepth(WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3);
-        this.blockerStepCounterText.setOrigin(0.5, 1);
-        this.layoutBlockerStepCounterText();
-    }
-
-    layoutBlockerStepCounterText() {
-        if (!this.blockerStepCounterText) {
-            return;
-        }
-        this.blockerStepCounterText.setPosition(
-            screenUtils.getDesignCenterX(),
-            screenUtils.getDesignHeight() - 10,
-        );
-    }
-
-    updateBlockerStepCounterText() {
-        if (!this.blockerStepCounterText) {
-            return;
-        }
-        const moveDownStepCount = this.blockerManager?.getMoveDownStepCount?.() ?? 0;
-        this.blockerStepCounterText.setText(`Down: ${moveDownStepCount}`);
     }
 
     getRandomCompanionTargetBlocker() {
