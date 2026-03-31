@@ -317,7 +317,7 @@ export class BlockerEntity {
     }
 
     getLootboxAtlasKey() {
-        return this.scene?.registry?.get?.("__lootboxAtlasKey") || null;
+        return this.scene?.registry?.get?.("__lootboxAtlasKey") || "all-atlas";
     }
 
     isBlockOnRightSide() {

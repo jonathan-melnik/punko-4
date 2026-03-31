@@ -1,12 +1,12 @@
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 
-const DEFAULT_SCALE = 0.12;
+const DEFAULT_SCALE = 0.48;
 const DEFAULT_DIE_DURATION_MS = 600;
 const BOOSTERS_MENU_REVEAL_DELAY_MS = 2000;
 const PREFERRED_SKINS = ["Legandary", "Legendary"];
 
 export class BlockerPrizeVisual {
-    constructor(scene, { x, y, skeletonKey = "lootbox-data", atlasKey = "lootbox-atlas", facingRight = false }) {
+    constructor(scene, { x, y, skeletonKey = "lootbox-data", atlasKey = "all-atlas", facingRight = false }) {
         this.scene = scene;
         this.isFacingRight = Boolean(facingRight);
         this.isDying = false;

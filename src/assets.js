@@ -124,6 +124,7 @@ export class AssetManager {
 
         // Common spine assets (loaded from common folder, same across all skins)
         loadSpineJsonWithDiagnostics("punko-data", getSkinAssetPath("spine/Punko.json"));
+        loadSpineJsonWithDiagnostics("lootbox-data", getSkinAssetPath("spine/Legendary Lootbox.json"));
 
         loadSpineJsonWithDiagnostics("effects-data", getSkinAssetPath("spine/Effects.json"));
         // this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));
