@@ -28,7 +28,7 @@ const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
 /** Footprints drawn as a circle (inscribed in union `rect`), not rounded polyline + arc corners. */
 const BLOCKER_CIRCLE_VISUAL_SHAPE_IDS = new Set([BlockerShapeId.CELL_1x1, BlockerShapeId.SQUARE_2x2]);
 
-const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B"];
+const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B", "C", "D"];
 const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor"]);
 
 /**

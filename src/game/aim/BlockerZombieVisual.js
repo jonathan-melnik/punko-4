@@ -4,6 +4,8 @@ const ZOMBIE_TYPE_CONFIG = {
     M: { skeletonKey: "male-zombie-creep-data", scale: 0.45 },
     F: { skeletonKey: "female-zombie-creep-data", scale: 0.45 },
     B: { skeletonKey: "buckethead-zombie-data", scale: 0.45 },
+    C: { skeletonKey: "conehead-zombie-unit-data", scale: 0.45, skinName: "Hat" },
+    D: { skeletonKey: "zombie-dog-data", scale: 0.45 },
 };
 
 const DEFAULT_DIE_DURATION_MS = 600;
@@ -18,12 +20,23 @@ export class BlockerZombieVisual {
         this.destroyEvent = null;
         const config = ZOMBIE_TYPE_CONFIG[type] ?? ZOMBIE_TYPE_CONFIG.M;
         this.baseScale = config.scale;
+        this.skinName = config.skinName ?? "color";
         const enemyLayer = this.scene.enemyLayer;
         this.spine = this.scene.spineManager.createSpine(x, y, config.skeletonKey, "all-atlas", "walk", true, {
             parent: enemyLayer,
         });
         this.setFacingDirection(this.isFacingRight);
-        this.spine.skeleton.setSkinByName("color");
+        this.applyDefaultSkin();
+    }
+
+    applyDefaultSkin() {
+        const skeleton = this.spine?.skeleton;
+        if (!skeleton?.setSkinByName) return;
+        try {
+            skeleton.setSkinByName(this.skinName);
+        } catch {
+            // Some enemy rigs may not expose the configured skin; keep their default skin.
+        }
     }
 
     setFacingDirection(facingRight) {

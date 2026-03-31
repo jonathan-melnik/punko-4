@@ -8,6 +8,8 @@ export const SPINE_ASSET_CONFIG = {
         "male-zombie-creep-data": "Male Zombie Creep.json",
         "female-zombie-creep-data": "Female Zombie Creep.json",
         "buckethead-zombie-data": "Buckethead Zombie.json",
+        "conehead-zombie-unit-data": "Conehead Zombie Unit.json",
+        "zombie-dog-data": "ZombieDog.json",
         // "butcher-zombie-boss-data": "Butcher Zombie Boss.json",
         "all-atlas": "Punko-4.atlas",
     },
