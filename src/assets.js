@@ -8,7 +8,6 @@ export class AssetManager {
         this._textureAtlasKeys = null;
         this._textureAtlasSpecs = [
             { jsonPath: getSkinAssetPath("spritesheets/textures.json"), keyPrefix: `${getSkinAssetPath("spritesheets/textures.json")}::` },
-            { jsonPath: getSkinAssetPath("spritesheets-punko-2/textures.json"), keyPrefix: `${getSkinAssetPath("spritesheets-punko-2/textures.json")}::` },
         ];
         // Initialize sound manager with the scene
         soundManager.initialize(scene);
@@ -72,9 +71,25 @@ export class AssetManager {
     }
 
     preload() {
-        this.scene.registry?.set?.("__razorAtlasKey", null);
-        this.scene.registry?.set?.("__companionsAtlasKey", null);
-        this.scene.registry?.set?.("__lootboxAtlasKey", null);
+        const loadSpineJsonWithDiagnostics = (jsonKey, jsonPath) => {
+            const asset = typeof window !== "undefined" ? window?.assets?.[jsonPath] : null;
+            if (!asset?.data) {
+                console.error("[AssetManager] Missing spine JSON asset before load", { jsonKey, jsonPath });
+                return false;
+            }
+            this.scene.load.spineJson64(jsonKey, jsonPath);
+            return true;
+        };
+
+        const loadSpineAtlasWithDiagnostics = (atlasKey, atlasPath, premultipliedAlpha = false) => {
+            const asset = typeof window !== "undefined" ? window?.assets?.[atlasPath] : null;
+            if (!asset?.data) {
+                console.error("[AssetManager] Missing spine atlas asset before load", { atlasKey, atlasPath });
+                return false;
+            }
+            this.scene.load.spineAtlas64(atlasKey, atlasPath, premultipliedAlpha);
+            return true;
+        };
 
         // Load sprite sheet atlas (TexturePacker format with multiple texture sheets)
         // Use custom loader that handles multi-texture format from base64. Atlas keys are derived from the JSON (index + image name).
@@ -100,83 +115,22 @@ export class AssetManager {
 
             if (assetKey.endsWith("-data")) {
                 // Load skeleton JSON
-                this.scene.load.spineJson64(assetKey, getSkinAssetPath(`spine/${fileName}`));
+                loadSpineJsonWithDiagnostics(assetKey, getSkinAssetPath(`spine/${fileName}`));
             } else if (assetKey.endsWith("-atlas") || assetKey.endsWith("-white-atlas")) {
                 // Load atlas (white atlas files are already in the config with " White" in the name)
-                this.scene.load.spineAtlas64(assetKey, getSkinAssetPath(`spine/${fileName}`), false);
+                loadSpineAtlasWithDiagnostics(assetKey, getSkinAssetPath(`spine/${fileName}`), false);
             }
-        }
-
-        // Companion spine assets from punko-2 import folder.
-        const razorAtlasPath = getSkinAssetPath("spine-punko-2/All.atlas");
-        const razorAtlasAsset = typeof window !== "undefined" ? window?.assets?.[razorAtlasPath] : null;
-        let hasPunko2RazorAtlas = false;
-        if (razorAtlasAsset?.data) {
-            this.scene.load.spineAtlas64("all-atlas-punko-2", razorAtlasPath, false);
-            hasPunko2RazorAtlas = true;
-        } else {
-            console.warn(`[AssetManager] Missing Razor atlas at "${razorAtlasPath}". Razor companion is disabled.`);
         }
 
         // Common spine assets (loaded from common folder, same across all skins)
-        this.scene.load.spineJson64("punko-data", getSkinAssetPath("spine/Punko.json"));
-        const razorJsonPathCandidates = [
-            getSkinAssetPath("spine-punko-2/Razor.json"),
-            getSkinAssetPath("spine/Razor.json"),
-        ];
-        const razorJsonPath = razorJsonPathCandidates.find(path => {
-            const asset = typeof window !== "undefined" ? window?.assets?.[path] : null;
-            return Boolean(asset?.data);
-        });
-        if (razorJsonPath && hasPunko2RazorAtlas && razorJsonPath.includes("spine-punko-2/")) {
-            this.scene.load.spineJson64("razor-data", razorJsonPath);
-            this.scene.registry?.set?.("__razorAtlasKey", "all-atlas-punko-2");
-            this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas-punko-2");
-        } else if (razorJsonPath && !razorJsonPath.includes("spine-punko-2/")) {
-            this.scene.load.spineJson64("razor-data", razorJsonPath);
-            this.scene.registry?.set?.("__razorAtlasKey", "all-atlas");
-            this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas");
-        } else {
-            console.warn("[AssetManager] Missing Razor spine JSON. Razor companion is disabled.");
-        }
-        const jackJsonPathCandidates = [
-            getSkinAssetPath("spine-punko-2/Jack.json"),
-            getSkinAssetPath("spine/Jack.json"),
-        ];
-        const jackJsonPath = jackJsonPathCandidates.find(path => {
-            const asset = typeof window !== "undefined" ? window?.assets?.[path] : null;
-            return Boolean(asset?.data);
-        });
-        if (jackJsonPath && hasPunko2RazorAtlas && jackJsonPath.includes("spine-punko-2/")) {
-            this.scene.load.spineJson64("jack-data", jackJsonPath);
-            this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas-punko-2");
-        } else if (jackJsonPath && !jackJsonPath.includes("spine-punko-2/")) {
-            this.scene.load.spineJson64("jack-data", jackJsonPath);
-            if (!this.scene.registry?.get?.("__companionsAtlasKey")) {
-                this.scene.registry?.set?.("__companionsAtlasKey", "all-atlas");
-            }
-        } else {
-            console.warn("[AssetManager] Missing Jack spine JSON. Jack companion is disabled.");
-        }
-        const lootboxJsonPath = getSkinAssetPath("spine/Lootbox.json");
-        const lootboxAtlasPath = getSkinAssetPath("spine/Lootbox.atlas");
-        const lootboxJsonAsset = typeof window !== "undefined" ? window?.assets?.[lootboxJsonPath] : null;
-        const lootboxAtlasAsset = typeof window !== "undefined" ? window?.assets?.[lootboxAtlasPath] : null;
-        if (lootboxJsonAsset?.data && lootboxAtlasAsset?.data) {
-            this.scene.load.spineJson64("lootbox-data", lootboxJsonPath);
-            this.scene.load.spineAtlas64("lootbox-atlas", lootboxAtlasPath, false);
-            this.scene.registry?.set?.("__lootboxAtlasKey", "lootbox-atlas");
-        } else {
-            console.warn(
-                `[AssetManager] Missing Lootbox spine assets at "${lootboxJsonPath}" / "${lootboxAtlasPath}". Prize lootbox visuals are disabled.`,
-            );
-        }
-        this.scene.load.spineJson64("effects-data", getSkinAssetPath("spine/Effects.json"));
-        this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));
-        this.scene.load.spineJson64("fireball-hit-effects-data", getSkinAssetPath("spine/Fireball Hit Effects.json"));
-        this.scene.load.spineJson64("lightning-bolt-data", getSkinAssetPath("spine/LightningBolt.json"));
-        this.scene.load.spineJson64("snowball-data", getSkinAssetPath("spine/Snowball.json"));
-        this.scene.load.spineJson64("volley-of-arrows-data", getSkinAssetPath("spine/Volley of arrows.json"));
+        loadSpineJsonWithDiagnostics("punko-data", getSkinAssetPath("spine/Punko.json"));
+
+        loadSpineJsonWithDiagnostics("effects-data", getSkinAssetPath("spine/Effects.json"));
+        // this.scene.load.spineJson64("fireball-data", getSkinAssetPath("spine/Fireball.json"));
+        // this.scene.load.spineJson64("fireball-hit-effects-data", getSkinAssetPath("spine/Fireball Hit Effects.json"));
+        // this.scene.load.spineJson64("lightning-bolt-data", getSkinAssetPath("spine/LightningBolt.json"));
+        // this.scene.load.spineJson64("snowball-data", getSkinAssetPath("spine/Snowball.json"));
+        // this.scene.load.spineJson64("volley-of-arrows-data", getSkinAssetPath("spine/Volley of arrows.json"));
 
         // Load audio assets via sound manager
         soundManager.preload();

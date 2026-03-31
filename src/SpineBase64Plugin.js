@@ -4,9 +4,44 @@ export default class SpineBase64Plugin extends Phaser.Plugins.BasePlugin {
     constructor(pluginManager) {
         super(pluginManager);
 
+        const getAssetRecordOrThrow = (kind, key, path) => {
+            const assets = window?.assets;
+            const asset = assets?.[path];
+            if (asset?.data) {
+                return asset;
+            }
+
+            const allAssetPaths = Object.keys(assets ?? {});
+            const fileName = typeof path === "string" ? path.split("/").pop() : "";
+            const fileStem = fileName ? fileName.replace(/\.[^/.]+$/, "") : "";
+            const similarPaths = fileStem
+                ? allAssetPaths.filter((candidate) => candidate.includes(fileStem)).slice(0, 12)
+                : [];
+
+            console.error(`[SpineBase64Plugin] Missing ${kind} base64 asset`, {
+                key,
+                path,
+                hasAssetsObject: Boolean(assets),
+                knownAssetCount: allAssetPaths.length,
+                similarPaths,
+            });
+            throw new Error(`[SpineBase64Plugin] Missing ${kind} base64 asset for key "${key}" at "${path}"`);
+        };
+
         // JSON
         Phaser.Loader.LoaderPlugin.prototype.spineJson64 = function (jsonKey, jsonPath) {
-            const jsonData = JSON.parse(atob(window.assets[jsonPath].data));
+            const jsonAsset = getAssetRecordOrThrow("json", jsonKey, jsonPath);
+            let jsonData;
+            try {
+                jsonData = JSON.parse(atob(jsonAsset.data));
+            } catch (error) {
+                console.error("[SpineBase64Plugin] Failed to decode/parse spine JSON asset", {
+                    key: jsonKey,
+                    path: jsonPath,
+                    error: error?.message ?? error,
+                });
+                throw error;
+            }
             this.scene.game.cache.json.add(jsonKey, jsonData);
 
             return this;
@@ -14,7 +49,18 @@ export default class SpineBase64Plugin extends Phaser.Plugins.BasePlugin {
 
         // ATLAS
         Phaser.Loader.LoaderPlugin.prototype.spineAtlas64 = function (atlasKey, atlasPath, premultipliedAlpha = false) {
-            let atlasString = atob(window.assets[atlasPath].data);
+            const atlasAsset = getAssetRecordOrThrow("atlas", atlasKey, atlasPath);
+            let atlasString;
+            try {
+                atlasString = atob(atlasAsset.data);
+            } catch (error) {
+                console.error("[SpineBase64Plugin] Failed to decode spine atlas asset", {
+                    key: atlasKey,
+                    path: atlasPath,
+                    error: error?.message ?? error,
+                });
+                throw error;
+            }
 
             const dir = atlasPath.substring(0, atlasPath.lastIndexOf("/") + 1);
             const atlasLines = atlasString.split("\n");
@@ -95,10 +141,17 @@ export default class SpineBase64Plugin extends Phaser.Plugins.BasePlugin {
             textureKeys.forEach(textureKey => {
                 const imagePath = dir + textureKey;
 
-                if (window.assets[imagePath]) {
+                if (window?.assets?.[imagePath]) {
                     const imageBase64 = window.assets[imagePath].data;
                     const imageDataUri = `data:${window.assets[imagePath].mime};base64,${imageBase64}`;
                     this.image(`${atlasKey}!${textureKey}`, imageDataUri);
+                } else {
+                    console.error("[SpineBase64Plugin] Missing atlas texture image asset", {
+                        atlasKey,
+                        atlasPath,
+                        textureKey,
+                        imagePath,
+                    });
                 }
             });
         };
