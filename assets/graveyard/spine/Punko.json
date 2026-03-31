@@ -1,14 +1,14 @@
 {
 "skeleton": {
-	"hash": "izk8A94Xjb0",
+	"hash": "WID6UAGRmiY",
 	"spine": "4.2.43",
 	"x": -77.28,
 	"y": -5.11,
 	"width": 108.09,
 	"height": 118.36,
 	"referenceScale": 25,
-	"images": "../Punko/",
-	"audio": "./../../../source-assets/spines/common/Punko/"
+	"images": "./Punko/",
+	"audio": "/Users/jon/ago/punko-4/spine-source/All/./../../../source-assets/spines/common/Punko"
 },
 "bones": [
 	{ "name": "root" },

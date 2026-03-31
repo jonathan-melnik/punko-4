@@ -1,12 +1,12 @@
 {
 "skeleton": {
-	"hash": "TH99cshlzXI",
+	"hash": "SZ3uSv43TEc",
 	"spine": "4.2.43",
 	"x": -26.43,
 	"y": -4,
 	"width": 59.25,
 	"height": 80.23,
-	"images": "../Zombie-Creeps/",
+	"images": "./Zombie-Creeps/",
 	"audio": "./audio"
 },
 "bones": [

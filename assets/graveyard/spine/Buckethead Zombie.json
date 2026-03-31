@@ -1,13 +1,13 @@
 {
 "skeleton": {
-	"hash": "8+veQZj6xUg",
+	"hash": "zBqXSQsBJws",
 	"spine": "4.2.43",
 	"x": -35.57,
 	"y": -5.63,
 	"width": 75.99,
 	"height": 154.16,
-	"images": "../Buckethead Zombie/",
-	"audio": "../Buckethead Zombie/"
+	"images": "./Buckethead Zombie/",
+	"audio": "/Users/jon/ago/punko-4/spine-source/All/../Buckethead Zombie"
 },
 "bones": [
 	{ "name": "root" },
