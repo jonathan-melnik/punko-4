@@ -432,6 +432,23 @@
     "shapeId": "corner_r1"
   },
   {
+    "col": 3,
+    "row": -7,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 5,
+    "prize": "boosters",
+    "shapeId": "row_2"
+  },
+  {
     "col": 2,
     "row": -6,
     "cells": [
@@ -496,25 +513,8 @@
     "shapeId": "corner_r1"
   },
   {
-    "col": 3,
-    "row": -2,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 5,
-    "prize": "boosters",
-    "shapeId": "row_2"
-  },
-  {
     "col": 0,
-    "row": 1,
+    "row": 2,
     "cells": [
       [
         0,

@@ -249,6 +249,7 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 1, dr: 1 },
             ],
         },
+        healthLabelOffset: { x: 0, y: 25 },
     },
     {
         id: BlockerShapeId.S_ZIG_13,

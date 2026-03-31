@@ -89,7 +89,7 @@ export class BackgroundManager {
         this.map_fog_top = this.scene.imageManager.addImageWithConfig({
             assetKey: "map-fog-top",
             x: designCenterX,
-            y: designCenterY - 390,
+            y: designCenterY - 395,
             origin: { x: 0.5, y: 0.5 },
             depth: WORLD_DEPTH.MAP_FOG,
             scale: 0.9, // 0.312 * 2.0 (texture was scaled to 50% in atlas)
