@@ -412,7 +412,7 @@
     "shapeId": "l_4_r0"
   },
   {
-    "col": 5,
+    "col": 6,
     "row": -9,
     "cells": [
       [
@@ -420,20 +420,16 @@
         0
       ],
       [
-        1,
-        0
-      ],
-      [
-        1,
+        0,
         1
       ]
     ],
     "health": 7,
-    "shapeId": "corner_r1"
+    "shapeId": "col_2"
   },
   {
     "col": 3,
-    "row": -7,
+    "row": -8,
     "cells": [
       [
         0,
@@ -533,7 +529,7 @@
         0
       ]
     ],
-    "health": 5,
+    "health": 3,
     "shapeId": "t_15"
   },
   {
@@ -605,7 +601,7 @@
         0
       ]
     ],
-    "health": 2,
+    "health": 4,
     "shapeId": "row_3"
   }
 ]
