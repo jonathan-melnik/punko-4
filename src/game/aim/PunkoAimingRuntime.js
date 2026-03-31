@@ -230,15 +230,19 @@ export class PunkoAimingRuntime {
             return;
         }
         this.pendingBaseWalkAfterBallsClear = false;
-        if (gameConfig.blockersMoveDown?.enabled !== true) {
-            const blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? { reachedBase: false };
-            if (blockerStepResult?.movedDown) {
-                this.updateBlockerStepCounterText();
-            }
-            if (blockerStepResult.reachedBase) {
-                this.triggerFailFromBlockerBreach();
-                return;
-            }
+        const gameMode = gameConfig.gameMode ?? "oneDown";
+        let blockerStepResult = { reachedBase: false, movedDown: false };
+        if (gameMode === "oneDown") {
+            blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? blockerStepResult;
+        } else if (gameMode === "levels") {
+            blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? blockerStepResult;
+        }
+        if (blockerStepResult?.movedDown) {
+            this.updateBlockerStepCounterText();
+        }
+        if (blockerStepResult.reachedBase) {
+            this.triggerFailFromBlockerBreach();
+            return;
         }
         if (this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd) {
             this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;

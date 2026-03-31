@@ -59,11 +59,13 @@ let gameConfig = {
     disablePunkoMovement: true,
     disablePunkoShooting: true,
     disableEnemySpawning: true,
-    // Movement modes:
-    // - enabled: true  => blockers drift downward continuously
-    // - enabled: false => blockers step down by one cell after each completed shot turn
+    // Blocker movement mode:
+    // - "realtime": blockers drift downward continuously
+    // - "oneDown": blockers step down by one cell after each completed shot turn
+    // - "levels": blockers move down by 11 rows only after current non-prize blockers are cleared
+    gameMode: "levels",
+    // Speed tuning for realtime mode only.
     blockersMoveDown: {
-        enabled: false,
         speedPxPerSec: 10,
     },
     // Zombie death behavior for blocker damage:

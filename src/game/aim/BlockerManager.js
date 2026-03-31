@@ -13,6 +13,7 @@ const GRID_COLUMNS = 7;
 const GRID_ROWS = 11;
 const BLOCKER_SPEED_GAIN_PER_DESTROYED_SHOT_BALL = 0.1;
 const DISCRETE_MOVE_DURATION_MS = 220;
+const LEVELS_MOVE_DURATION_MS = 700;
 
 export class BlockerManager {
     constructor(scene, { topY, getBaseY, blockerGridDefs = DEFAULT_BLOCKER_GRID_DEFS } = {}) {
@@ -56,8 +57,8 @@ export class BlockerManager {
             };
         });
         this.scrollOffsetY = 0;
-        // In discrete turn-based mode we want blockers alive from startup.
-        this.freezeVisualsUntilMovement = gameConfig.blockersMoveDown?.enabled === true;
+        // Only realtime starts frozen until first drift movement.
+        this.freezeVisualsUntilMovement = this.getGameMode() === "realtime";
         this.isExternallyPaused = false;
         this.destroyedShotBallCount = 0;
         this.discreteMoveTween?.remove?.();
@@ -68,8 +69,8 @@ export class BlockerManager {
     }
 
     update(deltaMs) {
+        if (this.getGameMode() !== "realtime") return { reachedBase: false };
         const movementConfig = gameConfig.blockersMoveDown;
-        if (!movementConfig?.enabled) return { reachedBase: false };
         const baseSpeedPxPerSec = Number(movementConfig.speedPxPerSec);
         if (!Number.isFinite(baseSpeedPxPerSec) || baseSpeedPxPerSec <= 0) return { reachedBase: false };
         const speedPxPerSec = baseSpeedPxPerSec * this.getCurrentMoveSpeedMultiplier();
@@ -108,11 +109,23 @@ export class BlockerManager {
     }
 
     moveDownOneCell() {
+        return this.moveDownRows(1, { durationMs: DISCRETE_MOVE_DURATION_MS });
+    }
+
+    moveDownOneLevelBand() {
+        return this.moveDownRows(GRID_ROWS, { durationMs: LEVELS_MOVE_DURATION_MS });
+    }
+
+    moveDownRows(rowCount, { durationMs = DISCRETE_MOVE_DURATION_MS } = {}) {
+        const rows = Math.max(0, Math.floor(Number(rowCount) || 0));
+        if (rows <= 0) {
+            return { reachedBase: false, movedDown: false, moveDownStepCount: this.moveDownStepCount };
+        }
         const cellHeight = this.grid.getMetrics().cellHeight;
         if (!Number.isFinite(cellHeight) || cellHeight <= 0) {
             return { reachedBase: false, movedDown: false, moveDownStepCount: this.moveDownStepCount };
         }
-        let dy = cellHeight;
+        let dy = cellHeight * rows;
         const baseY = typeof this.getBaseY === "function" ? this.getBaseY() : Number.POSITIVE_INFINITY;
         let reachedBase = false;
         for (const blocker of this.blockers) {
@@ -130,17 +143,63 @@ export class BlockerManager {
             }
         }
         if (dy > 0) {
-            this.moveDownStepCount += 1;
+            this.moveDownStepCount += rows;
             if (this.freezeVisualsUntilMovement) {
                 this.freezeVisualsUntilMovement = false;
                 this.applyVisualPauseState();
             }
-            this.startDiscreteMoveTween(dy, baseY);
+            this.startDiscreteMoveTween(dy, baseY, durationMs);
         }
         return { reachedBase, movedDown: dy > 0, moveDownStepCount: this.moveDownStepCount };
     }
 
-    startDiscreteMoveTween(totalDy, baseY) {
+    tryAdvanceLevelsModeAfterTurn() {
+        if (this.getGameMode() !== "levels") {
+            return { movedDown: false, reachedBase: false };
+        }
+        if (this.hasActiveNonPrizeBlockers()) {
+            return { movedDown: false, reachedBase: false };
+        }
+        this.clearRemainingPrizeBlockers();
+        if (!this.pendingSpawnEntries.length) {
+            return { movedDown: false, reachedBase: false };
+        }
+        return this.moveDownOneLevelBand();
+    }
+
+    getGameMode() {
+        const configuredMode = gameConfig.gameMode;
+        if (configuredMode === "realtime" || configuredMode === "oneDown" || configuredMode === "levels") {
+            return configuredMode;
+        }
+        return "oneDown";
+    }
+
+    hasActiveNonPrizeBlockers() {
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0) continue;
+            if (blocker.isPrize) continue;
+            return true;
+        }
+        return false;
+    }
+
+    clearRemainingPrizeBlockers() {
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.isPrize) continue;
+            const prizeVisual = blocker.zombies?.find((visual) => visual?.spine?.active);
+            const effectX = Number.isFinite(prizeVisual?.spine?.x)
+                ? prizeVisual.spine.x
+                : blocker.rect?.x + (blocker.rect?.width ?? 0) / 2;
+            const effectY = Number.isFinite(prizeVisual?.spine?.y)
+                ? prizeVisual.spine.y + 40
+                : blocker.rect?.y + (blocker.rect?.height ?? 0) / 2;
+            this.scene?.effectsManager?.playNormalTurnOffEffect?.(effectX, effectY);
+            blocker.destroy();
+        }
+    }
+
+    startDiscreteMoveTween(totalDy, baseY, durationMs = DISCRETE_MOVE_DURATION_MS) {
         if (!Number.isFinite(totalDy) || totalDy <= 0) return;
         this.discreteMoveTween?.remove?.();
         this.discreteMoveTween = null;
@@ -155,27 +214,25 @@ export class BlockerManager {
             for (const blocker of this.blockers) {
                 blocker?.translateBy?.(deltaDy);
             }
+            this.scrollOffsetY += deltaDy;
+            this.spawnReadyBlockers();
         };
         const tweenManager = this.scene?.tweens;
         if (!tweenManager?.addCounter) {
             applyDy(totalDy);
             this.consumePrizeBlockersAtBase(baseY);
-            this.scrollOffsetY += totalDy;
-            this.spawnReadyBlockers();
             return;
         }
         this.discreteMoveTween = tweenManager.addCounter({
             from: 0,
             to: totalDy,
-            duration: DISCRETE_MOVE_DURATION_MS,
+            duration: Math.max(0, Number(durationMs) || DISCRETE_MOVE_DURATION_MS),
             ease: "Sine.easeInOut",
             onUpdate: (tween) => {
                 applyDy(tween.getValue());
             },
             onComplete: () => {
                 this.consumePrizeBlockersAtBase(baseY);
-                this.scrollOffsetY += totalDy;
-                this.spawnReadyBlockers();
                 this.discreteMoveTween = null;
             },
         });
