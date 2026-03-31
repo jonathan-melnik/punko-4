@@ -32,6 +32,7 @@ export class BlockerManager {
         this.isExternallyPaused = false;
         this.destroyedShotBallCount = 0;
         this.discreteMoveTween = null;
+        this.moveDownStepCount = 0;
     }
 
     initialize() {
@@ -61,6 +62,7 @@ export class BlockerManager {
         this.destroyedShotBallCount = 0;
         this.discreteMoveTween?.remove?.();
         this.discreteMoveTween = null;
+        this.moveDownStepCount = 0;
         this.spawnReadyBlockers();
         this.applyVisualPauseState();
     }
@@ -108,7 +110,7 @@ export class BlockerManager {
     moveDownOneCell() {
         const cellHeight = this.grid.getMetrics().cellHeight;
         if (!Number.isFinite(cellHeight) || cellHeight <= 0) {
-            return { reachedBase: false };
+            return { reachedBase: false, movedDown: false, moveDownStepCount: this.moveDownStepCount };
         }
         let dy = cellHeight;
         const baseY = typeof this.getBaseY === "function" ? this.getBaseY() : Number.POSITIVE_INFINITY;
@@ -128,13 +130,14 @@ export class BlockerManager {
             }
         }
         if (dy > 0) {
+            this.moveDownStepCount += 1;
             if (this.freezeVisualsUntilMovement) {
                 this.freezeVisualsUntilMovement = false;
                 this.applyVisualPauseState();
             }
             this.startDiscreteMoveTween(dy, baseY);
         }
-        return { reachedBase };
+        return { reachedBase, movedDown: dy > 0, moveDownStepCount: this.moveDownStepCount };
     }
 
     startDiscreteMoveTween(totalDy, baseY) {
@@ -273,6 +276,7 @@ export class BlockerManager {
         this.freezeVisualsUntilMovement = true;
         this.isExternallyPaused = false;
         this.destroyedShotBallCount = 0;
+        this.moveDownStepCount = 0;
     }
 
     onShotBallDestroyed() {
@@ -281,6 +285,10 @@ export class BlockerManager {
 
     getCurrentMoveSpeedMultiplier() {
         return 1 + this.destroyedShotBallCount * BLOCKER_SPEED_GAIN_PER_DESTROYED_SHOT_BALL;
+    }
+
+    getMoveDownStepCount() {
+        return this.moveDownStepCount;
     }
 
     spawnReadyBlockers() {

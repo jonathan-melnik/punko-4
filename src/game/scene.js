@@ -565,6 +565,7 @@ export default class GameScene extends Phaser.Scene {
 
         // Update UI
         this.uiManager.layout();
+        this.aimingSystem?.layoutBlockerStepCounterText?.();
 
         this.layoutDebugCenterLine();
     }
