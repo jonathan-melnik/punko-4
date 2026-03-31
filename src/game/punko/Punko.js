@@ -317,6 +317,7 @@ export class Punko {
     }
 
     playDieAnimation() {
+        console.log("playDieAnimation");
         this.isDead = true;
         this.shootingEnabled = false;
         if (this.spine?.animationState) {

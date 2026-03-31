@@ -9,6 +9,7 @@ import { SurviveTheZombies } from "./ui/SurviveTheZombies.js";
 import { Logo } from "./ui/Logo.js";
 import { PlayButton } from "./ui/PlayButton.js";
 import { FailScreen } from "./ui/FailScreen.js";
+import { BallsCounter } from "./ui/BallsCounter.js";
 import { versionsConfig } from "../config/game-config.js";
 
 export class UIManager {
@@ -23,6 +24,7 @@ export class UIManager {
         this.logo = null;
         this.playButton = null;
         this.failScreen = null;
+        this.ballsCounter = null;
     }
 
     create() {
@@ -64,6 +66,9 @@ export class UIManager {
         this.failScreen = new FailScreen(this.scene);
         this.failScreen.create();
 
+        this.ballsCounter = new BallsCounter(this.scene, this.baseDepth);
+        this.ballsCounter.create();
+
         if (!isProductionBuild) {
             this.pauseButton = new PauseButton(this.scene, this.baseDepth);
             this.pauseButton.create();
@@ -83,7 +88,11 @@ export class UIManager {
         }
     }
 
-    showFailScreen(fadeDuration = 300) {
+    showFailScreen(fadeDuration = 300, options = {}) {
+        const { playPunkoDieAnimation = true } = options;
+        if (playPunkoDieAnimation) {
+            this.scene?.punko?.playDieAnimation?.();
+        }
         if (this.failScreen) {
             this.failScreen.show(fadeDuration);
         }
@@ -93,6 +102,10 @@ export class UIManager {
         if (this.failScreen) {
             this.failScreen.hide(fadeDuration);
         }
+    }
+
+    setRemainingBalls(count) {
+        this.ballsCounter?.setCount?.(count);
     }
 
     setHealth(percentage, animate = true) {
@@ -149,5 +162,6 @@ export class UIManager {
         if (this.pauseButton) {
             this.pauseButton.layout();
         }
+        this.ballsCounter?.layout?.();
     }
 }

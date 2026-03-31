@@ -71,6 +71,9 @@ let gameConfig = {
     blockersMoveDown: {
         speedPxPerSec: 10,
     },
+    // Total number of shot balls Punko can fire in a run.
+    // Each emitted projectile consumes 1 (including multi-ball effects).
+    punkoShotBallLimit: 2,
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
     // - false: zombies stay alive until blocker health reaches 0

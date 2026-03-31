@@ -36,6 +36,7 @@ const RAZOR_SLOT_Y = 557;
 const RAZOR_MISSILE_DAMAGE = 2;
 const JACK_SHOT_DAMAGE = 1;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
+const FAIL_SCREEN_DELAY_MS = 1500;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -55,10 +56,13 @@ export class PunkoAimingRuntime {
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
         /** Timer to wait remaining reveal delay from lootbox animation start. */
         this.pendingPrizeBlockBoostersMenuDelayEvent = null;
+        this.pendingFailScreenEvent = null;
         /** Invalidate stale async prize-open waits after reset/fail. */
         this.pendingPrizeBlockBoostersMenuAwaitToken = 0;
         this.blockerManager = null;
-        this.blockerBreachFailed = false;
+        this.failTriggered = false;
+        this.remainingShotBalls = Number.POSITIVE_INFINITY;
+        this.pendingOutOfBallsFailAfterTurn = false;
         this.razorCompanion = null;
         this.jackCompanion = null;
         this.companionSlots = null;
@@ -76,6 +80,10 @@ export class PunkoAimingRuntime {
             getBaseY: () => this.getBaseY(),
         });
         this.blockerManager.initialize();
+        this.failTriggered = false;
+        this.remainingShotBalls = this.getConfiguredShotBallLimit();
+        this.pendingOutOfBallsFailAfterTurn = false;
+        this.syncRemainingShotBallsToUI();
         this.subscribeToBoostersMenuEvents();
     }
 
@@ -95,7 +103,12 @@ export class PunkoAimingRuntime {
         this._onBoostersMenuCardSelected = null;
         this.doubleBallsEnabled = false;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
+        this.clearPendingFailScreenEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
+        this.failTriggered = false;
+        this.remainingShotBalls = Number.POSITIVE_INFINITY;
+        this.pendingOutOfBallsFailAfterTurn = false;
+        this.syncRemainingShotBallsToUI();
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
@@ -174,12 +187,12 @@ export class PunkoAimingRuntime {
     }
 
     update(delta) {
+        if (this.failTriggered) {
+            return;
+        }
         const blockerUpdateResult = this.blockerManager?.update?.(delta) ?? { reachedBase: false };
         if (blockerUpdateResult.reachedBase) {
             this.triggerFailFromBlockerBreach();
-        }
-        if (this.blockerBreachFailed) {
-            return;
         }
         if (this.aimBalls.length) {
             const dt = Math.max(0, delta / 1000);
@@ -207,21 +220,41 @@ export class PunkoAimingRuntime {
     }
 
     triggerFailFromBlockerBreach() {
-        if (this.blockerBreachFailed) return;
-        this.blockerBreachFailed = true;
+        this.triggerFail();
+    }
+
+    triggerFailFromOutOfBalls() {
+        this.triggerFail();
+    }
+
+    triggerFail() {
+        if (this.failTriggered) return;
+        this.failTriggered = true;
         this.stopAiming({ fireBurst: false });
         this.clearAimBalls();
         this.clearPendingBurstEvents();
         this.clearPendingBaseWalk();
         this.scene.isGameOver = true;
-        this.scene.isPaused = true;
         this.scene.punko?.playDieAnimation?.();
-        this.scene.uiManager?.showFailScreen?.();
-        eventBus.emit(events.game.gamePaused);
+        this.clearPendingFailScreenEvent();
+        this.pendingFailScreenEvent = this.scene.time.delayedCall(FAIL_SCREEN_DELAY_MS, () => {
+            this.pendingFailScreenEvent = null;
+            this.scene.isPaused = true;
+            this.scene.uiManager?.showFailScreen?.(300, { playPunkoDieAnimation: false });
+            eventBus.emit(events.game.gamePaused);
+        });
     }
 
     maybeBeginWalkAfterBallsClear() {
-        if (!this.pendingBaseWalkAfterBallsClear || this.aimBalls.length > 0) {
+        if (this.aimBalls.length > 0) {
+            return;
+        }
+        if (this.pendingOutOfBallsFailAfterTurn) {
+            this.pendingOutOfBallsFailAfterTurn = false;
+            this.triggerFailFromOutOfBalls();
+            return;
+        }
+        if (!this.pendingBaseWalkAfterBallsClear) {
             return;
         }
         this.pendingBaseWalkAfterBallsClear = false;
@@ -572,7 +605,13 @@ export class PunkoAimingRuntime {
         if (!this.lastAimDirection || !this.lastAimOrigin) {
             return;
         }
-        const burstCount = this.getPunkoBurstCount();
+        const requestedBurstCount = this.getPunkoBurstCount();
+        const burstCount = this.consumeShotBalls(requestedBurstCount);
+        if (burstCount <= 0) {
+            this.triggerFailFromOutOfBalls();
+            return;
+        }
+        this.pendingOutOfBallsFailAfterTurn = this.remainingShotBalls === 0;
         const punko = this.scene.punko;
         const facingRight = this.lastAimDirection.x > 0;
         this.clearPendingBurstEvents();
@@ -608,6 +647,33 @@ export class PunkoAimingRuntime {
             return 2;
         }
         return 1;
+    }
+
+    getConfiguredShotBallLimit() {
+        const configuredLimit = Number(gameConfig.punkoShotBallLimit);
+        if (!Number.isFinite(configuredLimit)) {
+            return Number.POSITIVE_INFINITY;
+        }
+        return Math.max(0, Math.floor(configuredLimit));
+    }
+
+    consumeShotBalls(requestedBallCount) {
+        const requested = Math.max(0, Math.floor(Number(requestedBallCount) || 0));
+        if (requested <= 0) {
+            return 0;
+        }
+        if (!Number.isFinite(this.remainingShotBalls)) {
+            this.syncRemainingShotBallsToUI();
+            return requested;
+        }
+        const consumed = Math.min(requested, this.remainingShotBalls);
+        this.remainingShotBalls = Math.max(0, this.remainingShotBalls - consumed);
+        this.syncRemainingShotBallsToUI();
+        return consumed;
+    }
+
+    syncRemainingShotBallsToUI() {
+        this.scene?.uiManager?.setRemainingBalls?.(this.remainingShotBalls);
     }
 
     spawnAimBall(origin, direction) {
@@ -781,6 +847,7 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingOutOfBallsFailAfterTurn = false;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
     }
@@ -805,6 +872,7 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingOutOfBallsFailAfterTurn = false;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
     }
@@ -812,6 +880,11 @@ export class PunkoAimingRuntime {
     clearPendingPrizeBlockBoostersMenuDelayEvent() {
         this.pendingPrizeBlockBoostersMenuDelayEvent?.remove?.(false);
         this.pendingPrizeBlockBoostersMenuDelayEvent = null;
+    }
+
+    clearPendingFailScreenEvent() {
+        this.pendingFailScreenEvent?.remove?.(false);
+        this.pendingFailScreenEvent = null;
     }
 
     pauseSpineAnimations(options = null) {
