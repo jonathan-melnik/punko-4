@@ -64,6 +64,9 @@ let gameConfig = {
     // - "oneDown": blockers step down by one cell after each completed shot turn
     // - "levels": blockers move down by 11 rows only after current non-prize blockers are cleared
     gameMode: "levels",
+    // Levels mode only: initial level-band offset into blocker map defs.
+    // 0 = start at beginning, 1 = skip first 11 rows, 2 = skip first 22 rows, etc.
+    levelsStartLevel: 0,
     // Speed tuning for realtime mode only.
     blockersMoveDown: {
         speedPxPerSec: 10,

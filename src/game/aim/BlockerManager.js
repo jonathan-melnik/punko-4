@@ -37,6 +37,7 @@ export class BlockerManager {
     }
 
     initialize() {
+        const initialRowsOffset = this.getInitialRowsOffset();
         this.blockers = [];
         this.pendingSpawnEntries = this.blockerGridDefs.map((gridDef, order) => {
             const health = Number(gridDef.health);
@@ -46,16 +47,26 @@ export class BlockerManager {
                 );
             }
             const { anchorCol, anchorRow, relativeCells } = expandBlockerCells(gridDef);
+            const adjustedAnchorRow = anchorRow + initialRowsOffset;
+            const minRelativeRow = relativeCells.reduce(
+                (minRow, [, dr]) => Math.min(minRow, Number(dr) || 0),
+                Number.POSITIVE_INFINITY,
+            );
+            const adjustedTopRow = adjustedAnchorRow + minRelativeRow;
+            // Skip entries that would already be fully below the visible grid at startup.
+            if (adjustedTopRow > GRID_ROWS - 1) {
+                return null;
+            }
             return {
                 anchorCol,
-                anchorRow,
+                anchorRow: adjustedAnchorRow,
                 relativeCells,
                 health: Math.floor(health),
                 shapeId: gridDef.shapeId,
                 prize: gridDef.prize,
                 order,
             };
-        });
+        }).filter(Boolean);
         this.scrollOffsetY = 0;
         // Only realtime starts frozen until first drift movement.
         this.freezeVisualsUntilMovement = this.getGameMode() === "realtime";
@@ -63,7 +74,7 @@ export class BlockerManager {
         this.destroyedShotBallCount = 0;
         this.discreteMoveTween?.remove?.();
         this.discreteMoveTween = null;
-        this.moveDownStepCount = 0;
+        this.moveDownStepCount = initialRowsOffset;
         this.spawnReadyBlockers();
         this.applyVisualPauseState();
     }
@@ -164,7 +175,26 @@ export class BlockerManager {
         if (!this.pendingSpawnEntries.length) {
             return { movedDown: false, reachedBase: false };
         }
+        this.destroyDyingZombieVisuals();
         return this.moveDownOneLevelBand();
+    }
+
+    destroyDyingZombieVisuals() {
+        for (const blocker of this.blockers) {
+            if (!blocker?.zombies?.length) continue;
+            const remainingVisuals = [];
+            for (const visual of blocker.zombies) {
+                if (!visual) continue;
+                if (visual.isDying && !visual.destroyed) {
+                    visual.destroy?.();
+                    continue;
+                }
+                if (!visual.destroyed) {
+                    remainingVisuals.push(visual);
+                }
+            }
+            blocker.zombies = remainingVisuals;
+        }
     }
 
     getGameMode() {
@@ -173,6 +203,14 @@ export class BlockerManager {
             return configuredMode;
         }
         return "oneDown";
+    }
+
+    getInitialRowsOffset() {
+        if (this.getGameMode() !== "levels") {
+            return 0;
+        }
+        const startLevel = Math.max(0, Math.floor(Number(gameConfig.levelsStartLevel) || 0));
+        return startLevel * GRID_ROWS;
     }
 
     hasActiveNonPrizeBlockers() {

@@ -201,6 +201,7 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 1, dr: 1 },
             ],
         },
+        healthLabelOffset: { x: 0, y: 25 },
     },
     {
         id: BlockerShapeId.CORNER_R1,
@@ -217,6 +218,7 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 1, dr: 1 },
             ],
         },
+        healthLabelOffset: { x: 0, y: 25 },
     },
     {
         id: BlockerShapeId.CORNER_R2,
@@ -304,6 +306,7 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 1, dr: 1 },
             ],
         },
+        healthLabelOffset: { x: 0, y: 15 },
     },
     {
         id: BlockerShapeId.T_16,
@@ -340,6 +343,7 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 1, dr: 2 },
             ],
         },
+        healthLabelOffset: { x: 0, y: 70 },
     },
     {
         id: "l_4_r1",
