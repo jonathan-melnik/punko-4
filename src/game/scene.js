@@ -221,7 +221,9 @@ export default class GameScene extends Phaser.Scene {
             } else {
                 this.completePunkoDragTutorial();
             }
-            this.pauseGameUntilFirstInteraction();
+            if (gameConfig.gameMode !== "levels") {
+                this.pauseGameUntilFirstInteraction();
+            }
         }
     }
 
