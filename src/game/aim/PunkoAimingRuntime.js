@@ -606,11 +606,12 @@ export class PunkoAimingRuntime {
             return;
         }
         const requestedBurstCount = this.getPunkoBurstCount();
-        const burstCount = this.consumeShotBalls(requestedBurstCount);
-        if (burstCount <= 0) {
+        const availableShots = this.consumeShotBalls(1);
+        if (availableShots <= 0) {
             this.triggerFailFromOutOfBalls();
             return;
         }
+        const burstCount = requestedBurstCount;
         this.pendingOutOfBallsFailAfterTurn = this.remainingShotBalls === 0;
         const punko = this.scene.punko;
         const facingRight = this.lastAimDirection.x > 0;
@@ -633,11 +634,7 @@ export class PunkoAimingRuntime {
     }
 
     getPunkoBurstCount() {
-        if (this.doubleBallsEnabled) {
-            return 2;
-        }
-        // Backward compatibility for existing runs where the card may already be in inventory.
-        if (gameState.inventoryCardIds.includes(CardId.DoubleBalls)) {
+        if (this.doubleBallsEnabled || gameState.inventoryCardIds.includes(CardId.DoubleBalls)) {
             const doubleBallsLevel = gameState.getCardLevel(CardId.DoubleBalls);
             const levelConfig = getCardLevelConfig(CardId.DoubleBalls, doubleBallsLevel);
             const configuredBalls = Number(levelConfig?.balls);

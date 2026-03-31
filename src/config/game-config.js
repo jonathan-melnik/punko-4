@@ -71,9 +71,9 @@ let gameConfig = {
     blockersMoveDown: {
         speedPxPerSec: 10,
     },
-    // Total number of shot balls Punko can fire in a run.
-    // Each emitted projectile consumes 1 (including multi-ball effects).
-    punkoShotBallLimit: 2,
+    // Total number of shot turns Punko can fire in a run.
+    // Multi-ball effects consume only 1 turn per trigger pull.
+    punkoShotBallLimit: 3,
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
     // - false: zombies stay alive until blocker health reaches 0
@@ -85,7 +85,7 @@ let gameConfig = {
     // Optional fixed card IDs for the very first boosters menu shown in a run.
     // Set to null to keep fully random behavior.
     // Example: [CardId.Punko, CardId.Fireball, CardId.LightningBolt]
-    boostersMenuFirstCardIds: [CardId.DoubleBalls, CardId.Razor, CardId.Jack],
+    boostersMenuFirstCardIds: [CardId.DoubleBalls, CardId.LightningBolt, CardId.Fireball],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
     boostersMenuAlwaysCardIds: [],
