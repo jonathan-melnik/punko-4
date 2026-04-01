@@ -41,6 +41,7 @@ const FAIL_SCREEN_DELAY_MS = 1500;
 const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
 const PHYSICS_DEBUG_DEPTH = WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3;
 const PHYSICS_DEBUG_STROKE_WIDTH = 2;
+const AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX = 100;
 const MatterLib = Phaser.Physics.Matter.Matter;
 
 export class PunkoAimingRuntime {
@@ -601,33 +602,116 @@ export class PunkoAimingRuntime {
             return;
         }
 
-        const endPoint = this.computeAimEndPoint(origin, { x: pointerX, y: pointerY });
-        const vectorLength = Math.hypot(endPoint.x - origin.x, endPoint.y - origin.y);
+        const direction = this.computeAimDirection(origin, { x: pointerX, y: pointerY });
+        if (!direction) {
+            this.aimLineGraphics.clear();
+            return;
+        }
+        const previewBounces = this.getConfiguredAimPreviewBounces();
+        const aimPathPoints = this.computeAimPath(origin, direction, previewBounces);
+        const primaryEndPoint = aimPathPoints[1] ?? origin;
+        const vectorLength = Math.hypot(primaryEndPoint.x - origin.x, primaryEndPoint.y - origin.y);
         if (vectorLength > 0.001) {
             this.lastAimOrigin = { ...origin };
-            this.lastAimDirection = {
-                x: (endPoint.x - origin.x) / vectorLength,
-                y: (endPoint.y - origin.y) / vectorLength,
-            };
+            this.lastAimDirection = direction;
         }
-        this.drawAimLine(origin, endPoint);
+        this.drawAimPath(aimPathPoints);
     }
 
-    computeAimEndPoint(origin, target) {
+    computeAimDirection(origin, target) {
         const clampedTargetY = Math.max(this.aimTopLimitY, Math.min(target.y, origin.y - 1));
         const dx = target.x - origin.x;
         const dy = clampedTargetY - origin.y;
         const length = Math.hypot(dx, dy);
         if (length < 0.001) {
+            return null;
+        }
+        return { x: dx / length, y: dy / length };
+    }
+
+    computeAimPath(origin, direction, previewBounces = 0) {
+        const rayDistance = Math.max(screenUtils.getDesignWidth(), screenUtils.getDesignHeight()) * 3;
+        const points = [{ x: origin.x, y: origin.y }];
+        const totalSegments = Math.max(1, 1 + Math.max(0, Math.floor(previewBounces)));
+        let currentOrigin = { x: origin.x, y: origin.y };
+        let currentDirection = { x: direction.x, y: direction.y };
+        let remainingBouncePreviewLength = AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX;
+        const collisionBodies = this.getCollisionBodies({ includeBase: false });
+
+        for (let segmentIndex = 0; segmentIndex < totalSegments; segmentIndex++) {
+            const farPoint = {
+                x: currentOrigin.x + currentDirection.x * rayDistance,
+                y: currentOrigin.y + currentDirection.y * rayDistance,
+            };
+            const hit = getNearestIntersectionOnBodies(currentOrigin, farPoint, collisionBodies);
+            const fullSegmentEnd = hit ? { x: hit.x, y: hit.y } : farPoint;
+            const fullSegmentLength = Math.hypot(
+                fullSegmentEnd.x - currentOrigin.x,
+                fullSegmentEnd.y - currentOrigin.y,
+            );
+            if (fullSegmentLength < 1e-6) {
+                break;
+            }
+            const isBounceSegment = segmentIndex > 0;
+            if (isBounceSegment) {
+                if (remainingBouncePreviewLength <= 0) {
+                    break;
+                }
+                if (fullSegmentLength > remainingBouncePreviewLength) {
+                    const t = remainingBouncePreviewLength / fullSegmentLength;
+                    points.push({
+                        x: currentOrigin.x + (fullSegmentEnd.x - currentOrigin.x) * t,
+                        y: currentOrigin.y + (fullSegmentEnd.y - currentOrigin.y) * t,
+                    });
+                    break;
+                }
+                remainingBouncePreviewLength -= fullSegmentLength;
+            }
+            if (!hit) {
+                points.push(fullSegmentEnd);
+                break;
+            }
+            points.push(fullSegmentEnd);
+            if (segmentIndex >= totalSegments - 1) {
+                break;
+            }
+            const reflected = this.reflectVelocity(currentDirection, hit);
+            const reflectedLength = Math.hypot(reflected.x, reflected.y);
+            if (reflectedLength < 1e-6) {
+                break;
+            }
+            currentDirection = {
+                x: reflected.x / reflectedLength,
+                y: reflected.y / reflectedLength,
+            };
+            currentOrigin = {
+                x: hit.x + currentDirection.x * BOUNCE_POSITION_EPSILON,
+                y: hit.y + currentDirection.y * BOUNCE_POSITION_EPSILON,
+            };
+        }
+        return points;
+    }
+
+    getConfiguredAimPreviewBounces() {
+        if (!gameConfig.aimPreview?.showBouncePath) {
+            return 0;
+        }
+        const configured = Number(gameConfig.aimPreview?.bouncePathBounces);
+        if (!Number.isFinite(configured)) {
+            return 1;
+        }
+        return Math.max(0, Math.floor(configured));
+    }
+
+    computeAimEndPoint(origin, target) {
+        const direction = this.computeAimDirection(origin, target);
+        if (!direction) {
             return { x: origin.x, y: origin.y };
         }
-
-        const directionX = dx / length;
-        const directionY = dy / length;
         const rayDistance = Math.max(screenUtils.getDesignWidth(), screenUtils.getDesignHeight()) * 3;
         const farPoint = {
-            x: origin.x + directionX * rayDistance,
-            y: origin.y + directionY * rayDistance,
+            x: origin.x + direction.x * rayDistance,
+            y: origin.y + direction.y * rayDistance,
         };
 
         const hit = getNearestIntersectionOnBodies(origin, farPoint, this.getCollisionBodies({ includeBase: false }));
@@ -637,15 +721,22 @@ export class PunkoAimingRuntime {
         return farPoint;
     }
 
-    drawAimLine(start, end) {
+    drawAimPath(points) {
         if (!this.aimLineGraphics) return;
+        if (!Array.isArray(points) || points.length < 2) {
+            this.aimLineGraphics.clear();
+            return;
+        }
         this.aimLineGraphics.clear();
         this.aimLineGraphics.lineStyle(3, 0x72f4ff, 0.95);
         this.aimLineGraphics.beginPath();
-        this.aimLineGraphics.moveTo(start.x, start.y);
-        this.aimLineGraphics.lineTo(end.x, end.y);
+        this.aimLineGraphics.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) {
+            this.aimLineGraphics.lineTo(points[i].x, points[i].y);
+        }
         this.aimLineGraphics.strokePath();
         this.aimLineGraphics.fillStyle(0x72f4ff, 1);
+        const end = points[points.length - 1];
         this.aimLineGraphics.fillCircle(end.x, end.y, 4);
     }
 

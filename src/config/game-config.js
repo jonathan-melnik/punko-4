@@ -45,7 +45,7 @@ let gameConfig = {
         // Debug flag: Show gameplay timer overlay (toggle at runtime with "T")
         showTimer: false,
         // Debug flag: Draw blocker collision bodies (toggle at runtime with "P")
-        showBlockerPhysics: true,
+        showBlockerPhysics: false,
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
         enableStoreLinkOpen: true,
@@ -63,6 +63,13 @@ let gameConfig = {
     // Keep false to make Punko remain in place between turns.
     movePunkoAfterTurn: false,
     disablePunkoShooting: true,
+    // Aim preview settings:
+    // - showBouncePath: when true, draws predicted post-bounce path while aiming
+    // - bouncePathBounces: number of extra bounce segments to preview (0 = only first segment)
+    aimPreview: {
+        showBouncePath: true,
+        bouncePathBounces: 1,
+    },
     disableEnemySpawning: true,
     // Blocker movement mode:
     // - "realtime": blockers drift downward continuously
