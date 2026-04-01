@@ -177,7 +177,7 @@
       ]
     ],
     "health": 20,
-    "shapeId": "el_3x2"
+    "shapeId": "l_4_r2"
   },
   {
     "col": 0,
@@ -521,35 +521,15 @@
         0
       ],
       [
-        1,
-        1
-      ],
-      [
         2,
         0
       ]
     ],
     "health": 3,
-    "shapeId": "t_15"
+    "shapeId": "row_3"
   },
   {
-    "col": 4,
-    "row": 4,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 4,
-    "shapeId": "row_2"
-  },
-  {
-    "col": 2,
+    "col": 1,
     "row": 5,
     "cells": [
       [
@@ -557,32 +537,36 @@
         0
       ],
       [
-        0,
-        1
+        1,
+        0
       ]
     ],
-    "health": 3,
-    "shapeId": "col_2"
+    "health": 2,
+    "shapeId": "row_2"
   },
   {
     "col": 4,
-    "row": 6,
+    "row": 7,
     "cells": [
+      [
+        0,
+        0
+      ],
       [
         0,
         1
       ],
       [
         1,
-        0
+        1
       ],
       [
-        1,
+        2,
         1
       ]
     ],
-    "health": 5,
-    "shapeId": "corner_r3"
+    "health": 2,
+    "shapeId": "l_inv_4_r2"
   },
   {
     "col": 0,
@@ -595,13 +579,9 @@
       [
         1,
         0
-      ],
-      [
-        2,
-        0
       ]
     ],
-    "health": 4,
-    "shapeId": "row_3"
+    "health": 3,
+    "shapeId": "row_2"
   }
 ]

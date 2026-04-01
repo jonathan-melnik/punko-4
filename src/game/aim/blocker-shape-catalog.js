@@ -62,8 +62,13 @@ export const BlockerShapeId = Object.freeze({
     T_16: "t_16",
     L_4_R0: "l_4_r0",
     L_4_R1: "l_4_r1",
+    L_4_R2: "l_4_r2",
+    L_4_R3: "l_4_r3",
+    L_INV_4_R0: "l_inv_4_r0",
+    L_INV_4_R1: "l_inv_4_r1",
+    L_INV_4_R2: "l_inv_4_r2",
+    L_INV_4_R3: "l_inv_4_r3",
     SQUARE_2x2: "square_2x2",
-    EL_3x2: "el_3x2",
     UNKNOWN: "unknown",
 });
 
@@ -346,7 +351,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         healthLabelOffset: { x: 0, y: 70 },
     },
     {
-        id: "l_4_r1",
+        id: BlockerShapeId.L_4_R1,
         cells: [
             [1, 0],
             [1, 1],
@@ -375,7 +380,7 @@ export const BLOCKER_SHAPE_CATALOG = [
         healthLabelOffset: { y: 15 },
     },
     {
-        id: BlockerShapeId.EL_3x2,
+        id: BlockerShapeId.L_4_R2,
         cells: [
             [0, 0],
             [1, 0],
@@ -392,6 +397,99 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 2, dr: 0, zz: "h" },
                 { type: "cell", dc: 2, dr: 0, v: 1 },
                 { type: "cell", dc: 2, dr: 1, zz: "v" },
+            ],
+        },
+    },
+    {
+        id: BlockerShapeId.L_4_R3,
+        cells: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [0, 1],
+        ],
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0, zz: "h" },
+                { type: "cell", dc: 0, dr: 0, u: 1, zz: "h" },
+                { type: "cell", dc: 1, dr: 0, zz: "h" },
+                { type: "cell", dc: 1, dr: 0, u: 1, zz: "h" },
+                { type: "cell", dc: 2, dr: 0, zz: "h" },
+                { type: "cell", dc: 0, dr: 0, v: 1 },
+                { type: "cell", dc: 0, dr: 1, zz: "v" },
+            ],
+        },
+    },
+    {
+        id: BlockerShapeId.L_INV_4_R0,
+        cells: [
+            [0, 1],
+            [1, 1],
+            [2, 1],
+            [2, 0],
+        ],
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 2, dr: 1 },
+                { type: "cell", dc: 2, dr: 0 },
+            ],
+        },
+    },
+    {
+        id: BlockerShapeId.L_INV_4_R1,
+        cells: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [1, 2],
+        ],
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 1, dr: 0 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 1, dr: 2 },
+            ],
+        },
+    },
+    {
+        id: BlockerShapeId.L_INV_4_R2,
+        cells: [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+            [2, 1],
+        ],
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 1, dr: 1 },
+                { type: "cell", dc: 2, dr: 1 },
+            ],
+        },
+    },
+    {
+        id: BlockerShapeId.L_INV_4_R3,
+        cells: [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0],
+        ],
+        positions: {
+            kind: "slots",
+            items: [
+                { type: "cell", dc: 0, dr: 0 },
+                { type: "cell", dc: 0, dr: 1 },
+                { type: "cell", dc: 0, dr: 2 },
+                { type: "cell", dc: 1, dr: 0 },
             ],
         },
     },
@@ -448,7 +546,7 @@ const CATALOG_BY_ID = new Map(BLOCKER_SHAPE_CATALOG.map(d => [d.id, d]));
 
 /**
  * Footprint `cells` for a grid def — use with `{ col, row, cells: getBlockerCatalogCells(BlockerShapeId.…) }`.
- * @param {string} id — catalog entry id (e.g. {@link BlockerShapeId.EL_3x2})
+ * @param {string} id — catalog entry id (e.g. {@link BlockerShapeId.L_4_R2})
  * @returns {number[][]}
  */
 export function getBlockerCatalogCells(id) {
