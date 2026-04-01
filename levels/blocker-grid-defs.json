@@ -529,6 +529,23 @@
     "shapeId": "row_3"
   },
   {
+    "col": 5,
+    "row": 4,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 3,
+    "prize": "boosters",
+    "shapeId": "row_2"
+  },
+  {
     "col": 1,
     "row": 5,
     "cells": [

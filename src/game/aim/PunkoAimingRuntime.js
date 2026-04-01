@@ -323,6 +323,9 @@ export class PunkoAimingRuntime {
     }
 
     beginPunkoBaseWalk() {
+        if (!gameConfig.movePunkoAfterTurn) {
+            return;
+        }
         this.scene.punko?.beginWalkToRandomBasePosition?.({
             blockedXIntervals: this.getPunkoCompanionBlockedXIntervals(),
         });

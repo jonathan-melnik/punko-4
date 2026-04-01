@@ -57,6 +57,9 @@ let gameConfig = {
     baseAreaOffsetY: BASE_AREA_OFFSET_Y,
     // Feature toggles for derivative game variants.
     disablePunkoMovement: true,
+    // When true, Punko auto-walks to a new base X after each completed shot turn.
+    // Keep false to make Punko remain in place between turns.
+    movePunkoAfterTurn: false,
     disablePunkoShooting: true,
     disableEnemySpawning: true,
     // Blocker movement mode:

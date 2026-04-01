@@ -474,6 +474,7 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 2, dr: 1 },
             ],
         },
+        healthLabelOffset: { x: -25, y: 20 },
     },
     {
         id: BlockerShapeId.L_INV_4_R3,
