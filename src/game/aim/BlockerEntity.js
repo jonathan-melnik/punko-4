@@ -63,7 +63,6 @@ export class BlockerEntity {
             y: this.rect.y + this.rect.height / 2,
         };
         this.collisionBody = null;
-        this.collisionPrimitives = [];
         this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
@@ -117,10 +116,6 @@ export class BlockerEntity {
         const shape = this.cellShapes[0];
         if (!shape || !shape.active) return;
         shape.clear();
-        if (this.collisionPrimitives.length > 0) {
-            this.renderBlockerCompoundPrimitives(shape, fillColor, fillAlpha, strokeColor, strokeAlpha);
-            return;
-        }
         if (this.blockerVisualShapeId === BlockerShapeId.CELL_1x1) {
             this.renderBlockerCircle(shape, fillColor, fillAlpha, strokeColor, strokeAlpha);
             return;
@@ -185,22 +180,6 @@ export class BlockerEntity {
         shape.strokeCircle(0, 0, radius);
     }
 
-    renderBlockerCompoundPrimitives(shape, fillColor, fillAlpha, strokeColor, strokeAlpha) {
-        shape.fillStyle(fillColor, fillAlpha);
-        shape.lineStyle(BLOCKER_STROKE_WIDTH, strokeColor, strokeAlpha);
-        for (const primitive of this.collisionPrimitives) {
-            if (primitive.type === "circle") {
-                const localCenter = this.toShapeLocalPoint({ x: primitive.x, y: primitive.y });
-                shape.fillCircle(localCenter.x, localCenter.y, primitive.radius);
-                shape.strokeCircle(localCenter.x, localCenter.y, primitive.radius);
-                continue;
-            }
-            const localTopLeft = this.toShapeLocalPoint({ x: primitive.x, y: primitive.y });
-            shape.fillRect(localTopLeft.x, localTopLeft.y, primitive.width, primitive.height);
-            shape.strokeRect(localTopLeft.x, localTopLeft.y, primitive.width, primitive.height);
-        }
-    }
-
     toShapeLocalPoint(point) {
         return {
             x: point.x - this.shapeOrigin.x,
@@ -262,7 +241,6 @@ export class BlockerEntity {
 
     createCollisionBody() {
         const primitives = this.buildCollisionPrimitives();
-        this.collisionPrimitives = primitives;
         if (!primitives.length) {
             this.collisionBody = null;
             return;
@@ -647,7 +625,6 @@ export class BlockerEntity {
         this.healthText?.destroy?.();
         this.healthText = null;
         this.collisionBody = null;
-        this.collisionPrimitives = [];
         for (const zombie of this.zombies) {
             zombie?.destroy?.();
         }
