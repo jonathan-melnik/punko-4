@@ -9,8 +9,16 @@ const DEFAULT_TEXT_STYLE = {
     scale: 0.5,
     fontSize: 100,
 };
+const GAIN_TEXT_STYLE = {
+    ...DEFAULT_TEXT_STYLE,
+    fill: "#9bf9ff",
+    strokeThickness: 12,
+    fontSize: 90,
+};
 
 const TEXT_OFFSET = 30;
+const GAIN_TEXT_OFFSET_X = 78;
+const GAIN_TEXT_OFFSET_Y = -8;
 
 export class BallsCounter {
     constructor(scene, depth = 14) {
@@ -19,6 +27,8 @@ export class BallsCounter {
         this.containerImage = null;
         this.countText = null;
         this.lastCount = null;
+        this.gainText = null;
+        this.gainTween = null;
     }
 
     create() {
@@ -41,6 +51,16 @@ export class BallsCounter {
             isUI: true,
             ...DEFAULT_TEXT_STYLE,
         });
+
+        this.gainText = this.scene.textManager.addText({
+            text: "",
+            x: position.x + GAIN_TEXT_OFFSET_X,
+            y: position.y + GAIN_TEXT_OFFSET_Y,
+            depth: this.depth + 1.25,
+            isUI: true,
+            ...GAIN_TEXT_STYLE,
+        });
+        this.gainText?.setVisible?.(false);
     }
 
     getPosition() {
@@ -54,6 +74,7 @@ export class BallsCounter {
         const position = this.getPosition();
         this.containerImage?.setPosition?.(position.x, position.y);
         this.countText?.setPosition?.(position.x + TEXT_OFFSET, position.y);
+        this.gainText?.setPosition?.(position.x + GAIN_TEXT_OFFSET_X, position.y + GAIN_TEXT_OFFSET_Y);
     }
 
     setCount(count) {
@@ -74,5 +95,36 @@ export class BallsCounter {
     setVisible(visible) {
         this.containerImage?.setVisible?.(visible);
         this.countText?.setVisible?.(visible);
+        if (!visible) {
+            this.gainText?.setVisible?.(false);
+        }
+    }
+
+    showGain(amount) {
+        const normalizedAmount = Math.max(0, Math.floor(Number(amount) || 0));
+        if (normalizedAmount <= 0 || !this.gainText) {
+            return;
+        }
+        const position = this.getPosition();
+        const startY = position.y + GAIN_TEXT_OFFSET_Y;
+        this.gainTween?.remove?.();
+        this.gainTween = null;
+        this.gainText.setText(`+${normalizedAmount}`);
+        this.gainText.setAlpha?.(1);
+        this.gainText.setScale?.(0.42);
+        this.gainText.setPosition?.(position.x + GAIN_TEXT_OFFSET_X, startY);
+        this.gainText.setVisible?.(true);
+        this.gainTween = this.scene.tweens.add({
+            targets: this.gainText,
+            alpha: { from: 1, to: 0 },
+            y: startY - 26,
+            scale: { from: 0.42, to: 0.5 },
+            duration: 750,
+            ease: "Cubic.easeOut",
+            onComplete: () => {
+                this.gainTween = null;
+                this.gainText?.setVisible?.(false);
+            },
+        });
     }
 }

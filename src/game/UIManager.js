@@ -108,6 +108,10 @@ export class UIManager {
         this.ballsCounter?.setCount?.(count);
     }
 
+    showRemainingBallsGain(amount) {
+        this.ballsCounter?.showGain?.(amount);
+    }
+
     setHealth(percentage, animate = true) {
         if (this.healthMeter) {
             this.healthMeter.setFill(percentage, animate);

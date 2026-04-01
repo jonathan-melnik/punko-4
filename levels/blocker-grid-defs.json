@@ -603,22 +603,5 @@
     ],
     "health": 4,
     "shapeId": "row_3"
-  },
-  {
-    "col": 5,
-    "row": 8,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 1,
-    "prize": "boosters",
-    "shapeId": "row_2"
   }
 ]

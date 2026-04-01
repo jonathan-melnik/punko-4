@@ -37,6 +37,7 @@ const RAZOR_MISSILE_DAMAGE = 2;
 const JACK_SHOT_DAMAGE = 1;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 const FAIL_SCREEN_DELAY_MS = 1500;
+const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -249,14 +250,11 @@ export class PunkoAimingRuntime {
         if (this.aimBalls.length > 0) {
             return;
         }
-        if (this.pendingOutOfBallsFailAfterTurn) {
-            this.pendingOutOfBallsFailAfterTurn = false;
-            this.triggerFailFromOutOfBalls();
-            return;
-        }
         if (!this.pendingBaseWalkAfterBallsClear) {
             return;
         }
+        const shouldFailWhenStillOutOfShots = this.pendingOutOfBallsFailAfterTurn;
+        this.pendingOutOfBallsFailAfterTurn = false;
         this.pendingBaseWalkAfterBallsClear = false;
         const gameMode = gameConfig.gameMode ?? "oneDown";
         let blockerStepResult = { reachedBase: false, movedDown: false };
@@ -264,9 +262,16 @@ export class PunkoAimingRuntime {
             blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? blockerStepResult;
         } else if (gameMode === "levels") {
             blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? blockerStepResult;
+            if (blockerStepResult.movedDown) {
+                this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
+            }
         }
         if (blockerStepResult.reachedBase) {
             this.triggerFailFromBlockerBreach();
+            return;
+        }
+        if (shouldFailWhenStillOutOfShots && this.remainingShotBalls === 0) {
+            this.triggerFailFromOutOfBalls();
             return;
         }
         if (this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd) {
@@ -671,6 +676,20 @@ export class PunkoAimingRuntime {
 
     syncRemainingShotBallsToUI() {
         this.scene?.uiManager?.setRemainingBalls?.(this.remainingShotBalls);
+    }
+
+    addShotTurnBonus(bonusCount) {
+        const bonus = Math.max(0, Math.floor(Number(bonusCount) || 0));
+        if (bonus <= 0) {
+            return 0;
+        }
+        if (Number.isFinite(this.remainingShotBalls)) {
+            this.remainingShotBalls += bonus;
+            this.syncRemainingShotBallsToUI();
+            this.scene?.uiManager?.showRemainingBallsGain?.(bonus);
+            return bonus;
+        }
+        return 0;
     }
 
     spawnAimBall(origin, direction) {
