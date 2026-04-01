@@ -6,7 +6,17 @@ const BOOSTERS_MENU_REVEAL_DELAY_MS = 2000;
 const PREFERRED_SKINS = ["Legandary", "Legendary"];
 
 export class BlockerPrizeVisual {
-    constructor(scene, { x, y, skeletonKey = "lootbox-data", atlasKey = "all-atlas", facingRight = false }) {
+    constructor(scene, {
+        x,
+        y,
+        skeletonKey = "lootbox-data",
+        atlasKey = "all-atlas",
+        animationName = "walk",
+        scale = DEFAULT_SCALE,
+        offsetX = 0,
+        offsetY = 10,
+        facingRight = false,
+    }) {
         this.scene = scene;
         this.isFacingRight = Boolean(facingRight);
         this.isDying = false;
@@ -17,11 +27,24 @@ export class BlockerPrizeVisual {
         this._dieCompletionPromise = null;
         this._resolveDieCompletion = null;
         this._dieCompletionCallbacks = [];
-        this.baseScale = DEFAULT_SCALE;
+        const parsedScale = Number(scale);
+        this.baseScale = Number.isFinite(parsedScale) ? parsedScale : DEFAULT_SCALE;
+        const parsedOffsetX = Number(offsetX);
+        const parsedOffsetY = Number(offsetY);
+        this.offsetX = Number.isFinite(parsedOffsetX) ? parsedOffsetX : 0;
+        this.offsetY = Number.isFinite(parsedOffsetY) ? parsedOffsetY : 10;
         const enemyLayer = this.scene.enemyLayer;
-        this.spine = this.scene.spineManager.createSpine(x, y + 10, skeletonKey, atlasKey, "walk", true, {
+        this.spine = this.scene.spineManager.createSpine(
+            x + this.offsetX,
+            y + this.offsetY,
+            skeletonKey,
+            atlasKey,
+            animationName,
+            true,
+            {
             parent: enemyLayer,
-        });
+            },
+        );
         this.setFacingDirection(this.isFacingRight);
         this.spine.setDepth(WORLD_DEPTH.ENEMY_LAYER + 0.1);
         this.applyPreferredSkin();

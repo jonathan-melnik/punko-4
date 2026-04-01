@@ -10,6 +10,7 @@ export const SPINE_ASSET_CONFIG = {
         "buckethead-zombie-data": "Buckethead Zombie.json",
         "conehead-zombie-unit-data": "Conehead Zombie Unit.json",
         "zombie-dog-data": "ZombieDog.json",
+        "balls-bomb-data": "Balls Bomb.json",
         // "butcher-zombie-boss-data": "Butcher Zombie Boss.json",
         "all-atlas": "Punko-4.atlas",
     },

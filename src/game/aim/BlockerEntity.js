@@ -403,8 +403,11 @@ export class BlockerEntity {
     }
 
     createPrizeVisual(facingRight) {
-        const atlasKey = this.getLootboxAtlasKey();
-        if (!this.scene?.cache?.json?.exists?.("lootbox-data") || !atlasKey) {
+        const prizeVisualConfig = this.getPrizeVisualConfig();
+        if (!prizeVisualConfig) {
+            return false;
+        }
+        if (!this.scene?.cache?.json?.exists?.(prizeVisualConfig.skeletonKey) || !prizeVisualConfig.atlasKey) {
             return false;
         }
         const center = {
@@ -414,15 +417,47 @@ export class BlockerEntity {
         const lootbox = new BlockerPrizeVisual(this.scene, {
             x: center.x,
             y: center.y,
-            atlasKey,
+            skeletonKey: prizeVisualConfig.skeletonKey,
+            atlasKey: prizeVisualConfig.atlasKey,
+            animationName: prizeVisualConfig.animationName,
+            scale: prizeVisualConfig.scale,
+            offsetX: prizeVisualConfig.offsetX,
+            offsetY: prizeVisualConfig.offsetY,
             facingRight,
         });
         this.zombies.push(lootbox);
         return true;
     }
 
+    getPrizeVisualConfig() {
+        if (this.prize === "balls-bomb") {
+            return {
+                skeletonKey: "balls-bomb-data",
+                atlasKey: this.getBallsBombAtlasKey(),
+                animationName: "idle",
+                scale: 0.45,
+                offsetX: 0,
+                offsetY: -20,
+            };
+        }
+        return {
+            skeletonKey: "lootbox-data",
+            atlasKey: this.getLootboxAtlasKey(),
+            animationName: "walk",
+            scale: undefined,
+            offsetX: 0,
+            offsetY: 10,
+        };
+    }
+
     getLootboxAtlasKey() {
         return this.scene?.registry?.get?.("__lootboxAtlasKey") || "all-atlas";
+    }
+
+    getBallsBombAtlasKey() {
+        return this.scene?.registry?.get?.("__ballsBombAtlasKey")
+            || this.scene?.registry?.get?.("__lootboxAtlasKey")
+            || "all-atlas";
     }
 
     isBlockOnRightSide() {

@@ -509,6 +509,23 @@
     "shapeId": "corner_r1"
   },
   {
+    "col": 5,
+    "row": 1,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 1,
+    "prize": "balls-bomb",
+    "shapeId": "row_2"
+  },
+  {
     "col": 0,
     "row": 2,
     "cells": [
@@ -527,19 +544,6 @@
     ],
     "health": 3,
     "shapeId": "row_3"
-  },
-  {
-    "col": 5,
-    "row": 2,
-    "cells": [
-      [
-        0,
-        0
-      ]
-    ],
-    "health": 1,
-    "prize": "balls-bomb",
-    "shapeId": "cell_1x1"
   },
   {
     "col": 5,
