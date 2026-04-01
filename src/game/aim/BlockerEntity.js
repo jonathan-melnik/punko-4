@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { gameConfig } from "../../config/game-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
@@ -24,9 +25,7 @@ const BLOCKER_HIT_SCALE = 1.14;
 const BLOCKER_HIT_ANIMATION_MS = 60;
 const BLOCKER_STROKE_WIDTH = 2;
 const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
-
-/** Footprints drawn as a circle (inscribed in union `rect`), not rounded polyline + arc corners. */
-const BLOCKER_CIRCLE_VISUAL_SHAPE_IDS = new Set([BlockerShapeId.CELL_1x1, BlockerShapeId.SQUARE_2x2]);
+const MatterLib = Phaser.Physics.Matter.Matter;
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B", "C", "D"];
 const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor"]);
@@ -63,6 +62,8 @@ export class BlockerEntity {
             x: this.rect.x + this.rect.width / 2,
             y: this.rect.y + this.rect.height / 2,
         };
+        this.collisionBody = null;
+        this.collisionPrimitives = [];
         this.healthText = null;
         this.zombieType = this.pickZombieType();
         this.zombies = [];
@@ -70,6 +71,7 @@ export class BlockerEntity {
         this.blockerVisualShapeId = getBlockerShapeIdFromCells(relativeCells);
 
         this.createShape();
+        this.createCollisionBody();
         this.createHealthLabel();
         this.createZombieStack();
     }
@@ -115,7 +117,11 @@ export class BlockerEntity {
         const shape = this.cellShapes[0];
         if (!shape || !shape.active) return;
         shape.clear();
-        if (BLOCKER_CIRCLE_VISUAL_SHAPE_IDS.has(this.blockerVisualShapeId)) {
+        if (this.collisionPrimitives.length > 0) {
+            this.renderBlockerCompoundPrimitives(shape, fillColor, fillAlpha, strokeColor, strokeAlpha);
+            return;
+        }
+        if (this.blockerVisualShapeId === BlockerShapeId.CELL_1x1) {
             this.renderBlockerCircle(shape, fillColor, fillAlpha, strokeColor, strokeAlpha);
             return;
         }
@@ -179,6 +185,22 @@ export class BlockerEntity {
         shape.strokeCircle(0, 0, radius);
     }
 
+    renderBlockerCompoundPrimitives(shape, fillColor, fillAlpha, strokeColor, strokeAlpha) {
+        shape.fillStyle(fillColor, fillAlpha);
+        shape.lineStyle(BLOCKER_STROKE_WIDTH, strokeColor, strokeAlpha);
+        for (const primitive of this.collisionPrimitives) {
+            if (primitive.type === "circle") {
+                const localCenter = this.toShapeLocalPoint({ x: primitive.x, y: primitive.y });
+                shape.fillCircle(localCenter.x, localCenter.y, primitive.radius);
+                shape.strokeCircle(localCenter.x, localCenter.y, primitive.radius);
+                continue;
+            }
+            const localTopLeft = this.toShapeLocalPoint({ x: primitive.x, y: primitive.y });
+            shape.fillRect(localTopLeft.x, localTopLeft.y, primitive.width, primitive.height);
+            shape.strokeRect(localTopLeft.x, localTopLeft.y, primitive.width, primitive.height);
+        }
+    }
+
     toShapeLocalPoint(point) {
         return {
             x: point.x - this.shapeOrigin.x,
@@ -236,6 +258,102 @@ export class BlockerEntity {
             });
         }
         return corners;
+    }
+
+    createCollisionBody() {
+        const primitives = this.buildCollisionPrimitives();
+        this.collisionPrimitives = primitives;
+        if (!primitives.length) {
+            this.collisionBody = null;
+            return;
+        }
+        const parts = primitives.map((primitive) => {
+            if (primitive.type === "circle") {
+                return MatterLib.Bodies.circle(primitive.x, primitive.y, primitive.radius, {
+                    isStatic: true,
+                });
+            }
+            return MatterLib.Bodies.rectangle(
+                primitive.x + primitive.width * 0.5,
+                primitive.y + primitive.height * 0.5,
+                primitive.width,
+                primitive.height,
+                { isStatic: true },
+            );
+        });
+        this.collisionBody = parts.length === 1
+            ? parts[0]
+            : MatterLib.Body.create({
+                isStatic: true,
+                parts,
+            });
+        this.attachCollisionMetadata();
+    }
+
+    attachCollisionMetadata() {
+        if (!this.collisionBody) return;
+        this.collisionBody.plugin = {
+            ...(this.collisionBody.plugin || {}),
+            colliderType: "blocker",
+            blockerIndex: this.index,
+        };
+    }
+
+    buildCollisionPrimitives() {
+        if (!Array.isArray(this.cellRects) || this.cellRects.length === 0) {
+            return [];
+        }
+        const radius = this.blockCornerRadius;
+        if (!Number.isFinite(radius) || radius <= 0) {
+            return [];
+        }
+        const primitives = [];
+        const centerByCellKey = new Map();
+        const occupied = new Set();
+        for (let i = 0; i < this.relativeCells.length; i++) {
+            const [dc, dr] = this.relativeCells[i];
+            const rect = this.cellRects[i];
+            const cx = rect.x + rect.width * 0.5;
+            const cy = rect.y + rect.height * 0.5;
+            const key = `${dc},${dr}`;
+            occupied.add(key);
+            centerByCellKey.set(key, { x: cx, y: cy });
+            primitives.push({ type: "circle", x: cx, y: cy, radius });
+        }
+        for (const [key, center] of centerByCellKey) {
+            const [dc, dr] = key.split(",").map(Number);
+            const rightKey = `${dc + 1},${dr}`;
+            if (occupied.has(rightKey)) {
+                const right = centerByCellKey.get(rightKey);
+                const minX = Math.min(center.x, right.x);
+                const width = Math.abs(right.x - center.x);
+                if (width > 1e-6) {
+                    primitives.push({
+                        type: "rect",
+                        x: minX,
+                        y: center.y - radius,
+                        width,
+                        height: radius * 2,
+                    });
+                }
+            }
+            const downKey = `${dc},${dr + 1}`;
+            if (occupied.has(downKey)) {
+                const down = centerByCellKey.get(downKey);
+                const minY = Math.min(center.y, down.y);
+                const height = Math.abs(down.y - center.y);
+                if (height > 1e-6) {
+                    primitives.push({
+                        type: "rect",
+                        x: center.x - radius,
+                        y: minY,
+                        width: radius * 2,
+                        height,
+                    });
+                }
+            }
+        }
+        return primitives;
     }
 
     getPolygonSignedArea(points) {
@@ -399,6 +517,9 @@ export class BlockerEntity {
             point.y += dy;
         }
         this.shapeOrigin.y += dy;
+        if (this.collisionBody) {
+            MatterLib.Body.translate(this.collisionBody, { x: 0, y: dy });
+        }
         for (const shape of this.cellShapes) {
             shape?.setPosition?.(this.shapeOrigin.x, this.shapeOrigin.y);
         }
@@ -420,6 +541,11 @@ export class BlockerEntity {
             type: "blocker",
             blockerIndex: this.index,
         }));
+    }
+
+    getCollisionBody() {
+        if (this.destroyed || this.health <= 0) return null;
+        return this.collisionBody;
     }
 
     applyHit(hitPoint, damage = 1) {
@@ -520,6 +646,8 @@ export class BlockerEntity {
         this.destroyCellShapes();
         this.healthText?.destroy?.();
         this.healthText = null;
+        this.collisionBody = null;
+        this.collisionPrimitives = [];
         for (const zombie of this.zombies) {
             zombie?.destroy?.();
         }

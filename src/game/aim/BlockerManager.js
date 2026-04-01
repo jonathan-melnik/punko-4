@@ -311,6 +311,17 @@ export class BlockerManager {
         return segments;
     }
 
+    getCollisionBodies() {
+        const bodies = [];
+        for (const blocker of this.blockers) {
+            const body = blocker?.getCollisionBody?.();
+            if (body) {
+                bodies.push(body);
+            }
+        }
+        return bodies;
+    }
+
     applyBlockerHit(blockerIndex, hitPoint, damage = 1) {
         const blocker = this.blockers[blockerIndex];
         if (!blocker) return { destroyed: false, damaged: false };

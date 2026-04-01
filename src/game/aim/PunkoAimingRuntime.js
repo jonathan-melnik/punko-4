@@ -1,8 +1,9 @@
+import Phaser from "phaser";
 import { gameConfig } from "../../config/game-config.js";
 import { getCardLevelConfig } from "../../config/card-data.js";
 import { WORLD_DEPTH } from "../../config/depth-config.js";
 import { screenUtils } from "../../utils/screen-utils.js";
-import { getNearestIntersectionOnSegment, intersectLineSegments } from "../../utils/line-intersections.js";
+import { getNearestIntersectionOnBodies, intersectLineSegments } from "../../utils/line-intersections.js";
 import { eventBus, events } from "../events/eventBus.js";
 import { gameState } from "../game-state.js";
 import { BlockerManager } from "./BlockerManager.js";
@@ -38,6 +39,9 @@ const JACK_SHOT_DAMAGE = 1;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 const FAIL_SCREEN_DELAY_MS = 1500;
 const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
+const PHYSICS_DEBUG_DEPTH = WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3;
+const PHYSICS_DEBUG_STROKE_WIDTH = 2;
+const MatterLib = Phaser.Physics.Matter.Matter;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -71,6 +75,10 @@ export class PunkoAimingRuntime {
         this._onBoostersMenuCardSelected = null;
         this._onBoostersMenuClosed = null;
         this.doubleBallsEnabled = false;
+        this.boundaryBodies = null;
+        this.physicsDebugGraphics = null;
+        this.physicsDebugEnabled = Boolean(gameConfig.debug?.showBlockerPhysics);
+        this._onTogglePhysicsDebugKeyDown = null;
     }
 
     initialize() {
@@ -86,6 +94,8 @@ export class PunkoAimingRuntime {
         this.pendingOutOfBallsFailAfterTurn = false;
         this.syncRemainingShotBallsToUI();
         this.subscribeToBoostersMenuEvents();
+        this.createPhysicsDebugGraphics();
+        this.bindPhysicsDebugHotkey();
     }
 
     destroy() {
@@ -103,6 +113,9 @@ export class PunkoAimingRuntime {
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
         this.doubleBallsEnabled = false;
+        this.destroyPhysicsDebugGraphics();
+        this.unbindPhysicsDebugHotkey();
+        this.boundaryBodies = null;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.clearPendingFailScreenEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
@@ -215,6 +228,7 @@ export class PunkoAimingRuntime {
                 }
             }
         }
+        this.renderPhysicsDebug();
         this.razorCompanion?.update?.(delta);
         this.jackCompanion?.update?.(delta);
         this.maybeBeginWalkAfterBallsClear();
@@ -517,15 +531,41 @@ export class PunkoAimingRuntime {
         return this.blockerManager?.getCollisionSegments?.() ?? [];
     }
 
-    getBounceSegments() {
-        const segments = this.getAimBlockingSegments();
+    createBoundaryBodies() {
         const width = screenUtils.getDesignWidth();
-        segments.push({
-            start: { x: 0, y: this.getBaseY() },
-            end: { x: width, y: this.getBaseY() },
-            type: "base",
-        });
-        return segments;
+        const height = screenUtils.getDesignHeight();
+        const topY = this.aimTopLimitY;
+        const baseY = this.getBaseY();
+        const wallThickness = 8;
+        const wallHeight = Math.max(1, height - topY);
+        const createBody = (x, y, bodyWidth, bodyHeight, colliderType) => {
+            const body = MatterLib.Bodies.rectangle(x, y, bodyWidth, bodyHeight, { isStatic: true });
+            body.plugin = { ...(body.plugin || {}), colliderType };
+            return body;
+        };
+        this.boundaryBodies = {
+            top: createBody(width / 2, topY - wallThickness * 0.5, width + wallThickness * 2, wallThickness, "top"),
+            left: createBody(-wallThickness * 0.5, topY + wallHeight * 0.5, wallThickness, wallHeight + wallThickness, "left"),
+            right: createBody(width + wallThickness * 0.5, topY + wallHeight * 0.5, wallThickness, wallHeight + wallThickness, "right"),
+            base: createBody(width / 2, baseY + wallThickness * 0.5, width + wallThickness * 2, wallThickness, "base"),
+        };
+    }
+
+    getCollisionBodies({ includeBase = false } = {}) {
+        if (!this.boundaryBodies) {
+            this.createBoundaryBodies();
+        }
+        const blockerBodies = this.blockerManager?.getCollisionBodies?.() ?? [];
+        const bodies = [
+            this.boundaryBodies.top,
+            this.boundaryBodies.left,
+            this.boundaryBodies.right,
+            ...blockerBodies,
+        ];
+        if (includeBase) {
+            bodies.push(this.boundaryBodies.base);
+        }
+        return bodies.filter(Boolean);
     }
 
     startAiming(pointer) {
@@ -590,7 +630,7 @@ export class PunkoAimingRuntime {
             y: origin.y + directionY * rayDistance,
         };
 
-        const hit = getNearestIntersectionOnSegment(origin, farPoint, this.getAimBlockingSegments());
+        const hit = getNearestIntersectionOnBodies(origin, farPoint, this.getCollisionBodies({ includeBase: false }));
         if (hit) {
             return { x: hit.x, y: hit.y };
         }
@@ -737,20 +777,26 @@ export class PunkoAimingRuntime {
                 x: ball.position.x + ball.velocity.x * remainingTime,
                 y: ball.position.y + ball.velocity.y * remainingTime,
             };
-            const hit = this.findNearestCollision(ball.position, segmentEnd, this.getBounceSegments());
+            const hit = this.findNearestCollision(
+                ball.position,
+                segmentEnd,
+                this.getCollisionBodies({ includeBase: true }),
+            );
             if (!hit) {
                 ball.position = segmentEnd;
                 break;
             }
 
-            if (hit.segment.type === "base") {
+            const colliderType = hit.body?.plugin?.colliderType;
+            if (colliderType === "base") {
                 ball.remove = true;
                 console.log("ball.remove = true from base");
                 break;
             }
 
-            if (hit.segment.type === "blocker") {
-                const hitResult = this.blockerManager?.applyBlockerHit?.(hit.segment.blockerIndex, { x: hit.x, y: hit.y });
+            if (colliderType === "blocker") {
+                const blockerIndex = hit.body?.plugin?.blockerIndex;
+                const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, { x: hit.x, y: hit.y });
                 if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
                     this.handleDestroyedPrizeBlock(hitResult.prize);
                 }
@@ -761,7 +807,7 @@ export class PunkoAimingRuntime {
             ball.bounces += 1;
             this.updateBallColorForBounceProgress(ball);
 
-            const reflectedVelocity = this.reflectVelocity(ball.velocity, hit.segment);
+            const reflectedVelocity = this.reflectVelocity(ball.velocity, hit);
             const speedAfterBounce = this.getSpeedForBounceProgress(ball, ball.bounces);
             const spedUpVelocity = this.setVelocityMagnitude(reflectedVelocity, speedAfterBounce);
             const travelBeforeHit = Math.max(0, Math.min(1, hit.t));
@@ -784,32 +830,89 @@ export class PunkoAimingRuntime {
         }
     }
 
-    findNearestCollision(start, end, segments) {
-        let nearest = null;
-        for (const segment of segments) {
-            const hit = intersectLineSegments(start, end, segment.start, segment.end);
-            if (!hit) continue;
-            if (!nearest || hit.t < nearest.t) {
-                nearest = { ...hit, segment };
-            }
-        }
-        return nearest;
+    findNearestCollision(start, end, bodies) {
+        return getNearestIntersectionOnBodies(start, end, bodies);
     }
 
-    reflectVelocity(velocity, segment) {
-        const sx = segment.end.x - segment.start.x;
-        const sy = segment.end.y - segment.start.y;
-        const segLen = Math.hypot(sx, sy);
-        if (segLen < 0.001) {
+    reflectVelocity(velocity, hit) {
+        const nx = Number(hit?.normalX);
+        const ny = Number(hit?.normalY);
+        if (!Number.isFinite(nx) || !Number.isFinite(ny)) {
             return { x: -velocity.x, y: -velocity.y };
         }
-        const nx = -sy / segLen;
-        const ny = sx / segLen;
         const dot = velocity.x * nx + velocity.y * ny;
         return {
             x: velocity.x - 2 * dot * nx,
             y: velocity.y - 2 * dot * ny,
         };
+    }
+
+    createPhysicsDebugGraphics() {
+        if (this.physicsDebugGraphics) return;
+        this.physicsDebugGraphics = this.scene.add.graphics();
+        this.physicsDebugGraphics.setDepth(PHYSICS_DEBUG_DEPTH);
+    }
+
+    destroyPhysicsDebugGraphics() {
+        this.physicsDebugGraphics?.destroy?.();
+        this.physicsDebugGraphics = null;
+    }
+
+    bindPhysicsDebugHotkey() {
+        const keyboard = this.scene.input?.keyboard;
+        if (!keyboard || this._onTogglePhysicsDebugKeyDown) return;
+        this._onTogglePhysicsDebugKeyDown = (event) => {
+            if (event?.repeat) return;
+            this.physicsDebugEnabled = !this.physicsDebugEnabled;
+            if (!this.physicsDebugEnabled) {
+                this.physicsDebugGraphics?.clear?.();
+            }
+        };
+        keyboard.on("keydown-P", this._onTogglePhysicsDebugKeyDown);
+    }
+
+    unbindPhysicsDebugHotkey() {
+        const keyboard = this.scene.input?.keyboard;
+        if (!keyboard || !this._onTogglePhysicsDebugKeyDown) return;
+        keyboard.off("keydown-P", this._onTogglePhysicsDebugKeyDown);
+        this._onTogglePhysicsDebugKeyDown = null;
+    }
+
+    renderPhysicsDebug() {
+        if (!this.physicsDebugGraphics) return;
+        if (!this.physicsDebugEnabled) {
+            this.physicsDebugGraphics.clear();
+            return;
+        }
+        const graphics = this.physicsDebugGraphics;
+        graphics.clear();
+        const bodies = this.getCollisionBodies({ includeBase: true });
+        const getColor = (colliderType) => {
+            if (colliderType === "blocker") return 0x00e5ff;
+            if (colliderType === "base") return 0xff3d00;
+            return 0x7c4dff;
+        };
+        for (const body of bodies) {
+            const colliderType = body?.plugin?.colliderType;
+            const color = getColor(colliderType);
+            graphics.lineStyle(PHYSICS_DEBUG_STROKE_WIDTH, color, 0.9);
+            const parts = Array.isArray(body.parts) && body.parts.length > 1 ? body.parts.slice(1) : [body];
+            for (const part of parts) {
+                if (Number.isFinite(part.circleRadius) && part.circleRadius > 0) {
+                    graphics.strokeCircle(part.position.x, part.position.y, part.circleRadius);
+                    continue;
+                }
+                const vertices = part.vertices;
+                if (!Array.isArray(vertices) || vertices.length < 2) continue;
+                graphics.beginPath();
+                graphics.moveTo(vertices[0].x, vertices[0].y);
+                for (let i = 1; i < vertices.length; i++) {
+                    graphics.lineTo(vertices[i].x, vertices[i].y);
+                }
+                graphics.closePath();
+                graphics.strokePath();
+            }
+        }
     }
 
     setVelocityMagnitude(velocity, targetMagnitude) {
