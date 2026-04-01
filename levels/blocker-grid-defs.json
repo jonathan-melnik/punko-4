@@ -530,6 +530,19 @@
   },
   {
     "col": 5,
+    "row": 2,
+    "cells": [
+      [
+        0,
+        0
+      ]
+    ],
+    "health": 1,
+    "prize": "balls-bomb",
+    "shapeId": "cell_1x1"
+  },
+  {
+    "col": 5,
     "row": 4,
     "cells": [
       [

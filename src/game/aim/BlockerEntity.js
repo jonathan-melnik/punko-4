@@ -28,7 +28,16 @@ const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
 const MatterLib = Phaser.Physics.Matter.Matter;
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B", "C", "D"];
-const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor"]);
+const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor", "balls-bomb"]);
+const BLOCKER_PRIZE_ALIASES = new Map([
+    ["ballsBomb", "balls-bomb"],
+]);
+
+function normalizeBlockerPrizeType(prize) {
+    if (typeof prize !== "string") return null;
+    const normalizedPrize = BLOCKER_PRIZE_ALIASES.get(prize) ?? prize;
+    return BLOCKER_PRIZE_TYPES.has(normalizedPrize) ? normalizedPrize : null;
+}
 
 /**
  * How many zombies should stand given current health. Last zombie remains until health hits 0.
@@ -49,7 +58,7 @@ export class BlockerEntity {
         this.shapeId = shapeId ?? null;
         this.boundarySegments = boundarySegments;
         this.index = index;
-        this.prize = BLOCKER_PRIZE_TYPES.has(prize) ? prize : null;
+        this.prize = normalizeBlockerPrizeType(prize);
         this.isPrize = this.prize !== null;
         this.health = Math.max(1, Math.floor(Number(health) || 1));
         this.maxHealth = this.health;
@@ -526,10 +535,22 @@ export class BlockerEntity {
         return this.collisionBody;
     }
 
+    getPrizeEffectOrigin() {
+        const prizeVisual = this.zombies?.find((visual) => visual?.spine?.active);
+        const x = Number.isFinite(prizeVisual?.spine?.x)
+            ? prizeVisual.spine.x
+            : this.rect?.x + (this.rect?.width ?? 0) * 0.5;
+        const y = Number.isFinite(prizeVisual?.spine?.y)
+            ? prizeVisual.spine.y
+            : this.rect?.y + (this.rect?.height ?? 0) * 0.5;
+        return { x, y };
+    }
+
     applyHit(hitPoint, damage = 1) {
         void hitPoint;
+        const prizeEffectOrigin = this.isPrize ? this.getPrizeEffectOrigin() : null;
         if (this.destroyed || this.health <= 0) {
-            return { destroyed: this.destroyed, damaged: false, prize: this.prize };
+            return { destroyed: this.destroyed, damaged: false, prize: this.prize, prizeEffectOrigin };
         }
         const appliedDamage = Math.max(1, Math.floor(Number(damage) || 1));
         this.health = Math.max(0, this.health - appliedDamage);
@@ -543,10 +564,10 @@ export class BlockerEntity {
                 this.healthText = null;
                 this.hitTween = null;
             });
-            return { destroyed: true, damaged: true, prize: this.prize };
+            return { destroyed: true, damaged: true, prize: this.prize, prizeEffectOrigin };
         }
         this.animateHit();
-        return { destroyed: false, damaged: true, prize: this.prize };
+        return { destroyed: false, damaged: true, prize: this.prize, prizeEffectOrigin };
     }
 
     destroyCellShapes() {

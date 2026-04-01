@@ -26,6 +26,8 @@ const AIM_BALL_ALPHA = 0.95;
 const AIM_BALL_TRAIL_WIDTH = AIM_BALL_RADIUS * 2;
 const AIM_BALL_TRAIL_MAX_LENGTH_PX = 32;
 const AIM_BURST_SHOT_INTERVAL_MS = 90;
+const BALLS_BOMB_BURST_COUNT = 9;
+const BALLS_BOMB_ANGLE_STEP_DEGREES = 40;
 const BOUNCE_POSITION_EPSILON = 0.5;
 /** Extra margin beyond design bounds so balls are clearly off-screen before removal. */
 const AIM_BALL_OFFSCREEN_MARGIN_PX = 8;
@@ -361,7 +363,7 @@ export class PunkoAimingRuntime {
     applyCompanionDamage(blockerIndex, hitPoint, damage) {
         const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
         if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
-            this.handleDestroyedPrizeBlock(hitResult.prize);
+            this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
         }
         return hitResult;
     }
@@ -495,7 +497,24 @@ export class PunkoAimingRuntime {
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = true;
     }
 
-    handleDestroyedPrizeBlock(prize) {
+    spawnBallsBombBurst(origin) {
+        const originX = Number(origin?.x);
+        const originY = Number(origin?.y);
+        if (!Number.isFinite(originX) || !Number.isFinite(originY)) {
+            return;
+        }
+        const burstOrigin = { x: originX, y: originY };
+        for (let i = 0; i < BALLS_BOMB_BURST_COUNT; i++) {
+            const angleDeg = i * BALLS_BOMB_ANGLE_STEP_DEGREES;
+            const angleRad = Phaser.Math.DegToRad(angleDeg);
+            this.spawnAimBall(burstOrigin, {
+                x: Math.cos(angleRad),
+                y: Math.sin(angleRad),
+            });
+        }
+    }
+
+    handleDestroyedPrizeBlock(prize, prizeEffectOrigin = null) {
         switch (prize) {
             case "boosters":
                 this.openBoostersFromPrizeBlock();
@@ -505,6 +524,9 @@ export class PunkoAimingRuntime {
                 break;
             case "razor":
                 this.spawnRazorCompanionFromPrizeBlock();
+                break;
+            case "balls-bomb":
+                this.spawnBallsBombBurst(prizeEffectOrigin);
                 break;
             default:
                 break;
@@ -889,7 +911,7 @@ export class PunkoAimingRuntime {
                 const blockerIndex = hit.body?.plugin?.blockerIndex;
                 const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, { x: hit.x, y: hit.y });
                 if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
-                    this.handleDestroyedPrizeBlock(hitResult.prize);
+                    this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
                 }
                 // Timeout is inactivity-based: any blocker hit refreshes it.
                 ball.ageMs = 0;
