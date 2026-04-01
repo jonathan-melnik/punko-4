@@ -543,6 +543,7 @@
       ]
     ],
     "health": 3,
+    "enemyType": "C",
     "shapeId": "row_3"
   },
   {
@@ -576,6 +577,7 @@
       ]
     ],
     "health": 2,
+    "enemyType": "M",
     "shapeId": "row_2"
   },
   {
@@ -600,6 +602,7 @@
       ]
     ],
     "health": 2,
+    "enemyType": "F",
     "shapeId": "l_inv_4_r2"
   },
   {
@@ -616,6 +619,7 @@
       ]
     ],
     "health": 3,
+    "enemyType": "D",
     "shapeId": "row_2"
   }
 ]

@@ -64,6 +64,7 @@ export class BlockerManager {
                 health: Math.floor(health),
                 shapeId: gridDef.shapeId,
                 prize: gridDef.prize,
+                zombieType: gridDef.enemyType,
                 order,
             };
         }).filter(Boolean);
@@ -431,6 +432,7 @@ export class BlockerManager {
             index: this.blockers.length,
             shapeId: entry.shapeId,
             prize: entry.prize,
+            zombieType: entry.zombieType,
         });
         if (this.scrollOffsetY > 0) {
             blocker.translateBy(this.scrollOffsetY);

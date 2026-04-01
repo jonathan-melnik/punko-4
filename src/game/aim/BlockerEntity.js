@@ -28,6 +28,7 @@ const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
 const MatterLib = Phaser.Physics.Matter.Matter;
 
 const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B", "C", "D"];
+const BLOCKER_ZOMBIE_TYPE_SET = new Set(BLOCKER_ZOMBIE_TYPES);
 const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor", "balls-bomb"]);
 const BLOCKER_PRIZE_ALIASES = new Map([
     ["ballsBomb", "balls-bomb"],
@@ -37,6 +38,12 @@ function normalizeBlockerPrizeType(prize) {
     if (typeof prize !== "string") return null;
     const normalizedPrize = BLOCKER_PRIZE_ALIASES.get(prize) ?? prize;
     return BLOCKER_PRIZE_TYPES.has(normalizedPrize) ? normalizedPrize : null;
+}
+
+function normalizeBlockerZombieType(zombieType) {
+    if (typeof zombieType !== "string") return null;
+    const normalizedZombieType = zombieType.toUpperCase();
+    return BLOCKER_ZOMBIE_TYPE_SET.has(normalizedZombieType) ? normalizedZombieType : null;
 }
 
 /**
@@ -50,7 +57,7 @@ function getTargetZombieCountFromHealth(health, maxHealth, capacity) {
 }
 
 export class BlockerEntity {
-    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId, prize = null }) {
+    constructor(scene, { rect, cellRects, relativeCells, health, boundarySegments, index, shapeId, prize = null, zombieType = null }) {
         this.scene = scene;
         this.rect = rect;
         this.cellRects = cellRects;
@@ -73,7 +80,7 @@ export class BlockerEntity {
         };
         this.collisionBody = null;
         this.healthText = null;
-        this.zombieType = this.pickZombieType();
+        this.zombieType = this.pickZombieType(zombieType);
         this.zombies = [];
         this.visualZombieCapacity = getZombieLayoutCapacity(this.shapeId, relativeCells);
         this.blockerVisualShapeId = getBlockerShapeIdFromCells(relativeCells);
@@ -516,7 +523,11 @@ export class BlockerEntity {
         return maxRemainingMs;
     }
 
-    pickZombieType() {
+    pickZombieType(preferredType = null) {
+        const normalizedPreferredType = normalizeBlockerZombieType(preferredType);
+        if (normalizedPreferredType) {
+            return normalizedPreferredType;
+        }
         const index = Math.floor(Math.random() * BLOCKER_ZOMBIE_TYPES.length);
         return BLOCKER_ZOMBIE_TYPES[index] ?? "M";
     }
