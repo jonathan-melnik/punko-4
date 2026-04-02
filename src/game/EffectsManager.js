@@ -7,6 +7,10 @@ import { screenUtils } from "../utils/screen-utils.js";
 import { soundManager } from "../managers/sound-manager.js";
 import { WORLD_DEPTH } from "../config/depth-config.js";
 
+const ZOMBIE_BREAKER_PARTICLES_SKELETON_KEY = "zombie-breaker-particles-data";
+/** ZombieBreakerParticles skins reference `Punko-4.atlas` (loaded as `all-atlas`). */
+const ZOMBIE_BREAKER_PARTICLES_ATLAS_KEY = "all-atlas";
+
 export class EffectsManager {
     constructor(scene) {
         this.scene = scene;
@@ -150,6 +154,53 @@ export class EffectsManager {
             effect.setScale(scale);
         }
         effect.animationState.setAnimation(0, "normal_turn_off_effect", false);
+        const trackEntry = effect.animationState.getCurrent(0);
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: () => {
+                    if (effect?.active) {
+                        effect.destroy();
+                    }
+                },
+            };
+            return;
+        }
+        this.scene.time.delayedCall(1000, () => {
+            if (effect?.active) {
+                effect.destroy();
+            }
+        });
+    }
+
+    /**
+     * Aim-ball wall/block bounce: plays `hit` on ZombieBreakerParticles, rotated to the outgoing travel direction.
+     * @param {number} x
+     * @param {number} y
+     * @param {number} directionRadians — angle of velocity after bounce (Phaser rotation; +X = 0).
+     * @param {number} [depth]
+     */
+    playZombieBreakerBounceHit(x, y, directionRadians, depth = WORLD_DEPTH.PROJECTILE + 0.25) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(directionRadians) || !this.scene?.spineManager) {
+            return;
+        }
+        if (!this.scene.cache?.json?.exists?.(ZOMBIE_BREAKER_PARTICLES_SKELETON_KEY)) {
+            return;
+        }
+        const effect = this.scene.spineManager.createSpine(
+            x,
+            y,
+            ZOMBIE_BREAKER_PARTICLES_SKELETON_KEY,
+            ZOMBIE_BREAKER_PARTICLES_ATLAS_KEY,
+            null,
+            false,
+        );
+        if (!effect?.animationState) {
+            effect?.destroy?.();
+            return;
+        }
+        effect.setDepth(depth);
+        effect.setRotation(directionRadians);
+        effect.animationState.setAnimation(0, "hit", false);
         const trackEntry = effect.animationState.getCurrent(0);
         if (trackEntry) {
             trackEntry.listener = {

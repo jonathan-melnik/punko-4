@@ -933,6 +933,8 @@ export class PunkoAimingRuntime {
                 y: hit.y + (spedUpVelocity.y / speedForEpsilon) * BOUNCE_POSITION_EPSILON,
             };
             ball.velocity = spedUpVelocity;
+            const bounceOutAngle = Math.atan2(spedUpVelocity.y, spedUpVelocity.x) - Math.PI / 2;
+            this.scene?.effectsManager?.playZombieBreakerBounceHit?.(hit.x, hit.y, bounceOutAngle);
         }
 
         ball.circle.x = ball.position.x;

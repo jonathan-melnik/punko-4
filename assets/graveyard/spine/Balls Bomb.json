@@ -2,10 +2,10 @@
 "skeleton": {
 	"hash": "8vp6FcYGzPo",
 	"spine": "4.2.43",
-	"x": -50.5,
+	"x": -47.51,
 	"y": -61.08,
-	"width": 103.01,
-	"height": 182.39,
+	"width": 100.01,
+	"height": 180.39,
 	"images": "./Balls Bomb/Balls Bomb/",
 	"audio": "./audio"
 },
