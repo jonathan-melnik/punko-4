@@ -33,6 +33,8 @@ const BOUNCE_POSITION_EPSILON = 0.5;
 const AIM_BALL_OFFSCREEN_MARGIN_PX = 8;
 /** Kill balls stuck in endless bounce loops. */
 const AIM_BALL_MAX_LIFETIME_MS = 4_000;
+/** `playNormalTurnOffEffect` scale for idle-timeout removal; prizes use implicit spine scale (1). */
+const AIM_BALL_IDLE_TIMEOUT_TURN_OFF_EFFECT_SCALE = 0.5;
 const MAX_COLLISIONS_PER_UPDATE = 4;
 const RAZOR_SLOT_OFFSET_X = 100;
 const RAZOR_SLOT_Y = 557;
@@ -221,8 +223,8 @@ export class PunkoAimingRuntime {
                 }
                 ball.ageMs = (ball.ageMs ?? 0) + delta;
                 if (ball.ageMs >= AIM_BALL_MAX_LIFETIME_MS) {
-                    console.log("ball.ageMs >= AIM_BALL_MAX_LIFETIME_MS", ball.ageMs);
                     ball.remove = true;
+                    ball.removeDueToIdleLifetime = true;
                 } else {
                     this.updateAimBall(ball, dt);
                 }
@@ -1090,6 +1092,16 @@ export class PunkoAimingRuntime {
     destroyAimBallAtIndex(ballIndex) {
         const ball = this.aimBalls[ballIndex];
         if (!ball) return;
+        if (ball.removeDueToIdleLifetime) {
+            const x = ball.position?.x ?? ball.circle?.x;
+            const y = ball.position?.y ?? ball.circle?.y;
+            this.scene?.effectsManager?.playNormalTurnOffEffect?.(
+                x,
+                y,
+                undefined,
+                AIM_BALL_IDLE_TIMEOUT_TURN_OFF_EFFECT_SCALE,
+            );
+        }
         ball?.trail?.destroy?.();
         ball?.circle?.destroy?.();
         this.aimBalls.splice(ballIndex, 1);

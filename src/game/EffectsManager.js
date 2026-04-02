@@ -129,7 +129,7 @@ export class EffectsManager {
         });
     }
 
-    playNormalTurnOffEffect(x, y, depth = WORLD_DEPTH.ENEMY_LAYER + 0.2) {
+    playNormalTurnOffEffect(x, y, depth = WORLD_DEPTH.ENEMY_LAYER + 0.2, scale) {
         if (!Number.isFinite(x) || !Number.isFinite(y) || !this.scene?.spineManager) {
             return;
         }
@@ -146,6 +146,9 @@ export class EffectsManager {
             return;
         }
         effect.setDepth(depth);
+        if (Number.isFinite(scale)) {
+            effect.setScale(scale);
+        }
         effect.animationState.setAnimation(0, "normal_turn_off_effect", false);
         const trackEntry = effect.animationState.getCurrent(0);
         if (trackEntry) {
