@@ -53,6 +53,7 @@ const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
 const PHYSICS_DEBUG_DEPTH = WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3;
 const PHYSICS_DEBUG_STROKE_WIDTH = 2;
 const AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX = 100;
+const AIM_BALL_BLOCK_HIT_COOLDOWN_MS = 30;
 const MatterLib = Phaser.Physics.Matter.Matter;
 
 export class PunkoAimingRuntime {
@@ -883,6 +884,8 @@ export class PunkoAimingRuntime {
             },
             initialSpeedPxPerSec: AIM_BALL_SPEED_PX_PER_SEC,
             bounces: 0,
+            /** Per-block hit throttle: blockerIndex -> last accepted hit timestamp (ms). */
+            blockerHitTimestampsMs: new Map(),
             remove: false,
             ageMs: 0,
         });
@@ -917,10 +920,21 @@ export class PunkoAimingRuntime {
             }
 
             if (colliderType === "blocker") {
-                const blockerIndex = hit.body?.plugin?.blockerIndex;
-                const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, { x: hit.x, y: hit.y });
-                if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
-                    this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
+                const blockerIndex = Number(hit.body?.plugin?.blockerIndex);
+                const nowMs = this.scene?.time?.now ?? Date.now();
+                const timestamps = ball.blockerHitTimestampsMs;
+                const canThrottleByBlocker = Number.isInteger(blockerIndex) && timestamps instanceof Map;
+                const lastAcceptedMs = canThrottleByBlocker ? timestamps.get(blockerIndex) : undefined;
+                const withinCooldown = Number.isFinite(lastAcceptedMs) && (nowMs - lastAcceptedMs) < AIM_BALL_BLOCK_HIT_COOLDOWN_MS;
+                if (!withinCooldown) {
+                    const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, { x: hit.x, y: hit.y });
+                    if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
+                        this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
+                    }
+                    if (canThrottleByBlocker) {
+                        timestamps.set(blockerIndex, nowMs);
+                    }
+                    soundManager.playAimBallBounceSound(ball.bounces + 1);
                 }
                 // Timeout is inactivity-based: any blocker hit refreshes it.
                 ball.ageMs = 0;
@@ -928,7 +942,9 @@ export class PunkoAimingRuntime {
 
             ball.bounces += 1;
             this.updateBallColorForBounceProgress(ball);
-            soundManager.playAimBallBounceSound(ball.bounces);
+            if (colliderType !== "blocker") {
+                soundManager.playAimBallBounceSound(ball.bounces);
+            }
 
             const reflectedVelocity = this.reflectVelocity(ball.velocity, hit);
             const speedAfterBounce = this.getSpeedForBounceProgress(ball, ball.bounces);
