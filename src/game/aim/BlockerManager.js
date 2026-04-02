@@ -346,6 +346,12 @@ export class BlockerManager {
         return maxRemainingMs;
     }
 
+    finalizeDestroyedBoostersPrizeVisuals() {
+        for (const blocker of this.blockers) {
+            blocker?.finalizeDestroyedBoostersPrizeVisuals?.();
+        }
+    }
+
     getBlockerCenter(blockerIndex) {
         const blocker = this.blockers[blockerIndex];
         if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.rect) {

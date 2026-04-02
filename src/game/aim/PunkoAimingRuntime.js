@@ -319,6 +319,7 @@ export class PunkoAimingRuntime {
         if (!Number.isFinite(remainingDelayMs) || remainingDelayMs <= 0) {
             const openedImmediately = this.scene?.showPrizeBlockBoostersMenu?.() === true;
             if (openedImmediately) {
+                this.blockerManager?.finalizeDestroyedBoostersPrizeVisuals?.();
                 this.pendingWalkAfterPrizeBlockBoostersMenuClose = true;
                 return true;
             }
@@ -339,6 +340,7 @@ export class PunkoAimingRuntime {
             }
             const opened = this.scene?.showPrizeBlockBoostersMenu?.() === true;
             if (opened) {
+                this.blockerManager?.finalizeDestroyedBoostersPrizeVisuals?.();
                 this.pendingWalkAfterPrizeBlockBoostersMenuClose = true;
                 return;
             }

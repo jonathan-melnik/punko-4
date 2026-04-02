@@ -431,6 +431,7 @@ export class BlockerEntity {
             offsetX: prizeVisualConfig.offsetX,
             offsetY: prizeVisualConfig.offsetY,
             facingRight,
+            destroyOnDieComplete: this.prize !== "boosters",
         });
         this.zombies.push(lootbox);
         return true;
@@ -487,15 +488,40 @@ export class BlockerEntity {
             for (let i = this.zombies.length - 1; i >= 0; i--) {
                 const z = this.zombies[i];
                 if (z && !z.destroyed && !z.isDying) {
-                    z.playDieAndDestroy(() => {
-                        this.zombies = this.zombies.filter(item => item !== z);
-                    });
+                    const shouldKeepBoostersVisualUntilMenu = this.prize === "boosters" && this.health <= 0;
+                    if (shouldKeepBoostersVisualUntilMenu && z instanceof BlockerPrizeVisual) {
+                        z.playDieAndDestroy();
+                    } else {
+                        z.playDieAndDestroy(() => {
+                            this.zombies = this.zombies.filter(item => item !== z);
+                        });
+                    }
                     removed = true;
                     break;
                 }
             }
             if (!removed) break;
         }
+    }
+
+    finalizeDestroyedBoostersPrizeVisuals() {
+        if (this.prize !== "boosters" || this.health > 0) {
+            return;
+        }
+        const remainingVisuals = [];
+        for (const visual of this.zombies) {
+            if (!visual) {
+                continue;
+            }
+            if (visual instanceof BlockerPrizeVisual) {
+                visual.destroy?.();
+                continue;
+            }
+            if (!visual.destroyed) {
+                remainingVisuals.push(visual);
+            }
+        }
+        this.zombies = remainingVisuals;
     }
 
     getBoostersPrizeOpenRemainingDelayMs() {

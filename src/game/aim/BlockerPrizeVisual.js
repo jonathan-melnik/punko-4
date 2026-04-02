@@ -16,6 +16,7 @@ export class BlockerPrizeVisual {
         offsetX = 0,
         offsetY = 10,
         facingRight = false,
+        destroyOnDieComplete = true,
     }) {
         this.scene = scene;
         this.isFacingRight = Boolean(facingRight);
@@ -27,6 +28,7 @@ export class BlockerPrizeVisual {
         this._dieCompletionPromise = null;
         this._resolveDieCompletion = null;
         this._dieCompletionCallbacks = [];
+        this.destroyOnDieComplete = destroyOnDieComplete !== false;
         const parsedScale = Number(scale);
         this.baseScale = Number.isFinite(parsedScale) ? parsedScale : DEFAULT_SCALE;
         const parsedOffsetX = Number(offsetX);
@@ -88,7 +90,9 @@ export class BlockerPrizeVisual {
             if (completionHandled || this.destroyed) return;
             completionHandled = true;
             this.dieCompleted = true;
-            this.destroy();
+            if (this.destroyOnDieComplete) {
+                this.destroy();
+            }
         };
         const durationMs = this.getAnimationDurationMs(dieAnimation) || DEFAULT_DIE_DURATION_MS;
         if (trackEntry) {
