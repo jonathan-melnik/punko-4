@@ -52,6 +52,9 @@ let gameConfig = {
         debugLogAllSpellLevelDescriptions: false
     },
     isSoundEnabled: true,
+    // Music can be disabled independently while keeping SFX enabled.
+    // If `isSoundEnabled` is false, music is always disabled regardless of this flag.
+    isMusicEnabled: false,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
@@ -119,6 +122,7 @@ if (isProductionBuild) {
     gameConfig = {
         ...gameConfig,
         isSoundEnabled: true,
+        isMusicEnabled: true,
         debug: {
             showPosition: false,
             showFps: false,

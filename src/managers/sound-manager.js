@@ -91,6 +91,10 @@ class SoundManager {
         // this.scene.sound.volume = 0;
     }
 
+    isMusicEnabled() {
+        return gameConfig.isSoundEnabled && gameConfig.isMusicEnabled !== false;
+    }
+
     getMusicPlaybackRate(overrideRate) {
         const rate = typeof overrideRate === "number" ? overrideRate : 1;
         // Keep rate in a safe positive range for Phaser/WebAudio playback.
@@ -129,7 +133,7 @@ class SoundManager {
         this.pendingLoopSounds = [];
 
         // Flush pending music: start from correct position in loop
-        if (this.pendingMusic && !this.musicStarted) {
+        if (this.pendingMusic && !this.musicStarted && this.isMusicEnabled()) {
             const elapsedSec = (now - this.pendingMusic.startTime) / 1000;
             const musicDef = this.scene.sound.get(MUSIC_KEY);
             const duration = musicDef?.duration ?? 0;
@@ -190,7 +194,7 @@ class SoundManager {
      * Should be called after a user gesture to comply with browser autoplay policies
      */
     playMusic() {
-        if (!gameConfig.isSoundEnabled) {
+        if (!this.isMusicEnabled()) {
             return;
         }
 
@@ -227,7 +231,7 @@ class SoundManager {
      * @param {{ volume?: number, fadeMs?: number, offsetMs?: number, rate?: number, transitionEveryMs?: number }} config
      */
     playCrossfadeMusic(key, config = {}) {
-        if (!gameConfig.isSoundEnabled) {
+        if (!this.isMusicEnabled()) {
             return;
         }
 
