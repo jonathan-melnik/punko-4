@@ -13,7 +13,7 @@ const BALL_BOUNCE_SFX_ASSETS = [
     { key: "sfx/ball-bounce-4", path: "sfx/ball-bounce/078_ball_bounce_4.wav" },
 ];
 const AIM_BALL_BOUNCE_SFX_BASE_RATE = 1;
-const AIM_BALL_BOUNCE_SFX_RATE_GAIN_PER_BOUNCE = 0.06;
+const AIM_BALL_BOUNCE_SFX_RATE_GAIN_PER_BOUNCE = 0.05;
 const AIM_BALL_BOUNCE_SFX_MAX_RATE = 2;
 const TEST_SFX_ASSETS = [
     // click-boosters-menu
