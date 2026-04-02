@@ -6,6 +6,15 @@ import { getCommonAssetPath } from "../config/skin-config.js";
 import { gameConfig } from "../config/game-config.js";
 
 const MUSIC_KEY = "music/Punkoio_Nivel1_Waves";
+const BALL_BOUNCE_SFX_ASSETS = [
+    { key: "sfx/ball-bounce-1", path: "sfx/ball-bounce/075_ball_bounce_1.wav" },
+    { key: "sfx/ball-bounce-2", path: "sfx/ball-bounce/076_ball_bounce_2.wav" },
+    { key: "sfx/ball-bounce-3", path: "sfx/ball-bounce/077_ball_bounce_3.wav" },
+    { key: "sfx/ball-bounce-4", path: "sfx/ball-bounce/078_ball_bounce_4.wav" },
+];
+const AIM_BALL_BOUNCE_SFX_BASE_RATE = 1;
+const AIM_BALL_BOUNCE_SFX_RATE_GAIN_PER_BOUNCE = 0.06;
+const AIM_BALL_BOUNCE_SFX_MAX_RATE = 2;
 const TEST_SFX_ASSETS = [
     // click-boosters-menu
     { key: "sfx/click-boosters-menu-1", path: "sfx/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
@@ -156,6 +165,9 @@ class SoundManager {
         this.scene.load.audio("sfx/036_base_dmg_fx-004", asset(getCommonAssetPath("sfx/036_base_dmg_fx-004.ogg")));
         this.scene.load.audio("sfx/048_creep_dies1", asset(getCommonAssetPath("sfx/048_creep_dies1.ogg")));
         this.scene.load.audio("sfx/049_creep_dies2", asset(getCommonAssetPath("sfx/049_creep_dies2.ogg")));
+        for (const { key, path } of BALL_BOUNCE_SFX_ASSETS) {
+            this.scene.load.audio(key, asset(getCommonAssetPath(path)));
+        }
 
         // Test SFX aliases for quick manual auditioning
         for (const { key, path } of TEST_SFX_ASSETS) {
@@ -518,6 +530,22 @@ class SoundManager {
 
         const randomKey = keys[Math.floor(Math.random() * keys.length)];
         this.playSound(randomKey, config);
+    }
+
+    /**
+     * Play random aim-ball bounce SFX with rising pitch as bounce count increases.
+     * @param {number} bounceCount
+     */
+    playAimBallBounceSound(bounceCount = 1) {
+        const bounceNumber = Math.max(1, Math.floor(Number(bounceCount) || 1));
+        const rate = Math.min(
+            AIM_BALL_BOUNCE_SFX_MAX_RATE,
+            AIM_BALL_BOUNCE_SFX_BASE_RATE + (bounceNumber - 1) * AIM_BALL_BOUNCE_SFX_RATE_GAIN_PER_BOUNCE,
+        );
+        this.playRandomSound(BALL_BOUNCE_SFX_ASSETS.map(({ key }) => key), {
+            volume: 0.9,
+            rate,
+        });
     }
 
     /**

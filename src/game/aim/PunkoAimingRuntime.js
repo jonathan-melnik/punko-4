@@ -11,6 +11,7 @@ import { UniformProjectileTrail } from "../fx/UniformProjectileTrail.js";
 import { RazorCompanion } from "../companions/RazorCompanion.js";
 import { JackCompanion } from "../companions/JackCompanion.js";
 import { CardId } from "../../config/enums.js";
+import { soundManager } from "../../managers/sound-manager.js";
 
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
@@ -927,6 +928,7 @@ export class PunkoAimingRuntime {
 
             ball.bounces += 1;
             this.updateBallColorForBounceProgress(ball);
+            soundManager.playAimBallBounceSound(ball.bounces);
 
             const reflectedVelocity = this.reflectVelocity(ball.velocity, hit);
             const speedAfterBounce = this.getSpeedForBounceProgress(ball, ball.bounces);
