@@ -72,6 +72,10 @@ export class PunkoAimingRuntime {
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         /** Resume pending base-walk once prize-block boosters menu closes. */
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        /** In levels mode, defer post-turn level advance until prize boosters menu closes. */
+        this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = false;
+        /** Carry out-of-balls fail check when levels advance is deferred to boosters-menu close. */
+        this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
         /** Timer to wait remaining reveal delay from lootbox animation start. */
         this.pendingPrizeBlockBoostersMenuDelayEvent = null;
         this.pendingFailScreenEvent = null;
@@ -155,6 +159,10 @@ export class PunkoAimingRuntime {
             }
         };
         this._onBoostersMenuClosed = () => {
+            this.completeDeferredLevelsAdvanceAfterPrizeMenuClose();
+            if (this.failTriggered || this.scene?.isGameOver) {
+                return;
+            }
             if (!this.pendingWalkAfterPrizeBlockBoostersMenuClose) {
                 return;
             }
@@ -284,6 +292,20 @@ export class PunkoAimingRuntime {
         this.pendingOutOfBallsFailAfterTurn = false;
         this.pendingBaseWalkAfterBallsClear = false;
         const gameMode = gameConfig.gameMode ?? "oneDown";
+        const shouldDeferLevelsAdvanceUntilPrizeMenuClose = (
+            gameMode === "levels"
+            && this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd
+            && (this.blockerManager?.hasActiveNonPrizeBlockers?.() === false)
+        );
+        if (shouldDeferLevelsAdvanceUntilPrizeMenuClose) {
+            this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
+            const startedOpening = this.startPrizeBlockBoostersMenuOpenSequenceAfterVisuals();
+            if (startedOpening) {
+                this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = true;
+                this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = shouldFailWhenStillOutOfShots;
+                return;
+            }
+        }
         let blockerStepResult = { reachedBase: false, movedDown: false };
         if (gameMode === "oneDown") {
             blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? blockerStepResult;
@@ -309,6 +331,26 @@ export class PunkoAimingRuntime {
             }
         }
         this.beginPunkoBaseWalk();
+    }
+
+    completeDeferredLevelsAdvanceAfterPrizeMenuClose() {
+        if (!this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose) {
+            return;
+        }
+        this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = false;
+        const shouldFailWhenStillOutOfShots = this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose;
+        this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
+        const blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? { reachedBase: false, movedDown: false };
+        if (blockerStepResult.movedDown) {
+            this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
+        }
+        if (blockerStepResult.reachedBase) {
+            this.triggerFailFromBlockerBreach();
+            return;
+        }
+        if (shouldFailWhenStillOutOfShots && this.remainingShotBalls === 0) {
+            this.triggerFailFromOutOfBalls();
+        }
     }
 
     startPrizeBlockBoostersMenuOpenSequenceAfterVisuals() {
@@ -1167,6 +1209,8 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
         this.pendingOutOfBallsFailAfterTurn = false;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
@@ -1202,6 +1246,8 @@ export class PunkoAimingRuntime {
         this.pendingBaseWalkAfterBallsClear = false;
         this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
         this.pendingWalkAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = false;
+        this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
         this.pendingOutOfBallsFailAfterTurn = false;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
