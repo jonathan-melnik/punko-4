@@ -178,8 +178,9 @@ export class EffectsManager {
      * @param {number} y
      * @param {number} directionRadians — Phaser `setRotation` angle.
      * @param {number} [depth]
+     * @param {number} [scale]
      */
-    playZombieBreakerBounceHit(x, y, directionRadians, depth = WORLD_DEPTH.PROJECTILE + 0.25) {
+    playZombieBreakerBounceHit(x, y, directionRadians, depth = WORLD_DEPTH.PROJECTILE + 0.25, scale) {
         if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(directionRadians) || !this.scene?.spineManager) {
             return;
         }
@@ -199,6 +200,9 @@ export class EffectsManager {
             return;
         }
         effect.setDepth(depth);
+        if (Number.isFinite(scale)) {
+            effect.setScale(scale);
+        }
         effect.setRotation(directionRadians);
         effect.animationState.setAnimation(0, "hit", false);
         const trackEntry = effect.animationState.getCurrent(0);

@@ -36,7 +36,8 @@ const AIM_BALL_MAX_LIFETIME_MS = 4_000;
 /** `playNormalTurnOffEffect` scale for idle-timeout removal; prizes use implicit spine scale (1). */
 const AIM_BALL_IDLE_TIMEOUT_TURN_OFF_EFFECT_SCALE = 0.5;
 /** Push bounce VFX along resolved collision normal so it sits outside solids. */
-const ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX = 12;
+const ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX = 2;
+const ZOMBIE_BREAKER_BOUNCE_EFFECT_SCALE = 0.6;
 /** Extra radians added to normal angle for `hit` VFX (`setRotation`). */
 const ZOMBIE_BREAKER_HIT_ROTATION_OFFSET_RAD = -Math.PI / 2;
 const COLLISION_NORMAL_EPS = 1e-5;
@@ -944,7 +945,13 @@ export class PunkoAimingRuntime {
                 Math.atan2(collisionNormal.y, collisionNormal.x) + ZOMBIE_BREAKER_HIT_ROTATION_OFFSET_RAD;
             const ox = collisionNormal.x * ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX;
             const oy = collisionNormal.y * ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX;
-            this.scene?.effectsManager?.playZombieBreakerBounceHit?.(hit.x + ox, hit.y + oy, collisionNormalAngle);
+            this.scene?.effectsManager?.playZombieBreakerBounceHit?.(
+                hit.x + ox,
+                hit.y + oy,
+                collisionNormalAngle,
+                undefined,
+                ZOMBIE_BREAKER_BOUNCE_EFFECT_SCALE,
+            );
         }
 
         ball.circle.x = ball.position.x;
