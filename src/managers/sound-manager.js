@@ -12,6 +12,12 @@ const BALL_BOUNCE_SFX_ASSETS = [
     { key: "sfx/ball-bounce-3", path: "sfx/ball-bounce/077_ball_bounce_3.wav" },
     { key: "sfx/ball-bounce-4", path: "sfx/ball-bounce/078_ball_bounce_4.wav" },
 ];
+const DESTROYED_BLOCK_SFX_ASSETS = [
+    { key: "sfx/destroyed-block-1", path: "sfx/destroyed-block/079__destroyed_block1.wav" },
+    { key: "sfx/destroyed-block-2", path: "sfx/destroyed-block/080__destroyed_block2.wav" },
+    { key: "sfx/destroyed-block-3", path: "sfx/destroyed-block/081__destroyed_block3.wav" },
+    { key: "sfx/destroyed-block-4", path: "sfx/destroyed-block/082__destroyed_block4.wav" },
+];
 const AIM_BALL_BOUNCE_SFX_BASE_RATE = 1;
 const AIM_BALL_BOUNCE_SFX_RATE_GAIN_PER_BOUNCE = 0.05;
 const AIM_BALL_BOUNCE_SFX_MAX_RATE = 2;
@@ -166,6 +172,9 @@ class SoundManager {
         this.scene.load.audio("sfx/048_creep_dies1", asset(getCommonAssetPath("sfx/048_creep_dies1.ogg")));
         this.scene.load.audio("sfx/049_creep_dies2", asset(getCommonAssetPath("sfx/049_creep_dies2.ogg")));
         for (const { key, path } of BALL_BOUNCE_SFX_ASSETS) {
+            this.scene.load.audio(key, asset(getCommonAssetPath(path)));
+        }
+        for (const { key, path } of DESTROYED_BLOCK_SFX_ASSETS) {
             this.scene.load.audio(key, asset(getCommonAssetPath(path)));
         }
 
@@ -546,6 +555,13 @@ class SoundManager {
             volume: 0.9,
             rate,
         });
+    }
+
+    playDestroyedBlockSound() {
+        this.playRandomSound(
+            DESTROYED_BLOCK_SFX_ASSETS.map(({ key }) => key),
+            { volume: 0.9 },
+        );
     }
 
     /**

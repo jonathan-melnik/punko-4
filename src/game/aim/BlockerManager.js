@@ -3,6 +3,7 @@ import { gameConfig } from "../../config/game-config.js";
 import { MapGrid } from "./MapGrid.js";
 import { BlockerEntity } from "./BlockerEntity.js";
 import DEFAULT_BLOCKER_GRID_DEFS from "./BlockerDefinition.js";
+import { soundManager } from "../../managers/sound-manager.js";
 import {
     expandBlockerCells,
     toAbsoluteOccupiedCells,
@@ -326,7 +327,11 @@ export class BlockerManager {
     applyBlockerHit(blockerIndex, hitPoint, damage = 1) {
         const blocker = this.blockers[blockerIndex];
         if (!blocker) return { destroyed: false, damaged: false };
-        return blocker.applyHit(hitPoint, damage);
+        const hitResult = blocker.applyHit(hitPoint, damage);
+        if (hitResult?.destroyed) {
+            soundManager.playDestroyedBlockSound();
+        }
+        return hitResult;
     }
 
     getPendingBoostersPrizeOpenDelayMs() {
