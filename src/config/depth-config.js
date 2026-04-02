@@ -20,3 +20,6 @@ export const WORLD_DEPTH = Object.freeze({
     MAP_FOG: 12,
     PUNKO_KILL_PROGRESS: 14,
 });
+
+/** Letterbox side-frame tree sprites (`SideFrameContainer`). */
+export const TREES_DEPTH = 11;
