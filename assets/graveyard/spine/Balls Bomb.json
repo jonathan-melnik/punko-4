@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "6A1nsy22HOk",
+	"hash": "8vp6FcYGzPo",
 	"spine": "4.2.43",
 	"x": -50.5,
 	"y": -61.08,
@@ -29,16 +29,16 @@
 		"name": "default",
 		"attachments": {
 			"Ball": {
-				"Ball": { "width": 102, "height": 102 }
+				"Ball": { "width": 95, "height": 95 }
 			},
 			"Face": {
 				"Face": { "width": 72, "height": 31 }
 			},
 			"Flame": {
-				"Flame": { "width": 56, "height": 54 }
+				"Flame": { "width": 52, "height": 50 }
 			},
 			"Mecha": {
-				"Mecha": { "x": 0.5, "y": 53.5, "width": 46, "height": 54 }
+				"Mecha": { "x": 0.5, "y": 53.5, "width": 39, "height": 49 }
 			},
 			"Shadow": {
 				"Shadow": { "x": 2.5, "y": -52.54, "rotation": 0.04, "width": 100, "height": 17 }
@@ -86,6 +86,20 @@
 				"scale": [
 					{},
 					{ "time": 0.6333, "x": 1.05, "y": 1.05 },
+					{ "time": 1.3333 }
+				]
+			},
+			"Flame": {
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.097 },
+					{ "time": 0.2333, "x": 0.991 },
+					{ "time": 0.4, "x": 1.06 },
+					{ "time": 0.5333, "x": 0.911 },
+					{ "time": 0.7333, "x": 1.023 },
+					{ "time": 0.9333, "x": 0.906 },
+					{ "time": 1.1, "x": 0.986 },
+					{ "time": 1.2, "x": 0.925 },
 					{ "time": 1.3333 }
 				]
 			}
