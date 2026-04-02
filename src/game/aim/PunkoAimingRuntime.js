@@ -35,6 +35,11 @@ const AIM_BALL_OFFSCREEN_MARGIN_PX = 8;
 const AIM_BALL_MAX_LIFETIME_MS = 4_000;
 /** `playNormalTurnOffEffect` scale for idle-timeout removal; prizes use implicit spine scale (1). */
 const AIM_BALL_IDLE_TIMEOUT_TURN_OFF_EFFECT_SCALE = 0.5;
+/** Push bounce VFX along resolved collision normal so it sits outside solids. */
+const ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX = 12;
+/** Extra radians added to normal angle for `hit` VFX (`setRotation`). */
+const ZOMBIE_BREAKER_HIT_ROTATION_OFFSET_RAD = -Math.PI / 2;
+const COLLISION_NORMAL_EPS = 1e-5;
 const MAX_COLLISIONS_PER_UPDATE = 4;
 const RAZOR_SLOT_OFFSET_X = 100;
 const RAZOR_SLOT_Y = 557;
@@ -932,9 +937,14 @@ export class PunkoAimingRuntime {
                 x: hit.x + (spedUpVelocity.x / speedForEpsilon) * BOUNCE_POSITION_EPSILON,
                 y: hit.y + (spedUpVelocity.y / speedForEpsilon) * BOUNCE_POSITION_EPSILON,
             };
+            const incomingVelocity = { x: ball.velocity.x, y: ball.velocity.y };
             ball.velocity = spedUpVelocity;
-            const bounceOutAngle = Math.atan2(spedUpVelocity.y, spedUpVelocity.x) - Math.PI / 2;
-            this.scene?.effectsManager?.playZombieBreakerBounceHit?.(hit.x, hit.y, bounceOutAngle);
+            const collisionNormal = this.getBounceEffectCollisionNormal(hit, incomingVelocity);
+            const collisionNormalAngle =
+                Math.atan2(collisionNormal.y, collisionNormal.x) + ZOMBIE_BREAKER_HIT_ROTATION_OFFSET_RAD;
+            const ox = collisionNormal.x * ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX;
+            const oy = collisionNormal.y * ZOMBIE_BREAKER_BOUNCE_EFFECT_OFFSET_PX;
+            this.scene?.effectsManager?.playZombieBreakerBounceHit?.(hit.x + ox, hit.y + oy, collisionNormalAngle);
         }
 
         ball.circle.x = ball.position.x;
@@ -949,6 +959,50 @@ export class PunkoAimingRuntime {
 
     findNearestCollision(start, end, bodies) {
         return getNearestIntersectionOnBodies(start, end, bodies);
+    }
+
+    getBounceEffectCollisionNormal(hit, incomingVelocity = null) {
+        const colliderType = hit?.body?.plugin?.colliderType;
+        if (colliderType === "top") return { x: 0, y: 1 };
+        if (colliderType === "left") return { x: 1, y: 0 };
+        if (colliderType === "right") return { x: -1, y: 0 };
+        if (colliderType === "base") return { x: 0, y: -1 };
+
+        let normal = this.normalizeVector(Number(hit?.normalX), Number(hit?.normalY));
+        if (normal) {
+            if (colliderType === "blocker") {
+                const centerX = Number(hit?.body?.position?.x);
+                const centerY = Number(hit?.body?.position?.y);
+                if (Number.isFinite(centerX) && Number.isFinite(centerY) && Number.isFinite(hit?.x) && Number.isFinite(hit?.y)) {
+                    const toHit = this.normalizeVector(hit.x - centerX, hit.y - centerY);
+                    if (toHit && normal.x * toHit.x + normal.y * toHit.y < 0) {
+                        normal = { x: -normal.x, y: -normal.y };
+                    }
+                } else if (incomingVelocity) {
+                    // Incoming motion should go into the surface; outward normal opposes it.
+                    const dotIn = normal.x * incomingVelocity.x + normal.y * incomingVelocity.y;
+                    if (dotIn > 0) {
+                        normal = { x: -normal.x, y: -normal.y };
+                    }
+                }
+            }
+            return normal;
+        }
+
+        if (incomingVelocity) {
+            normal = this.normalizeVector(-incomingVelocity.x, -incomingVelocity.y);
+            if (normal) {
+                return normal;
+            }
+        }
+        return { x: 0, y: -1 };
+    }
+
+    normalizeVector(x, y) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+        const len = Math.hypot(x, y);
+        if (len < COLLISION_NORMAL_EPS) return null;
+        return { x: x / len, y: y / len };
     }
 
     reflectVelocity(velocity, hit) {

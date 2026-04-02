@@ -173,10 +173,10 @@ export class EffectsManager {
     }
 
     /**
-     * Aim-ball wall/block bounce: plays `hit` on ZombieBreakerParticles, rotated to the outgoing travel direction.
+     * Aim-ball wall/block bounce: plays `hit` on ZombieBreakerParticles, rotated to surface tangent.
      * @param {number} x
      * @param {number} y
-     * @param {number} directionRadians — angle of velocity after bounce (Phaser rotation; +X = 0).
+     * @param {number} directionRadians — Phaser `setRotation` angle.
      * @param {number} [depth]
      */
     playZombieBreakerBounceHit(x, y, directionRadians, depth = WORLD_DEPTH.PROJECTILE + 0.25) {
