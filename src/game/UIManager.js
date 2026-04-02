@@ -5,6 +5,7 @@ import { PauseButton } from "./ui/PauseButton.js";
 import { ManaMeter } from "./ui/ManaMeter.js";
 import { TopContainer } from "./ui/TopContainer.js";
 import { BottomContainer } from "./ui/BottomContainer.js";
+import { SideFrameContainer } from "./ui/SideFrameContainer.js";
 import { SurviveTheZombies } from "./ui/SurviveTheZombies.js";
 import { Logo } from "./ui/Logo.js";
 import { PlayButton } from "./ui/PlayButton.js";
@@ -19,6 +20,7 @@ export class UIManager {
         this.baseDepth = 14;
         this.topContainer = null;
         this.bottomContainer = null;
+        this.sideFrameContainer = null;
         this.surviveTheZombies = null;
         this.pauseButton = null;
         this.logo = null;
@@ -30,6 +32,9 @@ export class UIManager {
     create() {
         const centerX = screenUtils.getDesignCenterX();
         const centerY = screenUtils.getDesignCenterY();
+
+        this.sideFrameContainer = new SideFrameContainer(this.scene, this.baseDepth);
+        this.sideFrameContainer.create();
 
         this.topContainer = new TopContainer(this.scene, this.baseDepth);
         this.topContainer.create();
@@ -147,6 +152,10 @@ export class UIManager {
     }
 
     layout() {
+        if (this.sideFrameContainer) {
+            this.sideFrameContainer.layout();
+        }
+
         if (this.topContainer) {
             this.topContainer.layout();
         }
