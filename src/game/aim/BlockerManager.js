@@ -249,16 +249,21 @@ export class BlockerManager {
     }
 
     destroyAllActiveBlockers() {
+        let processedCount = 0;
         for (const blocker of this.blockers) {
             if (!blocker || blocker.destroyed || blocker.health <= 0) {
                 continue;
             }
-            // Force a reliable boss-win cleanup: all remaining blockers become 0 HP, then are removed.
-            blocker.health = 0;
-            blocker.updateHealthLabel?.();
-            blocker.syncZombiesToHealth?.();
-            blocker.destroy?.();
+            // Apply lethal damage through normal blocker logic so health reaches 0 and
+            // zombie visuals die with their configured animations.
+            const lethalDamage = Math.max(1, Math.floor(Number(blocker.health) || 1));
+            blocker.applyHit?.(null, lethalDamage);
+            processedCount += 1;
         }
+        console.log("[BossWin] destroyAllActiveBlockers completed", {
+            totalBlockers: this.blockers.length,
+            processedCount,
+        });
     }
 
     startDiscreteMoveTween(totalDy, baseY, durationMs = DISCRETE_MOVE_DURATION_MS) {
