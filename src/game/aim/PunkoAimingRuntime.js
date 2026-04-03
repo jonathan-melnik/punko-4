@@ -64,7 +64,7 @@ const PHYSICS_DEBUG_STROKE_WIDTH = 2;
 const AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX = 100;
 const AIM_BALL_BLOCK_HIT_COOLDOWN_MS = 100;
 const MatterLib = Phaser.Physics.Matter.Matter;
-const REWARDS_SCREEN_DELAY_MS = 2000;
+const REWARDS_SCREEN_DELAY_MS = 1000;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -440,13 +440,6 @@ export class PunkoAimingRuntime {
 
     applyCompanionDamage(blockerIndex, hitPoint, damage) {
         const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
-        if (hitResult?.destroyed) {
-            console.log("[BossWin] Companion destroyed blocker", {
-                blockerIndex,
-                isBoss: Boolean(hitResult?.isBoss),
-                prize: hitResult?.prize ?? null,
-            });
-        }
         if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isBoss) {
             this.handleBossBlockDestroyed();
             return hitResult;
@@ -458,12 +451,7 @@ export class PunkoAimingRuntime {
     }
 
     handleBossBlockDestroyed() {
-        console.log("[BossWin] handleBossBlockDestroyed called", {
-            victoryTriggered: this.victoryTriggered,
-            failTriggered: this.failTriggered,
-        });
         if (this.victoryTriggered || this.failTriggered) {
-            console.log("[BossWin] Ignored because run is already resolved");
             return;
         }
         this.victoryTriggered = true;
@@ -475,20 +463,17 @@ export class PunkoAimingRuntime {
         this.clearPendingFailScreenEvent();
         this.clearPendingRewardsScreenEvent();
         this.blockerManager?.destroyAllActiveBlockers?.();
-        console.log("[BossWin] Scheduling rewards + cleanup delay", { delayMs: REWARDS_SCREEN_DELAY_MS });
         this.pendingRewardsScreenEvent = this.scene.time.delayedCall(REWARDS_SCREEN_DELAY_MS, () => {
             this.pendingRewardsScreenEvent = null;
-            console.log("[BossWin] Delay callback fired", {
-                victoryTriggered: this.victoryTriggered,
-                isGameOver: this.scene?.isGameOver,
-            });
             if (!this.victoryTriggered || !this.scene?.isGameOver) {
-                console.log("[BossWin] Skipping callback due to invalid state");
                 return;
             }
-            console.log("[BossWin] Running delayed showRewardsScreen");
             this.scene?.uiManager?.showRewardsScreen?.(300, { pauseGame: true });
         });
+    }
+
+    onRewardsPanelShown() {
+        this.blockerManager?.clearAllZombieVisuals?.();
     }
 
     initializeCompanionSlotsIfNeeded() {
@@ -1107,13 +1092,6 @@ export class PunkoAimingRuntime {
                         { x: hit.x, y: hit.y },
                         this.getAimBallHitDamage(),
                     );
-                    if (hitResult?.destroyed) {
-                        console.log("[BossWin] Aim ball destroyed blocker", {
-                            blockerIndex,
-                            isBoss: Boolean(hitResult?.isBoss),
-                            prize: hitResult?.prize ?? null,
-                        });
-                    }
                     if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isBoss) {
                         this.handleBossBlockDestroyed();
                         ball.remove = true;

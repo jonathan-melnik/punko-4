@@ -62,6 +62,8 @@ const TEST_SFX_ASSETS = [
     // next-level
     { key: "sfx/next-level/feature-good-job", path: "sfx/next-level/065_feature_good_job.wav" },
     { key: "sfx/next-level/character-level-up", path: "sfx/next-level/070_character_level_up.wav" },
+    // rewards
+    { key: "sfx/rewards/better-reward", path: "sfx/rewards/026_better_reward.wav" },
 ];
 
 class SoundManager {

@@ -249,7 +249,6 @@ export class BlockerManager {
     }
 
     destroyAllActiveBlockers() {
-        let processedCount = 0;
         for (const blocker of this.blockers) {
             if (!blocker || blocker.destroyed || blocker.health <= 0) {
                 continue;
@@ -258,12 +257,18 @@ export class BlockerManager {
             // zombie visuals die with their configured animations.
             const lethalDamage = Math.max(1, Math.floor(Number(blocker.health) || 1));
             blocker.applyHit?.(null, lethalDamage);
-            processedCount += 1;
         }
-        console.log("[BossWin] destroyAllActiveBlockers completed", {
-            totalBlockers: this.blockers.length,
-            processedCount,
-        });
+    }
+
+    clearAllZombieVisuals() {
+        for (const blocker of this.blockers) {
+            if (!blocker?.zombies?.length) continue;
+            for (const visual of blocker.zombies) {
+                if (!visual || visual.destroyed) continue;
+                visual.destroy?.();
+            }
+            blocker.zombies = [];
+        }
     }
 
     startDiscreteMoveTween(totalDy, baseY, durationMs = DISCRETE_MOVE_DURATION_MS) {

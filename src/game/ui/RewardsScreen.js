@@ -6,6 +6,7 @@ import { screenUtils } from "../../utils/screen-utils.js";
 import { openStoreLink } from "../../utils/browser-utils.js";
 import { Confetti } from "./Confetti.js";
 import { versionsConfig } from "../../config/game-config.js";
+import { soundManager } from "../../managers/sound-manager.js";
 import DarkOverlay from "../fx/DarkOverlay.js";
 
 export class RewardsScreen {
@@ -279,6 +280,8 @@ export class RewardsScreen {
             duration: fadeDuration,
             ease: "Quad.easeOut",
             onComplete: () => {
+                this.scene?.aimingSystem?.onRewardsPanelShown?.();
+                soundManager.playSound("sfx/rewards/better-reward");
                 this.animateRewardsIn();
             },
         });
