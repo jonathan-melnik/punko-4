@@ -376,6 +376,7 @@ export default class GameScene extends Phaser.Scene {
             return false;
         }
         this.completePunkoDragTutorial();
+        soundManager.playSound("sfx/prize-1");
         this.boostersMenu.show(null, {
             treasurePick: true,
             applySelectionEffects: false,

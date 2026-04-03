@@ -53,7 +53,7 @@ const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
 const PHYSICS_DEBUG_DEPTH = WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3;
 const PHYSICS_DEBUG_STROKE_WIDTH = 2;
 const AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX = 100;
-const AIM_BALL_BLOCK_HIT_COOLDOWN_MS = 30;
+const AIM_BALL_BLOCK_HIT_COOLDOWN_MS = 100;
 const MatterLib = Phaser.Physics.Matter.Matter;
 
 export class PunkoAimingRuntime {
@@ -557,6 +557,7 @@ export class PunkoAimingRuntime {
         if (!Number.isFinite(originX) || !Number.isFinite(originY)) {
             return;
         }
+        soundManager.playSound("sfx/balls-bomb/rush");
         const burstOrigin = { x: originX, y: originY };
         for (let i = 0; i < BALLS_BOMB_BURST_COUNT; i++) {
             const angleDeg = i * BALLS_BOMB_ANGLE_STEP_DEGREES;
@@ -1222,6 +1223,7 @@ export class PunkoAimingRuntime {
         if (ball.removeDueToIdleLifetime) {
             const x = ball.position?.x ?? ball.circle?.x;
             const y = ball.position?.y ?? ball.circle?.y;
+            soundManager.playSound("sfx/ball-puff/magic-poof-1");
             this.scene?.effectsManager?.playNormalTurnOffEffect?.(
                 x,
                 y,

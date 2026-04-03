@@ -126,7 +126,11 @@ export class BlockerManager {
     }
 
     moveDownOneLevelBand() {
-        return this.moveDownRows(GRID_ROWS, { durationMs: LEVELS_MOVE_DURATION_MS });
+        const result = this.moveDownRows(GRID_ROWS, { durationMs: LEVELS_MOVE_DURATION_MS });
+        if (result.movedDown) {
+            soundManager.playSound("sfx/next-level/feature-good-job");
+        }
+        return result;
     }
 
     moveDownRows(rowCount, { durationMs = DISCRETE_MOVE_DURATION_MS } = {}) {
@@ -225,8 +229,10 @@ export class BlockerManager {
     }
 
     clearRemainingPrizeBlockers() {
+        let clearedAnyPrize = false;
         for (const blocker of this.blockers) {
             if (!blocker || blocker.destroyed || blocker.health <= 0 || !blocker.isPrize) continue;
+            clearedAnyPrize = true;
             const prizeVisual = blocker.zombies?.find((visual) => visual?.spine?.active);
             const effectX = Number.isFinite(prizeVisual?.spine?.x)
                 ? prizeVisual.spine.x
@@ -236,6 +242,9 @@ export class BlockerManager {
                 : blocker.rect?.y + (blocker.rect?.height ?? 0) / 2;
             this.scene?.effectsManager?.playNormalTurnOffEffect?.(effectX, effectY);
             blocker.destroy();
+        }
+        if (clearedAnyPrize) {
+            soundManager.playSound("sfx/lootbox-puff/crystal-collect-swoosh");
         }
     }
 

@@ -81,14 +81,14 @@ let gameConfig = {
     gameMode: "levels",
     // Levels mode only: initial level-band offset into blocker map defs.
     // 0 = start at beginning, 1 = skip first 11 rows, 2 = skip first 22 rows, etc.
-    levelsStartLevel: 5,
+    levelsStartLevel: 1,
     // Speed tuning for realtime mode only.
     blockersMoveDown: {
         speedPxPerSec: 10,
     },
     // Total number of shot turns Punko can fire in a run.
     // Multi-ball effects consume only 1 turn per trigger pull.
-    punkoShotBallLimit: 3,
+    punkoShotBallLimit: 6,
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
     // - false: zombies stay alive until blocker health reaches 0

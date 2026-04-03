@@ -12,6 +12,7 @@ import { PlayButton } from "./ui/PlayButton.js";
 import { FailScreen } from "./ui/FailScreen.js";
 import { BallsCounter } from "./ui/BallsCounter.js";
 import { versionsConfig } from "../config/game-config.js";
+import { soundManager } from "../managers/sound-manager.js";
 
 export class UIManager {
     constructor(scene) {
@@ -99,6 +100,7 @@ export class UIManager {
             this.scene?.punko?.playDieAnimation?.();
         }
         if (this.failScreen) {
+            soundManager.playSound("sfx/fail/game-over-cue-1");
             this.failScreen.show(fadeDuration);
         }
     }

@@ -96,43 +96,6 @@ export class EffectsManager {
         });
     }
 
-    showCharacterLevelUpEffect(targetSpine, offsetY = -0) {
-        if (!targetSpine?.active || !this.scene?.spineManager) {
-            return;
-        }
-
-        const effect = this.scene.spineManager.createSpine(
-            targetSpine.x,
-            targetSpine.y + offsetY,
-            "effects-data",
-            "all-atlas",
-            null,
-            false
-        );
-        effect.setScale(0.75);
-        effect.setDepth((targetSpine.depth ?? 0) + 1);
-        effect.animationState.setAnimation(0, "evo_level_up", false);
-        soundManager.playSound("sfx/evolve-1")
-
-        const trackEntry = effect.animationState.getCurrent(0);
-        if (trackEntry) {
-            trackEntry.listener = {
-                complete: () => {
-                    if (effect && effect.active) {
-                        effect.destroy();
-                    }
-                },
-            };
-            return;
-        }
-
-        this.scene.time.delayedCall(1000, () => {
-            if (effect && effect.active) {
-                effect.destroy();
-            }
-        });
-    }
-
     playNormalTurnOffEffect(x, y, depth = WORLD_DEPTH.ENEMY_LAYER + 0.2, scale) {
         if (!Number.isFinite(x) || !Number.isFinite(y) || !this.scene?.spineManager) {
             return;

@@ -25,7 +25,7 @@ const TEST_SFX_ASSETS = [
     // click-boosters-menu
     { key: "sfx/click-boosters-menu-1", path: "sfx/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
     // evolve
-    { key: "sfx/evolve-1", path: "sfx/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
+    { key: "sfx/prize-1", path: "sfx/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
     // fireball/explosion
     { key: "sfx/fireball/explosion-6", path: "sfx/fireball/explosion/fireball_explosion,__#3-1773618841258.ogg" },
     // fireball/launch
@@ -40,19 +40,28 @@ const TEST_SFX_ASSETS = [
     { key: "sfx/punko/shoot-8", path: "sfx/punko/shoot/tiny_explosion_#3-1773621490380.ogg" },
     // snowball
     { key: "sfx/snowball-3", path: "sfx/snowball/constant_f_sound_mad_#2-1773615285283.ogg" },
-    // volley-of-arrows/kill
-    { key: "sfx/volley-of-arrows/kill-1", path: "sfx/volley-of-arrows/kill/Fantasy_Game_Attack_Weapon_Impact.ogg" },
-    // volley-of-arrows/miss
-    { key: "sfx/volley-of-arrows/miss-2", path: "sfx/volley-of-arrows/miss/Quest_Game_Weapon_Arrow_Impact_1.ogg" },
-    // volley-of-arrows/shoot
-    { key: "sfx/volley-of-arrows/shoot-4", path: "sfx/volley-of-arrows/shoot/Quest_Game_Transition_Whoosh_2_Light.ogg" },
-    // volley-of-arrow-/explosion
-    { key: "sfx/volley-of-arrows/explosion-1", path: "sfx/fireball/explosion/fireball_explosion,__#1-1773618818996.ogg" },
     // zombie-boss
     { key: "sfx/zombie-boss-1", path: "sfx/zombie-boss/Fantasy_Game_Attack_Creature_Growl_2.ogg" },
     { key: "sfx/zombie-boss-2", path: "sfx/zombie-boss/zombie_boss_growl,_d_#1-1773617588396.ogg" },
     { key: "sfx/zombie-boss-3", path: "sfx/zombie-boss/zombie_boss_growl,_d_#4-1773617582530.ogg" },
     { key: "sfx/zombie-boss-4", path: "sfx/zombie-boss/zombie_boss_growl_#2-1773617491913.ogg" },
+    // ball puff
+    { key: "sfx/ball-puff/magic-poof-1", path: "sfx/ball puff/Builder_Game_Magic_Poof_1.wav" },
+    { key: "sfx/ball-puff/fuzzy-poof-button-1", path: "sfx/ball puff/Puzzle_Game_Organic_Fuzzy_Poof_Perc_UI_Button_1.mp3" },
+    // balls-bomb
+    { key: "sfx/balls-bomb/rush", path: "sfx/balls-bomb/056_punko_rush.mp3" },
+    { key: "sfx/balls-bomb/gathering-end-sudden", path: "sfx/balls-bomb/063_mg_gathering_end_sudden.wav" },
+    // fail
+    { key: "sfx/fail/game-over-cue-1", path: "sfx/fail/Sea Shell Game Over or Negative Cue 1.wav" },
+    { key: "sfx/fail/poof-vanish-1", path: "sfx/fail/Vibrant Game Poof Vanish In 1.wav" },
+    // lootbox puff
+    { key: "sfx/lootbox-puff/crystal-collect-swoosh", path: "sfx/lootbox puff/Quest_Game_Magic_Poof_Crystal_Collect_1_Swoosh.mp3" },
+    { key: "sfx/lootbox-puff/stock-hit-poof", path: "sfx/lootbox puff/Quest_Game_Magic_Stock_Hit_1_Poof.mp3" },
+    { key: "sfx/lootbox-puff/hit-poof-dissolve", path: "sfx/lootbox puff/Vibrant Game Hit Poof Dissolve 1.wav" },
+    { key: "sfx/lootbox-puff/wet-bong-dissolve", path: "sfx/lootbox puff/Vibrant Game Wet Bong Alert 2 Dissolve.wav" },
+    // next-level
+    { key: "sfx/next-level/feature-good-job", path: "sfx/next-level/065_feature_good_job.wav" },
+    { key: "sfx/next-level/character-level-up", path: "sfx/next-level/070_character_level_up.wav" },
 ];
 
 class SoundManager {
@@ -169,12 +178,6 @@ class SoundManager {
 
         // Load sound effects
         this.scene.load.audio("sfx/013_tap", asset(getCommonAssetPath("sfx/013_tap.ogg")));
-        this.scene.load.audio("sfx/033_base_dmg_fx-001", asset(getCommonAssetPath("sfx/033_base_dmg_fx-001.ogg")));
-        this.scene.load.audio("sfx/034_base_dmg_fx-002", asset(getCommonAssetPath("sfx/034_base_dmg_fx-002.ogg")));
-        this.scene.load.audio("sfx/035_base_dmg_fx-003", asset(getCommonAssetPath("sfx/035_base_dmg_fx-003.ogg")));
-        this.scene.load.audio("sfx/036_base_dmg_fx-004", asset(getCommonAssetPath("sfx/036_base_dmg_fx-004.ogg")));
-        this.scene.load.audio("sfx/048_creep_dies1", asset(getCommonAssetPath("sfx/048_creep_dies1.ogg")));
-        this.scene.load.audio("sfx/049_creep_dies2", asset(getCommonAssetPath("sfx/049_creep_dies2.ogg")));
         for (const { key, path } of BALL_BOUNCE_SFX_ASSETS) {
             this.scene.load.audio(key, asset(getCommonAssetPath(path)));
         }
