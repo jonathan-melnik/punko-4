@@ -266,6 +266,7 @@ export class PunkoAimingRuntime {
     triggerFail() {
         if (this.failTriggered) return;
         this.failTriggered = true;
+        soundManager.playSoundDelayed("sfx/fail/game-over-cue-1", 300, { volume: 0.5 });
         this.stopAiming({ fireBurst: false });
         this.clearAimBalls();
         this.clearPendingBurstEvents();
@@ -276,7 +277,10 @@ export class PunkoAimingRuntime {
         this.pendingFailScreenEvent = this.scene.time.delayedCall(FAIL_SCREEN_DELAY_MS, () => {
             this.pendingFailScreenEvent = null;
             this.scene.isPaused = true;
-            this.scene.uiManager?.showFailScreen?.(300, { playPunkoDieAnimation: false });
+            this.scene.uiManager?.showFailScreen?.(300, {
+                playPunkoDieAnimation: false,
+                playPoofSound: false,
+            });
             eventBus.emit(events.game.gamePaused);
         });
     }

@@ -88,7 +88,7 @@ let gameConfig = {
     },
     // Total number of shot turns Punko can fire in a run.
     // Multi-ball effects consume only 1 turn per trigger pull.
-    punkoShotBallLimit: 6,
+    punkoShotBallLimit: 1,
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
     // - false: zombies stay alive until blocker health reaches 0

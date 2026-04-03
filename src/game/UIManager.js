@@ -95,12 +95,14 @@ export class UIManager {
     }
 
     showFailScreen(fadeDuration = 300, options = {}) {
-        const { playPunkoDieAnimation = true } = options;
+        const { playPunkoDieAnimation = true, playPoofSound = true } = options;
         if (playPunkoDieAnimation) {
             this.scene?.punko?.playDieAnimation?.();
         }
         if (this.failScreen) {
-            soundManager.playSound("sfx/fail/game-over-cue-1");
+            if (playPoofSound) {
+                soundManager.playSound("sfx/fail/poof-vanish-1");
+            }
             this.failScreen.show(fadeDuration);
         }
     }

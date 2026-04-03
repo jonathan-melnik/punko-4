@@ -128,7 +128,7 @@ export class BlockerManager {
     moveDownOneLevelBand() {
         const result = this.moveDownRows(GRID_ROWS, { durationMs: LEVELS_MOVE_DURATION_MS });
         if (result.movedDown) {
-            soundManager.playSound("sfx/next-level/feature-good-job");
+            soundManager.playSoundDelayed("sfx/next-level/character-level-up", 300);
         }
         return result;
     }
