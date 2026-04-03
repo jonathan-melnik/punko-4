@@ -43,9 +43,9 @@ export class UIManager {
         this.bottomContainer = new BottomContainer(this.scene, this.baseDepth);
         this.bottomContainer.create(centerX, centerY);
 
-        this.healthMeter = new HealthMeter(this.scene, centerX, centerY + 320, this.baseDepth);
+        // this.healthMeter = new HealthMeter(this.scene, centerX, centerY + 320, this.baseDepth);
 
-        this.manaMeter = new ManaMeter(this.scene, centerX, centerY + 347, this.baseDepth);
+        // this.manaMeter = new ManaMeter(this.scene, centerX, centerY + 347, this.baseDepth);
 
         this.setHealth(1.0, false);
 
@@ -66,8 +66,8 @@ export class UIManager {
         });
         this.playButton.create();
 
-        this.surviveTheZombies = new SurviveTheZombies(this.scene);
-        this.surviveTheZombies.create();
+        // this.surviveTheZombies = new SurviveTheZombies(this.scene);
+        // this.surviveTheZombies.create();
 
         this.failScreen = new FailScreen(this.scene);
         this.failScreen.create();
