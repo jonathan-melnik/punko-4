@@ -122,7 +122,7 @@ export default class GameScene extends Phaser.Scene {
         this.effectsManager = new EffectsManager(this);
         this.backgroundManager = new BackgroundManager(this);
         // this.redBorderManager = new RedBorderManager(this);
-        this.errorMessageManager = new ErrorMessageManager(this);
+        // this.errorMessageManager = new ErrorMessageManager(this);
         this.uiManager = new UIManager(this);
 
         this.boostersMenu = new BoostersMenu(this);
@@ -185,7 +185,7 @@ export default class GameScene extends Phaser.Scene {
         // Create red border alert (initially hidden)
         // this.redBorderManager.create();
 
-        this.errorMessageManager.create();
+        // this.errorMessageManager.create();
 
         // Note: Music will start on first user interaction (tap) to comply with browser autoplay policies
 

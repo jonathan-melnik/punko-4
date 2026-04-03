@@ -59,12 +59,12 @@ const FIREBALL_SPINE_FORWARD_OFFSET_PX = 20;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 const FAIL_SCREEN_DELAY_MS = 1500;
 const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
-const REWARDS_SCREEN_TARGET_COMPLETED_LEVEL = 5;
 const PHYSICS_DEBUG_DEPTH = WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3;
 const PHYSICS_DEBUG_STROKE_WIDTH = 2;
 const AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX = 100;
 const AIM_BALL_BLOCK_HIT_COOLDOWN_MS = 100;
 const MatterLib = Phaser.Physics.Matter.Matter;
+const REWARDS_SCREEN_DELAY_MS = 2000;
 
 export class PunkoAimingRuntime {
     constructor(scene, options = {}) {
@@ -89,13 +89,14 @@ export class PunkoAimingRuntime {
         /** Timer to wait remaining reveal delay from lootbox animation start. */
         this.pendingPrizeBlockBoostersMenuDelayEvent = null;
         this.pendingFailScreenEvent = null;
+        this.pendingRewardsScreenEvent = null;
         /** Invalidate stale async prize-open waits after reset/fail. */
         this.pendingPrizeBlockBoostersMenuAwaitToken = 0;
         this.blockerManager = null;
         this.failTriggered = false;
+        this.victoryTriggered = false;
         this.remainingShotBalls = Number.POSITIVE_INFINITY;
         this.pendingOutOfBallsFailAfterTurn = false;
-        this.hasShownRewardsScreenForTargetLevel = false;
         this.razorCompanion = null;
         this.jackCompanion = null;
         this.companionSlots = null;
@@ -119,9 +120,9 @@ export class PunkoAimingRuntime {
         });
         this.blockerManager.initialize();
         this.failTriggered = false;
+        this.victoryTriggered = false;
         this.remainingShotBalls = this.getConfiguredShotBallLimit();
         this.pendingOutOfBallsFailAfterTurn = false;
-        this.hasShownRewardsScreenForTargetLevel = false;
         this.syncRemainingShotBallsToUI();
         this.subscribeToBoostersMenuEvents();
         this.createPhysicsDebugGraphics();
@@ -149,11 +150,12 @@ export class PunkoAimingRuntime {
         this.boundaryBodies = null;
         this.clearPendingPrizeBlockBoostersMenuDelayEvent();
         this.clearPendingFailScreenEvent();
+        this.clearPendingRewardsScreenEvent();
         this.pendingPrizeBlockBoostersMenuAwaitToken += 1;
         this.failTriggered = false;
+        this.victoryTriggered = false;
         this.remainingShotBalls = Number.POSITIVE_INFINITY;
         this.pendingOutOfBallsFailAfterTurn = false;
-        this.hasShownRewardsScreenForTargetLevel = false;
         this.syncRemainingShotBallsToUI();
         this.clearAimBalls();
         this.clearPendingBurstEvents();
@@ -239,7 +241,7 @@ export class PunkoAimingRuntime {
     }
 
     update(delta) {
-        if (this.failTriggered) {
+        if (this.failTriggered || this.victoryTriggered) {
             return;
         }
         const blockerUpdateResult = this.blockerManager?.update?.(delta) ?? { reachedBase: false };
@@ -291,6 +293,7 @@ export class PunkoAimingRuntime {
         this.scene.isGameOver = true;
         this.scene.punko?.playDieAnimation?.();
         this.clearPendingFailScreenEvent();
+        this.clearPendingRewardsScreenEvent();
         this.pendingFailScreenEvent = this.scene.time.delayedCall(FAIL_SCREEN_DELAY_MS, () => {
             this.pendingFailScreenEvent = null;
             this.scene.isPaused = true;
@@ -328,16 +331,12 @@ export class PunkoAimingRuntime {
             }
         }
         let blockerStepResult = { reachedBase: false, movedDown: false };
-        const completedLevelBeforeAdvance = gameMode === "levels"
-            ? this.blockerManager?.getCurrentLevelsModeLevel?.()
-            : null;
         if (gameMode === "oneDown") {
             blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? blockerStepResult;
         } else if (gameMode === "levels") {
             blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? blockerStepResult;
             if (blockerStepResult.movedDown) {
                 this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
-                this.maybeShowRewardsScreenForCompletedLevel(completedLevelBeforeAdvance);
             }
         }
         if (blockerStepResult.reachedBase) {
@@ -365,11 +364,9 @@ export class PunkoAimingRuntime {
         this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = false;
         const shouldFailWhenStillOutOfShots = this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose;
         this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
-        const completedLevelBeforeAdvance = this.blockerManager?.getCurrentLevelsModeLevel?.();
         const blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? { reachedBase: false, movedDown: false };
         if (blockerStepResult.movedDown) {
             this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
-            this.maybeShowRewardsScreenForCompletedLevel(completedLevelBeforeAdvance);
         }
         if (blockerStepResult.reachedBase) {
             this.triggerFailFromBlockerBreach();
@@ -429,17 +426,6 @@ export class PunkoAimingRuntime {
         });
     }
 
-    maybeShowRewardsScreenForCompletedLevel(completedLevel) {
-        if (this.hasShownRewardsScreenForTargetLevel) {
-            return;
-        }
-        if (completedLevel !== REWARDS_SCREEN_TARGET_COMPLETED_LEVEL) {
-            return;
-        }
-        this.hasShownRewardsScreenForTargetLevel = true;
-        this.scene?.uiManager?.showRewardsScreen?.(300, { pauseGame: true });
-    }
-
     getBaseY() {
         return PUNKO_BASE_DESIGN_Y + gameConfig.baseAreaOffsetY;
     }
@@ -454,10 +440,36 @@ export class PunkoAimingRuntime {
 
     applyCompanionDamage(blockerIndex, hitPoint, damage) {
         const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, hitPoint, damage);
+        if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isBoss) {
+            this.handleBossBlockDestroyed();
+            return hitResult;
+        }
         if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
             this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
         }
         return hitResult;
+    }
+
+    handleBossBlockDestroyed() {
+        if (this.victoryTriggered || this.failTriggered) {
+            return;
+        }
+        this.victoryTriggered = true;
+        this.scene.isGameOver = true;
+        this.stopAiming({ fireBurst: false });
+        this.clearAimBalls();
+        this.clearPendingBurstEvents();
+        this.clearPendingBaseWalk();
+        this.clearPendingFailScreenEvent();
+        this.clearPendingRewardsScreenEvent();
+        this.pendingRewardsScreenEvent = this.scene.time.delayedCall(REWARDS_SCREEN_DELAY_MS, () => {
+            this.pendingRewardsScreenEvent = null;
+            if (!this.victoryTriggered || !this.scene?.isGameOver) {
+                return;
+            }
+            this.blockerManager?.destroyAllActiveBlockers?.();
+            this.scene?.uiManager?.showRewardsScreen?.(300, { pauseGame: true });
+        });
     }
 
     initializeCompanionSlotsIfNeeded() {
@@ -1076,6 +1088,11 @@ export class PunkoAimingRuntime {
                         { x: hit.x, y: hit.y },
                         this.getAimBallHitDamage(),
                     );
+                    if (hitResult?.damaged && hitResult?.destroyed && hitResult?.isBoss) {
+                        this.handleBossBlockDestroyed();
+                        ball.remove = true;
+                        return;
+                    }
                     if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
                         this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
                     }
@@ -1368,6 +1385,11 @@ export class PunkoAimingRuntime {
     clearPendingFailScreenEvent() {
         this.pendingFailScreenEvent?.remove?.(false);
         this.pendingFailScreenEvent = null;
+    }
+
+    clearPendingRewardsScreenEvent() {
+        this.pendingRewardsScreenEvent?.remove?.(false);
+        this.pendingRewardsScreenEvent = null;
     }
 
     pauseSpineAnimations(options = null) {

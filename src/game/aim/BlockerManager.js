@@ -248,6 +248,19 @@ export class BlockerManager {
         }
     }
 
+    destroyAllActiveBlockers() {
+        for (const blocker of this.blockers) {
+            if (!blocker || blocker.destroyed || blocker.health <= 0) {
+                continue;
+            }
+            // Force a reliable boss-win cleanup: all remaining blockers become 0 HP, then are removed.
+            blocker.health = 0;
+            blocker.updateHealthLabel?.();
+            blocker.syncZombiesToHealth?.();
+            blocker.destroy?.();
+        }
+    }
+
     startDiscreteMoveTween(totalDy, baseY, durationMs = DISCRETE_MOVE_DURATION_MS) {
         if (!Number.isFinite(totalDy) || totalDy <= 0) return;
         this.discreteMoveTween?.remove?.();

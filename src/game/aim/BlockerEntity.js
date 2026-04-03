@@ -626,8 +626,9 @@ export class BlockerEntity {
     applyHit(hitPoint, damage = 1) {
         void hitPoint;
         const prizeEffectOrigin = this.isPrize ? this.getPrizeEffectOrigin() : null;
+        const isBoss = this.zombieType === BLOCKER_BOSS_ZOMBIE_TYPE;
         if (this.destroyed || this.health <= 0) {
-            return { destroyed: this.destroyed, damaged: false, prize: this.prize, prizeEffectOrigin };
+            return { destroyed: this.destroyed, damaged: false, prize: this.prize, prizeEffectOrigin, isBoss };
         }
         const appliedDamage = Math.max(1, Math.floor(Number(damage) || 1));
         this.health = Math.max(0, this.health - appliedDamage);
@@ -641,10 +642,10 @@ export class BlockerEntity {
                 this.healthText = null;
                 this.hitTween = null;
             });
-            return { destroyed: true, damaged: true, prize: this.prize, prizeEffectOrigin };
+            return { destroyed: true, damaged: true, prize: this.prize, prizeEffectOrigin, isBoss };
         }
         this.animateHit();
-        return { destroyed: false, damaged: true, prize: this.prize, prizeEffectOrigin };
+        return { destroyed: false, damaged: true, prize: this.prize, prizeEffectOrigin, isBoss };
     }
 
     destroyCellShapes() {
