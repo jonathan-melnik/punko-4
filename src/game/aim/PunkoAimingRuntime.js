@@ -230,6 +230,7 @@ export class PunkoAimingRuntime {
         }
         if (this.shouldOpenStoreOnNextShotAttempt()) {
             openStoreLink();
+            this.shotTurnsFiredCount = 0;
             return;
         }
         this.startAiming(pointer);
@@ -939,10 +940,10 @@ export class PunkoAimingRuntime {
             return Number.POSITIVE_INFINITY;
         }
         const configuredCount = Number(rawConfiguredCount);
-        if (!Number.isFinite(configuredCount)) {
+        if (!Number.isFinite(configuredCount) || configuredCount < 1) {
             return Number.POSITIVE_INFINITY;
         }
-        return Math.max(0, Math.floor(configuredCount));
+        return Math.floor(configuredCount);
     }
 
     shouldOpenStoreOnNextShotAttempt() {
