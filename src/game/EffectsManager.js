@@ -10,8 +10,32 @@ import { WORLD_DEPTH } from "../config/depth-config.js";
 const ZOMBIE_BREAKER_PARTICLES_SKELETON_KEY = "zombie-breaker-particles-data";
 /** ZombieBreakerParticles skins reference `Punko-4.atlas` (loaded as `all-atlas`). */
 const ZOMBIE_BREAKER_PARTICLES_ATLAS_KEY = "all-atlas";
+const BALLS_BOMB_EXPLOSION_SKELETON_KEY = "boom-effect-data";
+const BALLS_BOMB_EXPLOSION_ANIMATION = "explosion/normal_explosion_hit";
 
 export class EffectsManager {
+    resolveSpineAnimationName(spineObject, preferredAnimationName) {
+        const preferred = typeof preferredAnimationName === "string" ? preferredAnimationName.trim() : "";
+        if (!preferred) {
+            return null;
+        }
+        const animationData = spineObject?.skeleton?.data;
+        const findAnimation = animationData?.findAnimation?.bind(animationData);
+        if (typeof findAnimation === "function") {
+            if (findAnimation(preferred)) {
+                return preferred;
+            }
+            const suffixMatch = animationData?.animations?.find?.((entry) => (
+                typeof entry?.name === "string" && entry.name.endsWith(`/${preferred}`)
+            ));
+            if (suffixMatch?.name) {
+                return suffixMatch.name;
+            }
+            return null;
+        }
+        return preferred;
+    }
+
     constructor(scene) {
         this.scene = scene;
     }
@@ -168,6 +192,51 @@ export class EffectsManager {
         }
         effect.setRotation(directionRadians);
         effect.animationState.setAnimation(0, "hit", false);
+        const trackEntry = effect.animationState.getCurrent(0);
+        if (trackEntry) {
+            trackEntry.listener = {
+                complete: () => {
+                    if (effect?.active) {
+                        effect.destroy();
+                    }
+                },
+            };
+            return;
+        }
+        this.scene.time.delayedCall(1000, () => {
+            if (effect?.active) {
+                effect.destroy();
+            }
+        });
+    }
+
+    playBallsBombExplosionEffect(x, y, depth = WORLD_DEPTH.ENEMY_LAYER + 0.3, scale = 0.75) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !this.scene?.spineManager) {
+            return;
+        }
+        if (!this.scene.cache?.json?.exists?.(BALLS_BOMB_EXPLOSION_SKELETON_KEY)) {
+            return;
+        }
+        const effect = this.scene.spineManager.createSpine(
+            x,
+            y,
+            BALLS_BOMB_EXPLOSION_SKELETON_KEY,
+            "all-atlas",
+            null,
+            false,
+        );
+        if (!effect?.animationState) {
+            effect?.destroy?.();
+            return;
+        }
+        effect.setDepth(depth);
+        effect.setScale(scale);
+        const animationName = this.resolveSpineAnimationName(effect, BALLS_BOMB_EXPLOSION_ANIMATION);
+        if (!animationName) {
+            effect.destroy();
+            return;
+        }
+        effect.animationState.setAnimation(0, animationName, false);
         const trackEntry = effect.animationState.getCurrent(0);
         if (trackEntry) {
             trackEntry.listener = {

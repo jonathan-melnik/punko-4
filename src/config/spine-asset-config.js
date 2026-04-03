@@ -11,6 +11,7 @@ export const SPINE_ASSET_CONFIG = {
         "conehead-zombie-unit-data": "Conehead Zombie Unit.json",
         "zombie-dog-data": "ZombieDog.json",
         "balls-bomb-data": "Balls Bomb.json",
+        "boom-effect-data": "Boom Effect.json",
         "fire-ball-data": "Fire-ball.json",
         // Uses textures from shared Punko-4.atlas (all-atlas), not a separate .atlas file.
         "zombie-breaker-particles-data": "ZombieBreakerParticles.json",

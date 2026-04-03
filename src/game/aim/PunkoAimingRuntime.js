@@ -620,6 +620,7 @@ export class PunkoAimingRuntime {
         if (!Number.isFinite(originX) || !Number.isFinite(originY)) {
             return;
         }
+        this.scene?.effectsManager?.playBallsBombExplosionEffect?.(originX, originY);
         soundManager.playSound("sfx/balls-bomb/rush");
         const burstOrigin = { x: originX, y: originY };
         for (let i = 0; i < BALLS_BOMB_BURST_COUNT; i++) {
