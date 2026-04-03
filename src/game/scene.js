@@ -225,6 +225,12 @@ export default class GameScene extends Phaser.Scene {
                 this.pauseGameUntilFirstInteraction();
             }
         }
+
+        if (gameConfig.debug?.showRewardsScreenOnInitialization) {
+            this.time.delayedCall(10, () => {
+                this.uiManager?.showRewardsScreen?.(300, { pauseGame: true });
+            });
+        }
     }
 
     update(time, delta) {

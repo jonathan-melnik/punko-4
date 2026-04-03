@@ -418,6 +418,11 @@ export class BlockerManager {
         return this.moveDownStepCount;
     }
 
+    getCurrentLevelsModeLevel() {
+        const completedBands = Math.max(0, Math.floor(this.moveDownStepCount / GRID_ROWS));
+        return completedBands + 1;
+    }
+
     spawnReadyBlockers() {
         if (!this.pendingSpawnEntries.length) return;
         const cellHeight = this.grid.getMetrics().cellHeight;

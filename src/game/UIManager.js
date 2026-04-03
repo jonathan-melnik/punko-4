@@ -13,6 +13,8 @@ import { FailScreen } from "./ui/FailScreen.js";
 import { BallsCounter } from "./ui/BallsCounter.js";
 import { versionsConfig } from "../config/game-config.js";
 import { soundManager } from "../managers/sound-manager.js";
+import { RewardsScreen } from "./ui/RewardsScreen.js";
+import { eventBus, events } from "./events/eventBus.js";
 
 export class UIManager {
     constructor(scene) {
@@ -28,6 +30,7 @@ export class UIManager {
         this.playButton = null;
         this.failScreen = null;
         this.ballsCounter = null;
+        this.rewardsScreen = null;
     }
 
     create() {
@@ -72,6 +75,9 @@ export class UIManager {
         this.failScreen = new FailScreen(this.scene);
         this.failScreen.create();
 
+        this.rewardsScreen = new RewardsScreen(this.scene);
+        this.rewardsScreen.create();
+
         this.ballsCounter = new BallsCounter(this.scene, this.baseDepth);
         this.ballsCounter.create();
 
@@ -110,6 +116,24 @@ export class UIManager {
     hideFailScreen(fadeDuration = 300) {
         if (this.failScreen) {
             this.failScreen.hide(fadeDuration);
+        }
+    }
+
+    showRewardsScreen(fadeDuration = 300, options = {}) {
+        const { pauseGame = true } = options;
+        if (pauseGame && this.scene) {
+            this.scene.isPaused = true;
+            eventBus.emit(events.game.gamePaused);
+        }
+        this.rewardsScreen?.show?.(fadeDuration);
+    }
+
+    hideRewardsScreen(fadeDuration = 300, options = {}) {
+        const { resumeGame = false } = options;
+        this.rewardsScreen?.hide?.(fadeDuration);
+        if (resumeGame && this.scene) {
+            this.scene.isPaused = false;
+            eventBus.emit(events.game.gameUnpaused);
         }
     }
 

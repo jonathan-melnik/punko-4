@@ -59,6 +59,7 @@ const FIREBALL_SPINE_FORWARD_OFFSET_PX = 20;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 const FAIL_SCREEN_DELAY_MS = 1500;
 const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
+const REWARDS_SCREEN_TARGET_COMPLETED_LEVEL = 5;
 const PHYSICS_DEBUG_DEPTH = WORLD_DEPTH.PUNKO_KILL_PROGRESS + 3;
 const PHYSICS_DEBUG_STROKE_WIDTH = 2;
 const AIM_PREVIEW_BOUNCE_MAX_LENGTH_PX = 100;
@@ -94,6 +95,7 @@ export class PunkoAimingRuntime {
         this.failTriggered = false;
         this.remainingShotBalls = Number.POSITIVE_INFINITY;
         this.pendingOutOfBallsFailAfterTurn = false;
+        this.hasShownRewardsScreenForTargetLevel = false;
         this.razorCompanion = null;
         this.jackCompanion = null;
         this.companionSlots = null;
@@ -119,6 +121,7 @@ export class PunkoAimingRuntime {
         this.failTriggered = false;
         this.remainingShotBalls = this.getConfiguredShotBallLimit();
         this.pendingOutOfBallsFailAfterTurn = false;
+        this.hasShownRewardsScreenForTargetLevel = false;
         this.syncRemainingShotBallsToUI();
         this.subscribeToBoostersMenuEvents();
         this.createPhysicsDebugGraphics();
@@ -150,6 +153,7 @@ export class PunkoAimingRuntime {
         this.failTriggered = false;
         this.remainingShotBalls = Number.POSITIVE_INFINITY;
         this.pendingOutOfBallsFailAfterTurn = false;
+        this.hasShownRewardsScreenForTargetLevel = false;
         this.syncRemainingShotBallsToUI();
         this.clearAimBalls();
         this.clearPendingBurstEvents();
@@ -324,12 +328,16 @@ export class PunkoAimingRuntime {
             }
         }
         let blockerStepResult = { reachedBase: false, movedDown: false };
+        const completedLevelBeforeAdvance = gameMode === "levels"
+            ? this.blockerManager?.getCurrentLevelsModeLevel?.()
+            : null;
         if (gameMode === "oneDown") {
             blockerStepResult = this.blockerManager?.moveDownOneCell?.() ?? blockerStepResult;
         } else if (gameMode === "levels") {
             blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? blockerStepResult;
             if (blockerStepResult.movedDown) {
                 this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
+                this.maybeShowRewardsScreenForCompletedLevel(completedLevelBeforeAdvance);
             }
         }
         if (blockerStepResult.reachedBase) {
@@ -357,9 +365,11 @@ export class PunkoAimingRuntime {
         this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = false;
         const shouldFailWhenStillOutOfShots = this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose;
         this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
+        const completedLevelBeforeAdvance = this.blockerManager?.getCurrentLevelsModeLevel?.();
         const blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? { reachedBase: false, movedDown: false };
         if (blockerStepResult.movedDown) {
             this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
+            this.maybeShowRewardsScreenForCompletedLevel(completedLevelBeforeAdvance);
         }
         if (blockerStepResult.reachedBase) {
             this.triggerFailFromBlockerBreach();
@@ -417,6 +427,17 @@ export class PunkoAimingRuntime {
         this.scene.punko?.beginWalkToRandomBasePosition?.({
             blockedXIntervals: this.getPunkoCompanionBlockedXIntervals(),
         });
+    }
+
+    maybeShowRewardsScreenForCompletedLevel(completedLevel) {
+        if (this.hasShownRewardsScreenForTargetLevel) {
+            return;
+        }
+        if (completedLevel !== REWARDS_SCREEN_TARGET_COMPLETED_LEVEL) {
+            return;
+        }
+        this.hasShownRewardsScreenForTargetLevel = true;
+        this.scene?.uiManager?.showRewardsScreen?.(300, { pauseGame: true });
     }
 
     getBaseY() {

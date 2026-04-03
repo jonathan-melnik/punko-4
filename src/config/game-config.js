@@ -51,7 +51,9 @@ let gameConfig = {
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
         enableStoreLinkOpen: true,
-        debugLogAllSpellLevelDescriptions: false
+        debugLogAllSpellLevelDescriptions: false,
+        // Debug flag: Show rewards screen right after scene initialization.
+        showRewardsScreenOnInitialization: false,
     },
     isSoundEnabled: true,
     // Music can be disabled independently while keeping SFX enabled.
