@@ -93,6 +93,10 @@ let gameConfig = {
     // Total number of shot turns Punko can fire in a run.
     // Multi-ball effects consume only 1 turn per trigger pull.
     punkoShotBallLimit: 6,
+    // Open store on shot attempt after this many completed shot turns.
+    // Example: 4 means "shoot 4 times, then next shoot tap opens store".
+    // Set to Infinity, null, or undefined to disable this auto-store behavior.
+    storeOpenOnShotAttemptCount: null,
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
     // - false: zombies stay alive until blocker health reaches 0

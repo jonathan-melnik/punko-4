@@ -12,6 +12,7 @@ import { RazorCompanion } from "../companions/RazorCompanion.js";
 import { JackCompanion } from "../companions/JackCompanion.js";
 import { CardId } from "../../config/enums.js";
 import { soundManager } from "../../managers/sound-manager.js";
+import { openStoreLink } from "../../utils/browser-utils.js";
 
 const AIM_TOP_LIMIT_Y = 60;
 const PUNKO_BASE_DESIGN_Y = 530;
@@ -96,6 +97,7 @@ export class PunkoAimingRuntime {
         this.failTriggered = false;
         this.victoryTriggered = false;
         this.remainingShotBalls = Number.POSITIVE_INFINITY;
+        this.shotTurnsFiredCount = 0;
         this.pendingOutOfBallsFailAfterTurn = false;
         this.razorCompanion = null;
         this.jackCompanion = null;
@@ -122,6 +124,7 @@ export class PunkoAimingRuntime {
         this.failTriggered = false;
         this.victoryTriggered = false;
         this.remainingShotBalls = this.getConfiguredShotBallLimit();
+        this.shotTurnsFiredCount = 0;
         this.pendingOutOfBallsFailAfterTurn = false;
         this.syncRemainingShotBallsToUI();
         this.subscribeToBoostersMenuEvents();
@@ -155,6 +158,7 @@ export class PunkoAimingRuntime {
         this.failTriggered = false;
         this.victoryTriggered = false;
         this.remainingShotBalls = Number.POSITIVE_INFINITY;
+        this.shotTurnsFiredCount = 0;
         this.pendingOutOfBallsFailAfterTurn = false;
         this.syncRemainingShotBallsToUI();
         this.clearAimBalls();
@@ -875,12 +879,17 @@ export class PunkoAimingRuntime {
         if (!this.lastAimDirection || !this.lastAimOrigin) {
             return;
         }
+        if (this.shouldOpenStoreOnNextShotAttempt()) {
+            openStoreLink();
+            return;
+        }
         const requestedBurstCount = this.getPunkoBurstCount();
         const availableShots = this.consumeShotBalls(1);
         if (availableShots <= 0) {
             this.triggerFailFromOutOfBalls();
             return;
         }
+        this.shotTurnsFiredCount += 1;
         const burstCount = requestedBurstCount;
         this.pendingOutOfBallsFailAfterTurn = this.remainingShotBalls === 0;
         const punko = this.scene.punko;
@@ -922,6 +931,23 @@ export class PunkoAimingRuntime {
             return Number.POSITIVE_INFINITY;
         }
         return Math.max(0, Math.floor(configuredLimit));
+    }
+
+    getConfiguredStoreOpenOnShotAttemptCount() {
+        const rawConfiguredCount = gameConfig.storeOpenOnShotAttemptCount;
+        if (rawConfiguredCount === null || rawConfiguredCount === undefined) {
+            return Number.POSITIVE_INFINITY;
+        }
+        const configuredCount = Number(rawConfiguredCount);
+        if (!Number.isFinite(configuredCount)) {
+            return Number.POSITIVE_INFINITY;
+        }
+        return Math.max(0, Math.floor(configuredCount));
+    }
+
+    shouldOpenStoreOnNextShotAttempt() {
+        const threshold = this.getConfiguredStoreOpenOnShotAttemptCount();
+        return Number.isFinite(threshold) && this.shotTurnsFiredCount >= threshold;
     }
 
     consumeShotBalls(requestedBallCount) {
@@ -1148,7 +1174,6 @@ export class PunkoAimingRuntime {
 
         if (!ball.remove && this.isBallOutsideDesignView(ball.position)) {
             ball.remove = true;
-            console.log("ball.remove = true from outside design view");
         }
     }
 
