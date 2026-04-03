@@ -88,7 +88,7 @@ export class BlockerEntity {
         this.zombies = [];
         const layoutCapacity = getZombieLayoutCapacity(this.shapeId, relativeCells);
         this.visualZombieCapacity = this.zombieType === BLOCKER_BOSS_ZOMBIE_TYPE ? 1 : layoutCapacity;
-        this.blockerVisualShapeId = getBlockerShapeIdFromCells(relativeCells);
+        this.blockerVisualShapeId = this.resolveVisualShapeId(relativeCells);
 
         this.createShape();
         this.createCollisionBody();
@@ -133,11 +133,21 @@ export class BlockerEntity {
         return Math.max(1, minSize * BLOCKER_CORNER_RADIUS_FACTOR);
     }
 
+    resolveVisualShapeId(relativeCells) {
+        if (this.shapeId && this.shapeId !== BlockerShapeId.UNKNOWN) {
+            return this.shapeId;
+        }
+        return getBlockerShapeIdFromCells(relativeCells);
+    }
+
     renderBlockerShape(fillColor, fillAlpha, strokeColor, strokeAlpha) {
         const shape = this.cellShapes[0];
         if (!shape || !shape.active) return;
         shape.clear();
-        if (this.blockerVisualShapeId === BlockerShapeId.CELL_1x1) {
+        if (
+            this.blockerVisualShapeId === BlockerShapeId.CELL_1x1
+            || this.blockerVisualShapeId === BlockerShapeId.CIRCLE_2x2
+        ) {
             this.renderBlockerCircle(shape, fillColor, fillAlpha, strokeColor, strokeAlpha);
             return;
         }
@@ -301,6 +311,18 @@ export class BlockerEntity {
     buildCollisionPrimitives() {
         if (!Array.isArray(this.cellRects) || this.cellRects.length === 0) {
             return [];
+        }
+        if (this.blockerVisualShapeId === BlockerShapeId.CIRCLE_2x2) {
+            const radius = Math.min(this.rect.width, this.rect.height) * 0.5;
+            if (!Number.isFinite(radius) || radius <= 0) {
+                return [];
+            }
+            return [{
+                type: "circle",
+                x: this.rect.x + this.rect.width * 0.5,
+                y: this.rect.y + this.rect.height * 0.5,
+                radius,
+            }];
         }
         const radius = this.blockCornerRadius;
         if (!Number.isFinite(radius) || radius <= 0) {

@@ -85,7 +85,7 @@ let gameConfig = {
     gameMode: "levels",
     // Levels mode only: initial level-band offset into blocker map defs.
     // 0 = start at beginning, 1 = skip first 11 rows, 2 = skip first 22 rows, etc.
-    levelsStartLevel: 3,
+    levelsStartLevel: 1,
     // Speed tuning for realtime mode only.
     blockersMoveDown: {
         speedPxPerSec: 10,

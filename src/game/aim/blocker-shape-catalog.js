@@ -68,6 +68,7 @@ export const BlockerShapeId = Object.freeze({
     L_INV_4_R1: "l_inv_4_r1",
     L_INV_4_R2: "l_inv_4_r2",
     L_INV_4_R3: "l_inv_4_r3",
+    CIRCLE_2x2: "circle_2x2",
     SQUARE_2x2: "square_2x2",
     UNKNOWN: "unknown",
 });
@@ -367,6 +368,17 @@ export const BLOCKER_SHAPE_CATALOG = [
                 { type: "cell", dc: 0, dr: 2 },
             ],
         },
+    },
+    {
+        id: BlockerShapeId.CIRCLE_2x2,
+        cells: [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+        ],
+        positions: { kind: "bbox_ring", maxZombies: 9, padH: 0.08, padV: 0.1 },
+        healthLabelOffset: { y: 55 },
     },
     {
         id: BlockerShapeId.SQUARE_2x2,

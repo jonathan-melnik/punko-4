@@ -21,23 +21,23 @@ export class HealthMeter {
             tint: 0x00ff00,
         });
 
-        // this.emptyBarImage = this.scene.imageManager.addImageWithConfig({
-        //     assetKey: "health-meter-empty-bar",
-        //     x: this.x,
-        //     y: this.y,
-        //     origin: { x: 0.5, y: 0.5 },
-        //     depth: this.depth,
-        //     scale: 0.6,
-        // });
+        this.emptyBarImage = this.scene.imageManager.addImageWithConfig({
+            assetKey: "health-meter-empty-bar",
+            x: this.x,
+            y: this.y,
+            origin: { x: 0.5, y: 0.5 },
+            depth: this.depth,
+            scale: 0.6,
+        });
 
-        // this.heartImage = this.scene.imageManager.addImageWithConfig({
-        //     assetKey: "health-meter-heart",
-        //     x: this.x - 65,
-        //     y: this.y - 2,
-        //     origin: { x: 0.5, y: 0.5 },
-        //     depth: this.depth,
-        //     scale: 0.58,
-        // });
+        this.heartImage = this.scene.imageManager.addImageWithConfig({
+            assetKey: "health-meter-heart",
+            x: this.x - 65,
+            y: this.y - 2,
+            origin: { x: 0.5, y: 0.5 },
+            depth: this.depth,
+            scale: 0.58,
+        });
     }
 
     create() { }

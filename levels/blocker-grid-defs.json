@@ -399,6 +399,23 @@
     "shapeId": "corner_r0"
   },
   {
+    "col": 3,
+    "row": -13,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "health": 5,
+    "prize": "balls-bomb",
+    "shapeId": "row_2"
+  },
+  {
     "col": 2,
     "row": -10,
     "cells": [
@@ -423,7 +440,7 @@
         0
       ]
     ],
-    "health": 10,
+    "health": 25,
     "shapeId": "row_5"
   },
   {
@@ -447,8 +464,33 @@
         2
       ]
     ],
-    "health": 9,
+    "health": 23,
     "shapeId": "l_4_r0"
+  },
+  {
+    "col": 3,
+    "row": -8,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "health": 5,
+    "prize": "balls-bomb",
+    "shapeId": "circle_2x2"
   },
   {
     "col": 6,
@@ -463,25 +505,8 @@
         1
       ]
     ],
-    "health": 7,
+    "health": 17,
     "shapeId": "col_2"
-  },
-  {
-    "col": 3,
-    "row": -7,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 5,
-    "prize": "balls-bomb",
-    "shapeId": "row_2"
   },
   {
     "col": 2,
@@ -504,7 +529,7 @@
         0
       ]
     ],
-    "health": 12,
+    "health": 30,
     "shapeId": "row_4"
   },
   {
