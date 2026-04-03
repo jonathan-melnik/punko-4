@@ -1,11 +1,11 @@
 {
 "skeleton": {
-	"hash": "SZ3uSv43TEc",
+	"hash": "e8wr4ET9N80",
 	"spine": "4.2.43",
-	"x": -26.43,
+	"x": -30.86,
 	"y": -4,
-	"width": 59.25,
-	"height": 80.23,
+	"width": 63.14,
+	"height": 80.77,
 	"images": "./Zombie-Creeps/",
 	"audio": "./audio"
 },
@@ -324,89 +324,6 @@
 			},
 			"FemaleZombie-r_LegFemaleZombie": {
 				"FemaleZombie/r_LegFemaleZombie": { "x": 6.22, "y": -0.21, "rotation": 90, "width": 8, "height": 12 }
-			},
-			"FemaleZombie-shadowFemaleZombie": {
-				"FemaleZombie/shadowFemaleZombie": { "width": 44, "height": 9 }
-			},
-			"FemaleZombie-teethFemaleZombie": {
-				"FemaleZombie/teethFemaleZombie": { "x": 0.6, "y": -2.41, "rotation": -89.31, "width": 30, "height": 19 }
-			},
-			"FemaleZombie-x_EyeFemaleZombie": {
-				"FemaleZombie/x_EyeFemaleZombie": { "x": 2.65, "y": -0.1, "rotation": -90, "width": 8, "height": 8 }
-			},
-			"FemaleZombie-x_EyeFemaleZombie2": {
-				"FemaleZombie/x_EyeFemaleZombie": { "x": 1.76, "y": 0.36, "rotation": -88.67, "width": 8, "height": 8 }
-			}
-		}
-	},
-	{
-		"name": "frozen",
-		"attachments": {
-			"FemaleZombie-bodyFemaleZombie": {
-				"FemaleZombie/bodyFemaleZombie": { "name": "FemaleZombieFrozen/bodyFemaleZombie", "x": 8.58, "y": -0.66, "rotation": -90.26, "width": 28, "height": 27 }
-			},
-			"FemaleZombie-close_EyeFemaleZombie2": {
-				"FemaleZombie/close_EyeFemaleZombie": { "x": -0.13, "y": -0.37, "rotation": -88.67, "width": 9, "height": 3 }
-			},
-			"FemaleZombie-close_EyeFemaleZombie3": {
-				"FemaleZombie/close_EyeFemaleZombie": { "x": 0.63, "y": -0.28, "rotation": -90, "width": 9, "height": 3 }
-			},
-			"FemaleZombie-fx1_ArmFemaleZombie": {
-				"FemaleZombie/fx1_ArmFemaleZombie": { "name": "FemaleZombieFrozen/fx1_ArmFemaleZombie", "x": 7.73, "y": 0.23, "rotation": -90, "width": 11, "height": 17 }
-			},
-			"FemaleZombie-fx1_ArmFemaleZombie2": {
-				"FemaleZombie/fx1_ArmFemaleZombie": { "name": "FemaleZombieFrozen/fx1_ArmFemaleZombie", "x": 7.73, "y": 0.23, "rotation": -90, "width": 11, "height": 17 }
-			},
-			"FemaleZombie-headFemaleZombie": {
-				"FemaleZombie/headFemaleZombie": { "name": "FemaleZombieFrozen/headFemaleZombie", "x": 20.81, "y": -5.34, "rotation": -90, "width": 55, "height": 43 }
-			},
-			"FemaleZombie-l_ArmFemaleZombie": {
-				"FemaleZombie/l_ArmFemaleZombie": { "name": "FemaleZombieFrozen/l_ArmFemaleZombie", "x": 7.02, "y": -0.2, "rotation": 14.36, "width": 12, "height": 12 }
-			},
-			"FemaleZombie-l_ArmFemaleZombie2": {
-				"FemaleZombieWhite/l_ArmFemaleZombie": { "name": "FemaleZombieFrozen/l_ArmFemaleZombie", "width": 12, "height": 12 }
-			},
-			"FemaleZombie-l_Eye2FemaleZombie": {
-				"FemaleZombie/l_Eye2FemaleZombie": { "x": 0.89, "y": -0.13, "rotation": -88.67, "width": 10, "height": 11 }
-			},
-			"FemaleZombie-l_EyeFemaleZombie": {
-				"FemaleZombie/l_EyeFemaleZombie": { "x": 0.76, "y": 0.06, "rotation": -88.67, "width": 9, "height": 9 }
-			},
-			"FemaleZombie-l_eyeStunFemaleZombie2": {
-				"FemaleZombie/eyeStunFemaleZombie": { "x": -0.01, "y": -0.5, "rotation": -88.67, "width": 11, "height": 10 }
-			},
-			"FemaleZombie-l_LegFemaleZombie": {
-				"FemaleZombie/l_LegFemaleZombie": { "name": "FemaleZombieFrozen/l_LegFemaleZombie", "x": 6.76, "y": -0.15, "rotation": 90, "width": 8, "height": 12 }
-			},
-			"FemaleZombie-mouth2FemaleZombie": {
-				"FemaleZombie/mouth2FemaleZombie": { "x": 1.96, "y": -0.26, "rotation": -89.31, "width": 12, "height": 14 }
-			},
-			"FemaleZombie-mouth3FemaleZombie": {
-				"FemaleZombie/mouth3FemaleZombie": { "x": 1.03, "rotation": -89.31, "width": 14, "height": 12 }
-			},
-			"FemaleZombie-MouthFemaleZombie": {
-				"FemaleZombie/mouthFemaleZombie": { "x": 2.82, "y": -0.27, "rotation": -89.31, "width": 12, "height": 10 }
-			},
-			"FemaleZombie-mouthStunFemaleZombie": {
-				"FemaleZombie/mouthStunFemaleZombie": { "x": 2.12, "y": -0.53, "rotation": -89.31, "width": 14, "height": 11 }
-			},
-			"FemaleZombie-r_ArmFemaleZombie": {
-				"FemaleZombie/r_ArmFemaleZombie": { "name": "FemaleZombieFrozen/r_ArmFemaleZombie", "x": 7.25, "y": 0.21, "rotation": 165.88, "width": 11, "height": 11 }
-			},
-			"FemaleZombie-r_ArmFemaleZombie2": {
-				"FemaleZombie/r_ArmFemaleZombie": { "name": "FemaleZombieFrozen/r_ArmFemaleZombie", "width": 11, "height": 11 }
-			},
-			"FemaleZombie-r_Eye2FemaleZombie": {
-				"FemaleZombie/r_Eye2FemaleZombie": { "x": 2.08, "y": -0.34, "rotation": -90, "width": 10, "height": 11 }
-			},
-			"FemaleZombie-r_EyeFemaleZombie": {
-				"FemaleZombie/r_EyeFemaleZombie": { "x": 1.61, "y": -0.64, "rotation": -90, "width": 9, "height": 9 }
-			},
-			"FemaleZombie-r_eyeStunFemaleZombie": {
-				"FemaleZombie/eyeStunFemaleZombie": { "x": 0.02, "y": -0.51, "rotation": -90, "width": 11, "height": 10 }
-			},
-			"FemaleZombie-r_LegFemaleZombie": {
-				"FemaleZombie/r_LegFemaleZombie": { "name": "FemaleZombieFrozen/r_LegFemaleZombie", "x": 6.22, "y": -0.21, "rotation": 90, "width": 8, "height": 12 }
 			},
 			"FemaleZombie-shadowFemaleZombie": {
 				"FemaleZombie/shadowFemaleZombie": { "width": 44, "height": 9 }

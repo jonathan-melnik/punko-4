@@ -6,6 +6,7 @@ const ZOMBIE_TYPE_CONFIG = {
     B: { skeletonKey: "buckethead-zombie-data", scale: 0.45 },
     C: { skeletonKey: "conehead-zombie-unit-data", scale: 0.45, skinName: "Hat" },
     D: { skeletonKey: "zombie-dog-data", scale: 0.45 },
+    E: { skeletonKey: "butcher-zombie-boss-data", scale: 0.45 },
 };
 
 const DEFAULT_DIE_DURATION_MS = 600;

@@ -27,8 +27,12 @@ const BLOCKER_STROKE_WIDTH = 2;
 const BLOCKER_CORNER_RADIUS_FACTOR = 0.5;
 const MatterLib = Phaser.Physics.Matter.Matter;
 
-const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B", "C", "D"];
+// All valid blocker enemy type codes (including editor-only explicit picks).
+const BLOCKER_ZOMBIE_TYPES = ["M", "F", "B", "C", "D", "E"];
 const BLOCKER_ZOMBIE_TYPE_SET = new Set(BLOCKER_ZOMBIE_TYPES);
+// Types eligible for random assignment when no explicit enemyType is provided.
+const BLOCKER_RANDOM_ZOMBIE_TYPES = ["M", "F", "B", "C", "D"];
+const BLOCKER_BOSS_ZOMBIE_TYPE = "E";
 const BLOCKER_PRIZE_TYPES = new Set(["boosters", "jack", "razor", "balls-bomb"]);
 const BLOCKER_PRIZE_ALIASES = new Map([
     ["ballsBomb", "balls-bomb"],
@@ -82,7 +86,8 @@ export class BlockerEntity {
         this.healthText = null;
         this.zombieType = this.pickZombieType(zombieType);
         this.zombies = [];
-        this.visualZombieCapacity = getZombieLayoutCapacity(this.shapeId, relativeCells);
+        const layoutCapacity = getZombieLayoutCapacity(this.shapeId, relativeCells);
+        this.visualZombieCapacity = this.zombieType === BLOCKER_BOSS_ZOMBIE_TYPE ? 1 : layoutCapacity;
         this.blockerVisualShapeId = getBlockerShapeIdFromCells(relativeCells);
 
         this.createShape();
@@ -554,8 +559,8 @@ export class BlockerEntity {
         if (normalizedPreferredType) {
             return normalizedPreferredType;
         }
-        const index = Math.floor(Math.random() * BLOCKER_ZOMBIE_TYPES.length);
-        return BLOCKER_ZOMBIE_TYPES[index] ?? "M";
+        const index = Math.floor(Math.random() * BLOCKER_RANDOM_ZOMBIE_TYPES.length);
+        return BLOCKER_RANDOM_ZOMBIE_TYPES[index] ?? "M";
     }
 
     getBottomY() {

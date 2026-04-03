@@ -14,7 +14,7 @@ export const SPINE_ASSET_CONFIG = {
         "fire-ball-data": "Fire-ball.json",
         // Uses textures from shared Punko-4.atlas (all-atlas), not a separate .atlas file.
         "zombie-breaker-particles-data": "ZombieBreakerParticles.json",
-        // "butcher-zombie-boss-data": "Butcher Zombie Boss.json",
+        "butcher-zombie-boss-data": "Butcher Zombie Boss.json",
         "all-atlas": "Punko-4.atlas",
     },
 };

@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "M1SFCCr3JXE",
+	"hash": "SFkYqpmnkMY",
 	"spine": "4.2.43",
 	"x": -27.22,
 	"y": -4.56,
@@ -314,80 +314,6 @@
 			},
 			"MaleZombie-r_LegMaleZombie": {
 				"MaleZombie/r_LegMaleZombie": { "x": 6.22, "y": -0.21, "rotation": 90, "width": 8, "height": 15 }
-			},
-			"MaleZombie-shadowMaleZombie": {
-				"MaleZombie/shadowMaleZombie": { "scaleX": 0.9837, "scaleY": 0.9837, "width": 44, "height": 9 }
-			},
-			"MaleZombie-teethMaleZombie": {
-				"MaleZombie/teethMaleZombie": { "x": 0.6, "y": -2.41, "rotation": -89.31, "width": 30, "height": 19 }
-			},
-			"MaleZombie-x_EyeMaleZombie": {
-				"MaleZombie/x_EyeMaleZombie": { "x": 2.65, "y": -0.1, "rotation": -90, "width": 8, "height": 8 }
-			},
-			"MaleZombie-x_EyeMaleZombie2": {
-				"MaleZombie/x_EyeMaleZombie": { "x": 1.76, "y": 0.36, "rotation": -88.67, "width": 8, "height": 8 }
-			}
-		}
-	},
-	{
-		"name": "frozen",
-		"attachments": {
-			"MaleZombie-bodyMaleZombie": {
-				"MaleZombie/bodyMaleZombie": { "name": "MaleZombieFrozen/bodyMaleZombie", "x": 8.58, "y": -0.66, "rotation": -90.26, "width": 27, "height": 25 }
-			},
-			"MaleZombie-close_EyeMaleZombie2": {
-				"MaleZombie/close_EyeMaleZombie": { "x": -0.13, "y": -0.37, "rotation": -88.67, "width": 9, "height": 3 }
-			},
-			"MaleZombie-close_EyeMaleZombie3": {
-				"MaleZombie/close_EyeMaleZombie": { "x": 0.63, "y": -0.28, "rotation": -90, "width": 9, "height": 3 }
-			},
-			"MaleZombie-fx1_ArmMaleZombie": {
-				"MaleZombie/fx1_ArmMaleZombie": { "name": "MaleZombieFrozen/fx1_ArmMaleZombie", "x": 7.73, "y": 0.23, "rotation": -90, "width": 11, "height": 17 }
-			},
-			"MaleZombie-fx1_ArmMaleZombie2": {
-				"MaleZombie/fx1_ArmMaleZombie": { "name": "MaleZombieFrozen/fx1_ArmMaleZombie", "x": 7.73, "y": 0.23, "rotation": -90, "width": 11, "height": 17 }
-			},
-			"MaleZombie-headMaleZombie": {
-				"MaleZombie/headMaleZombie": { "name": "MaleZombieFrozen/headMaleZombie", "x": 15.38, "y": -0.8, "rotation": -90, "width": 56, "height": 35 }
-			},
-			"MaleZombie-l_ArmMaleZombie": {
-				"MaleZombie/l_ArmMaleZombie": { "name": "MaleZombieFrozen/l_ArmMaleZombie", "x": 7.02, "y": -0.2, "rotation": 14.36, "width": 12, "height": 11 }
-			},
-			"MaleZombie-l_ArmMaleZombie2": {
-				"MaleZombieWhite/l_ArmMaleZombie": { "name": "MaleZombieFrozen/l_ArmMaleZombie", "width": 12, "height": 11 }
-			},
-			"MaleZombie-l_Eye2MaleZombie": {
-				"MaleZombie/l_Eye2MaleZombie": { "x": 0.89, "y": -0.13, "rotation": -88.67, "width": 10, "height": 11 }
-			},
-			"MaleZombie-l_EyeMaleZombie": {
-				"MaleZombie/l_EyeMaleZombie": { "x": 0.76, "y": 0.06, "rotation": -88.67, "width": 10, "height": 10 }
-			},
-			"MaleZombie-l_LegMaleZombie": {
-				"MaleZombie/l_LegMaleZombie": { "name": "MaleZombieFrozen/l_LegMaleZombie", "x": 6.76, "y": -0.15, "rotation": 90, "width": 10, "height": 14 }
-			},
-			"MaleZombie-mouth2MaleZombie": {
-				"MaleZombie/mouth2MaleZombie": { "x": 1.82, "y": -1.49, "rotation": -89.31, "width": 19, "height": 12 }
-			},
-			"MaleZombie-MouthMaleZombie": {
-				"MaleZombie/mouthMaleZombie": { "x": 2.82, "y": -0.27, "rotation": -89.31, "width": 21, "height": 12 }
-			},
-			"MaleZombie-mouthStunMaleZombie": {
-				"MaleZombie/mouthStunMaleZombie": { "x": 2.36, "y": -0.72, "rotation": -89.31, "width": 14, "height": 11 }
-			},
-			"MaleZombie-r_ArmMaleZombie": {
-				"MaleZombie/r_ArmMaleZombie": { "name": "MaleZombieFrozen/r_ArmMaleZombie", "x": 7.25, "y": 0.21, "rotation": 165.88, "width": 12, "height": 11 }
-			},
-			"MaleZombie-r_ArmMaleZombie3": {
-				"MaleZombie/r_ArmMaleZombie": { "name": "MaleZombieFrozen/r_ArmMaleZombie", "width": 12, "height": 11 }
-			},
-			"MaleZombie-r_Eye2MaleZombie": {
-				"MaleZombie/r_Eye2MaleZombie": { "x": 2.08, "y": -0.34, "rotation": -90, "width": 10, "height": 11 }
-			},
-			"MaleZombie-r_EyeMaleZombie": {
-				"MaleZombie/r_EyeMaleZombie": { "x": 1.61, "y": -0.64, "rotation": -90, "width": 10, "height": 9 }
-			},
-			"MaleZombie-r_LegMaleZombie": {
-				"MaleZombie/r_LegMaleZombie": { "name": "MaleZombieFrozen/r_LegMaleZombie", "x": 6.22, "y": -0.21, "rotation": 90, "width": 8, "height": 15 }
 			},
 			"MaleZombie-shadowMaleZombie": {
 				"MaleZombie/shadowMaleZombie": { "scaleX": 0.9837, "scaleY": 0.9837, "width": 44, "height": 9 }
