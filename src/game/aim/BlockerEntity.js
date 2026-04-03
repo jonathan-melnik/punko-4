@@ -17,6 +17,10 @@ const BLOCKER_BASE_COLOR = 0x40ff00;
 const BLOCKER_FILL_ALPHA = 0.3;
 const BLOCKER_STROKE_ALPHA = 0.8;
 const BLOCKER_HIT_COLOR = 0xff9a3c;
+const BOSS_BLOCKER_BASE_COLOR = 0xd62828;
+const BOSS_BLOCKER_FILL_ALPHA = 0.42;
+const BOSS_BLOCKER_STROKE_ALPHA = 0.95;
+const BOSS_BLOCKER_HIT_COLOR = 0xff6b6b;
 const PRIZE_BLOCKER_BASE_COLOR = 0xFFAE00;
 const PRIZE_BLOCKER_FILL_ALPHA = 0.6;
 const PRIZE_BLOCKER_STROKE_ALPHA = 1;
@@ -108,19 +112,27 @@ export class BlockerEntity {
     }
 
     getBaseColor() {
+        if (this.isBossBlock()) return BOSS_BLOCKER_BASE_COLOR;
         return this.isPrize ? PRIZE_BLOCKER_BASE_COLOR : BLOCKER_BASE_COLOR;
     }
 
     getFillAlpha() {
+        if (this.isBossBlock()) return BOSS_BLOCKER_FILL_ALPHA;
         return this.isPrize ? PRIZE_BLOCKER_FILL_ALPHA : BLOCKER_FILL_ALPHA;
     }
 
     getStrokeAlpha() {
+        if (this.isBossBlock()) return BOSS_BLOCKER_STROKE_ALPHA;
         return this.isPrize ? PRIZE_BLOCKER_STROKE_ALPHA : BLOCKER_STROKE_ALPHA;
     }
 
     getHitColor() {
+        if (this.isBossBlock()) return BOSS_BLOCKER_HIT_COLOR;
         return this.isPrize ? PRIZE_BLOCKER_HIT_COLOR : BLOCKER_HIT_COLOR;
+    }
+
+    isBossBlock() {
+        return !this.isPrize && this.zombieType === BLOCKER_BOSS_ZOMBIE_TYPE;
     }
 
     computeCornerRadius() {
@@ -472,7 +484,7 @@ export class BlockerEntity {
                 animationName: "idle",
                 scale: 0.45,
                 offsetX: 0,
-                offsetY: -20,
+                offsetY: -10,
             };
         }
         return {

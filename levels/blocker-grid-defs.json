@@ -189,23 +189,6 @@
     "shapeId": "square_2x2"
   },
   {
-    "col": 3,
-    "row": -29,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 1,
-    "enemyType": "E",
-    "shapeId": "row_2"
-  },
-  {
     "col": 0,
     "row": -28,
     "cells": [
@@ -275,16 +258,23 @@
     "cells": [
       [
         0,
-        0
+        1
       ],
       [
         1,
         0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
       ]
     ],
-    "health": 5,
-    "prize": "boosters",
-    "shapeId": "row_2"
+    "health": 20,
+    "shapeId": "t_16"
   },
   {
     "col": 0,
@@ -312,8 +302,12 @@
   },
   {
     "col": 3,
-    "row": -19,
+    "row": -18,
     "cells": [
+      [
+        0,
+        0
+      ],
       [
         0,
         1
@@ -325,18 +319,15 @@
       [
         1,
         1
-      ],
-      [
-        2,
-        1
       ]
     ],
     "health": 20,
-    "shapeId": "t_16"
+    "enemyType": "E",
+    "shapeId": "square_2x2"
   },
   {
     "col": 2,
-    "row": -16,
+    "row": -15,
     "cells": [
       [
         0,
@@ -397,23 +388,6 @@
     ],
     "health": 11,
     "shapeId": "corner_r0"
-  },
-  {
-    "col": 3,
-    "row": -13,
-    "cells": [
-      [
-        0,
-        0
-      ],
-      [
-        1,
-        0
-      ]
-    ],
-    "health": 5,
-    "prize": "balls-bomb",
-    "shapeId": "row_2"
   },
   {
     "col": 2,
