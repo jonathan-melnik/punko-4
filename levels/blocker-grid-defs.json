@@ -273,7 +273,8 @@
         1
       ]
     ],
-    "health": 20,
+    "health": 24,
+    "enemyType": "C",
     "shapeId": "t_16"
   },
   {
@@ -297,7 +298,8 @@
         2
       ]
     ],
-    "health": 9,
+    "health": 24,
+    "enemyType": "C",
     "shapeId": "l_4_r0"
   },
   {
@@ -321,7 +323,7 @@
         1
       ]
     ],
-    "health": 20,
+    "health": 50,
     "enemyType": "E",
     "shapeId": "square_2x2"
   },
@@ -342,7 +344,8 @@
         1
       ]
     ],
-    "health": 6,
+    "health": 20,
+    "enemyType": "D",
     "shapeId": "corner_r1"
   },
   {
@@ -366,7 +369,8 @@
         2
       ]
     ],
-    "health": 13,
+    "health": 30,
+    "enemyType": "B",
     "shapeId": "s_zig_14"
   },
   {
@@ -386,7 +390,8 @@
         1
       ]
     ],
-    "health": 11,
+    "health": 30,
+    "enemyType": "B",
     "shapeId": "corner_r0"
   },
   {
@@ -415,6 +420,7 @@
       ]
     ],
     "health": 25,
+    "enemyType": "B",
     "shapeId": "row_5"
   },
   {
@@ -439,6 +445,7 @@
       ]
     ],
     "health": 23,
+    "enemyType": "C",
     "shapeId": "l_4_r0"
   },
   {
@@ -480,6 +487,7 @@
       ]
     ],
     "health": 17,
+    "enemyType": "C",
     "shapeId": "col_2"
   },
   {
@@ -504,6 +512,7 @@
       ]
     ],
     "health": 30,
+    "enemyType": "D",
     "shapeId": "row_4"
   },
   {
@@ -524,6 +533,7 @@
       ]
     ],
     "health": 7,
+    "enemyType": "M",
     "shapeId": "corner_r0"
   },
   {
@@ -544,6 +554,7 @@
       ]
     ],
     "health": 8,
+    "enemyType": "M",
     "shapeId": "corner_r1"
   },
   {
