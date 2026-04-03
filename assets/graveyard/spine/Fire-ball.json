@@ -1,0 +1,81 @@
+{
+"skeleton": {
+	"hash": "TyKk6OgGlpE",
+	"spine": "4.2.43",
+	"x": -47,
+	"y": -19,
+	"width": 94,
+	"height": 51.5,
+	"images": "./Fire-ball/Fire-ball/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root" }
+],
+"slots": [
+	{ "name": "fireA_1", "bone": "root", "attachment": "fireA_1" },
+	{ "name": "fireA_2", "bone": "root", "attachment": "fireA_2" },
+	{ "name": "fireA_3", "bone": "root", "attachment": "fireA_3" },
+	{ "name": "fireA_4", "bone": "root", "attachment": "fireA_4" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"fireA_1": {
+				"fireA_1": { "width": 77, "height": 38 }
+			},
+			"fireA_2": {
+				"fireA_2": { "width": 89, "height": 37 }
+			},
+			"fireA_3": {
+				"fireA_3": { "width": 94, "height": 38 }
+			},
+			"fireA_4": {
+				"fireA_4": { "y": 9, "width": 90, "height": 47 }
+			}
+		}
+	}
+],
+"animations": {
+	"idle": {
+		"slots": {
+			"fireA_1": {
+				"attachment": [
+					{ "time": 0.1 }
+				]
+			},
+			"fireA_2": {
+				"attachment": [
+					{},
+					{ "time": 0.1, "name": "fireA_2" },
+					{ "time": 0.2 }
+				]
+			},
+			"fireA_3": {
+				"attachment": [
+					{},
+					{ "time": 0.2, "name": "fireA_3" },
+					{ "time": 0.3 }
+				]
+			},
+			"fireA_4": {
+				"attachment": [
+					{},
+					{ "time": 0.3, "name": "fireA_4" },
+					{ "time": 0.4, "name": "fireA_4" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"translate": [
+					{ "x": 31.13, "curve": "stepped" },
+					{ "time": 0.1, "x": 36.05, "curve": "stepped" },
+					{ "time": 0.3, "x": 36.87, "y": -5.73 }
+				]
+			}
+		}
+	}
+}
+}

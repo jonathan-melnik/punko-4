@@ -46,6 +46,8 @@ let gameConfig = {
         showTimer: false,
         // Debug flag: Draw blocker collision bodies (toggle at runtime with "P")
         showBlockerPhysics: false,
+        // Debug flag: Start runs with Fireball booster effect enabled.
+        defaultSelectFireballBooster: true,
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
         enableStoreLinkOpen: true,
@@ -129,6 +131,7 @@ if (isProductionBuild) {
             showPerfProfiler: false,
             showTimer: false,
             showBlockerPhysics: false,
+            defaultSelectFireballBooster: false,
         },
         boostersMenuAlwaysCardIds: [],
     };

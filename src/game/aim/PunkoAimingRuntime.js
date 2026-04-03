@@ -47,6 +47,15 @@ const RAZOR_SLOT_OFFSET_X = 100;
 const RAZOR_SLOT_Y = 557;
 const RAZOR_MISSILE_DAMAGE = 2;
 const JACK_SHOT_DAMAGE = 1;
+const DEFAULT_AIM_BALL_HIT_DAMAGE = 1;
+const FIREBALL_AIM_BALL_HIT_DAMAGE = 2;
+const FIREBALL_SPINE_SKELETON_KEY = "fire-ball-data";
+const FIREBALL_SPINE_ANIMATION = "idle";
+const FIREBALL_SPINE_SCALE = 0.65;
+const FIREBALL_SPINE_DEPTH_OFFSET = 10.05;
+// Fire-ball art points left at zero rotation.
+const FIREBALL_SPINE_ROTATION_OFFSET_RAD = Math.PI;
+const FIREBALL_SPINE_FORWARD_OFFSET_PX = 20;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 const FAIL_SCREEN_DELAY_MS = 1500;
 const LEVEL_COMPLETE_SHOT_TURN_BONUS = 3;
@@ -92,6 +101,7 @@ export class PunkoAimingRuntime {
         this._onBoostersMenuCardSelected = null;
         this._onBoostersMenuClosed = null;
         this.doubleBallsEnabled = false;
+        this.fireballEnabled = Boolean(gameConfig.debug?.defaultSelectFireballBooster);
         this.boundaryBodies = null;
         this.physicsDebugGraphics = null;
         this.physicsDebugEnabled = Boolean(gameConfig.debug?.showBlockerPhysics);
@@ -130,6 +140,7 @@ export class PunkoAimingRuntime {
         this.nextCompanionSlotIndex = 0;
         this._onBoostersMenuCardSelected = null;
         this.doubleBallsEnabled = false;
+        this.fireballEnabled = Boolean(gameConfig.debug?.defaultSelectFireballBooster);
         this.destroyPhysicsDebugGraphics();
         this.unbindPhysicsDebugHotkey();
         this.boundaryBodies = null;
@@ -156,6 +167,8 @@ export class PunkoAimingRuntime {
                 this.spawnRazorCompanionFromPrizeBlock();
             } else if (cardId === CardId.DoubleBalls) {
                 this.doubleBallsEnabled = true;
+            } else if (cardId === CardId.Fireball) {
+                this.fireballEnabled = true;
             }
         };
         this._onBoostersMenuClosed = () => {
@@ -907,9 +920,67 @@ export class PunkoAimingRuntime {
         return 0;
     }
 
+    isFireballBoosterActive() {
+        return this.fireballEnabled || gameState.inventoryCardIds.includes(CardId.Fireball);
+    }
+
+    getAimBallHitDamage() {
+        if (this.isFireballBoosterActive()) {
+            return FIREBALL_AIM_BALL_HIT_DAMAGE;
+        }
+        return DEFAULT_AIM_BALL_HIT_DAMAGE;
+    }
+
+    createAimBallFireballSpine(origin) {
+        if (!this.isFireballBoosterActive()) {
+            return null;
+        }
+        if (!this.scene?.cache?.json?.exists?.(FIREBALL_SPINE_SKELETON_KEY)) {
+            return null;
+        }
+        const fireballSpine = this.scene.spineManager?.createSpine?.(
+            origin.x,
+            origin.y,
+            FIREBALL_SPINE_SKELETON_KEY,
+            "all-atlas",
+            FIREBALL_SPINE_ANIMATION,
+            true,
+        );
+        fireballSpine?.setScale?.(FIREBALL_SPINE_SCALE);
+        fireballSpine?.setDepth?.(WORLD_DEPTH.PROJECTILE + FIREBALL_SPINE_DEPTH_OFFSET);
+        return fireballSpine ?? null;
+    }
+
+    updateAimBallFireballSpineTransform(ball) {
+        const fireballSpine = ball?.fireballSpine;
+        if (!fireballSpine?.active) {
+            return;
+        }
+        const vx = Number(ball?.velocity?.x);
+        const vy = Number(ball?.velocity?.y);
+        if (!Number.isFinite(vx) || !Number.isFinite(vy)) {
+            fireballSpine.x = ball.position.x;
+            fireballSpine.y = ball.position.y;
+            return;
+        }
+        const velocityMagnitude = Math.hypot(vx, vy);
+        if (velocityMagnitude < 0.001) {
+            fireballSpine.x = ball.position.x;
+            fireballSpine.y = ball.position.y;
+            return;
+        }
+        const directionX = vx / velocityMagnitude;
+        const directionY = vy / velocityMagnitude;
+        fireballSpine.x = ball.position.x + directionX * FIREBALL_SPINE_FORWARD_OFFSET_PX;
+        fireballSpine.y = ball.position.y + directionY * FIREBALL_SPINE_FORWARD_OFFSET_PX;
+        const targetRotation = Math.atan2(vy, vx) + FIREBALL_SPINE_ROTATION_OFFSET_RAD;
+        fireballSpine.setRotation?.(targetRotation);
+    }
+
     spawnAimBall(origin, direction) {
         const circle = this.scene.add.circle(origin.x, origin.y, AIM_BALL_RADIUS, AIM_BALL_COLOR_START, AIM_BALL_ALPHA);
         circle.setDepth(WORLD_DEPTH.PROJECTILE + 0.1);
+        const fireballSpine = this.createAimBallFireballSpine(origin);
         const trail = new UniformProjectileTrail({
             scene: this.scene,
             depth: WORLD_DEPTH.PROJECTILE_TRAIL_MAGIC,
@@ -925,6 +996,7 @@ export class PunkoAimingRuntime {
         });
         this.aimBalls.push({
             circle,
+            fireballSpine,
             trail,
             position: { x: origin.x, y: origin.y },
             velocity: {
@@ -938,7 +1010,9 @@ export class PunkoAimingRuntime {
             remove: false,
             ageMs: 0,
         });
-        this.updateBallColorForBounceProgress(this.aimBalls[this.aimBalls.length - 1]);
+        const spawnedBall = this.aimBalls[this.aimBalls.length - 1];
+        this.updateBallColorForBounceProgress(spawnedBall);
+        this.updateAimBallFireballSpineTransform(spawnedBall);
     }
 
     updateAimBall(ball, dt) {
@@ -976,7 +1050,11 @@ export class PunkoAimingRuntime {
                 const lastAcceptedMs = canThrottleByBlocker ? timestamps.get(blockerIndex) : undefined;
                 const withinCooldown = Number.isFinite(lastAcceptedMs) && (nowMs - lastAcceptedMs) < AIM_BALL_BLOCK_HIT_COOLDOWN_MS;
                 if (!withinCooldown) {
-                    const hitResult = this.blockerManager?.applyBlockerHit?.(blockerIndex, { x: hit.x, y: hit.y });
+                    const hitResult = this.blockerManager?.applyBlockerHit?.(
+                        blockerIndex,
+                        { x: hit.x, y: hit.y },
+                        this.getAimBallHitDamage(),
+                    );
                     if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
                         this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
                     }
@@ -1023,6 +1101,7 @@ export class PunkoAimingRuntime {
 
         ball.circle.x = ball.position.x;
         ball.circle.y = ball.position.y;
+        this.updateAimBallFireballSpineTransform(ball);
         ball.trail?.update?.(dt * 1000, ball.position.x, ball.position.y);
 
         if (!ball.remove && this.isBallOutsideDesignView(ball.position)) {
@@ -1236,6 +1315,7 @@ export class PunkoAimingRuntime {
             );
         }
         ball?.trail?.destroy?.();
+        ball?.fireballSpine?.destroy?.();
         ball?.circle?.destroy?.();
         this.aimBalls.splice(ballIndex, 1);
         this.blockerManager?.onShotBallDestroyed?.();
