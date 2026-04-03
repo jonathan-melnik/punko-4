@@ -39,9 +39,9 @@ let gameConfig = {
         // Debug flag: Show position coordinates while moving mouse (for positioning/sizing) — dev only, hidden in builds
         showPosition: false,
         // Debug flag: Show FPS meter (top-left corner)
-        showFps: false,
+        showFps: true,
         // Debug flag: Show performance profiler overlay (update time, render time, draw calls, etc.)
-        showPerfProfiler: false,
+        showPerfProfiler: true,
         // Debug flag: Show gameplay timer overlay (toggle at runtime with "T")
         showTimer: false,
         // Debug flag: Draw blocker collision bodies (toggle at runtime with "P")
@@ -58,7 +58,7 @@ let gameConfig = {
     isSoundEnabled: true,
     // Music can be disabled independently while keeping SFX enabled.
     // If `isSoundEnabled` is false, music is always disabled regardless of this flag.
-    isMusicEnabled: false,
+    isMusicEnabled: true,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
@@ -85,7 +85,7 @@ let gameConfig = {
     gameMode: "levels",
     // Levels mode only: initial level-band offset into blocker map defs.
     // 0 = start at beginning, 1 = skip first 11 rows, 2 = skip first 22 rows, etc.
-    levelsStartLevel: 0,
+    levelsStartLevel: 2,
     // Speed tuning for realtime mode only.
     blockersMoveDown: {
         speedPxPerSec: 10,
@@ -142,6 +142,7 @@ if (isProductionBuild) {
             showBlockerPhysics: false,
             defaultSelectFireballBooster: false,
         },
+        levelsStartLevel: 0,
         boostersMenuAlwaysCardIds: [],
     };
 }

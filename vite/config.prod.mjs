@@ -30,6 +30,7 @@ try {
 const SKIN = process.env.SKIN || "graveyard";
 // Get version from environment variable (empty string means use default defaultConfig)
 const VERSION = process.env.VERSION || "";
+const flatVersionDist = process.env.FLAT_VERSION_DIST === "1";
 // Target ad platform (e.g. "google" for Google Ads playable requirements)
 const AD_PLATFORM = (process.env.AD_PLATFORM || "").toLowerCase();
 const isGoogleBuild = AD_PLATFORM === "google";
@@ -37,6 +38,11 @@ const isGoogleBuild = AD_PLATFORM === "google";
 // and isolate google builds so both artifacts can be generated in one run.
 const outDir = (() => {
     if (VERSION) {
+        if (flatVersionDist) {
+            return isGoogleBuild
+                ? `dist/versions/${VERSION}/google`
+                : `dist/versions/${VERSION}`;
+        }
         return isGoogleBuild
             ? `dist/${SKIN}/versions/${VERSION}/google`
             : `dist/${SKIN}/versions/${VERSION}`;

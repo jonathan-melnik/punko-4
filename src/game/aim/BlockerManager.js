@@ -35,6 +35,7 @@ export class BlockerManager {
         this.destroyedShotBallCount = 0;
         this.discreteMoveTween = null;
         this.moveDownStepCount = 0;
+        this.lastBossIntroSoundLevel = null;
     }
 
     initialize() {
@@ -78,6 +79,7 @@ export class BlockerManager {
         this.discreteMoveTween = null;
         this.moveDownStepCount = initialRowsOffset;
         this.spawnReadyBlockers();
+        this.scheduleBossLevelIntroSoundIfNeeded(200);
         this.applyVisualPauseState();
     }
 
@@ -128,7 +130,8 @@ export class BlockerManager {
     moveDownOneLevelBand() {
         const result = this.moveDownRows(GRID_ROWS, { durationMs: LEVELS_MOVE_DURATION_MS });
         if (result.movedDown) {
-            soundManager.playSoundDelayed("sfx/next-level/character-level-up", 300);
+            soundManager.playSoundDelayed("sfx/next-level/feature-good-job", 300);
+            this.scheduleBossLevelIntroSoundIfNeeded(LEVELS_MOVE_DURATION_MS + 200);
         }
         return result;
     }
@@ -427,6 +430,7 @@ export class BlockerManager {
         this.isExternallyPaused = false;
         this.destroyedShotBallCount = 0;
         this.moveDownStepCount = 0;
+        this.lastBossIntroSoundLevel = null;
     }
 
     onShotBallDestroyed() {
@@ -444,6 +448,43 @@ export class BlockerManager {
     getCurrentLevelsModeLevel() {
         const completedBands = Math.max(0, Math.floor(this.moveDownStepCount / GRID_ROWS));
         return completedBands + 1;
+    }
+
+    hasActiveBossBlocker() {
+        return this.blockers.some(
+            blocker => blocker
+                && !blocker.destroyed
+                && blocker.health > 0
+                && typeof blocker.isBossBlock === "function"
+                && blocker.isBossBlock(),
+        );
+    }
+
+    scheduleBossLevelIntroSoundIfNeeded(delayMs = 200) {
+        if (this.getGameMode() !== "levels") {
+            return;
+        }
+        const currentLevel = this.getCurrentLevelsModeLevel();
+        if (this.lastBossIntroSoundLevel === currentLevel) {
+            return;
+        }
+        const delay = Math.max(0, Number(delayMs) || 0);
+        this.scene?.time?.delayedCall(delay, () => {
+            if (this.getGameMode() !== "levels") {
+                return;
+            }
+            if (this.lastBossIntroSoundLevel === currentLevel) {
+                return;
+            }
+            if (this.getCurrentLevelsModeLevel() !== currentLevel) {
+                return;
+            }
+            if (!this.hasActiveBossBlocker()) {
+                return;
+            }
+            soundManager.playSound("sfx/zombie-boss-2");
+            this.lastBossIntroSoundLevel = currentLevel;
+        });
     }
 
     spawnReadyBlockers() {

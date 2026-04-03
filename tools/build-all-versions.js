@@ -1,7 +1,12 @@
 import { execSync } from "child_process";
-import { versionIds } from "../src/config/enums.js";
+import { versionConfigMap } from "../src/config/versions-config.js";
 
-const versions = Object.values(versionIds);
+const versions = Object.keys(versionConfigMap);
+
+if (versions.length === 0) {
+    console.error("No version configs found in versionConfigMap. Nothing to build.");
+    process.exit(1);
+}
 
 // Get current skin from environment variable, default to "graveyard"
 const SKIN = process.env.SKIN || "graveyard";
@@ -21,7 +26,7 @@ for (const version of versions) {
         execSync(
             `node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js && node tools/packer.js`,
             {
-                env: { ...process.env, SKIN, VERSION: version },
+                env: { ...process.env, SKIN, VERSION: version, FLAT_VERSION_DIST: "1" },
                 stdio: "inherit",
                 cwd: process.cwd(),
             }
@@ -36,7 +41,7 @@ for (const version of versions) {
         execSync(
             `node tools/generate-assets-base64.js && vite build --config vite/config.prod.mjs && node tools/inline-bundle.js && node tools/packer.js`,
             {
-                env: { ...process.env, SKIN, VERSION: version, AD_PLATFORM: "google" },
+                env: { ...process.env, SKIN, VERSION: version, AD_PLATFORM: "google", FLAT_VERSION_DIST: "1" },
                 stdio: "inherit",
                 cwd: process.cwd(),
             }
@@ -51,6 +56,6 @@ for (const version of versions) {
 
 console.log(`\n${"=".repeat(60)}`);
 console.log(`All versions built successfully!`);
-console.log(`Standard output directories: ${versions.map(v => `dist/${SKIN}/versions/${v}`).join(", ")}`);
-console.log(`Google output directories: ${versions.map(v => `dist/${SKIN}/versions/${v}/google`).join(", ")}`);
+console.log(`Standard output directories: ${versions.map(v => `dist/versions/${v}`).join(", ")}`);
+console.log(`Google output directories: ${versions.map(v => `dist/versions/${v}/google`).join(", ")}`);
 console.log("=".repeat(60));

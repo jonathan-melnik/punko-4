@@ -7,16 +7,16 @@ import { gameConfig } from "../config/game-config.js";
 
 const MUSIC_KEY = "music/Punkoio_Nivel1_Waves";
 const BALL_BOUNCE_SFX_ASSETS = [
-    { key: "sfx/ball-bounce-1", path: "sfx/ball-bounce/075_ball_bounce_1.wav" },
-    { key: "sfx/ball-bounce-2", path: "sfx/ball-bounce/076_ball_bounce_2.wav" },
-    { key: "sfx/ball-bounce-3", path: "sfx/ball-bounce/077_ball_bounce_3.wav" },
-    { key: "sfx/ball-bounce-4", path: "sfx/ball-bounce/078_ball_bounce_4.wav" },
+    { key: "sfx/ball-bounce-1", path: "sfx/ball-bounce/075_ball_bounce_1.ogg" },
+    { key: "sfx/ball-bounce-2", path: "sfx/ball-bounce/076_ball_bounce_2.ogg" },
+    { key: "sfx/ball-bounce-3", path: "sfx/ball-bounce/077_ball_bounce_3.ogg" },
+    { key: "sfx/ball-bounce-4", path: "sfx/ball-bounce/078_ball_bounce_4.ogg" },
 ];
 const DESTROYED_BLOCK_SFX_ASSETS = [
-    { key: "sfx/destroyed-block-1", path: "sfx/destroyed-block/079__destroyed_block1.wav" },
-    { key: "sfx/destroyed-block-2", path: "sfx/destroyed-block/080__destroyed_block2.wav" },
-    { key: "sfx/destroyed-block-3", path: "sfx/destroyed-block/081__destroyed_block3.wav" },
-    { key: "sfx/destroyed-block-4", path: "sfx/destroyed-block/082__destroyed_block4.wav" },
+    { key: "sfx/destroyed-block-1", path: "sfx/destroyed-block/079__destroyed_block1.ogg" },
+    { key: "sfx/destroyed-block-2", path: "sfx/destroyed-block/080__destroyed_block2.ogg" },
+    { key: "sfx/destroyed-block-3", path: "sfx/destroyed-block/081__destroyed_block3.ogg" },
+    { key: "sfx/destroyed-block-4", path: "sfx/destroyed-block/082__destroyed_block4.ogg" },
 ];
 const AIM_BALL_BOUNCE_SFX_BASE_RATE = 1;
 const AIM_BALL_BOUNCE_SFX_RATE_GAIN_PER_BOUNCE = 0.05;
@@ -26,44 +26,30 @@ const TEST_SFX_ASSETS = [
     { key: "sfx/click-boosters-menu-1", path: "sfx/click-boosters-menu/Cardboard Box Pickup 3.ogg" },
     // evolve
     { key: "sfx/prize-1", path: "sfx/evolve/Builder_Game_Magic_Buff_Fire_1.ogg" },
-    // fireball/explosion
-    { key: "sfx/fireball/explosion-6", path: "sfx/fireball/explosion/fireball_explosion,__#3-1773618841258.ogg" },
     // fireball/launch
     { key: "sfx/fireball/launch-1", path: "sfx/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_B.ogg" },
-    // lightning-bolt/electrified
-    { key: "sfx/lightning-bolt/electrified-3", path: "sfx/lightning-bolt/electrified/electricity_#4-1773616651988.ogg" },
-    // lightning-bolt/strike
-    { key: "sfx/lightning-bolt/strike-3", path: "sfx/lightning-bolt/strike/videogame,_zombie_en_#3-1773616367298.ogg" },
     // music
     { key: "sfx/music-1", path: "sfx/music/Siege_Protocol.ogg" },
     // punko/shoot
     { key: "sfx/punko/shoot-8", path: "sfx/punko/shoot/tiny_explosion_#3-1773621490380.ogg" },
-    // snowball
-    { key: "sfx/snowball-3", path: "sfx/snowball/constant_f_sound_mad_#2-1773615285283.ogg" },
     // zombie-boss
     { key: "sfx/zombie-boss-1", path: "sfx/zombie-boss/Fantasy_Game_Attack_Creature_Growl_2.ogg" },
     { key: "sfx/zombie-boss-2", path: "sfx/zombie-boss/zombie_boss_growl,_d_#1-1773617588396.ogg" },
     { key: "sfx/zombie-boss-3", path: "sfx/zombie-boss/zombie_boss_growl,_d_#4-1773617582530.ogg" },
     { key: "sfx/zombie-boss-4", path: "sfx/zombie-boss/zombie_boss_growl_#2-1773617491913.ogg" },
     // ball puff
-    { key: "sfx/ball-puff/magic-poof-1", path: "sfx/ball puff/Builder_Game_Magic_Poof_1.wav" },
-    { key: "sfx/ball-puff/fuzzy-poof-button-1", path: "sfx/ball puff/Puzzle_Game_Organic_Fuzzy_Poof_Perc_UI_Button_1.mp3" },
+    { key: "sfx/ball-puff/magic-poof-1", path: "sfx/ball puff/Builder_Game_Magic_Poof_1.ogg" },
     // balls-bomb
-    { key: "sfx/balls-bomb/rush", path: "sfx/balls-bomb/056_punko_rush.mp3" },
-    { key: "sfx/balls-bomb/gathering-end-sudden", path: "sfx/balls-bomb/063_mg_gathering_end_sudden.wav" },
+    { key: "sfx/balls-bomb/rush", path: "sfx/balls-bomb/056_punko_rush.ogg" },
     // fail
-    { key: "sfx/fail/game-over-cue-1", path: "sfx/fail/Sea Shell Game Over or Negative Cue 1.wav" },
-    { key: "sfx/fail/poof-vanish-1", path: "sfx/fail/Vibrant Game Poof Vanish In 1.wav" },
+    { key: "sfx/fail/game-over-cue-1", path: "sfx/fail/Sea Shell Game Over or Negative Cue 1.ogg" },
     // lootbox puff
-    { key: "sfx/lootbox-puff/crystal-collect-swoosh", path: "sfx/lootbox puff/Quest_Game_Magic_Poof_Crystal_Collect_1_Swoosh.mp3" },
-    { key: "sfx/lootbox-puff/stock-hit-poof", path: "sfx/lootbox puff/Quest_Game_Magic_Stock_Hit_1_Poof.mp3" },
-    { key: "sfx/lootbox-puff/hit-poof-dissolve", path: "sfx/lootbox puff/Vibrant Game Hit Poof Dissolve 1.wav" },
-    { key: "sfx/lootbox-puff/wet-bong-dissolve", path: "sfx/lootbox puff/Vibrant Game Wet Bong Alert 2 Dissolve.wav" },
+    { key: "sfx/lootbox-puff/crystal-collect-swoosh", path: "sfx/lootbox puff/Quest_Game_Magic_Poof_Crystal_Collect_1_Swoosh.ogg" },
     // next-level
-    { key: "sfx/next-level/feature-good-job", path: "sfx/next-level/065_feature_good_job.wav" },
-    { key: "sfx/next-level/character-level-up", path: "sfx/next-level/070_character_level_up.wav" },
+    { key: "sfx/next-level/feature-good-job", path: "sfx/next-level/065_feature_good_job.ogg" },
+    { key: "sfx/next-level/character-level-up", path: "sfx/next-level/070_character_level_up.ogg" },
     // rewards
-    { key: "sfx/rewards/better-reward", path: "sfx/rewards/026_better_reward.wav" },
+    { key: "sfx/rewards/better-reward", path: "sfx/rewards/026_better_reward.ogg" },
 ];
 
 class SoundManager {

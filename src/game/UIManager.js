@@ -107,7 +107,7 @@ export class UIManager {
         }
         if (this.failScreen) {
             if (playPoofSound) {
-                soundManager.playSound("sfx/fail/poof-vanish-1");
+                // soundManager.playSound("sfx/fail/poof-vanish-1");
             }
             this.failScreen.show(fadeDuration);
         }

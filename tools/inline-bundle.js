@@ -29,13 +29,16 @@ try {
 const SKIN = process.env.SKIN || 'graveyard';
 // Get version from environment variable (empty string means use default)
 const VERSION = process.env.VERSION || '';
+const flatVersionDist = process.env.FLAT_VERSION_DIST === '1';
 // Target ad platform (e.g. "google" for Google Ads playable requirements)
 const AD_PLATFORM = (process.env.AD_PLATFORM || '').toLowerCase();
 const isGoogleBuild = AD_PLATFORM === 'google';
 // Determine output directory - keep existing default path for non-google builds,
 // and isolate google builds so both artifacts can coexist.
 const distDir = VERSION
-    ? (isGoogleBuild ? path.join('./dist', SKIN, 'versions', VERSION, 'google') : path.join('./dist', SKIN, 'versions', VERSION))
+    ? (flatVersionDist
+        ? (isGoogleBuild ? path.join('./dist', 'versions', VERSION, 'google') : path.join('./dist', 'versions', VERSION))
+        : (isGoogleBuild ? path.join('./dist', SKIN, 'versions', VERSION, 'google') : path.join('./dist', SKIN, 'versions', VERSION)))
     : (isGoogleBuild ? path.join('./dist', SKIN, 'google') : path.join('./dist', SKIN));
 const htmlPath = path.join(distDir, 'index.html');
 const jsPath = path.join(distDir, 'bundle.min.js');

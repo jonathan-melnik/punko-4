@@ -895,6 +895,7 @@ export class PunkoAimingRuntime {
         this.pendingOutOfBallsFailAfterTurn = this.remainingShotBalls === 0;
         const punko = this.scene.punko;
         const facingRight = this.lastAimDirection.x > 0;
+        const isFireballShot = this.isFireballBoosterActive();
         this.clearPendingBurstEvents();
         for (let i = 0; i < burstCount; i++) {
             const delayMs = i * AIM_BURST_SHOT_INTERVAL_MS;
@@ -903,6 +904,7 @@ export class PunkoAimingRuntime {
                     facingRight,
                     playAttackAnimation: true,
                     playShootSound: i === 0,
+                    isFireballShot,
                 });
                 this.spawnAimBall(this.lastAimOrigin, this.lastAimDirection);
                 if (i === burstCount - 1) {
