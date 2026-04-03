@@ -64,6 +64,10 @@ export const versionIds = {
     noBoss: "no-boss",
     playButtonBottomCenter: "play-button-bottom-center",
     noAutomaticStoreOpen: "no-automatic-store-open",
+    store4Shoots: "store-4-shoots",
+    store5Shoots: "store-5-shoots",
+    store15Shoots: "store-15-shoots",
+    storeNever: "store-never",
 };
 
 export const EnemyIds = {

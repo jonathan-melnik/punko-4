@@ -31,6 +31,9 @@ const baseConfig = {
     // after storeOpenOnBoosterPickCount is reached, open store every N booster picks (levels)
     // 1 = every pick (legacy behavior), 2 = every other pick, 3 = every third pick, etc.
     storeOpenOnBoosterPickInterval: 3,
+    // Open store on the next shot tap after every X completed shot turns.
+    // null/undefined/Infinity/<=0 disables shot-based store opens.
+    storeOpenOnShotAttemptCount: null,
     // hide Punko from boosters and auto-level Punko on each boosters pick
     autoLevelPunkoOnBoosterPick: true,
     // optional dedicated Punko level-up path to use when autoLevelPunkoOnBoosterPick is enabled
@@ -212,16 +215,33 @@ export const noAutomaticStoreOpenConfig = {
     playNowButtonBottomCenter: true,
 };
 
+export const store4ShootsConfig = {
+    ...baseConfig,
+    storeOpenOnShotAttemptCount: 4,
+};
+
+export const store5ShootsConfig = {
+    ...baseConfig,
+    storeOpenOnShotAttemptCount: 5,
+};
+
+export const store15ShootsConfig = {
+    ...baseConfig,
+    storeOpenOnShotAttemptCount: 15,
+};
+
+export const storeNeverConfig = {
+    ...baseConfig,
+    storeOpenOnShotAttemptCount: null,
+};
+
 // Keep backward compatibility for consumers that import defaultConfig.
 export const defaultConfig = baseConfig;
 export const debugVersion = versionIds.baseConfig;
 
 // Map of version names to their configs
 export const versionConfigMap = {};
-versionConfigMap[versionIds.baseConfig] = baseConfig;
-versionConfigMap[versionIds.lowerBaseConfig] = lowerBaseConfig;
-versionConfigMap[versionIds.storeOnFifthBoosterPickConfig] = storeOnFifthBoosterPickConfig;
-versionConfigMap[versionIds.fireballPaffEffects] = fireballPaffEffects;
-versionConfigMap[versionIds.noBoss] = noBossConfig;
-versionConfigMap[versionIds.playButtonBottomCenter] = playButtonBottomCenterConfig;
-versionConfigMap[versionIds.noAutomaticStoreOpen] = noAutomaticStoreOpenConfig;
+versionConfigMap[versionIds.store4Shoots] = store4ShootsConfig;
+versionConfigMap[versionIds.store5Shoots] = store5ShootsConfig;
+versionConfigMap[versionIds.store15Shoots] = store15ShootsConfig;
+versionConfigMap[versionIds.storeNever] = storeNeverConfig;

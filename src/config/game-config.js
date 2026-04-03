@@ -96,7 +96,7 @@ let gameConfig = {
     // Open store on the next shot tap after every X completed shot turns.
     // Example: 4 means "shoot 4 times, next shoot tap opens store, then repeats".
     // Set to Infinity, null, undefined, or <= 0 to disable this auto-store behavior.
-    storeOpenOnShotAttemptCount: null,
+    storeOpenOnShotAttemptCount: versionsConfig.storeOpenOnShotAttemptCount ?? null,
     // Zombie death behavior for blocker damage:
     // - true: zombies die progressively as blocker health drops
     // - false: zombies stay alive until blocker health reaches 0
