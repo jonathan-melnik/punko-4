@@ -1230,7 +1230,7 @@ export class PunkoAimingRuntime {
             soundManager.playSound("sfx/ball-puff/magic-poof-1");
             this.scene?.effectsManager?.playNormalTurnOffEffect?.(
                 x,
-                y,
+                y + 30,
                 undefined,
                 AIM_BALL_IDLE_TIMEOUT_TURN_OFF_EFFECT_SCALE,
             );
