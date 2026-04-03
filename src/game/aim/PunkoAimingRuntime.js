@@ -228,6 +228,10 @@ export class PunkoAimingRuntime {
         if (this.hasActiveAimBalls()) {
             return;
         }
+        if (this.shouldOpenStoreOnNextShotAttempt()) {
+            openStoreLink();
+            return;
+        }
         this.startAiming(pointer);
     }
 
@@ -877,10 +881,6 @@ export class PunkoAimingRuntime {
 
     fireBurstFromLastAim() {
         if (!this.lastAimDirection || !this.lastAimOrigin) {
-            return;
-        }
-        if (this.shouldOpenStoreOnNextShotAttempt()) {
-            openStoreLink();
             return;
         }
         const requestedBurstCount = this.getPunkoBurstCount();
