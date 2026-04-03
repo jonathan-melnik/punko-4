@@ -65,7 +65,7 @@ cardData[CardId.Fireball] = {
     name: "Fireball".toUpperCase(),
     manaCost: 4,
     cooldownMs: 5000,
-    description: "Explodes on impact".toUpperCase(),
+    description: "increased damage".toUpperCase(),
     assetKey: "fireball-card",
     levels: [
         { fireballs: 1, damage: getSpellDamageByLevel(CardId.Fireball, 1) },

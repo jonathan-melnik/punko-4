@@ -47,7 +47,7 @@ let gameConfig = {
         // Debug flag: Draw blocker collision bodies (toggle at runtime with "P")
         showBlockerPhysics: false,
         // Debug flag: Start runs with Fireball booster effect enabled.
-        defaultSelectFireballBooster: true,
+        defaultSelectFireballBooster: false,
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
         enableStoreLinkOpen: true,
@@ -102,10 +102,13 @@ let gameConfig = {
     // Optional fixed card IDs for the very first boosters menu shown in a run.
     // Set to null to keep fully random behavior.
     // Example: [CardId.Punko, CardId.Fireball, CardId.LightningBolt]
-    boostersMenuFirstCardIds: [CardId.DoubleBalls, CardId.LightningBolt, CardId.Fireball],
+    boostersMenuFirstCardIds: [CardId.DoubleBalls, CardId.Fireball],
     // Optional card IDs that should appear in every boosters menu (dev/testing helper).
     // Keep this empty in production-oriented configs.
     boostersMenuAlwaysCardIds: [],
+    // Optional fixed card IDs for lootbox/treasure boosters menu picks only.
+    // When set, treasure picks use only these cards (no random fill).
+    boostersMenuTreasureCardIds: [CardId.Fireball, CardId.DoubleBalls],
     // Optional fixed Punko level-up path ID.
     // When null/empty, one path is selected randomly on game initialization.
     // See src/config/punko-level-up-paths.js for available IDs.

@@ -149,6 +149,38 @@ export class BoostersMenu {
         return uniqueValidIds.filter(id => !gameState.isCardAtMaxLevel(id));
     }
 
+    /**
+     * Get configured fixed cards for treasure/lootbox boosters menu picks.
+     * Unlike boostersMenuAlwaysCardIds, this applies to all builds.
+     * @returns {string[]}
+     */
+    _getConfiguredTreasureCardIds() {
+        const configuredIds = gameConfig.boostersMenuTreasureCardIds;
+        if (!Array.isArray(configuredIds) || configuredIds.length === 0) {
+            return [];
+        }
+        const uniqueValidIds = [];
+        configuredIds.forEach(id => {
+            if (typeof id !== "string") return;
+            if (!cardData[id]) return;
+            if (uniqueValidIds.includes(id)) return;
+            uniqueValidIds.push(id);
+        });
+        return uniqueValidIds.filter(id => !gameState.isCardAtMaxLevel(id));
+    }
+
+    _sanitizeCardIds(candidateIds = []) {
+        const uniqueCandidateIds = [];
+        candidateIds.forEach(id => {
+            if (typeof id !== "string") return;
+            if (!cardData[id]) return;
+            if (uniqueCandidateIds.includes(id)) return;
+            uniqueCandidateIds.push(id);
+        });
+        const eligiblePool = this._getEligibleCardIds();
+        return uniqueCandidateIds.filter(id => eligiblePool.includes(id));
+    }
+
     _mergeAndFillCardIds(preferredIds = [], count = 3) {
         const eligiblePool = this._getEligibleCardIds();
         const merged = [];
@@ -200,9 +232,13 @@ export class BoostersMenu {
 
         let idsToShow;
         if (cardIds === null) {
+            const configuredTreasureIds = this._getConfiguredTreasureCardIds();
+            if (this.isTreasurePick && configuredTreasureIds.length > 0) {
+                idsToShow = configuredTreasureIds;
+            }
             const configuredAlwaysIds = this._getConfiguredAlwaysCardIds();
             const isFirstBoosterPick = this.boosterCardPickCount === 0;
-            if (isFirstBoosterPick) {
+            if (!idsToShow && isFirstBoosterPick) {
                 const configuredFirstIds = this._getConfiguredFirstCardIds();
                 if (configuredFirstIds.length > 0) {
                     idsToShow = this._mergeAndFillCardIds([...configuredAlwaysIds, ...configuredFirstIds], 3);
@@ -220,12 +256,16 @@ export class BoostersMenu {
                     return Promise.resolve(null);
                 }
                 if (this.isTreasurePick) {
-                    const preferredTreasureIds = configuredAlwaysIds.filter(id => pool.includes(id));
-                    const randomFill = this._pickRandomCardIds(
-                        pool.filter(id => !preferredTreasureIds.includes(id)),
-                        3 - preferredTreasureIds.length
-                    );
-                    idsToShow = [...preferredTreasureIds, ...randomFill].slice(0, 3);
+                    if (configuredTreasureIds.length > 0) {
+                        idsToShow = configuredTreasureIds;
+                    } else {
+                        const preferredTreasureIds = configuredAlwaysIds.filter(id => pool.includes(id));
+                        const randomFill = this._pickRandomCardIds(
+                            pool.filter(id => !preferredTreasureIds.includes(id)),
+                            3 - preferredTreasureIds.length
+                        );
+                        idsToShow = [...preferredTreasureIds, ...randomFill].slice(0, 3);
+                    }
                 } else {
                     idsToShow = this._mergeAndFillCardIds(configuredAlwaysIds, 3);
                 }
@@ -235,7 +275,10 @@ export class BoostersMenu {
             idsToShow = cardIds.filter(id => !gameState.isCardAtMaxLevel(id));
         }
 
-        idsToShow = this._sanitizeAndFillCardIds(idsToShow, 3);
+        const hasStrictTreasureCardConfig = this.isTreasurePick && this._getConfiguredTreasureCardIds().length > 0;
+        idsToShow = hasStrictTreasureCardConfig
+            ? this._sanitizeCardIds(idsToShow)
+            : this._sanitizeAndFillCardIds(idsToShow, 3);
 
         let cardsToShow = idsToShow
             .map(cardId => {
