@@ -1329,6 +1329,7 @@ export class PunkoAimingRuntime {
     clearAimBalls() {
         for (const ball of this.aimBalls) {
             ball?.trail?.destroy?.();
+            ball?.fireballSpine?.destroy?.();
             ball?.circle?.destroy?.();
         }
         this.aimBalls = [];
