@@ -249,23 +249,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">common/laser-hit</key>
-            <key type="filename">common/punko-elements</key>
-            <key type="filename">common/weapons-aim</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>0,0,0,0</rect>
-                <key>scale9Paddings</key>
-                <rect>0,0,0,0</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">common/misc/Hit.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -894,11 +877,8 @@
                 <array>
                     <filename>graveyard-assets</filename>
                     <filename>common/misc</filename>
-                    <filename>common/punko-elements</filename>
                     <filename>common/ui</filename>
                     <filename>common/cards</filename>
-                    <filename>common/weapons-aim</filename>
-                    <filename>common/laser-hit</filename>
                     <filename>common/rewards panel</filename>
                 </array>
             </struct>

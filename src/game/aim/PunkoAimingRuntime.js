@@ -52,10 +52,11 @@ const DEFAULT_AIM_BALL_HIT_DAMAGE = 1;
 const FIREBALL_AIM_BALL_HIT_DAMAGE = 2;
 const FIREBALL_SPINE_SKELETON_KEY = "fire-ball-data";
 const FIREBALL_SPINE_ANIMATION = "idle";
-const FIREBALL_SPINE_SCALE = 0.65;
+const FIREBALL_SPINE_SKIN = "Normal";
+const FIREBALL_SPINE_SCALE = 0.2;
 const FIREBALL_SPINE_DEPTH_OFFSET = 10.05;
 // Fire-ball art points left at zero rotation.
-const FIREBALL_SPINE_ROTATION_OFFSET_RAD = Math.PI;
+const FIREBALL_SPINE_ROTATION_OFFSET_RAD = Math.PI / 2;
 const FIREBALL_SPINE_FORWARD_OFFSET_PX = 20;
 const COMPANION_PUNKO_EXCLUSION_RADIUS_PX = 20;
 const FAIL_SCREEN_DELAY_MS = 1500;
@@ -1013,6 +1014,9 @@ export class PunkoAimingRuntime {
             FIREBALL_SPINE_ANIMATION,
             true,
         );
+        // Fireball2 relies on the explicit "Normal" skin for visible body/light attachments.
+        fireballSpine?.skeleton?.setSkinByName?.(FIREBALL_SPINE_SKIN);
+        fireballSpine?.skeleton?.setSlotsToSetupPose?.();
         fireballSpine?.setScale?.(FIREBALL_SPINE_SCALE);
         fireballSpine?.setDepth?.(WORLD_DEPTH.PROJECTILE + FIREBALL_SPINE_DEPTH_OFFSET);
         return fireballSpine ?? null;
@@ -1048,7 +1052,7 @@ export class PunkoAimingRuntime {
         const circle = this.scene.add.circle(origin.x, origin.y, AIM_BALL_RADIUS, AIM_BALL_COLOR_START, AIM_BALL_ALPHA);
         circle.setDepth(WORLD_DEPTH.PROJECTILE + 0.1);
         const fireballSpine = this.createAimBallFireballSpine(origin);
-        const trail = new UniformProjectileTrail({
+        const trail = fireballSpine ? null : new UniformProjectileTrail({
             scene: this.scene,
             depth: WORLD_DEPTH.PROJECTILE_TRAIL_MAGIC,
             color: AIM_BALL_COLOR_START,
@@ -1105,7 +1109,6 @@ export class PunkoAimingRuntime {
             const colliderType = hit.body?.plugin?.colliderType;
             if (colliderType === "base") {
                 ball.remove = true;
-                console.log("ball.remove = true from base");
                 break;
             }
 

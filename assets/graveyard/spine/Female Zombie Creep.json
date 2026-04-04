@@ -2,10 +2,10 @@
 "skeleton": {
 	"hash": "FjvK/SA3+lg",
 	"spine": "4.2.43",
-	"x": -43.58,
-	"y": -31.83,
-	"width": 68.3,
-	"height": 47.06,
+	"x": -26.43,
+	"y": -4,
+	"width": 59.25,
+	"height": 80.23,
 	"images": "./Zombie-Creeps/",
 	"audio": "./audio"
 },

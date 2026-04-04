@@ -47,7 +47,7 @@ let gameConfig = {
         // Debug flag: Draw blocker collision bodies (toggle at runtime with "P")
         showBlockerPhysics: false,
         // Debug flag: Start runs with Fireball booster effect enabled.
-        defaultSelectFireballBooster: false,
+        defaultSelectFireballBooster: true,
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
         enableStoreLinkOpen: true,
@@ -58,7 +58,7 @@ let gameConfig = {
     isSoundEnabled: true,
     // Music can be disabled independently while keeping SFX enabled.
     // If `isSoundEnabled` is false, music is always disabled regardless of this flag.
-    isMusicEnabled: true,
+    isMusicEnabled: false,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",
@@ -85,7 +85,7 @@ let gameConfig = {
     gameMode: "levels",
     // Levels mode only: initial level-band offset into blocker map defs.
     // 0 = start at beginning, 1 = skip first 11 rows, 2 = skip first 22 rows, etc.
-    levelsStartLevel: 1,
+    levelsStartLevel: 0,
     // Speed tuning for realtime mode only.
     blockersMoveDown: {
         speedPxPerSec: 10,
