@@ -30,16 +30,16 @@ const SKIN = process.env.SKIN || 'graveyard';
 // Get version from environment variable (empty string means use default)
 const VERSION = process.env.VERSION || '';
 const flatVersionDist = process.env.FLAT_VERSION_DIST === '1';
-// Target ad platform (e.g. "google" for Google Ads playable requirements)
+// Target ad platform (e.g. "applovin", "google", "unity")
 const AD_PLATFORM = (process.env.AD_PLATFORM || '').toLowerCase();
-const isGoogleBuild = AD_PLATFORM === 'google';
-// Determine output directory - keep existing default path for non-google builds,
-// and isolate google builds so both artifacts can coexist.
+const platformDir = ['applovin', 'google', 'unity'].includes(AD_PLATFORM) ? AD_PLATFORM : '';
+// Determine output directory - keep existing default path when no platform is set,
+// and isolate platform builds so artifacts can coexist.
 const distDir = VERSION
     ? (flatVersionDist
-        ? (isGoogleBuild ? path.join('./dist', 'versions', VERSION, 'google') : path.join('./dist', 'versions', VERSION))
-        : (isGoogleBuild ? path.join('./dist', SKIN, 'versions', VERSION, 'google') : path.join('./dist', SKIN, 'versions', VERSION)))
-    : (isGoogleBuild ? path.join('./dist', SKIN, 'google') : path.join('./dist', SKIN));
+        ? (platformDir ? path.join('./dist', 'versions', VERSION, platformDir) : path.join('./dist', 'versions', VERSION))
+        : (platformDir ? path.join('./dist', SKIN, 'versions', VERSION, platformDir) : path.join('./dist', SKIN, 'versions', VERSION)))
+    : (platformDir ? path.join('./dist', SKIN, platformDir) : path.join('./dist', SKIN));
 const htmlPath = path.join(distDir, 'index.html');
 const jsPath = path.join(distDir, 'bundle.min.js');
 const assetsPath = path.join(distDir, 'assets');

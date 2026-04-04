@@ -32,23 +32,25 @@ const SKIN = process.env.SKIN || "graveyard";
 // Get version from environment variable (empty string means use default)
 const VERSION = process.env.VERSION || "";
 const flatVersionDist = process.env.FLAT_VERSION_DIST === "1";
-// Target ad platform (e.g. "google" for Google Ads playable requirements)
+// Target ad platform (e.g. "applovin", "google", "unity")
 const AD_PLATFORM = (process.env.AD_PLATFORM || "").toLowerCase();
+const platformDir = ["applovin", "google", "unity"].includes(AD_PLATFORM) ? AD_PLATFORM : "";
 const isGoogleBuild = AD_PLATFORM === "google";
-// Determine output directory - keep existing default path for non-google builds,
-// and isolate google builds so both artifacts can coexist.
+const isUnityBuild = AD_PLATFORM === "unity";
+const UNITY_ANDROID_URL =
+    process.env.UNITY_PLAY_URL || process.env.GOOGLE_PLAY_URL || "https://play.google.com/store/apps/details?id=com.Agonalea.Punko.io";
+const UNITY_IOS_URL =
+    process.env.UNITY_IOS_URL || process.env.APPLE_APP_STORE_URL || "https://apps.apple.com/us/app/punko-tower-defense/id6463813666";
+// Determine output directory - keep existing default path when no platform is set,
+// and isolate platform builds so both artifacts can coexist.
 const getDistDir = () => {
     if (VERSION) {
         if (flatVersionDist) {
-            return isGoogleBuild
-                ? path.join("./dist", "versions", VERSION, "google")
-                : path.join("./dist", "versions", VERSION);
+            return platformDir ? path.join("./dist", "versions", VERSION, platformDir) : path.join("./dist", "versions", VERSION);
         }
-        return isGoogleBuild
-            ? path.join("./dist", SKIN, "versions", VERSION, "google")
-            : path.join("./dist", SKIN, "versions", VERSION);
+        return platformDir ? path.join("./dist", SKIN, "versions", VERSION, platformDir) : path.join("./dist", SKIN, "versions", VERSION);
     }
-    return isGoogleBuild ? path.join("./dist", SKIN, "google") : path.join("./dist", SKIN);
+    return platformDir ? path.join("./dist", SKIN, platformDir) : path.join("./dist", SKIN);
 };
 
 class PackerService {
@@ -77,6 +79,9 @@ class PackerService {
         const googleExitMarker = isGoogleBuild
             ? "function __googleExitApiValidatorMarker(){try{ExitApi.exit();}catch(e){}}"
             : "";
+        const unityValidatorMarker = isUnityBuild
+            ? `function __unityMraidValidatorMarker(){var __unityAndroidStoreUrl="${UNITY_ANDROID_URL}";var __unityIosStoreUrl="${UNITY_IOS_URL}";try{mraid.open(__unityAndroidStoreUrl);}catch(e){}try{mraid.open(__unityIosStoreUrl);}catch(e){}}`
+            : "";
 
         const loaderHtml =
             "<!DOCTYPE html>" +
@@ -90,6 +95,7 @@ class PackerService {
             "</script>" +
             "<script>" +
             googleExitMarker +
+            unityValidatorMarker +
             "// Loader logic\n" +
             'const b64 = "' +
             base64 +

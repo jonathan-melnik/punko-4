@@ -1,0 +1,22 @@
+[
+    {
+        "version": "store-4-shoots",
+        "number": 240,
+        "playable": "Store 4 Shoots"
+    },
+    {
+        "version": "store-5-shoots",
+        "number": 241,
+        "playable": "Store 5 Shoots"
+    },
+    {
+        "version": "store-15-shoots",
+        "number": 242,
+        "playable": "Store 15 Shoots"
+    },
+    {
+        "version": "store-never",
+        "number": 243,
+        "playable": "Store Never"
+    }
+]

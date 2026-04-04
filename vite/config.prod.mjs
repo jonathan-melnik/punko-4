@@ -31,23 +31,20 @@ const SKIN = process.env.SKIN || "graveyard";
 // Get version from environment variable (empty string means use default defaultConfig)
 const VERSION = process.env.VERSION || "";
 const flatVersionDist = process.env.FLAT_VERSION_DIST === "1";
-// Target ad platform (e.g. "google" for Google Ads playable requirements)
+// Target ad platform (e.g. "applovin", "google", "unity")
 const AD_PLATFORM = (process.env.AD_PLATFORM || "").toLowerCase();
+const platformDir = ["applovin", "google", "unity"].includes(AD_PLATFORM) ? AD_PLATFORM : "";
 const isGoogleBuild = AD_PLATFORM === "google";
-// Determine output directory - keep existing default path for non-google builds,
-// and isolate google builds so both artifacts can be generated in one run.
+// Determine output directory - keep existing default path when no platform is set,
+// and isolate platform builds so artifacts can be generated in one run.
 const outDir = (() => {
     if (VERSION) {
         if (flatVersionDist) {
-            return isGoogleBuild
-                ? `dist/versions/${VERSION}/google`
-                : `dist/versions/${VERSION}`;
+            return platformDir ? `dist/versions/${VERSION}/${platformDir}` : `dist/versions/${VERSION}`;
         }
-        return isGoogleBuild
-            ? `dist/${SKIN}/versions/${VERSION}/google`
-            : `dist/${SKIN}/versions/${VERSION}`;
+        return platformDir ? `dist/${SKIN}/versions/${VERSION}/${platformDir}` : `dist/${SKIN}/versions/${VERSION}`;
     }
-    return isGoogleBuild ? `dist/${SKIN}/google` : `dist/${SKIN}`;
+    return platformDir ? `dist/${SKIN}/${platformDir}` : `dist/${SKIN}`;
 })();
 
 const phasermsg = () => {
