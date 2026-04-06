@@ -1,26 +1,9 @@
 {
-"skeleton": {
-	"hash": "FjvK/SA3+lg",
-	"spine": "4.2.43",
-	"x": -26.43,
-	"y": -4,
-	"width": 59.25,
-	"height": 80.23,
-	"images": "./Zombie-Creeps/",
-	"audio": "./audio"
-},
+"skeleton": { "hash": "luJgOpbg/7s", "spine": "4.2.43", "x": -26.43, "y": -4, "width": 59.25, "height": 80.23 },
 "bones": [
 	{ "name": "root" },
 	{ "name": "MASTER", "parent": "root", "x": 0.01, "y": 0.89 },
-	{
-		"name": "FemaleZombie/bodyFemaleZombie",
-		"parent": "MASTER",
-		"length": 18.45,
-		"rotation": 90.26,
-		"x": -0.02,
-		"y": 12.97,
-		"color": "608031ff"
-	},
+	{ "name": "FemaleZombie/bodyFemaleZombie", "parent": "MASTER", "length": 18.45, "rotation": 90.26, "x": -0.02, "y": 12.97 },
 	{ "name": "FemaleZombie/headFemaleZombie", "parent": "FemaleZombie/bodyFemaleZombie", "length": 20.02, "rotation": -0.26, "x": 20.05, "y": -0.09 },
 	{ "name": "FemaleZombie/headFemaleZombie2", "parent": "FemaleZombie/headFemaleZombie", "x": 12.86, "y": 2.81 },
 	{ "name": "FemaleZombie/MouthFemaleZombie", "parent": "FemaleZombie/headFemaleZombie2", "length": 6.9, "rotation": -0.69, "x": -8.16, "y": -0.42 },
@@ -28,98 +11,18 @@
 	{ "name": "FemaleZombie/r_EyeFemaleZombie", "parent": "FemaleZombie/headFemaleZombie2", "length": 4.65, "x": 0.44, "y": 8.02 },
 	{ "name": "FemaleZombie/r_ArmFemaleZombie", "parent": "FemaleZombie/bodyFemaleZombie", "length": 7.99, "rotation": 103.87, "x": 11.2, "y": 13.88 },
 	{ "name": "FemaleZombie/l_ArmFemaleZombie", "parent": "FemaleZombie/bodyFemaleZombie", "length": 7.94, "rotation": -104.61, "x": 9.74, "y": -15.36 },
-	{
-		"name": "FemaleZombie/r_LegFemaleZombie",
-		"parent": "MASTER",
-		"length": 11.38,
-		"rotation": -90,
-		"x": -5.84,
-		"y": 13.42,
-		"color": "608031ff"
-	},
-	{
-		"name": "FemaleZombie/l_LegFemaleZombie",
-		"parent": "MASTER",
-		"length": 11.13,
-		"rotation": -90,
-		"x": 6.3,
-		"y": 13.25,
-		"color": "608031ff"
-	},
+	{ "name": "FemaleZombie/r_LegFemaleZombie", "parent": "MASTER", "length": 11.38, "rotation": -90, "x": -5.84, "y": 13.42 },
+	{ "name": "FemaleZombie/l_LegFemaleZombie", "parent": "MASTER", "length": 11.13, "rotation": -90, "x": 6.3, "y": 13.25 },
 	{ "name": "SKULL", "parent": "root", "x": 0.38, "y": 0.7 },
-	{
-		"name": "Skull/r_LegSkull",
-		"parent": "SKULL",
-		"length": 4.15,
-		"rotation": -90,
-		"x": -6.43,
-		"y": 13.19,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/l_LegSkull",
-		"parent": "SKULL",
-		"length": 3.91,
-		"rotation": -90,
-		"x": 7.31,
-		"y": 13.18,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/r_ArmSkull",
-		"parent": "SKULL",
-		"length": 3.61,
-		"rotation": -91.11,
-		"x": -19.01,
-		"y": 37.69,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/l_ArmSkull",
-		"parent": "SKULL",
-		"length": 3.18,
-		"rotation": -90,
-		"x": 18.95,
-		"y": 37.02,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/bodySkull",
-		"parent": "SKULL",
-		"length": 5.57,
-		"rotation": 92.05,
-		"x": 0.09,
-		"y": 33.5,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/headShull",
-		"parent": "SKULL",
-		"length": 10.74,
-		"rotation": 91.06,
-		"x": 0.16,
-		"y": 50.81,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/fireSkull",
-		"parent": "SKULL",
-		"length": 46.97,
-		"rotation": 89.48,
-		"x": -0.04,
-		"y": 16.88,
-		"color": "faff00ff"
-	},
-	{
-		"name": "Skull/lightSkull",
-		"parent": "SKULL",
-		"length": 4.17,
-		"rotation": 90,
-		"x": 0.39,
-		"y": 39.87,
-		"color": "faff00ff"
-	},
-	{ "name": "Skull/waistSkull", "parent": "SKULL", "length": 4.95, "rotation": 91.33, "y": 20.39, "color": "faff00ff" },
+	{ "name": "Skull/r_LegSkull", "parent": "SKULL", "length": 4.15, "rotation": -90, "x": -6.43, "y": 13.19 },
+	{ "name": "Skull/l_LegSkull", "parent": "SKULL", "length": 3.91, "rotation": -90, "x": 7.31, "y": 13.18 },
+	{ "name": "Skull/r_ArmSkull", "parent": "SKULL", "length": 3.61, "rotation": -91.11, "x": -19.01, "y": 37.69 },
+	{ "name": "Skull/l_ArmSkull", "parent": "SKULL", "length": 3.18, "rotation": -90, "x": 18.95, "y": 37.02 },
+	{ "name": "Skull/bodySkull", "parent": "SKULL", "length": 5.57, "rotation": 92.05, "x": 0.09, "y": 33.5 },
+	{ "name": "Skull/headShull", "parent": "SKULL", "length": 10.74, "rotation": 91.06, "x": 0.16, "y": 50.81 },
+	{ "name": "Skull/fireSkull", "parent": "SKULL", "length": 46.97, "rotation": 89.48, "x": -0.04, "y": 16.88 },
+	{ "name": "Skull/lightSkull", "parent": "SKULL", "length": 4.17, "rotation": 90, "x": 0.39, "y": 39.87 },
+	{ "name": "Skull/waistSkull", "parent": "SKULL", "length": 4.95, "rotation": 91.33, "y": 20.39 },
 	{ "name": "bone3", "parent": "FemaleZombie/l_ArmFemaleZombie", "length": 14.99, "rotation": -179.34, "x": 5.26, "y": -0.2 },
 	{ "name": "bone4", "parent": "FemaleZombie/r_ArmFemaleZombie", "length": 14.99, "rotation": -179.75, "x": 6.81, "y": -0.27 },
 	{ "name": "Skull/electricSkull", "parent": "root", "x": 348.14, "y": 29.89 },
@@ -210,15 +113,13 @@
 					"type": "clipping",
 					"end": "FemaleZombie-starFemaleZombie2",
 					"vertexCount": 9,
-					"vertices": [ 10.5, 14.94, 17.17, 19.37, 74.67, 19.8, 74.48, 125.93, -63.9, 125.62, -64.16, 19.15, -15.92, 19.18, -5.65, 14.65, 2.15, 17.91 ],
-					"color": "ce3a3aff"
+					"vertices": [ 10.5, 14.94, 17.17, 19.37, 74.67, 19.8, 74.48, 125.93, -63.9, 125.62, -64.16, 19.15, -15.92, 19.18, -5.65, 14.65, 2.15, 17.91 ]
 				},
 				"Mask2": {
 					"type": "clipping",
 					"end": "FemaleZombie-starFemaleZombie2",
 					"vertexCount": 11,
-					"vertices": [ -76.18, 148.46, -76.59, 17.92, -29.87, 18.14, -21.49, 18.58, -10.05, 15.6, 3.98, 18.29, 14.52, 14.99, 19.42, 18.37, 29.68, 18.48, 75.47, 18.32, 75.67, 147.95 ],
-					"color": "ce3a3aff"
+					"vertices": [ -76.18, 148.46, -76.59, 17.92, -29.87, 18.14, -21.49, 18.58, -10.05, 15.6, 3.98, 18.29, 14.52, 14.99, 19.42, 18.37, 29.68, 18.48, 75.47, 18.32, 75.67, 147.95 ]
 				}
 			},
 			"Skull-bodySkull": {

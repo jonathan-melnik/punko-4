@@ -29,7 +29,7 @@ const TEST_SFX_ASSETS = [
     // fireball/launch
     { key: "sfx/fireball/launch-1", path: "sfx/fireball/launch/Fantasy_Game_Magic_Fire_Instant_Cast_Spell_B.ogg" },
     // music
-    { key: "sfx/music-1", path: "music/Punkoio_graveyard_arcademusic.ogg" },
+    { key: "sfx/music-1", path: "music/Punkoio_graveyard_arcademusic_low_quality.ogg" },
     // punko/shoot
     { key: "sfx/punko/shoot-8", path: "sfx/punko/shoot/tiny_explosion_#3-1773621490380.ogg" },
     // zombie-boss

@@ -1,20 +1,18 @@
 {
 "skeleton": {
-	"hash": "U44IDPfT3K0",
+	"hash": "+xQLJIkG/bs",
 	"spine": "4.2.43",
 	"x": -75.5,
 	"y": -7.5,
 	"width": 151,
 	"height": 94.89,
-	"referenceScale": 25,
-	"images": "./Legendary Lootbox/",
-	"audio": "./audio"
+	"referenceScale": 25
 },
 "bones": [
 	{ "name": "root" },
-	{ "name": "Master", "parent": "root", "y": 41.09, "icon": "gear" },
+	{ "name": "Master", "parent": "root", "y": 41.09 },
 	{ "name": "Shadow", "parent": "root" },
-	{ "name": "CHEST", "parent": "Master", "y": -41.74, "icon": "circle" },
+	{ "name": "CHEST", "parent": "Master", "y": -41.74 },
 	{ "name": "ChestLootbox", "parent": "CHEST", "x": -2.47, "y": 0.02 },
 	{ "name": "ChestCloseLootbox", "parent": "CHEST", "x": -4.09, "y": 50.94 },
 	{ "name": "ChestOpenLootbox", "parent": "CHEST", "x": 13.83, "y": 51.24 },
@@ -53,76 +51,76 @@
 	{ "name": "StarUncommon1", "parent": "Fx_Uncommon", "x": -56.72, "y": 9.29 },
 	{ "name": "StarUncommon6", "parent": "Fx_Uncommon", "x": 45.78, "y": 9.29 },
 	{ "name": "1Lightning", "parent": "root", "x": 1.25, "y": 233.84 },
-	{ "name": "CyanLightning", "parent": "1Lightning", "color": "4a8dffff" },
-	{ "name": "WhiteLightningLootboxNormal", "parent": "CyanLightning", "x": -2.3, "y": -183.67, "color": "4a8dffff" },
-	{ "name": "Fx1LightningLootboxNormal", "parent": "CyanLightning", "x": -6.77, "y": -183.44, "color": "4a8dffff" },
-	{ "name": "CyanStar1", "parent": "CyanLightning", "x": -47.85, "y": -182.82, "color": "4a8dffff" },
-	{ "name": "CyanStar2", "parent": "CyanLightning", "x": -1.16, "y": -182.82, "color": "4a8dffff" },
-	{ "name": "CyanStar3", "parent": "CyanLightning", "x": -1.16, "y": -182.82, "color": "4a8dffff" },
+	{ "name": "CyanLightning", "parent": "1Lightning" },
+	{ "name": "WhiteLightningLootboxNormal", "parent": "CyanLightning", "x": -2.3, "y": -183.67 },
+	{ "name": "Fx1LightningLootboxNormal", "parent": "CyanLightning", "x": -6.77, "y": -183.44 },
+	{ "name": "CyanStar1", "parent": "CyanLightning", "x": -47.85, "y": -182.82 },
+	{ "name": "CyanStar2", "parent": "CyanLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "CyanStar3", "parent": "CyanLightning", "x": -1.16, "y": -182.82 },
 	{ "name": "Fx_Open_Better", "parent": "root", "y": 45.17 },
 	{ "name": "StarOpenBetter1", "parent": "Fx_Open_Better", "x": -44.35, "y": 5.95 },
 	{ "name": "StarOpenBetter2", "parent": "Fx_Open_Better", "x": -25.97, "y": 5.95 },
 	{ "name": "StarOpenBetter3", "parent": "Fx_Open_Better", "x": -7.14, "y": 5.95 },
-	{ "name": "CyanLightningLootboxNormal", "parent": "CyanLightning", "x": -2.3, "y": -183.67, "color": "4a8dffff" },
+	{ "name": "CyanLightningLootboxNormal", "parent": "CyanLightning", "x": -2.3, "y": -183.67 },
 	{ "name": "Fx_Good", "parent": "root" },
-	{ "name": "GreenStar1", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar2_Lootbox", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
-	{ "name": "VioletLightning", "parent": "1Lightning", "color": "f115ffff" },
-	{ "name": "VioletStar1", "parent": "VioletLightning", "x": -47.85, "y": -182.82, "color": "f115ffff" },
-	{ "name": "VioletStar2", "parent": "VioletLightning", "x": -1.16, "y": -182.82, "color": "f115ffff" },
-	{ "name": "VioletStar3", "parent": "VioletLightning", "x": -1.16, "y": -182.82, "color": "f115ffff" },
-	{ "name": "WhiteLightningLootboxEpic", "parent": "VioletLightning", "x": -12.04, "y": -183.67, "color": "f115ffff" },
-	{ "name": "VioletLightningLootboxEpic2", "parent": "VioletLightning", "x": -12.04, "y": -183.67, "color": "f115ffff" },
-	{ "name": "VioletFx1LightningLootbox", "parent": "VioletLightning", "x": -16.26, "y": -182.88, "color": "f115ffff" },
-	{ "name": "FXV1", "parent": "VioletFx1LightningLootbox", "x": -36.07, "y": 22.31, "color": "f115ffff" },
-	{ "name": "FXV2", "parent": "VioletFx1LightningLootbox", "x": 2.17, "y": 28.68, "color": "f115ffff" },
-	{ "name": "FXV3", "parent": "VioletFx1LightningLootbox", "x": 36.07, "y": 20.14, "color": "f115ffff" },
-	{ "name": "FXVc", "parent": "VioletFx1LightningLootbox", "x": 2.46, "y": 2.75, "color": "f115ffff" },
-	{ "name": "DoradoLightning", "parent": "1Lightning", "color": "ffdd13ff" },
-	{ "name": "DoradoStar1", "parent": "DoradoLightning", "x": -47.85, "y": -182.82, "color": "ffdd13ff" },
-	{ "name": "DoradoStar2", "parent": "DoradoLightning", "x": -1.16, "y": -182.82, "color": "ffdd13ff" },
-	{ "name": "DoradoStar3", "parent": "DoradoLightning", "x": -1.16, "y": -182.82, "color": "ffdd13ff" },
-	{ "name": "White1LightningLootboxLegendary", "parent": "DoradoLightning", "x": -8.98, "y": -182.54, "color": "ffdd13ff" },
-	{ "name": "Fx1LightningLootboxLegendary", "parent": "DoradoLightning", "x": -9.83, "y": -183.49, "color": "ffdd13ff" },
-	{ "name": "White2LightningLootboxLegendary", "parent": "DoradoLightning", "rotation": -0.3, "x": -16.32, "y": -9.91, "color": "ffdd13ff" },
-	{ "name": "Dorado1LightningLootboxLegendary", "parent": "DoradoLightning", "x": -8.96, "y": -183.11, "color": "ffdd13ff" },
-	{ "name": "Dorado2LightningLootboxLegendary", "parent": "DoradoLightning", "x": -16.32, "y": -9.91, "color": "ffdd13ff" },
-	{ "name": "RedLightning", "parent": "1Lightning", "color": "ff0000ff" },
-	{ "name": "White1LightningLootboxUnique", "parent": "RedLightning", "x": -7.81, "y": -188.99, "color": "ff0000ff" },
-	{ "name": "White2LightningLootboxUnique", "parent": "RedLightning", "x": -3.8, "y": 4.05, "color": "ff0000ff" },
-	{ "name": "Fx1LightningLootboxUnique", "parent": "RedLightning", "x": -1.82, "y": -183.31, "color": "ff0000ff" },
-	{ "name": "RF01", "parent": "Fx1LightningLootboxUnique", "x": -81.68, "y": 58.22, "color": "ff0000ff" },
-	{ "name": "RF02", "parent": "Fx1LightningLootboxUnique", "x": -49.6, "y": 52.59, "color": "ff0000ff" },
-	{ "name": "RF03", "parent": "Fx1LightningLootboxUnique", "x": -30.22, "y": 73.22, "color": "ff0000ff" },
-	{ "name": "RF04", "parent": "Fx1LightningLootboxUnique", "x": -1.67, "y": 49.47, "color": "ff0000ff" },
-	{ "name": "RF05", "parent": "Fx1LightningLootboxUnique", "x": 39.8, "y": 76.14, "color": "ff0000ff" },
-	{ "name": "RF06", "parent": "Fx1LightningLootboxUnique", "x": 50.22, "y": 47.8, "color": "ff0000ff" },
-	{ "name": "RF07", "parent": "Fx1LightningLootboxUnique", "x": 82.93, "y": 52.8, "color": "ff0000ff" },
-	{ "name": "RFC", "parent": "Fx1LightningLootboxUnique", "x": -2.92, "y": 6.18, "color": "ff0000ff" },
-	{ "name": "RW201", "parent": "White2LightningLootboxUnique", "x": -51.87, "y": 168.08, "color": "ff0000ff" },
-	{ "name": "RW202", "parent": "White2LightningLootboxUnique", "x": 92.21, "y": 87.4, "color": "ff0000ff" },
-	{ "name": "RW203", "parent": "White2LightningLootboxUnique", "x": -96.04, "y": 31.69, "color": "ff0000ff" },
-	{ "name": "RW204", "parent": "White2LightningLootboxUnique", "x": 109.49, "y": -74.92, "color": "ff0000ff" },
-	{ "name": "RW205", "parent": "White2LightningLootboxUnique", "x": -107.57, "y": -105.65, "color": "ff0000ff" },
-	{ "name": "RW206", "parent": "White2LightningLootboxUnique", "x": 86.44, "y": -140.23, "color": "ff0000ff" },
-	{ "name": "RW207", "parent": "White2LightningLootboxUnique", "x": 3.84, "y": -166.16, "color": "ff0000ff" },
-	{ "name": "RW101", "parent": "White1LightningLootboxUnique", "x": -5.21, "y": 8.05, "color": "ff0000ff" },
-	{ "name": "RW102", "parent": "White1LightningLootboxUnique", "x": 10.41, "y": 8.05, "color": "ff0000ff" },
-	{ "name": "RW103", "parent": "White1LightningLootboxUnique", "x": -26.03, "y": 44.97, "color": "ff0000ff" },
-	{ "name": "RW104", "parent": "White1LightningLootboxUnique", "x": 28.87, "y": 44.97, "color": "ff0000ff" },
-	{ "name": "RW105", "parent": "White1LightningLootboxUnique", "x": 1.89, "y": 356.89, "color": "ff0000ff" },
-	{ "name": "RedStar1", "parent": "RedLightning", "x": -1.16, "y": -182.82, "color": "ff0000ff" },
-	{ "name": "RedStar2", "parent": "RedLightning", "x": -1.16, "y": -182.82, "color": "ff0000ff" },
-	{ "name": "RedStar3", "parent": "RedLightning", "x": -47.85, "y": -182.82, "color": "ff0000ff" },
-	{ "name": "Red2LightningLootboxUnique", "parent": "RedLightning", "x": -3.8, "y": 4.05, "color": "ff0000ff" },
-	{ "name": "RW208", "parent": "Red2LightningLootboxUnique", "x": -51.87, "y": 168.08, "color": "ff0000ff" },
-	{ "name": "RW209", "parent": "Red2LightningLootboxUnique", "x": 92.21, "y": 87.4, "color": "ff0000ff" },
-	{ "name": "RW210", "parent": "Red2LightningLootboxUnique", "x": -96.04, "y": 31.69, "color": "ff0000ff" },
-	{ "name": "RW211", "parent": "Red2LightningLootboxUnique", "x": 109.49, "y": -74.92, "color": "ff0000ff" },
-	{ "name": "RW212", "parent": "Red2LightningLootboxUnique", "x": -107.57, "y": -105.65, "color": "ff0000ff" },
-	{ "name": "RW213", "parent": "Red2LightningLootboxUnique", "x": 86.44, "y": -140.23, "color": "ff0000ff" },
-	{ "name": "RW214", "parent": "Red2LightningLootboxUnique", "x": 3.84, "y": -166.16, "color": "ff0000ff" },
-	{ "name": "Red1LightningLootboxUnique", "parent": "RedLightning", "x": -8.65, "y": 168.38, "color": "ff0000ff" },
+	{ "name": "GreenStar1", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar2_Lootbox", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
+	{ "name": "VioletLightning", "parent": "1Lightning" },
+	{ "name": "VioletStar1", "parent": "VioletLightning", "x": -47.85, "y": -182.82 },
+	{ "name": "VioletStar2", "parent": "VioletLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "VioletStar3", "parent": "VioletLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "WhiteLightningLootboxEpic", "parent": "VioletLightning", "x": -12.04, "y": -183.67 },
+	{ "name": "VioletLightningLootboxEpic2", "parent": "VioletLightning", "x": -12.04, "y": -183.67 },
+	{ "name": "VioletFx1LightningLootbox", "parent": "VioletLightning", "x": -16.26, "y": -182.88 },
+	{ "name": "FXV1", "parent": "VioletFx1LightningLootbox", "x": -36.07, "y": 22.31 },
+	{ "name": "FXV2", "parent": "VioletFx1LightningLootbox", "x": 2.17, "y": 28.68 },
+	{ "name": "FXV3", "parent": "VioletFx1LightningLootbox", "x": 36.07, "y": 20.14 },
+	{ "name": "FXVc", "parent": "VioletFx1LightningLootbox", "x": 2.46, "y": 2.75 },
+	{ "name": "DoradoLightning", "parent": "1Lightning" },
+	{ "name": "DoradoStar1", "parent": "DoradoLightning", "x": -47.85, "y": -182.82 },
+	{ "name": "DoradoStar2", "parent": "DoradoLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "DoradoStar3", "parent": "DoradoLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "White1LightningLootboxLegendary", "parent": "DoradoLightning", "x": -8.98, "y": -182.54 },
+	{ "name": "Fx1LightningLootboxLegendary", "parent": "DoradoLightning", "x": -9.83, "y": -183.49 },
+	{ "name": "White2LightningLootboxLegendary", "parent": "DoradoLightning", "rotation": -0.3, "x": -16.32, "y": -9.91 },
+	{ "name": "Dorado1LightningLootboxLegendary", "parent": "DoradoLightning", "x": -8.96, "y": -183.11 },
+	{ "name": "Dorado2LightningLootboxLegendary", "parent": "DoradoLightning", "x": -16.32, "y": -9.91 },
+	{ "name": "RedLightning", "parent": "1Lightning" },
+	{ "name": "White1LightningLootboxUnique", "parent": "RedLightning", "x": -7.81, "y": -188.99 },
+	{ "name": "White2LightningLootboxUnique", "parent": "RedLightning", "x": -3.8, "y": 4.05 },
+	{ "name": "Fx1LightningLootboxUnique", "parent": "RedLightning", "x": -1.82, "y": -183.31 },
+	{ "name": "RF01", "parent": "Fx1LightningLootboxUnique", "x": -81.68, "y": 58.22 },
+	{ "name": "RF02", "parent": "Fx1LightningLootboxUnique", "x": -49.6, "y": 52.59 },
+	{ "name": "RF03", "parent": "Fx1LightningLootboxUnique", "x": -30.22, "y": 73.22 },
+	{ "name": "RF04", "parent": "Fx1LightningLootboxUnique", "x": -1.67, "y": 49.47 },
+	{ "name": "RF05", "parent": "Fx1LightningLootboxUnique", "x": 39.8, "y": 76.14 },
+	{ "name": "RF06", "parent": "Fx1LightningLootboxUnique", "x": 50.22, "y": 47.8 },
+	{ "name": "RF07", "parent": "Fx1LightningLootboxUnique", "x": 82.93, "y": 52.8 },
+	{ "name": "RFC", "parent": "Fx1LightningLootboxUnique", "x": -2.92, "y": 6.18 },
+	{ "name": "RW201", "parent": "White2LightningLootboxUnique", "x": -51.87, "y": 168.08 },
+	{ "name": "RW202", "parent": "White2LightningLootboxUnique", "x": 92.21, "y": 87.4 },
+	{ "name": "RW203", "parent": "White2LightningLootboxUnique", "x": -96.04, "y": 31.69 },
+	{ "name": "RW204", "parent": "White2LightningLootboxUnique", "x": 109.49, "y": -74.92 },
+	{ "name": "RW205", "parent": "White2LightningLootboxUnique", "x": -107.57, "y": -105.65 },
+	{ "name": "RW206", "parent": "White2LightningLootboxUnique", "x": 86.44, "y": -140.23 },
+	{ "name": "RW207", "parent": "White2LightningLootboxUnique", "x": 3.84, "y": -166.16 },
+	{ "name": "RW101", "parent": "White1LightningLootboxUnique", "x": -5.21, "y": 8.05 },
+	{ "name": "RW102", "parent": "White1LightningLootboxUnique", "x": 10.41, "y": 8.05 },
+	{ "name": "RW103", "parent": "White1LightningLootboxUnique", "x": -26.03, "y": 44.97 },
+	{ "name": "RW104", "parent": "White1LightningLootboxUnique", "x": 28.87, "y": 44.97 },
+	{ "name": "RW105", "parent": "White1LightningLootboxUnique", "x": 1.89, "y": 356.89 },
+	{ "name": "RedStar1", "parent": "RedLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "RedStar2", "parent": "RedLightning", "x": -1.16, "y": -182.82 },
+	{ "name": "RedStar3", "parent": "RedLightning", "x": -47.85, "y": -182.82 },
+	{ "name": "Red2LightningLootboxUnique", "parent": "RedLightning", "x": -3.8, "y": 4.05 },
+	{ "name": "RW208", "parent": "Red2LightningLootboxUnique", "x": -51.87, "y": 168.08 },
+	{ "name": "RW209", "parent": "Red2LightningLootboxUnique", "x": 92.21, "y": 87.4 },
+	{ "name": "RW210", "parent": "Red2LightningLootboxUnique", "x": -96.04, "y": 31.69 },
+	{ "name": "RW211", "parent": "Red2LightningLootboxUnique", "x": 109.49, "y": -74.92 },
+	{ "name": "RW212", "parent": "Red2LightningLootboxUnique", "x": -107.57, "y": -105.65 },
+	{ "name": "RW213", "parent": "Red2LightningLootboxUnique", "x": 86.44, "y": -140.23 },
+	{ "name": "RW214", "parent": "Red2LightningLootboxUnique", "x": 3.84, "y": -166.16 },
+	{ "name": "Red1LightningLootboxUnique", "parent": "RedLightning", "x": -8.65, "y": 168.38 },
 	{ "name": "R1", "parent": "Red1LightningLootboxUnique", "x": -36.15 },
 	{ "name": "R2", "parent": "Red1LightningLootboxUnique", "x": 37.9 },
 	{ "name": "R3", "parent": "Red1LightningLootboxUnique", "x": -50.14, "y": -167.91 },
@@ -142,8 +140,8 @@
 	{ "name": "StarCloseUnique2", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseUnique1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "ChestBackLootbox", "parent": "ChestLootbox", "x": -12.49, "y": 30.94 },
-	{ "name": "GreenStar1_Unique", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar1Legendary", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
+	{ "name": "GreenStar1_Unique", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar1Legendary", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
 	{ "name": "StarCloseHalloween1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseHalloween2", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "SignLootboxHalloween", "parent": "ChestLootbox", "x": -20.32, "y": 20.83 },
@@ -155,8 +153,8 @@
 	{ "name": "StarHalloween", "parent": "Fx_Halloween", "x": 40.46, "y": 127.82 },
 	{ "name": "SpiderHalloween", "parent": "Fx_Halloween", "x": 11.72, "y": 127.82 },
 	{ "name": "MoonHalloween", "parent": "Fx_Halloween", "x": -15.12, "y": 127.82 },
-	{ "name": "GreenStar2_Helloween", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
-	{ "name": "GreenStar1_Halloween", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
+	{ "name": "GreenStar2_Helloween", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
+	{ "name": "GreenStar1_Halloween", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
 	{ "name": "CandyHoliday", "parent": "ChestLootbox", "x": -21.34, "y": 45.6 },
 	{ "name": "Ribbon1Holiday", "parent": "ChestCloseLootbox", "x": 4.39, "y": 35.29 },
 	{ "name": "Ribbon2Holiday", "parent": "ChestCloseLootbox", "x": 2.9, "y": 35.98 },
@@ -174,18 +172,18 @@
 	{ "name": "Heart_4", "parent": "Fx_Valentine", "x": 40.46, "y": 127.82 },
 	{ "name": "Heart_3", "parent": "Fx_Valentine", "x": 11.72, "y": 127.82 },
 	{ "name": "Heart_2", "parent": "Fx_Valentine", "x": -15.12, "y": 127.82 },
-	{ "name": "GreenStar1_Valentine", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
+	{ "name": "GreenStar1_Valentine", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
 	{ "name": "LovesValentine", "parent": "root", "x": -5.68, "y": 55.68 },
 	{ "name": "Love_1Valentine", "parent": "LovesValentine" },
 	{ "name": "Love_1Valentine2", "parent": "LovesValentine" },
 	{ "name": "Love_1Valentine3", "parent": "LovesValentine" },
 	{ "name": "StarCloseHiJack1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseHiJack2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar1_HiJack", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "EyesClose_Fools", "parent": "ChestCloseLootbox", "x": -20.55, "y": 17.27, "icon": "straightLine" },
+	{ "name": "GreenStar1_HiJack", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "EyesClose_Fools", "parent": "ChestCloseLootbox", "x": -20.55, "y": 17.27 },
 	{ "name": "L_EyeCloseFools", "parent": "EyesClose_Fools", "x": 14.57, "y": -3.21 },
 	{ "name": "R_EyeCloseFools", "parent": "EyesClose_Fools", "x": -13.76, "y": 3.31 },
-	{ "name": "EyeOpen_Fools", "parent": "ChestOpenLootbox", "x": -3.72, "y": 64.34, "icon": "straightLine" },
+	{ "name": "EyeOpen_Fools", "parent": "ChestOpenLootbox", "x": -3.72, "y": 64.34 },
 	{ "name": "R_EyeOpenFools", "parent": "EyeOpen_Fools", "x": -12.16, "y": 3.72 },
 	{ "name": "L_EyeOpenFools", "parent": "EyeOpen_Fools", "x": 12.37, "y": -1.63 },
 	{ "name": "Boom", "parent": "ChestLootbox", "x": -22.67, "y": 21.84 },
@@ -194,7 +192,7 @@
 	{ "name": "L_fireBoom", "parent": "Boom", "x": -18.02, "y": 10.26, "scaleX": -1 },
 	{ "name": "StarCloseBoom1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseBoom2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar2_Boom", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar2_Boom", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "SkullBoom", "parent": "root", "x": -2.5, "y": 128.68 },
 	{ "name": "SignLootboxS", "parent": "ChestLootbox", "x": -20.32, "y": 20.83 },
 	{ "name": "GlowYellowLootbooxS", "parent": "SignLootboxS", "x": -12.11, "y": 4.43 },
@@ -209,11 +207,11 @@
 	{ "name": "StarYellowLootboxS", "parent": "StarsSymbolLootbooxS" },
 	{ "name": "StarVioletLootboxS", "parent": "StarsSymbolLootbooxS" },
 	{ "name": "StarCyanLootboxS", "parent": "StarsSymbolLootbooxS" },
-	{ "name": "GreenStar1_LootbooxS1", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
+	{ "name": "GreenStar1_LootbooxS1", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
 	{ "name": "StarCloseLootbooxBook", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseBook2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar_Book", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar2_LootboxBook", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar_Book", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar2_LootboxBook", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "TongueLootboxBook", "parent": "ChestLootbox", "x": 38.06, "y": 70.93 },
 	{ "name": "Fx_SpitOpen_Book", "parent": "root" },
 	{ "name": "SpitGoraOpen_2Book", "parent": "Fx_SpitOpen_Book", "x": 1.59, "y": 108.62 },
@@ -221,17 +219,17 @@
 	{ "name": "SpitGoraOpen_3Book", "parent": "Fx_SpitOpen_Book", "x": 20.49, "y": 108.24 },
 	{ "name": "SpitGoraOpen_4Book", "parent": "Fx_SpitOpen_Book", "x": 1.59, "y": 108.62 },
 	{ "name": "SpitGoraOpen_5Book", "parent": "Fx_SpitOpen_Book", "x": 20.49, "y": 108.24 },
-	{ "name": "TS.0", "parent": "TongueLootboxBook", "x": 2.35, "y": -12.76, "icon": "warning" },
-	{ "name": "TS.L", "parent": "TongueLootboxBook", "x": -1.33, "y": -30.12, "icon": "arrowsB" },
-	{ "name": "TS.R", "parent": "TongueLootboxBook", "x": 4.93, "y": -22.07, "icon": "arrowsB" },
+	{ "name": "TS.0", "parent": "TongueLootboxBook", "x": 2.35, "y": -12.76 },
+	{ "name": "TS.L", "parent": "TongueLootboxBook", "x": -1.33, "y": -30.12 },
+	{ "name": "TS.R", "parent": "TongueLootboxBook", "x": 4.93, "y": -22.07 },
 	{ "name": "Fx_SpitFloor_Book", "parent": "root" },
 	{ "name": "SpitFloor4_LootboxBook", "parent": "Fx_SpitFloor_Book", "x": 39.17, "y": -6.97 },
 	{ "name": "SpitFloor5_LootboxBook", "parent": "Fx_SpitFloor_Book", "x": 95.35, "y": 0.56 },
 	{ "name": "SpitFloor1_LootboxBook", "parent": "Fx_SpitFloor_Book", "x": -97.83, "y": 0.56 },
 	{ "name": "SpitMouthLootboxBook", "parent": "ChestLootbox", "x": -9.19, "y": 61.7 },
-	{ "name": "MS.O", "parent": "SpitMouthLootboxBook", "y": 7.64, "icon": "warning" },
-	{ "name": "MS.L", "parent": "SpitMouthLootboxBook", "x": -36.86, "y": -5.92, "icon": "arrowsB" },
-	{ "name": "MS.R", "parent": "SpitMouthLootboxBook", "x": 23.3, "y": -8.98, "icon": "arrowsB" },
+	{ "name": "MS.O", "parent": "SpitMouthLootboxBook", "y": 7.64 },
+	{ "name": "MS.L", "parent": "SpitMouthLootboxBook", "x": -36.86, "y": -5.92 },
+	{ "name": "MS.R", "parent": "SpitMouthLootboxBook", "x": 23.3, "y": -8.98 },
 	{ "name": "Fx_SpitGota_Book", "parent": "root" },
 	{ "name": "SpitFloor2_LootboxBook", "parent": "Fx_SpitFloor_Book", "x": -48.53, "y": -7.41 },
 	{ "name": "SpitFloor3_LootboxBook", "parent": "Fx_SpitFloor_Book", "x": 11.19, "y": -7.41 },
@@ -240,91 +238,91 @@
 	{ "name": "SpitGotaLootboxBook_3", "parent": "Fx_SpitGota_Book", "x": -47.39, "y": 25.83 },
 	{ "name": "StarCloseSummercamp1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseSummercamp2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar2_LootboxSummercamp", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar2_LootboxSummercamp", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "StarCloseUnique3", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseSnowy1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseSnowy2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar1_Snowy", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar2_Snowy", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar1_Snowy", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar2_Snowy", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "SnowSymbol", "parent": "ChestLootbox", "x": -79.89, "y": 20.52 },
 	{ "name": "SnowSymbolLootboxSnowy", "parent": "SnowSymbol", "x": 58.29, "y": 3.27 },
 	{ "name": "StarCloseNinja1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseNinja2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar_Ninja", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar2_Ninja", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar_Ninja", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar2_Ninja", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "ExtraLightLootboxPaladin", "parent": "CHEST", "x": -4.26, "y": 50.2 },
 	{ "name": "StarClosePaladin2", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarClosePaladin1", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar1_Paladin", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar2_Paladin", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar1_Paladin", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar2_Paladin", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "Halo_Paladin", "parent": "CHEST", "x": -4.2, "y": 100.34 },
 	{ "name": "StarCloseInfernal1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseInfernal2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar1_Infernal", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
-	{ "name": "GreenStar2_Infernal", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar1_Infernal", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
+	{ "name": "GreenStar2_Infernal", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "R_lightEyeCloseLootboxInfernal", "parent": "ChestCloseLootbox", "x": -42.23, "y": 15.17 },
 	{ "name": "L_lightEyeCloseLootboxInfernal", "parent": "ChestCloseLootbox", "x": -0.66, "y": 15.17 },
 	{ "name": "L_lightEyeOpenLootboxInfernal", "parent": "ChestOpenLootbox", "x": 19.39, "y": 63.74 },
 	{ "name": "R_lightEyeOpenLootboxInfernal", "parent": "ChestOpenLootbox", "x": -21.34, "y": 63.74 },
-	{ "name": "FireCloseLootboxInfernal", "parent": "ChestCloseLootbox", "x": -17.22, "y": 25.18, "icon": "particles" },
-	{ "name": "FireOpenLootboxInfernal", "parent": "ChestOpenLootbox", "x": 4.62, "y": 68.11, "shearY": -45, "icon": "particles" },
+	{ "name": "FireCloseLootboxInfernal", "parent": "ChestCloseLootbox", "x": -17.22, "y": 25.18 },
+	{ "name": "FireOpenLootboxInfernal", "parent": "ChestOpenLootbox", "x": 4.62, "y": 68.11, "shearY": -45 },
 	{ "name": "StarsSymbolInfernal", "parent": "root", "x": -82.35, "y": 19.89 },
 	{ "name": "Star1SymbolInfernal", "parent": "StarsSymbolInfernal" },
 	{ "name": "Star2SymbolInfernal", "parent": "StarsSymbolInfernal" },
 	{ "name": "SignalSymbolInfernal", "parent": "ChestLootbox", "x": -21.26, "y": 21.85 },
 	{ "name": "Lootbox/Infernal/glowSymbolInfernal", "parent": "SignalSymbolInfernal" },
-	{ "name": "D01", "parent": "Dorado2LightningLootboxLegendary", "x": 66.35, "y": 218.7, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "D02", "parent": "Dorado2LightningLootboxLegendary", "x": -49.96, "y": 131.64, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "D03", "parent": "Dorado2LightningLootboxLegendary", "x": 66.79, "y": 41.63, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "D04", "parent": "Dorado2LightningLootboxLegendary", "x": -49.74, "y": -49.25, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "D05", "parent": "Dorado2LightningLootboxLegendary", "x": 10.3, "y": -151.55, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "D06", "parent": "Dorado2LightningLootboxLegendary", "x": 10.3, "y": -175.13, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "DW06", "parent": "White2LightningLootboxLegendary", "x": 10.3, "y": -175.13, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "DW05", "parent": "White2LightningLootboxLegendary", "x": 10.3, "y": -151.55, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "DW04", "parent": "White2LightningLootboxLegendary", "x": -49.74, "y": -49.25, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "DW03", "parent": "White2LightningLootboxLegendary", "x": 66.79, "y": 41.63, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "DW02", "parent": "White2LightningLootboxLegendary", "x": -49.96, "y": 131.64, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "DW01", "parent": "White2LightningLootboxLegendary", "x": 66.35, "y": 218.7, "color": "ffdd13ff", "icon": "circle" },
-	{ "name": "WV01", "parent": "WhiteLightningLootboxEpic", "x": 15.79, "y": 348.58, "color": "f115ffff", "icon": "circle" },
-	{ "name": "WV02", "parent": "WhiteLightningLootboxEpic", "x": -5.4, "y": 297.23, "color": "f115ffff", "icon": "circle" },
-	{ "name": "WV03", "parent": "WhiteLightningLootboxEpic", "x": 15.57, "y": 233.22, "color": "f115ffff", "icon": "circle" },
-	{ "name": "WV04", "parent": "WhiteLightningLootboxEpic", "x": -5.4, "y": 182.3, "color": "f115ffff", "icon": "circle" },
-	{ "name": "WV05", "parent": "WhiteLightningLootboxEpic", "x": 15.79, "y": 118.36, "color": "f115ffff", "icon": "circle" },
-	{ "name": "WV06", "parent": "WhiteLightningLootboxEpic", "x": -15.57, "y": 61.66, "color": "f115ffff", "icon": "circle" },
-	{ "name": "WV07", "parent": "WhiteLightningLootboxEpic", "x": -3.48, "y": -0.4, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V01", "parent": "VioletLightningLootboxEpic2", "x": 15.79, "y": 348.58, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V02", "parent": "VioletLightningLootboxEpic2", "x": -5.4, "y": 297.23, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V03", "parent": "VioletLightningLootboxEpic2", "x": 15.57, "y": 233.22, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V04", "parent": "VioletLightningLootboxEpic2", "x": -5.4, "y": 182.3, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V05", "parent": "VioletLightningLootboxEpic2", "x": 15.79, "y": 118.36, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V06", "parent": "VioletLightningLootboxEpic2", "x": -15.57, "y": 61.66, "color": "f115ffff", "icon": "circle" },
-	{ "name": "V07", "parent": "VioletLightningLootboxEpic2", "x": -3.48, "y": -0.4, "color": "f115ffff", "icon": "circle" },
-	{ "name": "C01", "parent": "CyanLightningLootboxNormal", "x": -2.81, "y": 349.08, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C02", "parent": "CyanLightningLootboxNormal", "x": 1.88, "y": 320.02, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C03", "parent": "CyanLightningLootboxNormal", "x": -7.83, "y": 280.45, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C04", "parent": "CyanLightningLootboxNormal", "x": 0.56, "y": 255.76, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C05", "parent": "CyanLightningLootboxNormal", "x": 1.46, "y": 231.68, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C06", "parent": "CyanLightningLootboxNormal", "x": -8.6, "y": 191.24, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C07", "parent": "CyanLightningLootboxNormal", "x": 0.62, "y": 166.66, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C08", "parent": "CyanLightningLootboxNormal", "x": 2.18, "y": 142.66, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C09", "parent": "CyanLightningLootboxNormal", "x": -8.26, "y": 102.89, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C010", "parent": "CyanLightningLootboxNormal", "x": 0.62, "y": 77.58, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C011", "parent": "CyanLightningLootboxNormal", "x": 2.1, "y": 53.88, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C012", "parent": "CyanLightningLootboxNormal", "x": -8.35, "y": 13.94, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "C013", "parent": "CyanLightningLootboxNormal", "x": 0.93, "y": -10.81, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC01", "parent": "WhiteLightningLootboxNormal", "x": -2.81, "y": 349.08, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC02", "parent": "WhiteLightningLootboxNormal", "x": 1.88, "y": 320.02, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC03", "parent": "WhiteLightningLootboxNormal", "x": -7.83, "y": 280.45, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC04", "parent": "WhiteLightningLootboxNormal", "x": 0.56, "y": 255.76, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC05", "parent": "WhiteLightningLootboxNormal", "x": 1.46, "y": 231.68, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC06", "parent": "WhiteLightningLootboxNormal", "x": -8.6, "y": 191.24, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC07", "parent": "WhiteLightningLootboxNormal", "x": 0.62, "y": 166.66, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC08", "parent": "WhiteLightningLootboxNormal", "x": 2.18, "y": 142.66, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC09", "parent": "WhiteLightningLootboxNormal", "x": -8.26, "y": 102.89, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC010", "parent": "WhiteLightningLootboxNormal", "x": 0.62, "y": 77.58, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC011", "parent": "WhiteLightningLootboxNormal", "x": 2.1, "y": 53.88, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC012", "parent": "WhiteLightningLootboxNormal", "x": -8.35, "y": 13.94, "color": "4a8dffff", "icon": "circle" },
-	{ "name": "WC013", "parent": "WhiteLightningLootboxNormal", "x": 0.93, "y": -10.81, "color": "4a8dffff", "icon": "circle" },
+	{ "name": "D01", "parent": "Dorado2LightningLootboxLegendary", "x": 66.35, "y": 218.7 },
+	{ "name": "D02", "parent": "Dorado2LightningLootboxLegendary", "x": -49.96, "y": 131.64 },
+	{ "name": "D03", "parent": "Dorado2LightningLootboxLegendary", "x": 66.79, "y": 41.63 },
+	{ "name": "D04", "parent": "Dorado2LightningLootboxLegendary", "x": -49.74, "y": -49.25 },
+	{ "name": "D05", "parent": "Dorado2LightningLootboxLegendary", "x": 10.3, "y": -151.55 },
+	{ "name": "D06", "parent": "Dorado2LightningLootboxLegendary", "x": 10.3, "y": -175.13 },
+	{ "name": "DW06", "parent": "White2LightningLootboxLegendary", "x": 10.3, "y": -175.13 },
+	{ "name": "DW05", "parent": "White2LightningLootboxLegendary", "x": 10.3, "y": -151.55 },
+	{ "name": "DW04", "parent": "White2LightningLootboxLegendary", "x": -49.74, "y": -49.25 },
+	{ "name": "DW03", "parent": "White2LightningLootboxLegendary", "x": 66.79, "y": 41.63 },
+	{ "name": "DW02", "parent": "White2LightningLootboxLegendary", "x": -49.96, "y": 131.64 },
+	{ "name": "DW01", "parent": "White2LightningLootboxLegendary", "x": 66.35, "y": 218.7 },
+	{ "name": "WV01", "parent": "WhiteLightningLootboxEpic", "x": 15.79, "y": 348.58 },
+	{ "name": "WV02", "parent": "WhiteLightningLootboxEpic", "x": -5.4, "y": 297.23 },
+	{ "name": "WV03", "parent": "WhiteLightningLootboxEpic", "x": 15.57, "y": 233.22 },
+	{ "name": "WV04", "parent": "WhiteLightningLootboxEpic", "x": -5.4, "y": 182.3 },
+	{ "name": "WV05", "parent": "WhiteLightningLootboxEpic", "x": 15.79, "y": 118.36 },
+	{ "name": "WV06", "parent": "WhiteLightningLootboxEpic", "x": -15.57, "y": 61.66 },
+	{ "name": "WV07", "parent": "WhiteLightningLootboxEpic", "x": -3.48, "y": -0.4 },
+	{ "name": "V01", "parent": "VioletLightningLootboxEpic2", "x": 15.79, "y": 348.58 },
+	{ "name": "V02", "parent": "VioletLightningLootboxEpic2", "x": -5.4, "y": 297.23 },
+	{ "name": "V03", "parent": "VioletLightningLootboxEpic2", "x": 15.57, "y": 233.22 },
+	{ "name": "V04", "parent": "VioletLightningLootboxEpic2", "x": -5.4, "y": 182.3 },
+	{ "name": "V05", "parent": "VioletLightningLootboxEpic2", "x": 15.79, "y": 118.36 },
+	{ "name": "V06", "parent": "VioletLightningLootboxEpic2", "x": -15.57, "y": 61.66 },
+	{ "name": "V07", "parent": "VioletLightningLootboxEpic2", "x": -3.48, "y": -0.4 },
+	{ "name": "C01", "parent": "CyanLightningLootboxNormal", "x": -2.81, "y": 349.08 },
+	{ "name": "C02", "parent": "CyanLightningLootboxNormal", "x": 1.88, "y": 320.02 },
+	{ "name": "C03", "parent": "CyanLightningLootboxNormal", "x": -7.83, "y": 280.45 },
+	{ "name": "C04", "parent": "CyanLightningLootboxNormal", "x": 0.56, "y": 255.76 },
+	{ "name": "C05", "parent": "CyanLightningLootboxNormal", "x": 1.46, "y": 231.68 },
+	{ "name": "C06", "parent": "CyanLightningLootboxNormal", "x": -8.6, "y": 191.24 },
+	{ "name": "C07", "parent": "CyanLightningLootboxNormal", "x": 0.62, "y": 166.66 },
+	{ "name": "C08", "parent": "CyanLightningLootboxNormal", "x": 2.18, "y": 142.66 },
+	{ "name": "C09", "parent": "CyanLightningLootboxNormal", "x": -8.26, "y": 102.89 },
+	{ "name": "C010", "parent": "CyanLightningLootboxNormal", "x": 0.62, "y": 77.58 },
+	{ "name": "C011", "parent": "CyanLightningLootboxNormal", "x": 2.1, "y": 53.88 },
+	{ "name": "C012", "parent": "CyanLightningLootboxNormal", "x": -8.35, "y": 13.94 },
+	{ "name": "C013", "parent": "CyanLightningLootboxNormal", "x": 0.93, "y": -10.81 },
+	{ "name": "WC01", "parent": "WhiteLightningLootboxNormal", "x": -2.81, "y": 349.08 },
+	{ "name": "WC02", "parent": "WhiteLightningLootboxNormal", "x": 1.88, "y": 320.02 },
+	{ "name": "WC03", "parent": "WhiteLightningLootboxNormal", "x": -7.83, "y": 280.45 },
+	{ "name": "WC04", "parent": "WhiteLightningLootboxNormal", "x": 0.56, "y": 255.76 },
+	{ "name": "WC05", "parent": "WhiteLightningLootboxNormal", "x": 1.46, "y": 231.68 },
+	{ "name": "WC06", "parent": "WhiteLightningLootboxNormal", "x": -8.6, "y": 191.24 },
+	{ "name": "WC07", "parent": "WhiteLightningLootboxNormal", "x": 0.62, "y": 166.66 },
+	{ "name": "WC08", "parent": "WhiteLightningLootboxNormal", "x": 2.18, "y": 142.66 },
+	{ "name": "WC09", "parent": "WhiteLightningLootboxNormal", "x": -8.26, "y": 102.89 },
+	{ "name": "WC010", "parent": "WhiteLightningLootboxNormal", "x": 0.62, "y": 77.58 },
+	{ "name": "WC011", "parent": "WhiteLightningLootboxNormal", "x": 2.1, "y": 53.88 },
+	{ "name": "WC012", "parent": "WhiteLightningLootboxNormal", "x": -8.35, "y": 13.94 },
+	{ "name": "WC013", "parent": "WhiteLightningLootboxNormal", "x": 0.93, "y": -10.81 },
 	{ "name": "Fx_Lucky", "parent": "root" },
 	{ "name": "CloverLucky1", "parent": "Fx_Lucky", "x": -47.65, "y": 127.82 },
 	{ "name": "CloverLucky4", "parent": "Fx_Lucky", "x": 40.46, "y": 127.82 },
@@ -332,23 +330,23 @@
 	{ "name": "CloverLucky2", "parent": "Fx_Lucky", "x": -15.12, "y": 127.82 },
 	{ "name": "StarCloseLucky1", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseLucky2", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar2_LootboxLucky2", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
+	{ "name": "GreenStar2_LootboxLucky2", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
 	{ "name": "Base_Fools_Close", "parent": "ChestCloseLootbox", "y": 37.55 },
-	{ "name": "BFPointsClose", "parent": "Base_Fools_Close", "x": -1.84, "y": 6.7, "icon": "warning" },
-	{ "name": "GPointsClose", "parent": "Base_Fools_Close", "x": 28.03, "y": 13.37, "icon": "circle" },
-	{ "name": "RPointsClose", "parent": "Base_Fools_Close", "x": -27.4, "y": 15.9, "icon": "circle" },
-	{ "name": "BPointsClose", "parent": "Base_Fools_Close", "x": 17.44, "y": 29.23, "icon": "circle" },
-	{ "name": "OPointsClose", "parent": "Base_Fools_Close", "x": -20.39, "y": 28.77, "icon": "circle" },
+	{ "name": "BFPointsClose", "parent": "Base_Fools_Close", "x": -1.84, "y": 6.7 },
+	{ "name": "GPointsClose", "parent": "Base_Fools_Close", "x": 28.03, "y": 13.37 },
+	{ "name": "RPointsClose", "parent": "Base_Fools_Close", "x": -27.4, "y": 15.9 },
+	{ "name": "BPointsClose", "parent": "Base_Fools_Close", "x": 17.44, "y": 29.23 },
+	{ "name": "OPointsClose", "parent": "Base_Fools_Close", "x": -20.39, "y": 28.77 },
 	{ "name": "StarCloseFools2", "parent": "Fx_Close", "y": 3.78 },
 	{ "name": "StarCloseFools1", "parent": "Fx_Close", "y": 3.78 },
-	{ "name": "GreenStar2_Fools", "parent": "Fx_Good", "x": 54.76, "y": 85.14, "color": "3fe412ff" },
-	{ "name": "GreenStar1_Fools", "parent": "Fx_Good", "x": -63.25, "y": 51.11, "color": "3fe412ff" },
+	{ "name": "GreenStar2_Fools", "parent": "Fx_Good", "x": 54.76, "y": 85.14 },
+	{ "name": "GreenStar1_Fools", "parent": "Fx_Good", "x": -63.25, "y": 51.11 },
 	{ "name": "Base_Fools_Open", "parent": "ChestOpenLootbox", "x": 10.34, "y": 73.93 },
-	{ "name": "BFPointsOpen", "parent": "Base_Fools_Open", "x": -1.84, "y": 6.7, "icon": "warning" },
-	{ "name": "GPointsOpen", "parent": "Base_Fools_Open", "x": 28.03, "y": 13.37, "icon": "circle" },
-	{ "name": "RPointsOpen", "parent": "Base_Fools_Open", "x": -27.4, "y": 15.9, "icon": "circle" },
-	{ "name": "BPointsOpen", "parent": "Base_Fools_Open", "x": 17.44, "y": 29.23, "icon": "circle" },
-	{ "name": "OPointsOpen", "parent": "Base_Fools_Open", "x": -20.39, "y": 28.77, "icon": "circle" }
+	{ "name": "BFPointsOpen", "parent": "Base_Fools_Open", "x": -1.84, "y": 6.7 },
+	{ "name": "GPointsOpen", "parent": "Base_Fools_Open", "x": 28.03, "y": 13.37 },
+	{ "name": "RPointsOpen", "parent": "Base_Fools_Open", "x": -27.4, "y": 15.9 },
+	{ "name": "BPointsOpen", "parent": "Base_Fools_Open", "x": 17.44, "y": 29.23 },
+	{ "name": "OPointsOpen", "parent": "Base_Fools_Open", "x": -20.39, "y": 28.77 }
 ],
 "slots": [
 	{ "name": "Lootbox-Halloween-webHalloween", "bone": "WebHalloween", "color": "ffffff64" },
@@ -613,10 +611,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.89587, 0.18671, 0.94979, 0.13804, 0.94318, 0.09159, 0.8692, 0.06236, 0.75171, 0.06984, 0.66795, 0.16905, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.47981, 0.0685, 0.5398, 0.18242, 0.6793, 0.13206, 0.76122, 0.15951, 0.6297, 0.0603, 0.5515, 0.06373, 0.78758, 0.1154, 0.81163, 0.13069 ],
 					"triangles": [ 9, 27, 10, 10, 12, 11, 10, 27, 12, 9, 8, 27, 8, 26, 27, 8, 7, 26, 12, 27, 13, 13, 27, 26, 7, 6, 26, 26, 14, 13, 26, 25, 14, 26, 6, 25, 23, 29, 22, 31, 17, 16, 17, 35, 18, 25, 24, 14, 14, 24, 15, 25, 5, 24, 24, 16, 15, 5, 23, 24, 24, 23, 16, 5, 4, 23, 29, 23, 4, 23, 31, 16, 6, 5, 25, 31, 35, 17, 23, 22, 31, 29, 4, 3, 3, 28, 29, 29, 33, 22, 31, 34, 35, 22, 33, 30, 34, 21, 20, 30, 33, 32, 32, 0, 21, 33, 1, 32, 32, 1, 0, 28, 2, 1, 3, 2, 28, 29, 28, 33, 28, 1, 33, 30, 32, 21, 30, 21, 34, 34, 20, 19, 35, 34, 19, 35, 19, 18, 31, 30, 34, 22, 30, 31 ],
 					"vertices": [ 1, 288, 9.11, 1.13, 1, 1, 288, -0.44, 0.95, 1, 2, 288, -9.8, 0.67, 0.76571, 289, -14.48, 29.73, 0.23429, 1, 289, -10.18, 13.59, 1, 1, 289, -14.1, 5.92, 1, 1, 289, -11.35, -5.09, 1, 2, 289, -16.81, -15.31, 0.5, 290, -7.11, 24.25, 0.5, 1, 290, -18.59, -1.28, 1, 2, 290, -11.31, -12.69, 0.5, 291, -19.7, 12.01, 0.5, 1, 291, -11.83, -0.58, 1, 1, 291, 0.18, -0.49, 1, 1, 291, 11.88, 1.09, 1, 2, 290, 18.52, -10.11, 0.5, 291, 10.13, 14.58, 0.5, 1, 290, 20.89, 0.86, 1, 3, 289, 6.03, -19.17, 0.5, 290, 15.73, 20.4, 0.49998, 291, 7.34, 45.09, 2.0E-5, 1, 289, 16.54, -8.34, 1, 2, 288, 17.22, -20.68, 0.00174, 289, 12.53, 8.38, 0.99826, 2, 288, 16.44, -14.53, 0.26571, 289, 11.75, 14.53, 0.73429, 2, 288, 18.92, -9.64, 0.46, 289, 14.23, 19.42, 0.54, 2, 288, 18.61, -4.97, 0.69818, 289, 13.93, 24.09, 0.30182, 2, 288, 15.21, -2.04, 0.85333, 289, 10.52, 27.03, 0.14667, 2, 288, 9.81, -2.79, 0.84997, 289, 5.12, 26.27, 0.15003, 2, 288, 5.95, -12.76, 0.57006, 289, 1.26, 16.31, 0.42994, 1, 289, -1.37, 7.16, 1, 1, 289, 1.7, -6.61, 1, 2, 289, -4.72, -17.32, 0.5, 290, 4.99, 22.24, 0.5, 1, 290, -0.7, 0.01, 1, 2, 290, 3.39, -11.39, 0.5, 291, -5, 13.3, 0.5, 1, 288, -2.7, -2.65, 1, 1, 289, -4.63, 14.96, 1, 2, 288, 6.47, -9.04, 0.59271, 289, 1.79, 20.02, 0.40729, 2, 288, 10.24, -11.8, 0.59773, 289, 5.55, 17.26, 0.40227, 2, 288, 4.19, -1.83, 0.96106, 289, -0.5, 27.24, 0.03894, 2, 288, 0.6, -2.17, 0.95823, 289, -4.09, 26.89, 0.04177, 2, 288, 11.45, -7.37, 0.69653, 289, 6.77, 21.7, 0.30347, 2, 288, 12.56, -8.9, 0.62989, 289, 7.88, 20.16, 0.37011 ],
-					"hull": 22,
-					"edges": [ 4, 6, 6, 8, 8, 10, 22, 24, 24, 26, 26, 28, 28, 30, 30, 32, 10, 12, 12, 14, 14, 16, 16, 18, 8, 46, 46, 32, 44, 46, 10, 48, 48, 30, 46, 48, 12, 50, 50, 28, 48, 50, 14, 52, 52, 26, 50, 52, 52, 54, 18, 20, 20, 22, 56, 4, 6, 58, 58, 44, 56, 58, 58, 8, 60, 42, 62, 44, 62, 32, 64, 60, 0, 42, 64, 0, 0, 2, 2, 4, 56, 66, 66, 64, 2, 66, 66, 44, 60, 68, 38, 70, 70, 62, 68, 70, 38, 40, 40, 42, 40, 68, 36, 38, 70, 36, 32, 34, 34, 36, 62, 34, 16, 54, 54, 24, 54, 20 ],
-					"width": 46,
-					"height": 101
+					"hull": 22
 				}
 			},
 			"CyanLightningLootboxNormal_2": {
@@ -625,10 +620,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.35885, 0.09257, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.94979, 0.13804, 0.8692, 0.06236, 0.66795, 0.16905, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.56517, 0.08063 ],
 					"triangles": [ 10, 9, 25, 11, 25, 13, 11, 13, 12, 10, 25, 11, 24, 7, 23, 24, 23, 15, 24, 15, 14, 8, 7, 24, 14, 25, 24, 13, 25, 14, 9, 8, 24, 9, 24, 25, 23, 22, 15, 21, 4, 20, 21, 20, 17, 5, 4, 21, 6, 5, 21, 22, 21, 17, 6, 21, 22, 22, 17, 16, 23, 6, 22, 15, 22, 16, 17, 20, 18, 7, 6, 23, 4, 26, 20, 26, 1, 0, 26, 0, 19, 3, 2, 1, 3, 1, 26, 20, 26, 19, 4, 3, 26, 20, 19, 18 ],
 					"vertices": [ 1, 291, 5.74, 5.57, 1, 1, 291, -3.81, 5.39, 1, 1, 291, -13.17, 5.1, 1, 1, 291, -11.64, -0.64, 1, 2, 291, -8.87, -11.04, 0.5, 292, -9.76, 13.04, 0.5, 1, 292, -13.68, 5.37, 1, 1, 292, -10.93, -5.63, 1, 2, 292, -16.4, -15.86, 0.5, 293, -6.34, 24.58, 0.5, 1, 293, -17.83, -0.94, 1, 2, 293, -10.54, -12.35, 0.5, 294, -19.76, 12.22, 0.5, 1, 294, -11.88, -0.37, 1, 1, 294, 0.12, -0.27, 1, 1, 294, 11.82, 1.3, 1, 2, 293, 19.29, -9.78, 0.5, 294, 10.07, 14.8, 0.5, 1, 293, 21.66, 1.2, 1, 2, 292, 6.45, -19.72, 0.5, 293, 16.5, 20.73, 0.5, 1, 292, 16.96, -8.89, 1, 1, 292, 12.95, 7.83, 1, 2, 291, 15.54, -5.21, 0.5, 292, 14.65, 18.87, 0.5, 1, 291, 11.84, 2.4, 1, 2, 291, 2.58, -8.32, 0.5, 292, 1.68, 15.76, 0.5, 1, 292, -0.95, 6.61, 1, 1, 292, 2.11, -7.16, 1, 2, 292, -4.3, -17.87, 0.5, 293, 5.76, 22.58, 0.5, 1, 293, 0.07, 0.34, 1, 2, 293, 4.16, -11.06, 0.5, 294, -5.05, 13.52, 0.5, 1, 291, -2.15, 0.56, 1 ],
-					"hull": 20,
-					"edges": [ 8, 10, 10, 12, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 12, 14, 14, 16, 16, 18, 18, 20, 10, 42, 42, 34, 40, 42, 12, 44, 44, 32, 42, 44, 14, 46, 46, 30, 44, 46, 16, 48, 48, 28, 46, 48, 48, 50, 20, 22, 22, 24, 0, 2, 2, 4, 4, 6, 6, 8, 8, 40, 40, 36, 6, 52, 2, 52, 52, 40, 18, 50, 50, 26, 50, 22, 36, 38, 38, 0, 52, 38, 34, 36 ],
-					"width": 46,
-					"height": 101
+					"hull": 20
 				}
 			},
 			"CyanLightningLootboxNormal_3": {
@@ -637,10 +629,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.35885, 0.09257, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.94979, 0.13804, 0.8692, 0.06236, 0.66795, 0.16905, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.56517, 0.08063 ],
 					"triangles": [ 10, 9, 25, 11, 25, 13, 11, 13, 12, 10, 25, 11, 24, 7, 23, 24, 15, 14, 8, 7, 24, 14, 25, 24, 13, 25, 14, 9, 8, 24, 9, 24, 25, 24, 23, 15, 17, 20, 18, 21, 20, 17, 5, 4, 21, 6, 5, 21, 22, 21, 17, 6, 21, 22, 22, 17, 16, 23, 6, 22, 7, 6, 23, 15, 22, 16, 23, 22, 15, 21, 4, 20, 26, 1, 0, 26, 0, 19, 3, 2, 1, 3, 1, 26, 20, 26, 19, 20, 19, 18, 4, 3, 26, 4, 26, 20 ],
 					"vertices": [ 1, 294, 5.69, 5.98, 1, 1, 294, -3.87, 5.8, 1, 1, 294, -13.23, 5.51, 1, 1, 294, -11.69, -0.23, 1, 2, 294, -8.92, -10.63, 0.5, 295, -10.48, 13.37, 0.5, 1, 295, -14.4, 5.7, 1, 1, 295, -11.65, -5.31, 1, 2, 295, -17.11, -15.54, 0.5, 296, -6.68, 24.24, 0.5, 1, 296, -18.17, -1.29, 1, 2, 296, -10.89, -12.69, 0.5, 297, -19.76, 12.61, 0.5, 1, 297, -11.89, 0.02, 1, 1, 297, 0.12, 0.12, 1, 1, 297, 11.82, 1.7, 1, 3, 295, 8.52, -49.9, 0.00447, 296, 18.95, -10.12, 0.49553, 297, 10.07, 15.19, 0.5, 1, 296, 21.32, 0.85, 1, 2, 295, 5.72, -19.39, 0.5, 296, 16.16, 20.39, 0.5, 1, 295, 16.24, -8.56, 1, 1, 295, 12.23, 8.15, 1, 2, 294, 15.49, -4.8, 0.5, 295, 13.93, 19.2, 0.5, 1, 294, 11.78, 2.81, 1, 2, 294, 2.52, -7.91, 0.5, 295, 0.96, 16.08, 0.5, 1, 295, -1.67, 6.93, 1, 1, 295, 1.39, -6.83, 1, 2, 295, -5.02, -17.55, 0.5, 296, 5.41, 22.23, 0.5, 1, 296, -0.27, 0, 1, 2, 296, 3.82, -11.4, 0.5, 297, -5.05, 13.91, 0.5, 1, 294, -2.2, 0.97, 1 ],
-					"hull": 20,
-					"edges": [ 8, 10, 10, 12, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 12, 14, 14, 16, 16, 18, 18, 20, 10, 42, 42, 34, 40, 42, 12, 44, 44, 32, 42, 44, 14, 46, 46, 30, 44, 46, 16, 48, 48, 28, 46, 48, 48, 50, 20, 22, 22, 24, 0, 2, 2, 4, 4, 6, 6, 8, 8, 40, 40, 36, 6, 52, 2, 52, 52, 40, 18, 50, 50, 26, 50, 22, 36, 38, 38, 0, 52, 38, 34, 36 ],
-					"width": 46,
-					"height": 101
+					"hull": 20
 				}
 			},
 			"CyanLightningLootboxNormal_4": {
@@ -649,10 +638,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.35933, 0.09338, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.94979, 0.13804, 0.88224, 0.06385, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.3151, 0.84416, 0.44358, 0.9289, 0.57631, 0.92666, 0.74575, 0.91488, 0.65859, 0.83296, 0.56026, 0.08116, 0.66426, 0.16925 ],
 					"triangles": [ 28, 29, 13, 27, 24, 29, 27, 29, 28, 26, 25, 24, 26, 24, 27, 28, 13, 12, 11, 27, 28, 11, 28, 12, 10, 25, 26, 11, 10, 26, 11, 26, 27, 23, 7, 22, 23, 15, 14, 8, 7, 23, 14, 29, 23, 13, 29, 14, 24, 23, 29, 25, 8, 23, 25, 23, 24, 9, 8, 25, 9, 25, 10, 23, 22, 15, 20, 4, 31, 17, 31, 18, 20, 31, 17, 5, 4, 20, 6, 5, 20, 21, 20, 17, 6, 20, 21, 21, 17, 16, 22, 6, 21, 7, 6, 22, 15, 21, 16, 22, 21, 15, 30, 1, 0, 30, 0, 19, 3, 2, 1, 3, 1, 30, 31, 30, 19, 31, 19, 18, 4, 3, 30, 4, 30, 31 ],
 					"vertices": [ 1, 297, 5.68, 5.99, 1, 1, 297, -3.87, 5.8, 1, 1, 297, -13.23, 5.52, 1, 1, 297, -11.68, -0.3, 1, 2, 297, -8.92, -10.62, 0.5, 298, -10.4, 13.08, 0.5, 1, 298, -14.32, 5.41, 1, 1, 298, -11.57, -5.59, 1, 2, 298, -17.04, -15.82, 0.5, 299, -6.59, 24.12, 0.5, 1, 299, -18.08, -1.41, 1, 2, 299, -10.79, -12.82, 0.73618, 300, -20.07, 11.92, 0.26382, 2, 299, -2.91, -25.41, 0.23331, 300, -12.19, -0.67, 0.76669, 2, 299, 9.09, -25.31, 0.00104, 300, -0.19, -0.57, 0.99896, 2, 299, 20.79, -23.74, 0.01997, 300, 11.52, 1, 0.98003, 3, 298, 8.59, -50.19, 0.00742, 299, 19.04, -10.24, 0.42111, 300, 9.77, 14.5, 0.57147, 1, 299, 21.41, 0.73, 1, 2, 298, 5.8, -19.67, 0.5, 299, 16.25, 20.26, 0.5, 1, 298, 16.32, -8.85, 1, 1, 298, 12.31, 7.87, 1, 2, 297, 15.49, -4.79, 0.5, 298, 14.01, 18.91, 0.5, 1, 297, 12.38, 2.66, 1, 1, 298, -1.59, 6.65, 1, 1, 298, 1.47, -7.11, 1, 2, 298, -4.95, -17.83, 0.5, 299, 5.51, 22.11, 0.5, 1, 299, -0.18, -0.12, 1, 2, 299, 3.91, -11.52, 0.5263, 300, -5.36, 13.22, 0.4737, 2, 299, -4.74, -12.11, 0.65476, 300, -14.02, 12.63, 0.34524, 2, 299, 1.17, -20.63, 0.23262, 300, -8.11, 4.11, 0.76738, 2, 299, 7.28, -20.4, 0.11224, 300, -2, 4.34, 0.88776, 2, 299, 15.07, -19.22, 0.087, 300, 5.79, 5.52, 0.913, 3, 298, 0.61, -50.93, 0.00194, 299, 11.06, -10.98, 0.43751, 300, 1.78, 13.76, 0.56055, 1, 297, -2.43, 0.93, 1, 2, 297, 2.35, -7.93, 0.5, 298, 0.87, 15.78, 0.5 ],
-					"hull": 20,
-					"edges": [ 8, 10, 10, 12, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 12, 14, 14, 16, 16, 18, 18, 20, 10, 40, 40, 34, 12, 42, 42, 32, 40, 42, 14, 44, 44, 30, 42, 44, 16, 46, 46, 28, 44, 46, 46, 48, 20, 22, 22, 24, 18, 50, 50, 48, 16, 50, 50, 52, 52, 20, 22, 54, 54, 48, 52, 54, 54, 56, 56, 24, 26, 58, 58, 48, 56, 58, 58, 28, 0, 2, 2, 4, 34, 36, 4, 6, 6, 8, 38, 0, 6, 60, 60, 38, 2, 60, 8, 62, 62, 36, 60, 62, 36, 38, 62, 40 ],
-					"width": 46,
-					"height": 101
+					"hull": 20
 				}
 			},
 			"CyanStar1": {
@@ -670,10 +656,7 @@
 					"uvs": [ 1, 0.08006, 1, 0.91601, 1, 1, 0.75769, 1, 0.23, 0.99999, 0, 1, 0, 0.91927, 0, 0.07681, 0, 0, 0.23426, 0, 0.75739, 0, 1, 0, 0.23341, 0.07375, 0.75609, 0.0798, 0.23279, 0.91828, 0.75912, 0.91192 ],
 					"triangles": [ 12, 8, 9, 7, 8, 12, 13, 9, 10, 12, 9, 13, 10, 11, 0, 13, 10, 0, 15, 13, 0, 15, 0, 1, 14, 7, 12, 14, 12, 13, 14, 13, 15, 6, 7, 14, 4, 6, 14, 5, 6, 4, 3, 14, 15, 4, 14, 3, 15, 1, 2, 3, 15, 2 ],
 					"vertices": [ 32.84, 344.19, 32.84, 2.18, 32.84, -0.19, 23.27, -0.19, -23.09, -0.19, -32.17, -0.19, -32.17, 2.09, -32.17, 344.29, -32.17, 346.45, -22.92, 346.45, 23.26, 346.45, 32.84, 346.45, -22.96, 344.37, 23.21, 344.2, -22.98, 2.12, 23.33, 2.3 ],
-					"hull": 12,
-					"edges": [ 16, 18, 8, 10, 18, 20, 20, 22, 4, 6, 6, 8, 14, 16, 24, 18, 14, 24, 26, 20, 24, 26, 0, 22, 26, 0, 10, 12, 12, 14, 8, 28, 28, 24, 12, 28, 6, 30, 30, 26, 28, 30, 0, 2, 2, 4, 30, 2 ],
-					"width": 40,
-					"height": 28
+					"hull": 12
 				}
 			},
 			"Dorado2LightningLootboxLegendary_0": {
@@ -682,10 +665,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.76768, 0.83239, 0.82358, 1, 1, 0.99999, 0.94688, 0.6595, 0.25101, 0.23476, 0.21017, 0.02243 ],
 					"triangles": [ 2, 6, 5, 3, 2, 5, 4, 3, 5, 1, 0, 7, 1, 7, 6, 1, 6, 2 ],
 					"vertices": [ 1, 262, 15.8, 15.7, 1, 1, 262, 12.13, -18.31, 1, 1, 263, 21.09, 17.52, 1, 1, 263, 12.98, -0.08, 1, 1, 263, -12.6, -0.08, 1, 2, 262, -121.21, -51.39, 0.00518, 263, -4.89, 35.67, 0.99482, 1, 262, -20.31, -6.79, 1, 1, 262, -14.38, 15.5, 1 ],
-					"hull": 8,
-					"edges": [ 4, 6, 6, 8, 0, 14, 0, 2, 12, 14, 10, 12, 2, 4, 8, 10, 10, 4, 2, 12 ],
-					"width": 145,
-					"height": 105
+					"hull": 8
 				}
 			},
 			"Dorado2LightningLootboxLegendary_1": {
@@ -694,10 +674,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.76768, 0.83239, 0.82358, 1, 1, 0.99999, 0.94688, 0.6595, 0.25101, 0.23476, 0.21017, 0.02243 ],
 					"triangles": [ 4, 3, 5, 3, 2, 5, 2, 6, 5, 1, 6, 2, 1, 7, 6, 1, 0, 7 ],
 					"vertices": [ 1, 263, -14.04, 12.5, 1, 1, 263, -10.37, -21.51, 1, 1, 264, -19.76, 17.26, 1, 1, 264, -11.66, -0.34, 1, 1, 264, 13.92, -0.34, 1, 1, 264, 6.22, 35.41, 1, 1, 263, 22.07, -10, 1, 1, 263, 16.15, 12.3, 1 ],
-					"hull": 8,
-					"edges": [ 4, 6, 6, 8, 0, 14, 0, 2, 12, 14, 10, 12, 2, 4, 8, 10, 10, 4, 2, 12 ],
-					"width": 145,
-					"height": 105
+					"hull": 8
 				}
 			},
 			"Dorado2LightningLootboxLegendary_2": {
@@ -706,10 +683,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.76768, 0.83239, 0.82358, 1, 1, 0.99999, 0.94688, 0.6595, 0.25101, 0.23476, 0.21017, 0.02243 ],
 					"triangles": [ 2, 6, 5, 3, 2, 5, 4, 3, 5, 1, 0, 7, 1, 7, 6, 1, 6, 2 ],
 					"vertices": [ 1, 264, 15.36, 11.44, 1, 2, 264, 11.7, -22.57, 0.99925, 265, 128.23, 68.31, 7.5E-4, 1, 265, 20.87, 17.07, 1, 2, 264, -103.76, -91.41, 9.1E-4, 265, 12.77, -0.53, 0.99909, 1, 265, -12.81, -0.53, 1, 1, 265, -5.11, 35.22, 1, 1, 264, -20.74, -11.06, 1, 1, 264, -14.82, 11.23, 1 ],
-					"hull": 8,
-					"edges": [ 4, 6, 6, 8, 0, 14, 0, 2, 12, 14, 10, 12, 2, 4, 8, 10, 10, 4, 2, 12 ],
-					"width": 145,
-					"height": 105
+					"hull": 8
 				}
 			},
 			"Dorado2LightningLootboxLegendary_3": {
@@ -718,10 +692,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.15185, 0.42649, 0.35468, 0.56017, 0.5258, 0.67296, 0.72355, 0.8033, 0.76768, 0.83239, 0.82119, 0.9846, 0.98697, 0.84909, 0.94688, 0.6595, 0.84277, 0.59596, 0.60753, 0.45237, 0.46584, 0.36589, 0.28258, 0.25404, 0.23153, 0.16987, 0.21017, 0.02243 ],
 					"triangles": [ 7, 6, 8, 6, 9, 8, 6, 10, 9, 6, 5, 10, 5, 11, 10, 4, 11, 5, 4, 12, 11, 3, 12, 4, 2, 13, 3, 3, 13, 12, 2, 14, 13, 2, 1, 14, 14, 0, 15, 14, 1, 0 ],
 					"vertices": [ 1, 265, -9.9, 16.9, 1, 1, 265, -22.42, -13.11, 1, 1, 265, -10.62, -29.05, 1, 2, 265, 8.6, -55.01, 0.7, 266, -51.44, 47.3, 0.3, 2, 265, 24.81, -76.9, 0.3, 266, -35.24, 25.4, 0.7, 1, 266, -16.5, 0.1, 1, 1, 266, -12.32, -5.55, 1, 1, 267, -12.93, 0.99, 1, 1, 267, 14.65, 1.11, 1, 1, 266, 18.77, -3.12, 1, 1, 266, 8.66, 9.76, 1, 2, 265, 45.86, -63.44, 0.3, 266, -14.18, 38.87, 0.7, 2, 265, 32.1, -45.91, 0.7, 266, -27.93, 56.4, 0.3, 1, 265, 14.31, -23.24, 1, 1, 265, 11.93, -12.3, 1, 1, 265, 16.37, 2.05, 1 ],
-					"hull": 16,
-					"edges": [ 12, 14, 14, 16, 0, 30, 0, 2, 28, 30, 16, 18, 18, 12, 2, 28, 8, 22, 8, 10, 10, 12, 18, 20, 20, 22, 10, 20, 22, 24, 6, 8, 24, 6, 24, 26, 26, 28, 2, 4, 4, 6, 26, 4 ],
-					"width": 145,
-					"height": 105
+					"hull": 16
 				}
 			},
 			"DoradoStar1": {
@@ -745,10 +716,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.17, 115.27, -17.17, 115.79, 18.08, 115.79, 18.08, 115.43, 1.2, 0.69, -0.29, 0.69 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox2": {
@@ -757,10 +725,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.15, 115.46, -17.15, 115.98, 18.1, 115.98, 18.1, 115.61, 1.22, 0.88, -0.28, 0.88 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox3": {
@@ -769,10 +734,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.68, 115.1, -17.68, 115.62, 17.57, 115.62, 17.57, 115.25, 0.69, 0.52, -0.8, 0.52 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox4": {
@@ -781,10 +743,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.67, 115.53, -17.67, 116.05, 17.58, 116.05, 17.58, 115.68, 0.69, 0.95, -0.8, 0.95 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox5": {
@@ -793,10 +752,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.5, 115.57, -17.5, 116.08, 17.75, 116.08, 17.75, 115.72, 0.86, 0.98, -0.63, 0.98 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox6": {
@@ -805,10 +761,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.61, 115.59, -17.61, 116.11, 17.64, 116.11, 17.64, 115.75, 0.76, 1.01, -0.74, 1.01 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox7": {
@@ -817,10 +770,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.48, 115.57, -17.48, 116.08, 17.77, 116.08, 17.77, 115.72, 0.88, 0.98, -0.61, 0.98 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-rayShineLootbox8": {
@@ -829,10 +779,7 @@
 					"uvs": [ 0, 0.02421, 0, 0, 1, 0, 1, 0.01709, 0.53039, 1, 0.4687, 1 ],
 					"triangles": [ 3, 1, 2, 0, 1, 3, 4, 0, 3, 5, 0, 4 ],
 					"vertices": [ -17.33, 115.53, -17.33, 116.05, 17.92, 116.05, 17.92, 115.68, 1.03, 0.94, -0.46, 0.94 ],
-					"hull": 6,
-					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10 ],
-					"width": 35,
-					"height": 22
+					"hull": 6
 				}
 			},
 			"Lootbox-shadowLootbox": {
@@ -844,10 +791,7 @@
 					"uvs": [ 1, 0.08937, 1, 0.21933, 1, 0.34208, 1, 0.46126, 1, 0.56054, 1, 0.65801, 1, 0.77895, 1, 0.89267, 1, 0.94682, 1, 1, 0.59642, 1, 0.28956, 1, 0, 1, 0, 0.90286, 0.02298, 0.82401, 0.10369, 0.78289, 1.0E-5, 0.69175, 0, 0.61631, 0, 0.5712, 0, 0.51285, 0.25655, 0.47345, 0, 0.33924, 1.0E-5, 0.2863, 1.0E-5, 0.25135, 1.0E-5, 0.21069, 0, 0.11036, 0, 0, 1, 0, 0.241, 0.08376, 0.45081, 0.23692, 0.30788, 0.37617, 0.49408, 0.58435, 0.30721, 0.70121, 0.57187, 0.89629, 0.10021, 0.93648 ],
 					"triangles": [ 28, 26, 27, 28, 27, 0, 25, 26, 28, 24, 25, 28, 24, 28, 0, 29, 24, 0, 1, 29, 0, 23, 24, 29, 29, 1, 2, 22, 23, 29, 2, 22, 29, 30, 22, 2, 21, 22, 30, 30, 2, 3, 20, 21, 30, 4, 20, 30, 4, 30, 3, 31, 18, 19, 31, 20, 4, 31, 19, 20, 18, 32, 17, 31, 4, 5, 32, 16, 17, 32, 18, 6, 18, 31, 6, 6, 31, 5, 16, 33, 15, 33, 16, 8, 6, 7, 32, 8, 16, 32, 14, 15, 33, 34, 13, 14, 14, 10, 34, 8, 32, 7, 12, 13, 34, 10, 11, 34, 12, 34, 11, 9, 10, 33, 33, 10, 14, 9, 33, 8 ],
 					"vertices": [ 1, 87, -38.19, 12.45, 1, 1, 81, 2.28, -7.41, 1, 1, 87, -29.02, 15.94, 1, 1, 82, 0.47, -4.82, 1, 1, 87, -7.02, 15.18, 1, 1, 83, 0.09, -5.65, 1, 1, 87, 7.39, 15.94, 1, 1, 84, -2.53, -5.31, 1, 1, 87, 27.35, 15.79, 1, 1, 85, -2.4, -6.86, 1, 1, 87, 45.73, 18.68, 1, 1, 86, -4.46, -3.02, 1, 1, 87, 46.34, -5.78, 1, 1, 87, 36.99, -5.78, 1, 1, 87, 28.6, -5.78, 1, 1, 87, 21.76, -5.88, 1, 1, 87, 16.67, -5.78, 1, 1, 87, 9.42, -5.78, 1, 1, 87, 5.07, -5.78, 1, 1, 87, -0.54, -5.78, 1, 1, 87, -6, -5.78, 1, 1, 87, -17.25, -5.78, 1, 1, 87, -22.34, -5.78, 1, 1, 87, -25.7, -5.78, 1, 1, 87, -29.61, -5.78, 1, 1, 87, -39.27, -5.78, 1, 1, 87, -49.89, -5.78, 1, 1, 80, 3.54, -7.57, 1, 1, 87, -47.94, 6.33, 1, 1, 87, -34.13, 14.41, 1, 1, 87, -20.32, 15.46, 1, 1, 87, 0.37, 15.62, 1, 1, 87, 18.87, 15.85, 1, 1, 87, 36.9, 15.35, 1, 1, 87, 52.36, 11.31, 1 ],
-					"hull": 28,
-					"edges": [ 0, 54, 0, 2, 2, 4, 18, 20, 20, 22, 22, 24, 12, 14, 10, 12, 8, 10, 4, 6, 6, 8, 14, 16, 16, 18, 52, 54, 50, 52, 24, 26, 46, 48, 48, 50, 0, 48, 42, 44, 44, 46, 4, 44, 38, 40, 40, 42, 8, 40, 34, 36, 36, 38, 12, 36, 30, 32, 32, 34, 16, 32, 26, 28, 28, 30, 20, 28, 50, 56, 56, 54, 52, 56, 56, 0, 2, 58, 58, 46, 0, 58, 58, 4, 6, 60, 60, 42, 4, 60, 60, 8, 10, 62, 62, 38, 8, 62, 62, 12, 14, 64, 64, 34, 12, 64, 64, 16, 18, 66, 66, 30, 16, 66, 66, 20, 22, 68, 68, 26, 20, 68, 68, 24 ],
-					"width": 11,
-					"height": 38
+					"hull": 28
 				}
 			},
 			"Lootbox-Unique-White2LightningLootboxUnique": {
@@ -856,10 +800,7 @@
 					"uvs": [ 1, 0.11579, 1, 0.11725, 1, 0.24329, 1, 0.37985, 1, 0.50065, 1, 0.62631, 1, 0.62932, 1, 0.75012, 1, 0.88142, 1, 0.88657, 1, 1, 0, 1, 0, 0.88667, 0, 0.758, 0, 0.75599, 0, 0.6372, 0, 0.50327, 0, 0.38247, 0, 0.24855, 0, 0.24694, 0, 0.1225, 0, 0, 1, 0, 0.90102, 0.24366, 0.89948, 0.24382, 0.02808, 0.24684, 0.02778, 0.2484, 0.93669, 0.627, 0.93228, 0.62985, 0.05874, 0.63674, 0.05908, 0.63655, 0.96118, 0.75035, 0.96084, 0.75043, 0.06015, 0.75564, 0.05724, 0.75754, 0.94288, 0.88172, 0.94434, 0.88657, 0.08606, 0.88622, 0.08633, 0.88666 ],
 					"triangles": [ 21, 22, 0, 11, 38, 10, 38, 36, 10, 36, 9, 10, 11, 12, 38, 12, 37, 38, 12, 34, 37, 38, 35, 36, 38, 37, 35, 9, 36, 8, 36, 35, 8, 37, 34, 35, 35, 32, 8, 12, 13, 34, 35, 34, 32, 32, 7, 8, 13, 14, 34, 34, 33, 32, 34, 14, 33, 14, 15, 33, 32, 33, 31, 32, 31, 7, 31, 33, 28, 7, 31, 6, 15, 29, 33, 33, 29, 28, 31, 28, 6, 29, 15, 30, 29, 30, 28, 30, 15, 16, 28, 30, 27, 28, 27, 6, 27, 30, 16, 27, 5, 6, 5, 27, 4, 27, 16, 4, 16, 17, 4, 17, 3, 4, 17, 24, 3, 17, 26, 24, 17, 18, 26, 24, 2, 3, 18, 19, 26, 26, 25, 24, 26, 19, 25, 19, 20, 25, 23, 24, 25, 24, 23, 2, 2, 23, 1, 25, 20, 23, 20, 1, 23, 1, 20, 0, 20, 21, 0 ],
 					"vertices": [ 1, 89, -17.37, 2.97, 1, 1, 89, -17.35, 2.26, 1, 1, 90, 31.85, -4.24, 1, 2, 90, 95.03, -33.63, 0.5, 91, -110.51, 72.98, 0.5, 2, 90, 106.63, -66.13, 0.4, 91, -98.9, 40.48, 0.6, 1, 91, -14.13, -0.09, 1, 1, 91, -14.13, -0.99, 1, 1, 92, 42.15, -4.32, 1, 1, 93, -17.45, -0.19, 1, 1, 93, -17.47, -0.9, 1, 1, 94, 7.27, 3.18, 1, 1, 94, 6.53, 3.18, 1, 1, 93, -33.39, -1.41, 1, 1, 92, 16.76, -0.46, 1, 1, 92, 16.8, 0.44, 1, 1, 91, -35.19, 0.62, 1, 2, 90, 95.38, -64.72, 0.5, 91, -110.15, 41.88, 0.5, 2, 90, 89.11, -38.6, 0.6, 91, -116.43, 68.01, 0.4, 1, 90, 13.11, -0.04, 1, 1, 90, 13.15, 0.66, 1, 1, 89, -33.68, -0.13, 1, 1, 88, -0.82, -4.44, 1, 1, 88, 5.07, -4.44, 1, 1, 90, 30, -3.75, 1, 1, 90, 29.97, -3.82, 1, 1, 90, 13.68, 0.52, 1, 1, 90, 13.64, -0.16, 1, 1, 91, -15.46, -0.05, 1, 1, 91, -15.56, -0.88, 1, 1, 91, -33.96, 0.52, 1, 1, 91, -33.95, 0.58, 1, 1, 92, 41.17, -4.14, 1, 1, 92, 41.15, -4.17, 1, 1, 92, 18.32, 0.15, 1, 1, 92, 18.22, -0.68, 1, 1, 93, -18.36, -0.26, 1, 1, 93, -18.36, -0.93, 1, 1, 93, -32.02, -1.3, 1, 1, 93, -32.01, -1.37, 1 ],
-					"hull": 23,
-					"edges": [ 20, 22, 42, 44, 32, 8, 22, 24, 24, 26, 14, 16, 40, 42, 4, 2, 40, 2, 32, 34, 34, 36, 4, 6, 6, 8, 34, 6, 30, 32, 12, 14, 26, 28, 28, 30, 16, 18, 18, 20, 8, 10, 10, 12, 36, 38, 38, 40, 2, 0, 0, 44, 40, 0, 4, 46, 4, 48, 38, 50, 50, 46, 36, 52, 52, 48, 10, 54, 12, 56, 30, 58, 58, 56, 30, 60, 60, 54, 14, 62, 14, 64, 28, 66, 66, 62, 26, 68, 68, 64, 16, 70, 18, 72, 24, 74, 74, 70, 24, 76, 76, 72 ],
-					"width": 11,
-					"height": 38
+					"hull": 23
 				}
 			},
 			"L_halfFx1LightningLootboxEpic": {
@@ -868,10 +809,7 @@
 					"uvs": [ 1.0E-5, 0.22402, 0.22367, 0.1991, 0.7128, 0.61985, 0.92096, 0.08686, 1, 0, 1, 0.6167, 1, 1, 0.69784, 1, 0.22411, 0.99999, 1.0E-5, 0.36438, 0.47769, 0.73745 ],
 					"triangles": [ 3, 4, 5, 7, 2, 6, 10, 1, 2, 7, 10, 2, 2, 3, 5, 2, 5, 6, 8, 9, 10, 8, 10, 7, 10, 9, 0, 10, 0, 1 ],
 					"vertices": [ 1, 63, 0.79, -0.71, 1, 1, 63, 9.18, -0.02, 1, 1, 66, -11.01, 7.76, 1, 1, 64, -2.91, -3.25, 1, 1, 64, 0.05, -0.82, 1, 1, 66, -0.24, 7.84, 1, 1, 66, -0.24, -2.89, 1, 1, 66, -11.57, -2.89, 1, 1, 66, -29.33, -2.89, 1, 1, 63, 0.79, -4.64, 1, 1, 66, -19.83, 4.47, 1 ],
-					"hull": 10,
-					"edges": [ 0, 2, 2, 4, 4, 6, 6, 8, 16, 18, 0, 18, 12, 14, 14, 16, 8, 10, 10, 12, 4, 10, 0, 20, 20, 14, 4, 20, 20, 16 ],
-					"width": 19,
-					"height": 14
+					"hull": 10
 				}
 			},
 			"L_halfFx1LightningLootboxNormal": {
@@ -886,10 +824,7 @@
 					"uvs": [ 1, 0.07721, 1, 0.52222, 1, 0.91977, 1, 1, 0.918, 1, 0.7369, 1, 0.50168, 1, 0.24564, 1, 0.102, 1, 0, 1, 0, 0.92225, 0, 0.52222, 0, 0.06978, 0, 0, 0.11033, 0, 0.25188, 0, 0.50584, 0, 0.73898, 0, 0.92216, 0, 1, 0, 0.92008, 0.52222, 0.73898, 0.52222, 0.2498, 0.52222, 0.10825, 0.52222, 0.50376, 0.52222, 0.11004, 0.07219, 0.25158, 0.07482, 0.50554, 0.0747, 0.73898, 0.07473, 0.92187, 0.07464, 0.10302, 0.92189, 0.24629, 0.92467, 0.50202, 0.91979, 0.73725, 0.9195, 0.91835, 0.91977 ],
 					"triangles": [ 24, 26, 27, 26, 23, 25, 11, 12, 25, 26, 25, 15, 26, 15, 27, 15, 25, 14, 27, 15, 16, 25, 12, 14, 12, 13, 14, 7, 31, 6, 6, 31, 32, 8, 30, 7, 7, 30, 31, 30, 8, 10, 8, 9, 10, 30, 23, 31, 31, 22, 32, 10, 11, 30, 31, 23, 22, 30, 11, 23, 32, 22, 24, 22, 26, 24, 22, 23, 26, 23, 11, 25, 4, 34, 3, 34, 2, 3, 5, 33, 4, 4, 33, 34, 6, 32, 5, 5, 32, 33, 32, 24, 33, 33, 21, 34, 34, 20, 2, 34, 21, 20, 20, 1, 2, 33, 24, 21, 20, 0, 1, 20, 21, 28, 21, 24, 27, 20, 29, 0, 29, 20, 28, 21, 27, 28, 0, 29, 19, 29, 18, 19, 27, 16, 28, 16, 17, 28, 28, 17, 29, 29, 17, 18 ],
 					"vertices": [ 1, 113, 1.53, 0.19, 1, 1, 115, 2.19, -0.14, 1, 1, 117, 4.26, 1.83, 1, 1, 117, 3.82, -0.44, 1, 1, 117, 0.57, -0.44, 1, 1, 117, -6.58, -0.44, 1, 4, 115, -50.63, -182.35, 6.0E-5, 117, -19.15, -0.44, 0.5, 114, 49.65, -182.35, 6.0E-5, 116, 15.26, -0.44, 0.49989, 1, 116, 2.65, -0.44, 1, 1, 116, -3.02, -0.44, 1, 1, 116, -7.05, -0.44, 1, 1, 116, -7.5, 1.76, 1, 1, 114, -3.3, -0.14, 1, 3, 115, -90.59, 168.32, 5.0E-5, 114, 9.69, 168.32, 1.0E-4, 112, -4.3, 0.4, 0.99985, 2, 113, -78.35, 2.37, 2.0E-5, 112, -4.3, 2.37, 0.99998, 2, 113, -73.99, 2.37, 1.8E-4, 112, 0.06, 2.37, 0.99982, 4, 113, -68.39, 2.37, 0.1, 115, -80.64, 170.29, 1.0E-4, 114, 19.65, 170.29, 2.5E-4, 112, 5.65, 2.37, 0.89965, 4, 113, -38.22, 2.37, 0.49479, 115, -50.47, 170.29, 0.00269, 114, 49.82, 170.29, 0.00252, 112, 35.83, 2.37, 0.5, 4, 113, -8.78, 2.37, 0.94695, 115, -21.02, 170.29, 4.3E-4, 114, 79.26, 170.29, 1.0E-4, 112, 65.26, 2.37, 0.05252, 2, 113, -1.54, 2.37, 0.99761, 112, 72.5, 2.37, 0.00239, 1, 113, 1.53, 2.37, 1, 1, 115, -0.96, -0.14, 1, 1, 115, -8.12, -0.14, 1, 1, 114, 6.57, -0.14, 1, 6, 113, -87.06, -168.06, 1.3E-4, 115, -99.31, -0.14, 0.00229, 117, -67.82, 181.76, 1.8E-4, 114, 0.98, -0.14, 0.99693, 116, -33.42, 181.76, 2.3E-4, 112, -13.02, -168.06, 2.3E-4, 6, 113, -38.3, -168.06, 0.01046, 115, -50.55, -0.14, 0.46025, 117, -19.06, 181.76, 0.00919, 114, 49.74, -0.14, 0.5, 116, 15.34, 181.76, 0.00936, 112, 35.74, -168.06, 0.01075, 2, 113, -74, 0.33, 1.8E-4, 112, 0.05, 0.33, 0.99982, 4, 113, -68.41, 0.26, 0.03106, 115, -80.65, 168.17, 2.2E-4, 114, 19.63, 168.17, 4.9E-4, 112, 5.64, 0.26, 0.96824, 4, 113, -38.23, 0.26, 0.49417, 115, -50.47, 168.18, 0.003, 114, 49.81, 168.18, 0.00283, 112, 35.81, 0.26, 0.5, 4, 113, -8.78, 0.26, 0.94535, 115, -21.02, 168.18, 6.7E-4, 114, 79.26, 168.18, 2.3E-4, 112, 65.26, 0.26, 0.05375, 4, 113, -1.56, 0.26, 0.99665, 115, -13.8, 168.18, 7.0E-5, 114, 86.48, 168.18, 3.0E-5, 112, 72.49, 0.26, 0.00325, 4, 115, -69.31, -180.14, 6.3E-4, 117, -37.83, 1.77, 0.00109, 114, 30.97, -180.14, 7.7E-4, 116, -3.43, 1.77, 0.99751, 1, 116, 2.23, 1.69, 1, 4, 115, -51.06, -180.08, 3.5E-4, 117, -19.58, 1.83, 0.5, 114, 49.22, -180.08, 3.5E-4, 116, 14.82, 1.83, 0.4993, 1, 117, -6.11, 1.84, 1, 1, 117, 1.04, 1.83, 1 ],
-					"hull": 20,
-					"edges": [ 36, 38, 2, 40, 6, 8, 34, 36, 42, 40, 8, 10, 26, 28, 28, 30, 22, 46, 46, 44, 14, 16, 16, 18, 30, 32, 32, 34, 42, 48, 48, 44, 10, 12, 12, 14, 22, 24, 24, 26, 28, 50, 50, 46, 24, 50, 30, 52, 52, 44, 50, 52, 32, 54, 54, 48, 52, 54, 34, 56, 56, 42, 54, 56, 36, 58, 58, 40, 56, 58, 2, 0, 0, 38, 58, 0, 18, 20, 20, 22, 16, 60, 60, 46, 20, 60, 14, 62, 62, 44, 60, 62, 12, 64, 64, 48, 62, 64, 10, 66, 66, 42, 64, 66, 8, 68, 68, 40, 66, 68, 2, 4, 4, 6, 68, 4 ],
-					"width": 40,
-					"height": 28
+					"hull": 20
 				}
 			},
 			"Red2LightningLootboxUnique": {
@@ -898,10 +833,7 @@
 					"uvs": [ 1, 0.11579, 1, 0.11725, 1, 0.24329, 1, 0.37985, 1, 0.50065, 1, 0.62631, 1, 0.62932, 1, 0.75012, 1, 0.88142, 1, 0.88657, 1, 1, 0, 1, 0, 0.88667, 0, 0.758, 0, 0.75599, 0, 0.6372, 0, 0.50327, 0, 0.38247, 0, 0.24855, 0, 0.24694, 0, 0.1225, 0, 0, 1, 0, 0.90102, 0.24366, 0.89948, 0.24382, 0.02808, 0.24684, 0.02778, 0.2484, 0.93669, 0.627, 0.93228, 0.62985, 0.05874, 0.63674, 0.05908, 0.63655, 0.96118, 0.75035, 0.96084, 0.75043, 0.06015, 0.75564, 0.05724, 0.75754, 0.94288, 0.88172, 0.94434, 0.88657, 0.08606, 0.88622, 0.08633, 0.88666 ],
 					"triangles": [ 21, 22, 0, 11, 38, 10, 12, 34, 37, 35, 32, 8, 36, 35, 8, 38, 35, 36, 36, 9, 10, 9, 36, 8, 37, 34, 35, 38, 37, 35, 12, 37, 38, 38, 36, 10, 11, 12, 38, 14, 15, 33, 13, 14, 34, 7, 31, 6, 32, 31, 7, 32, 33, 31, 32, 7, 8, 31, 33, 28, 34, 14, 33, 34, 33, 32, 35, 34, 32, 12, 13, 34, 27, 5, 6, 31, 28, 6, 15, 29, 33, 27, 16, 4, 27, 30, 16, 30, 15, 16, 29, 30, 28, 29, 15, 30, 5, 27, 4, 28, 27, 6, 28, 30, 27, 33, 29, 28, 16, 17, 4, 17, 3, 4, 2, 23, 1, 24, 23, 2, 23, 24, 25, 24, 2, 3, 25, 20, 23, 26, 19, 25, 26, 25, 24, 17, 26, 24, 18, 19, 26, 17, 18, 26, 19, 20, 25, 17, 24, 3, 1, 20, 0, 20, 21, 0, 20, 1, 23 ],
 					"vertices": [ 1, 105, -9.79, 6.8, 1, 1, 105, -9.77, -0.4, 1, 1, 106, 41.35, -4.82, 1, 2, 106, 99.28, -31.12, 0.5, 107, -106.26, 75.49, 0.5, 2, 106, 111.26, -64.71, 0.4, 107, -94.28, 41.9, 0.6, 1, 107, -5.41, 2.13, 1, 1, 107, -5.22, -3.32, 1, 1, 108, 64.94, -3.62, 1, 1, 109, -10.82, 3.83, 1, 1, 109, -10.8, -1.76, 1, 1, 110, 9.41, 3.18, 1, 1, 110, 4.62, 3.18, 1, 1, 109, -47.33, -2.39, 1, 1, 108, 12.15, -2.52, 1, 1, 108, 12.18, 4.32, 1, 1, 107, -48.49, 3.55, 1, 2, 106, 90.89, -65.84, 0.5, 107, -114.65, 40.77, 0.5, 2, 106, 85.38, -41.71, 0.6, 107, -120.16, 64.9, 0.4, 1, 106, 6.04, -2.18, 1, 1, 106, 6.55, 4.95, 1, 1, 105, -42.99, 1.59, 1, 1, 104, -4.78, -4.44, 1, 1, 104, 8.81, -4.44, 1, 1, 106, 30.21, -3.04, 1, 1, 106, 30.18, -3.73, 1, 1, 106, 13.47, 1.99, 1, 1, 106, 12.18, -2.08, 1, 1, 107, -15.46, -0.05, 1, 1, 107, -15.56, -0.88, 1, 1, 107, -33.96, 0.52, 1, 1, 107, -33.95, 0.58, 1, 1, 108, 41.38, -3.34, 1, 1, 108, 41.42, -3.96, 1, 1, 108, 18.56, 1.49, 1, 1, 108, 18.06, -1.7, 1, 1, 109, -18.26, 1.55, 1, 1, 109, -18.51, -1.74, 1, 1, 109, -34.31, -0.99, 1, 1, 109, -34.14, -1.62, 1 ],
-					"hull": 23,
-					"edges": [ 20, 22, 42, 44, 32, 8, 22, 24, 24, 26, 14, 16, 40, 42, 4, 2, 40, 2, 32, 34, 34, 36, 4, 6, 6, 8, 34, 6, 30, 32, 12, 14, 26, 28, 28, 30, 16, 18, 18, 20, 8, 10, 10, 12, 36, 38, 38, 40, 2, 0, 0, 44, 40, 0, 4, 46, 4, 48, 38, 50, 50, 46, 36, 52, 52, 48, 10, 54, 12, 56, 30, 58, 58, 56, 30, 60, 60, 54, 14, 62, 14, 64, 28, 66, 66, 62, 26, 68, 68, 64, 16, 70, 18, 72, 24, 74, 74, 70, 24, 76, 76, 72 ],
-					"width": 11,
-					"height": 38
+					"hull": 23
 				}
 			},
 			"RedStar1": {
@@ -919,10 +851,7 @@
 					"uvs": [ 1.0E-5, 0.22402, 0.22367, 0.1991, 0.7128, 0.61985, 0.92096, 0.08686, 1, 0, 1, 0.6167, 1, 1, 0.69784, 1, 0.22411, 0.99999, 1.0E-5, 0.36438, 0.47769, 0.73745 ],
 					"triangles": [ 3, 4, 5, 7, 2, 6, 2, 5, 6, 8, 10, 7, 7, 10, 2, 8, 9, 10, 10, 1, 2, 2, 3, 5, 10, 9, 0, 10, 0, 1 ],
 					"vertices": [ 1, 65, 3.31, 1.46, 1, 1, 65, -5.07, 2.15, 1, 1, 66, 10.19, 7.76, 1, 1, 64, 2.67, -3.25, 1, 1, 64, -0.29, -0.82, 1, 1, 66, -0.58, 7.84, 1, 1, 66, -0.58, -2.89, 1, 1, 66, 10.75, -2.89, 1, 1, 66, 28.52, -2.89, 1, 1, 65, 3.31, -2.47, 1, 1, 66, 19.01, 4.47, 1 ],
-					"hull": 10,
-					"edges": [ 0, 2, 2, 4, 4, 6, 6, 8, 16, 18, 0, 18, 12, 14, 14, 16, 8, 10, 10, 12, 4, 10, 0, 20, 20, 14, 4, 20, 20, 16 ],
-					"width": 19,
-					"height": 14
+					"hull": 10
 				}
 			},
 			"R_halfFx1LightningLootboxNormal": {
@@ -988,10 +917,7 @@
 					"uvs": [ 0.46148, 0.02921, 0.41754, 0.08916, 0.09819, 0.14681, 0.02633, 0.3775, 0.31913, 0.70962, 0.4462, 0.88946, 0.45349, 0.97011, 0.91658, 0.9721, 0.92754, 0.89128, 0.93603, 0.64658, 0.59855, 0.46439, 0.7849, 0.24551, 0.89916, 0.14557, 0.91785, 0.02921 ],
 					"triangles": [ 5, 4, 9, 8, 5, 9, 7, 6, 5, 8, 7, 5, 3, 2, 11, 10, 3, 11, 4, 3, 10, 4, 10, 9, 12, 0, 13, 1, 0, 12, 11, 1, 12, 2, 1, 11 ],
 					"vertices": [ 1, 281, -14.18, 5.69, 1, 1, 281, -17.12, -2.37, 1, 2, 281, -38.52, -10.12, 0.5, 282, -17.33, 41.22, 0.5, 1, 282, -22.15, 10.19, 1, 2, 282, -2.53, -34.47, 0.5, 283, -23.49, 29.54, 0.5, 1, 283, -14.98, 5.35, 1, 2, 282, 6.47, -69.51, 0.00125, 283, -14.49, -5.5, 0.99875, 1, 283, 16.53, -5.76, 1, 1, 283, 17.27, 5.11, 1, 2, 282, 38.81, -26, 0.5, 283, 17.84, 38.02, 0.5, 1, 282, 16.19, -1.49, 1, 2, 281, 7.49, -23.4, 0.5, 282, 28.68, 27.95, 0.5, 1, 281, 15.15, -9.96, 1, 1, 281, 16.4, 5.69, 1 ],
-					"hull": 14,
-					"edges": [ 0, 2, 2, 4, 4, 6, 6, 8, 12, 14, 20, 22, 22, 24, 24, 26, 0, 26, 2, 24, 4, 22, 20, 6, 8, 18, 8, 10, 10, 12, 14, 16, 16, 18, 10, 16, 18, 20 ],
-					"width": 67,
-					"height": 135
+					"hull": 14
 				}
 			},
 			"VioletLightningLootboxEpic_2": {
@@ -1000,10 +926,7 @@
 					"uvs": [ 0.46148, 0.02921, 0.41754, 0.08916, 0.09819, 0.14681, 0.02633, 0.3775, 0.31913, 0.70962, 0.4462, 0.88946, 0.45349, 0.97011, 0.91658, 0.9721, 0.92754, 0.89128, 0.93603, 0.64658, 0.59855, 0.46439, 0.7849, 0.24551, 0.89916, 0.14557, 0.91785, 0.02921 ],
 					"triangles": [ 8, 5, 9, 7, 6, 5, 8, 7, 5, 5, 4, 9, 3, 2, 11, 10, 3, 11, 4, 3, 10, 4, 10, 9, 12, 0, 13, 1, 0, 12, 11, 1, 12, 2, 1, 11 ],
 					"vertices": [ 1, 283, -13.96, 6.2, 1, 1, 283, -16.9, -1.87, 1, 2, 283, -38.3, -9.62, 0.5, 284, -17.33, 41.3, 0.5, 1, 284, -22.15, 10.27, 1, 2, 284, -2.53, -34.4, 0.5, 285, -23.72, 29.54, 0.5, 1, 285, -15.2, 5.35, 1, 1, 285, -14.72, -5.49, 1, 1, 285, 16.31, -5.76, 1, 1, 285, 17.05, 5.11, 1, 2, 284, 38.81, -25.92, 0.5, 285, 17.61, 38.02, 0.5, 1, 284, 16.19, -1.41, 1, 2, 283, 7.71, -22.9, 0.5, 284, 28.68, 28.02, 0.5, 1, 283, 15.37, -9.45, 1, 1, 283, 16.62, 6.2, 1 ],
-					"hull": 14,
-					"edges": [ 0, 2, 2, 4, 4, 6, 6, 8, 12, 14, 20, 22, 22, 24, 24, 26, 0, 26, 2, 24, 4, 22, 20, 6, 8, 18, 8, 10, 10, 12, 14, 16, 16, 18, 10, 16, 18, 20 ],
-					"width": 67,
-					"height": 135
+					"hull": 14
 				}
 			},
 			"VioletLightningLootboxEpic_3": {
@@ -1012,10 +935,7 @@
 					"uvs": [ 0.46148, 0.02921, 0.41754, 0.08916, 0.09819, 0.14681, 0.02633, 0.3775, 0.31913, 0.70962, 0.4462, 0.88946, 0.46005, 0.94401, 0.92174, 0.94509, 0.92754, 0.89128, 0.93603, 0.64658, 0.59855, 0.46439, 0.7849, 0.24551, 0.89916, 0.14557, 0.91785, 0.02921 ],
 					"triangles": [ 7, 6, 8, 6, 5, 8, 8, 5, 9, 5, 4, 9, 4, 10, 9, 4, 3, 10, 10, 3, 11, 3, 2, 11, 2, 1, 11, 11, 1, 12, 1, 0, 12, 12, 0, 13 ],
 					"vertices": [ 1, 285, -14.18, 6.64, 1, 1, 285, -17.12, -1.42, 1, 2, 285, -38.52, -9.18, 0.5, 286, -7.16, 47.53, 0.5, 1, 286, -19.32, 2.17, 1, 2, 286, -3.71, -30.43, 0.5, 287, -15.79, 31.63, 0.5, 1, 287, -27.29, 14.96, 1, 1, 287, -23.33, -0.16, 1, 1, 287, 28.16, 0.01, 1, 1, 287, 27.9, 11.72, 1, 2, 286, 37.44, -20.27, 0.5, 287, 25.35, 41.78, 0.5, 1, 286, 14.98, 0.95, 1, 2, 285, 7.49, -22.45, 0.5, 286, 38.85, 34.25, 0.5, 1, 285, 15.15, -9.01, 1, 1, 285, 16.4, 6.64, 1 ],
-					"hull": 14,
-					"edges": [ 0, 2, 2, 4, 4, 6, 6, 8, 12, 14, 20, 22, 22, 24, 24, 26, 0, 26, 2, 24, 4, 22, 20, 6, 8, 18, 8, 10, 10, 12, 14, 16, 16, 18, 10, 16, 18, 20 ],
-					"width": 67,
-					"height": 135
+					"hull": 14
 				}
 			},
 			"White1LightningLootboxLegendary": {
@@ -1024,10 +944,7 @@
 					"uvs": [ 1, 0.16623, 1, 0.85969, 1, 1, 0, 1, 0, 0.86578, 0, 0.16927, 0, 0, 1, 0 ],
 					"triangles": [ 6, 7, 0, 5, 6, 0, 5, 0, 1, 4, 5, 1, 2, 3, 4, 2, 4, 1 ],
 					"vertices": [ 23.5, 337.64, 23.5, 6.36, 23.5, -0.23, -23.5, -0.23, -23.5, 6.07, -23.5, 337.5, -23.5, 345.46, 23.5, 345.46 ],
-					"hull": 8,
-					"edges": [ 4, 6, 12, 14, 10, 12, 0, 14, 10, 0, 6, 8, 8, 10, 0, 2, 2, 4, 8, 2 ],
-					"width": 47,
-					"height": 47
+					"hull": 8
 				}
 			},
 			"White1LightningLootboxUnique": {
@@ -1036,10 +953,7 @@
 					"uvs": [ 1, 1, 0.88783, 0.97147, 0.75882, 1, 0.66005, 0.99909, 0.56469, 1, 0.52136, 1, 0.47849, 1, 0.38674, 1, 0.29014, 1, 0.12272, 1, 0, 1, 0, 0, 0.11568, 0, 0.29468, 0, 0.46384, 0, 0.68713, 0, 0.84276, 0, 1, 0 ],
 					"triangles": [ 14, 5, 6, 14, 6, 7, 3, 4, 14, 14, 4, 5, 8, 9, 13, 9, 10, 12, 7, 8, 13, 1, 16, 17, 15, 1, 3, 15, 16, 1, 15, 3, 14, 10, 11, 12, 12, 13, 9, 13, 14, 7, 0, 1, 17, 2, 3, 1 ],
 					"vertices": [ 1, 98, 1.33, 20.17, 1, 2, 98, -9.33, 183.48, 0.5, 99, 17.65, -128.44, 0.5, 1, 98, -9.68, -4.57, 1, 3, 98, -21.83, 130.87, 0.34258, 99, 5.15, -181.05, 0.3282, 96, -3.37, 167.79, 0.32922, 1, 96, -5.02, -2.71, 1, 2, 96, -9.7, -2.71, 0.5, 95, 5.91, -2.71, 0.5, 1, 95, 1.28, -2.71, 1, 3, 99, -7.34, -181.14, 0.32997, 95, -0.24, 167.7, 0.34943, 97, 20.58, 130.78, 0.3206, 1, 97, 7.68, -4.57, 1, 2, 99, -20.05, -129.29, 0.5, 97, 7.88, 182.63, 0.5, 1, 97, -3.16, 19.17, 1, 1, 99, -26.88, 1.65, 1, 1, 99, -20.72, 1.65, 1, 1, 99, -7.67, 1.65, 1, 1, 99, -1.56, 1.65, 1, 1, 99, 6.07, 1.65, 1, 1, 99, 18.76, 1.65, 1, 1, 99, 24.35, 1.65, 1 ],
-					"hull": 18,
-					"edges": [ 20, 22, 0, 34, 22, 24, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 18, 20, 16, 18, 4, 6, 0, 2, 2, 4, 6, 8, 12, 14, 14, 16, 24, 18, 32, 2, 26, 14, 30, 6, 8, 10, 10, 12, 10, 28 ],
-					"width": 11,
-					"height": 38
+					"hull": 18
 				}
 			},
 			"White2LightningLootboxLegendary_0": {
@@ -1048,10 +962,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.76768, 0.83239, 0.82358, 1, 1, 0.99999, 0.94688, 0.6595, 0.25101, 0.23476, 0.21017, 0.02243 ],
 					"triangles": [ 2, 6, 5, 3, 2, 5, 4, 3, 5, 1, 0, 7, 1, 7, 6, 1, 6, 2 ],
 					"vertices": [ 1, 273, 15.8, 15.7, 1, 2, 273, 12.13, -18.31, 0.99837, 272, 128.45, 68.76, 0.00163, 1, 272, 21.09, 17.52, 1, 1, 272, 12.98, -0.08, 1, 1, 272, -12.6, -0.08, 1, 1, 272, -4.89, 35.67, 1, 1, 273, -20.31, -6.79, 1, 1, 273, -14.38, 15.5, 1 ],
-					"hull": 8,
-					"edges": [ 4, 6, 6, 8, 0, 14, 0, 2, 12, 14, 10, 12, 2, 4, 8, 10, 10, 4, 2, 12 ],
-					"width": 145,
-					"height": 105
+					"hull": 8
 				}
 			},
 			"White2LightningLootboxLegendary_1": {
@@ -1060,10 +971,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.76768, 0.83239, 0.82358, 1, 1, 0.99999, 0.94688, 0.6595, 0.25101, 0.23476, 0.21017, 0.02243 ],
 					"triangles": [ 4, 3, 5, 3, 2, 5, 2, 6, 5, 1, 6, 2, 1, 7, 6, 1, 0, 7 ],
 					"vertices": [ 1, 272, -14.04, 12.5, 1, 1, 272, -10.37, -21.51, 1, 1, 271, -19.76, 17.26, 1, 1, 271, -11.66, -0.34, 1, 1, 271, 13.92, -0.34, 1, 1, 271, 6.22, 35.41, 1, 1, 272, 22.07, -10, 1, 1, 272, 16.15, 12.3, 1 ],
-					"hull": 8,
-					"edges": [ 4, 6, 6, 8, 0, 14, 0, 2, 12, 14, 10, 12, 2, 4, 8, 10, 10, 4, 2, 12 ],
-					"width": 145,
-					"height": 105
+					"hull": 8
 				}
 			},
 			"White2LightningLootboxLegendary_2": {
@@ -1072,10 +980,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.76768, 0.83239, 0.82358, 1, 1, 0.99999, 0.94688, 0.6595, 0.25101, 0.23476, 0.21017, 0.02243 ],
 					"triangles": [ 3, 2, 5, 2, 6, 5, 4, 3, 5, 1, 6, 2, 1, 7, 6, 1, 0, 7 ],
 					"vertices": [ 1, 271, 15.36, 11.44, 1, 1, 271, 11.7, -22.57, 1, 1, 270, 20.87, 17.07, 1, 1, 270, 12.77, -0.53, 1, 1, 270, -12.81, -0.53, 1, 1, 270, -5.11, 35.22, 1, 1, 271, -20.74, -11.06, 1, 1, 271, -14.82, 11.23, 1 ],
-					"hull": 8,
-					"edges": [ 4, 6, 6, 8, 0, 14, 0, 2, 12, 14, 10, 12, 2, 4, 8, 10, 10, 4, 2, 12 ],
-					"width": 145,
-					"height": 105
+					"hull": 8
 				}
 			},
 			"White2LightningLootboxLegendary_3": {
@@ -1084,10 +989,7 @@
 					"uvs": [ 0.00202, 0.02051, 0.02729, 0.3444, 0.15185, 0.42649, 0.35468, 0.56017, 0.5258, 0.67296, 0.72355, 0.8033, 0.76768, 0.83239, 0.82119, 0.9846, 0.98697, 0.84909, 0.94688, 0.6595, 0.84277, 0.59596, 0.60753, 0.45237, 0.46584, 0.36589, 0.28258, 0.25404, 0.23153, 0.16987, 0.21017, 0.02243 ],
 					"triangles": [ 7, 6, 8, 4, 11, 5, 6, 10, 9, 5, 11, 10, 6, 5, 10, 6, 9, 8, 4, 12, 11, 14, 1, 0, 14, 0, 15, 2, 1, 14, 2, 14, 13, 3, 13, 12, 2, 13, 3, 3, 12, 4 ],
 					"vertices": [ 1, 270, -9.9, 16.9, 1, 1, 270, -22.42, -13.11, 1, 1, 270, -10.62, -29.05, 1, 2, 270, 8.6, -55.01, 0.7, 269, -51.44, 47.3, 0.3, 2, 270, 24.81, -76.9, 0.3, 269, -35.24, 25.4, 0.7, 1, 269, -16.5, 0.1, 1, 1, 269, -12.32, -5.55, 1, 1, 268, -12.93, 0.99, 1, 1, 268, 14.65, 1.11, 1, 1, 269, 18.77, -3.12, 1, 2, 270, 68.7, -92.54, 0.00269, 269, 8.66, 9.76, 0.99731, 2, 270, 45.86, -63.44, 0.3, 269, -14.18, 38.87, 0.7, 2, 270, 32.1, -45.91, 0.7, 269, -27.93, 56.4, 0.3, 1, 270, 14.31, -23.24, 1, 1, 270, 11.93, -12.3, 1, 1, 270, 16.37, 2.05, 1 ],
-					"hull": 16,
-					"edges": [ 12, 14, 14, 16, 0, 30, 0, 2, 28, 30, 16, 18, 18, 12, 2, 28, 8, 22, 8, 10, 10, 12, 18, 20, 20, 22, 10, 20, 22, 24, 6, 8, 24, 6, 24, 26, 26, 28, 2, 4, 4, 6, 26, 4 ],
-					"width": 145,
-					"height": 105
+					"hull": 16
 				}
 			},
 			"WhiteLightningLootboxEpic_1": {
@@ -1096,10 +998,7 @@
 					"uvs": [ 0.45475, 0.0038, 0.4321, 0.05306, 0, 0.10429, 1.0E-5, 0.37426, 0.35398, 0.74268, 0.54313, 0.92409, 0.54986, 1, 1, 1, 1, 0.91616, 1, 0.70229, 0.54986, 0.49643, 0.7718, 0.20085, 0.92127, 0.09641, 0.98468, 0 ],
 					"triangles": [ 7, 5, 8, 7, 6, 5, 8, 5, 9, 5, 4, 9, 4, 10, 9, 4, 3, 10, 10, 3, 11, 3, 2, 11, 2, 1, 11, 11, 1, 12, 1, 0, 12, 12, 0, 13 ],
 					"vertices": [ 1, 274, -13.87, -0.32, 1, 1, 274, -15.01, -6.01, 1, 2, 274, -36.72, -11.93, 0.5, 275, -15.53, 39.42, 0.5, 1, 275, -15.53, 8.24, 1, 2, 275, 2.25, -34.31, 0.5, 276, -18.71, 29.7, 0.5, 1, 276, -9.21, 8.75, 1, 1, 276, -8.87, -0.02, 1, 1, 276, 13.75, -0.02, 1, 1, 276, 13.75, 9.66, 1, 2, 275, 34.72, -29.65, 0.5, 276, 13.75, 34.37, 0.5, 1, 275, 12.1, -5.87, 1, 2, 274, 2.06, -23.08, 0.5, 275, 23.25, 28.27, 0.5, 1, 274, 9.57, -11.02, 1, 1, 274, 12.76, 0.12, 1 ],
-					"hull": 14,
-					"edges": [ 0, 2, 2, 4, 4, 6, 12, 14, 20, 22, 22, 24, 24, 26, 0, 26, 22, 4, 2, 24, 20, 6, 8, 10, 10, 12, 14, 16, 16, 18, 10, 16, 8, 18, 18, 20, 6, 8 ],
-					"width": 50,
-					"height": 116
+					"hull": 14
 				}
 			},
 			"WhiteLightningLootboxEpic_2": {
@@ -1108,10 +1007,7 @@
 					"uvs": [ 0.45475, 0.0038, 0.4321, 0.05306, 0, 0.10429, 1.0E-5, 0.37426, 0.35398, 0.74268, 0.54313, 0.92409, 0.54986, 1, 1, 1, 1, 0.91616, 1, 0.70229, 0.54986, 0.49643, 0.7718, 0.20085, 0.92127, 0.09641, 0.98468, 0 ],
 					"triangles": [ 8, 5, 9, 7, 5, 8, 7, 6, 5, 5, 4, 9, 4, 10, 9, 4, 3, 10, 10, 3, 11, 3, 2, 11, 2, 1, 11, 11, 1, 12, 1, 0, 12, 12, 0, 13 ],
 					"vertices": [ 1, 276, -13.65, 0.14, 1, 1, 276, -14.79, -5.55, 1, 2, 276, -36.5, -11.47, 0.5, 277, -15.53, 39.45, 0.5, 1, 277, -15.53, 8.27, 1, 2, 277, 2.25, -34.28, 0.5, 278, -18.94, 29.66, 0.5, 1, 278, -9.43, 8.71, 1, 1, 278, -9.09, -0.06, 1, 1, 278, 13.52, -0.06, 1, 1, 278, 13.52, 9.62, 1, 2, 277, 34.72, -29.61, 0.5, 278, 13.52, 34.33, 0.5, 1, 277, 12.1, -5.84, 1, 2, 276, 2.28, -22.62, 0.5, 277, 23.25, 28.3, 0.5, 2, 276, 9.79, -10.56, 0.9993, 277, 30.76, 40.36, 7.0E-4, 1, 276, 12.98, 0.58, 1 ],
-					"hull": 14,
-					"edges": [ 0, 2, 2, 4, 4, 6, 12, 14, 20, 22, 22, 24, 24, 26, 0, 26, 22, 4, 2, 24, 20, 6, 8, 10, 10, 12, 14, 16, 16, 18, 10, 16, 8, 18, 18, 20, 6, 8 ],
-					"width": 50,
-					"height": 116
+					"hull": 14
 				}
 			},
 			"WhiteLightningLootboxEpic_3": {
@@ -1120,10 +1016,7 @@
 					"uvs": [ 0.45475, 0.0038, 0.4321, 0.05306, 0, 0.10429, 1.0E-5, 0.37426, 0.35398, 0.74268, 0.54313, 0.92409, 0.54986, 1, 1, 1, 1, 0.91616, 1, 0.70229, 0.54986, 0.49643, 0.7718, 0.20085, 0.92127, 0.09641, 0.98468, 0 ],
 					"triangles": [ 8, 5, 9, 7, 5, 8, 7, 6, 5, 5, 4, 9, 3, 2, 11, 10, 3, 11, 4, 3, 10, 4, 10, 9, 12, 0, 13, 1, 0, 12, 11, 1, 12, 2, 1, 11 ],
 					"vertices": [ 1, 278, -13.87, 0.06, 1, 1, 278, -15.01, -5.63, 1, 2, 278, -36.72, -11.55, 0.5, 279, -5.36, 45.15, 0.5, 1, 279, -12.01, 0.81, 1, 2, 279, 1.86, -29.33, 0.5, 280, -10.23, 32.73, 0.5, 1, 280, -19.95, 16.61, 1, 1, 280, -15.98, 0.81, 1, 1, 280, 24.56, 0.81, 1, 1, 280, 24.56, 13.44, 1, 2, 279, 30.52, -23.91, 0.5, 280, 18.43, 38.15, 0.5, 1, 279, 9.35, -0.36, 1, 2, 278, 2.06, -22.7, 0.5, 279, 33.42, 34, 0.5, 1, 278, 9.57, -10.64, 1, 1, 278, 12.76, 0.5, 1 ],
-					"hull": 14,
-					"edges": [ 0, 2, 2, 4, 4, 6, 12, 14, 20, 22, 22, 24, 24, 26, 0, 26, 22, 4, 2, 24, 20, 6, 8, 10, 10, 12, 14, 16, 16, 18, 10, 16, 8, 18, 18, 20, 6, 8 ],
-					"width": 50,
-					"height": 116
+					"hull": 14
 				}
 			},
 			"WhiteLightningLootboxNormal_1": {
@@ -1132,10 +1025,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.89587, 0.18671, 0.94979, 0.13804, 0.94318, 0.09159, 0.8692, 0.06236, 0.75171, 0.06984, 0.66795, 0.16905, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.47981, 0.0685, 0.5398, 0.18242, 0.6793, 0.13206, 0.76122, 0.15951, 0.6297, 0.0603, 0.5515, 0.06373, 0.78758, 0.1154, 0.81163, 0.13069 ],
 					"triangles": [ 9, 27, 10, 10, 12, 11, 10, 27, 12, 9, 8, 27, 8, 26, 27, 8, 7, 26, 12, 27, 13, 13, 27, 26, 7, 6, 26, 26, 14, 13, 26, 25, 14, 26, 6, 25, 6, 5, 25, 23, 29, 22, 31, 17, 16, 14, 24, 15, 25, 5, 24, 24, 16, 15, 5, 23, 24, 24, 23, 16, 5, 4, 23, 29, 23, 4, 23, 31, 16, 23, 22, 31, 29, 4, 3, 25, 24, 14, 29, 33, 22, 31, 34, 35, 22, 33, 30, 34, 21, 20, 30, 33, 32, 32, 0, 21, 33, 1, 32, 32, 1, 0, 28, 2, 1, 3, 2, 28, 29, 28, 33, 28, 1, 33, 30, 32, 21, 30, 21, 34, 34, 20, 19, 35, 34, 19, 35, 19, 18, 31, 30, 34, 22, 30, 31, 17, 35, 18, 31, 35, 17, 3, 28, 29 ],
 					"vertices": [ 2, 301, 9.11, 1.13, 0.92155, 302, 4.43, 30.2, 0.07845, 1, 301, -0.44, 0.95, 1, 1, 301, -9.8, 0.67, 1, 2, 301, -5.49, -15.47, 0.47088, 302, -10.18, 13.59, 0.52912, 1, 302, -14.1, 5.92, 1, 1, 302, -11.35, -5.09, 1, 2, 302, -16.81, -15.31, 0.5, 303, -7.11, 24.25, 0.5, 1, 303, -18.59, -1.28, 1, 2, 303, -11.31, -12.69, 0.5, 304, -19.7, 12.01, 0.5, 1, 304, -11.83, -0.58, 1, 1, 304, 0.18, -0.49, 1, 2, 303, 20.27, -23.6, 0.0208, 304, 11.88, 1.09, 0.9792, 2, 303, 18.52, -10.11, 0.5, 304, 10.13, 14.58, 0.5, 1, 303, 20.89, 0.86, 1, 2, 302, 6.03, -19.17, 0.5, 303, 15.73, 20.4, 0.5, 1, 302, 16.54, -8.34, 1, 1, 302, 12.53, 8.38, 1, 2, 301, 16.44, -14.53, 0.48586, 302, 11.75, 14.53, 0.51414, 2, 301, 18.92, -9.64, 0.65065, 302, 14.23, 19.42, 0.34935, 2, 301, 18.61, -4.97, 0.70855, 302, 13.93, 24.09, 0.29145, 2, 301, 15.21, -2.04, 0.74456, 302, 10.52, 27.03, 0.25544, 2, 301, 9.81, -2.79, 0.83645, 302, 5.12, 26.27, 0.16355, 2, 301, 5.95, -12.76, 0.57266, 302, 1.26, 16.31, 0.42734, 1, 302, -1.37, 7.16, 1, 1, 302, 1.7, -6.61, 1, 2, 302, -4.72, -17.32, 0.5, 303, 4.99, 22.24, 0.5, 1, 303, -0.7, 0.01, 1, 2, 303, 3.39, -11.39, 0.5, 304, -5, 13.3, 0.5, 2, 301, -2.7, -2.65, 0.97072, 302, -7.39, 26.41, 0.02928, 2, 301, 0.06, -14.1, 0.53921, 302, -4.63, 14.96, 0.46079, 2, 301, 6.47, -9.04, 0.71354, 302, 1.79, 20.02, 0.28646, 2, 301, 10.24, -11.8, 0.58837, 302, 5.55, 17.26, 0.41163, 2, 301, 4.19, -1.83, 0.94189, 302, -0.5, 27.24, 0.05811, 2, 301, 0.6, -2.17, 0.96988, 302, -4.09, 26.89, 0.03012, 2, 301, 11.45, -7.37, 0.71749, 302, 6.77, 21.7, 0.28251, 2, 301, 12.56, -8.9, 0.6702, 302, 7.88, 20.16, 0.3298 ],
-					"hull": 22,
-					"edges": [ 4, 6, 6, 8, 8, 10, 22, 24, 24, 26, 26, 28, 28, 30, 30, 32, 10, 12, 12, 14, 14, 16, 16, 18, 8, 46, 46, 32, 44, 46, 10, 48, 48, 30, 46, 48, 12, 50, 50, 28, 48, 50, 14, 52, 52, 26, 50, 52, 52, 54, 18, 20, 20, 22, 56, 4, 6, 58, 58, 44, 56, 58, 58, 8, 60, 42, 62, 44, 62, 32, 64, 60, 0, 42, 64, 0, 0, 2, 2, 4, 56, 66, 66, 64, 2, 66, 66, 44, 60, 68, 38, 70, 70, 62, 68, 70, 38, 40, 40, 42, 40, 68, 36, 38, 70, 36, 32, 34, 34, 36, 62, 34, 16, 54, 54, 24, 54, 20 ],
-					"width": 46,
-					"height": 101
+					"hull": 22
 				}
 			},
 			"WhiteLightningLootboxNormal_2": {
@@ -1144,10 +1034,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.35885, 0.09257, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.94979, 0.13804, 0.8692, 0.06236, 0.66795, 0.16905, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.56517, 0.08063 ],
 					"triangles": [ 10, 25, 11, 11, 13, 12, 11, 25, 13, 10, 9, 25, 24, 7, 23, 9, 24, 25, 9, 8, 24, 13, 25, 14, 14, 25, 24, 8, 7, 24, 24, 15, 14, 24, 23, 15, 17, 20, 18, 7, 6, 23, 15, 22, 16, 23, 6, 22, 22, 17, 16, 6, 21, 22, 22, 21, 17, 6, 5, 21, 5, 4, 21, 23, 22, 15, 21, 20, 17, 21, 4, 20, 20, 19, 18, 4, 3, 26, 20, 26, 19, 3, 1, 26, 3, 2, 1, 26, 0, 19, 26, 1, 0, 4, 26, 20 ],
 					"vertices": [ 1, 304, 5.74, 5.57, 1, 1, 304, -3.81, 5.39, 1, 1, 304, -13.17, 5.1, 1, 1, 304, -11.64, -0.64, 1, 2, 304, -8.87, -11.04, 0.5, 305, -9.76, 13.04, 0.5, 1, 305, -13.68, 5.37, 1, 1, 305, -10.93, -5.63, 1, 2, 305, -16.4, -15.86, 0.5, 306, -6.34, 24.58, 0.5, 1, 306, -17.83, -0.94, 1, 2, 306, -10.54, -12.35, 0.5, 307, -19.76, 12.22, 0.5, 1, 307, -11.88, -0.37, 1, 1, 307, 0.12, -0.27, 1, 2, 306, 21.04, -23.27, 0.0166, 307, 11.82, 1.3, 0.9834, 2, 306, 19.29, -9.78, 0.5, 307, 10.07, 14.8, 0.5, 1, 306, 21.66, 1.2, 1, 2, 305, 6.45, -19.72, 0.5, 306, 16.5, 20.73, 0.5, 1, 305, 16.96, -8.89, 1, 1, 305, 12.95, 7.83, 1, 2, 304, 15.54, -5.21, 0.5, 305, 14.65, 18.87, 0.5, 1, 304, 11.84, 2.4, 1, 2, 304, 2.58, -8.32, 0.5, 305, 1.68, 15.76, 0.5, 1, 305, -0.95, 6.61, 1, 1, 305, 2.11, -7.16, 1, 2, 305, -4.3, -17.87, 0.5, 306, 5.76, 22.58, 0.5, 1, 306, 0.07, 0.34, 1, 2, 306, 4.16, -11.06, 0.5, 307, -5.05, 13.52, 0.5, 1, 304, -2.15, 0.56, 1 ],
-					"hull": 20,
-					"edges": [ 8, 10, 10, 12, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 12, 14, 14, 16, 16, 18, 18, 20, 10, 42, 42, 34, 40, 42, 12, 44, 44, 32, 42, 44, 14, 46, 46, 30, 44, 46, 16, 48, 48, 28, 46, 48, 48, 50, 20, 22, 22, 24, 0, 2, 2, 4, 4, 6, 6, 8, 8, 40, 40, 36, 6, 52, 2, 52, 52, 40, 18, 50, 50, 26, 50, 22, 36, 38, 38, 0, 52, 38, 34, 36 ],
-					"width": 46,
-					"height": 101
+					"hull": 20
 				}
 			},
 			"WhiteLightningLootboxNormal_3": {
@@ -1156,10 +1043,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.35885, 0.09257, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.94979, 0.13804, 0.8692, 0.06236, 0.66795, 0.16905, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.56517, 0.08063 ],
 					"triangles": [ 10, 25, 11, 11, 13, 12, 11, 25, 13, 10, 9, 25, 9, 24, 25, 9, 8, 24, 13, 25, 14, 14, 25, 24, 8, 7, 24, 24, 15, 14, 24, 23, 15, 24, 7, 23, 21, 4, 20, 21, 20, 17, 23, 22, 15, 15, 22, 16, 7, 6, 23, 23, 6, 22, 22, 17, 16, 6, 21, 22, 22, 21, 17, 6, 5, 21, 5, 4, 21, 17, 20, 18, 4, 26, 20, 4, 3, 26, 20, 19, 18, 20, 26, 19, 3, 1, 26, 3, 2, 1, 26, 0, 19, 26, 1, 0 ],
 					"vertices": [ 1, 307, 5.69, 5.98, 1, 1, 307, -3.87, 5.8, 1, 1, 307, -13.23, 5.51, 1, 1, 307, -11.69, -0.23, 1, 2, 307, -8.92, -10.63, 0.5, 308, -10.48, 13.37, 0.5, 1, 308, -14.4, 5.7, 1, 1, 308, -11.65, -5.31, 1, 2, 308, -17.11, -15.54, 0.5, 309, -6.68, 24.24, 0.5, 1, 309, -18.17, -1.29, 1, 2, 309, -10.89, -12.69, 0.5, 310, -19.76, 12.61, 0.5, 1, 310, -11.89, 0.02, 1, 1, 310, 0.12, 0.12, 1, 1, 310, 11.82, 1.7, 1, 3, 308, 8.52, -49.9, 0.00447, 309, 18.95, -10.12, 0.49553, 310, 10.07, 15.19, 0.5, 1, 309, 21.32, 0.85, 1, 2, 308, 5.72, -19.39, 0.5, 309, 16.16, 20.39, 0.5, 3, 307, 17.8, -32.56, 8.3E-4, 308, 16.24, -8.56, 0.9494, 309, 26.67, 31.22, 0.04977, 1, 308, 12.23, 8.15, 1, 2, 307, 15.49, -4.8, 0.5, 308, 13.93, 19.2, 0.5, 1, 307, 11.78, 2.81, 1, 2, 307, 2.52, -7.91, 0.5, 308, 0.96, 16.08, 0.5, 1, 308, -1.67, 6.93, 1, 1, 308, 1.39, -6.83, 1, 2, 308, -5.02, -17.55, 0.5, 309, 5.41, 22.23, 0.5, 1, 309, -0.27, 0, 1, 2, 309, 3.82, -11.4, 0.5, 310, -5.05, 13.91, 0.5, 1, 307, -2.2, 0.97, 1 ],
-					"hull": 20,
-					"edges": [ 8, 10, 10, 12, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 12, 14, 14, 16, 16, 18, 18, 20, 10, 42, 42, 34, 40, 42, 12, 44, 44, 32, 42, 44, 14, 46, 46, 30, 44, 46, 16, 48, 48, 28, 46, 48, 48, 50, 20, 22, 22, 24, 0, 2, 2, 4, 4, 6, 6, 8, 8, 40, 40, 36, 6, 52, 2, 52, 52, 40, 18, 50, 50, 26, 50, 22, 36, 38, 38, 0, 52, 38, 34, 36 ],
-					"width": 46,
-					"height": 101
+					"hull": 20
 				}
 			},
 			"WhiteLightningLootboxNormal_4": {
@@ -1168,10 +1052,7 @@
 					"uvs": [ 0.73671, 0.03081, 0.52909, 0.03261, 0.32558, 0.03544, 0.35933, 0.09338, 0.41914, 0.19605, 0.33397, 0.27236, 0.39382, 0.38189, 0.27495, 0.48367, 0.02518, 0.73769, 0.18354, 0.8512, 0.35478, 0.97648, 0.61577, 0.97549, 0.87017, 0.95985, 0.83215, 0.82558, 0.88359, 0.7164, 0.77145, 0.52201, 1, 0.41426, 0.91285, 0.24793, 0.94979, 0.13804, 0.88224, 0.06385, 0.61076, 0.26008, 0.67729, 0.39703, 0.53784, 0.50367, 0.41426, 0.72488, 0.50322, 0.83832, 0.3151, 0.84416, 0.44358, 0.9289, 0.57631, 0.92666, 0.74575, 0.91488, 0.65859, 0.83296, 0.56026, 0.08116, 0.66426, 0.16925 ],
 					"triangles": [ 11, 10, 26, 11, 28, 12, 11, 27, 28, 26, 24, 27, 28, 13, 12, 27, 29, 28, 26, 25, 24, 27, 24, 29, 28, 29, 13, 11, 26, 27, 10, 25, 26, 23, 7, 22, 23, 22, 15, 9, 25, 10, 9, 8, 25, 25, 23, 24, 25, 8, 23, 24, 23, 29, 13, 29, 14, 14, 29, 23, 8, 7, 23, 23, 15, 14, 20, 4, 31, 17, 31, 18, 20, 31, 17, 22, 21, 15, 15, 21, 16, 7, 6, 22, 22, 6, 21, 21, 17, 16, 6, 20, 21, 21, 20, 17, 6, 5, 20, 5, 4, 20, 4, 30, 31, 4, 3, 30, 31, 19, 18, 31, 30, 19, 3, 1, 30, 3, 2, 1, 30, 0, 19, 30, 1, 0 ],
 					"vertices": [ 1, 310, 5.68, 5.99, 1, 1, 310, -3.87, 5.8, 1, 1, 310, -13.23, 5.52, 1, 1, 310, -11.68, -0.3, 1, 2, 310, -8.92, -10.62, 0.5, 311, -10.4, 13.08, 0.5, 1, 311, -14.32, 5.41, 1, 1, 311, -11.57, -5.59, 1, 2, 311, -17.04, -15.82, 0.5, 312, -6.59, 24.12, 0.5, 1, 312, -18.08, -1.41, 1, 2, 312, -10.79, -12.82, 0.73618, 313, -20.07, 11.92, 0.26382, 2, 312, -2.91, -25.41, 0.23331, 313, -12.19, -0.67, 0.76669, 2, 312, 9.09, -25.31, 0.00104, 313, -0.19, -0.57, 0.99896, 2, 312, 20.79, -23.74, 0.01997, 313, 11.52, 1, 0.98003, 3, 311, 8.59, -50.19, 0.00742, 312, 19.04, -10.24, 0.42111, 313, 9.77, 14.5, 0.57147, 1, 312, 21.41, 0.73, 1, 2, 311, 5.8, -19.67, 0.5, 312, 16.25, 20.26, 0.5, 1, 311, 16.32, -8.85, 1, 1, 311, 12.31, 7.87, 1, 2, 310, 15.49, -4.79, 0.5, 311, 14.01, 18.91, 0.5, 1, 310, 12.38, 2.66, 1, 1, 311, -1.59, 6.65, 1, 1, 311, 1.47, -7.11, 1, 2, 311, -4.95, -17.83, 0.5, 312, 5.51, 22.11, 0.5, 1, 312, -0.18, -0.12, 1, 2, 312, 3.91, -11.52, 0.5263, 313, -5.36, 13.22, 0.4737, 2, 312, -4.74, -12.11, 0.65476, 313, -14.02, 12.63, 0.34524, 2, 312, 1.17, -20.63, 0.23262, 313, -8.11, 4.11, 0.76738, 2, 312, 7.28, -20.4, 0.11224, 313, -2, 4.34, 0.88776, 2, 312, 15.07, -19.22, 0.087, 313, 5.79, 5.52, 0.913, 3, 311, 0.61, -50.93, 0.00194, 312, 11.06, -10.98, 0.43751, 313, 1.78, 13.76, 0.56055, 1, 310, -2.43, 0.93, 1, 2, 310, 2.35, -7.93, 0.5, 311, 0.87, 15.78, 0.5 ],
-					"hull": 20,
-					"edges": [ 8, 10, 10, 12, 24, 26, 26, 28, 28, 30, 30, 32, 32, 34, 12, 14, 14, 16, 16, 18, 18, 20, 10, 40, 40, 34, 12, 42, 42, 32, 40, 42, 14, 44, 44, 30, 42, 44, 16, 46, 46, 28, 44, 46, 46, 48, 20, 22, 22, 24, 18, 50, 50, 48, 16, 50, 50, 52, 52, 20, 22, 54, 54, 48, 52, 54, 54, 56, 56, 24, 26, 58, 58, 48, 56, 58, 58, 28, 0, 2, 2, 4, 34, 36, 4, 6, 6, 8, 38, 0, 6, 60, 60, 38, 2, 60, 8, 62, 62, 36, 60, 62, 36, 38, 62, 40 ],
-					"width": 46,
-					"height": 101
+					"hull": 20
 				}
 			}
 		}
@@ -1218,8 +1099,7 @@
 					"type": "clipping",
 					"end": "StarOpen5Lootbox",
 					"vertexCount": 8,
-					"vertices": [ -124.71, 50.24, -38.01, 50.24, -30.33, 45.3, -17.03, 45.29, -9.15, 50.23, 138.37, 50.22, 137.01, 175.66, -124, 174.36 ],
-					"color": "ce3a3aff"
+					"vertices": [ -124.71, 50.24, -38.01, 50.24, -30.33, 45.3, -17.03, 45.29, -9.15, 50.23, 138.37, 50.22, 137.01, 175.66, -124, 174.36 ]
 				}
 			},
 			"Sta1rSymbol1Infernal": {

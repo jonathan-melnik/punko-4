@@ -1,18 +1,9 @@
 {
-"skeleton": {
-	"hash": "AxnnWh3Gays",
-	"spine": "4.2.43",
-	"x": -115.11,
-	"y": -207.01,
-	"width": 230,
-	"height": 414,
-	"images": "./Fireball ball/",
-	"audio": "./audio"
-},
+"skeleton": { "hash": "l+6Q3HHyyNg", "spine": "4.2.43", "x": -115.11, "y": -207.01, "width": 230, "height": 414 },
 "bones": [
 	{ "name": "root" },
 	{ "name": "Master", "parent": "root", "x": 0.01, "y": 0.89 },
-	{ "name": "body", "parent": "Master", "x": -0.23, "y": -0.87, "color": "abe323ff" },
+	{ "name": "body", "parent": "Master", "x": -0.23, "y": -0.87 },
 	{ "name": "stroke", "parent": "Master", "x": 0.22, "y": -0.91 },
 	{ "name": "dustTail", "parent": "Master", "x": -0.23, "y": -0.87 },
 	{
@@ -22,8 +13,7 @@
 		"rotation": -90,
 		"x": -1.07,
 		"y": -0.13,
-		"skin": true,
-		"color": "abe323ff"
+		"skin": true
 	},
 	{
 		"name": "Mini_dustTail_Bone",
@@ -32,8 +22,7 @@
 		"rotation": -90.07,
 		"x": -0.45,
 		"y": -0.82,
-		"skin": true,
-		"color": "abe323ff"
+		"skin": true
 	},
 	{
 		"name": "Mega_dustTail_Bone",
@@ -42,20 +31,19 @@
 		"rotation": -90.42,
 		"x": 0.36,
 		"y": -0.13,
-		"skin": true,
-		"color": "abe323ff"
+		"skin": true
 	},
-	{ "name": "Mega_body_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
-	{ "name": "Mini_body_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
-	{ "name": "Normal_body_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
+	{ "name": "Mega_body_Bone", "parent": "root", "skin": true },
+	{ "name": "Mini_body_Bone", "parent": "root", "skin": true },
+	{ "name": "Normal_body_Bone", "parent": "root", "skin": true },
 	{ "name": "MegaTail5", "parent": "Mega_dustTail_Bone", "rotation": 90.42, "x": 292.5, "y": 60.39, "skin": true },
-	{ "name": "Mega_stroke_Bone", "parent": "Mega_body_Bone", "skin": true, "color": "abe323ff" },
-	{ "name": "Normal_stroke_Bone", "parent": "Normal_body_Bone", "skin": true, "color": "abe323ff" },
-	{ "name": "Mini_stroke_Bone", "parent": "Mini_body_Bone", "skin": true, "color": "abe323ff" },
+	{ "name": "Mega_stroke_Bone", "parent": "Mega_body_Bone", "skin": true },
+	{ "name": "Normal_stroke_Bone", "parent": "Normal_body_Bone", "skin": true },
+	{ "name": "Mini_stroke_Bone", "parent": "Mini_body_Bone", "skin": true },
 	{ "name": "Light", "parent": "Master", "x": -0.01, "y": -0.89 },
-	{ "name": "Normal_light_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
-	{ "name": "Mega_light_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
-	{ "name": "Mini_light_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
+	{ "name": "Normal_light_Bone", "parent": "root", "skin": true },
+	{ "name": "Mega_light_Bone", "parent": "root", "skin": true },
+	{ "name": "Mini_light_Bone", "parent": "root", "skin": true },
 	{ "name": "MegaTail1", "parent": "Mega_dustTail_Bone", "rotation": 90.42, "x": 293.95, "y": -53.13, "skin": true },
 	{ "name": "MegaTail2", "parent": "Mega_dustTail_Bone", "rotation": 90.42, "x": 259.24, "y": -32.41, "skin": true },
 	{ "name": "MegaTail3", "parent": "Mega_dustTail_Bone", "rotation": 90.42, "x": 328.1, "y": 2.03, "skin": true },
@@ -72,9 +60,9 @@
 	{ "name": "impactMini", "parent": "root", "skin": true },
 	{ "name": "impactDefault", "parent": "root", "x": 2.06, "y": 5.49, "skin": true },
 	{ "name": "Txt", "parent": "root" },
-	{ "name": "TxtMega_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
-	{ "name": "TxtMini_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
-	{ "name": "TxtDefault_Bone", "parent": "root", "skin": true, "color": "abe323ff" },
+	{ "name": "TxtMega_Bone", "parent": "root", "skin": true },
+	{ "name": "TxtMini_Bone", "parent": "root", "skin": true },
+	{ "name": "TxtDefault_Bone", "parent": "root", "skin": true },
 	{ "name": "Masks", "parent": "root" },
 	{ "name": "MaskMegaShadow", "parent": "Masks", "x": -0.22, "y": 0.02 },
 	{ "name": "Shadows", "parent": "Master", "x": 1.9, "y": 41.37 },
@@ -252,8 +240,7 @@
 					"type": "clipping",
 					"end": "MaskNormalShadow",
 					"vertexCount": 34,
-					"vertices": [ -43.09, -17.39, -44.49, -12.74, -52.94, -6.67, -48.94, 17.36, -41.01, 20.75, -36.65, 27.59, -32.65, 32.63, -32.21, 40.41, -14.94, 50.05, -7.53, 45.93, 1.58, 46.5, 9.89, 45.45, 16.19, 49, 37.27, 37.23, 37.61, 27.97, 41.76, 22.4, 44.16, 16.55, 46.55, 9.8, 52.19, 2.69, 50.01, -14.77, 44.92, -16.58, 40.91, -24.32, 36.03, -30.82, 35.81, -38.1, 15.62, -50.08, 8.53, -46.52, 3.97, -46.91, -4.59, -46.74, -11.51, -45.72, -17.48, -48.22, -32.04, -39.54, -32.62, -32.75, -36.75, -28.37, -40.05, -23.27 ],
-					"color": "ce3a3aff"
+					"vertices": [ -43.09, -17.39, -44.49, -12.74, -45.93, -4.22, -45.66, 13.62, -41.01, 20.75, -36.65, 27.59, -32.65, 32.63, -28.66, 37.84, -13.6, 44.43, -7.53, 45.93, 1.58, 46.5, 9.89, 45.45, 16.65, 43.24, 32.84, 34.07, 37.61, 27.97, 41.76, 22.4, 44.16, 16.55, 46.55, 9.8, 47.16, 1.89, 45.23, -11.49, 44.92, -16.58, 40.91, -24.32, 36.03, -30.82, 28.37, -35.02, 16.04, -42.84, 8.53, -46.52, 3.97, -46.91, -4.59, -46.74, -11.51, -45.72, -19.11, -43.54, -26.79, -38.71, -32.62, -32.75, -36.75, -28.37, -40.05, -23.27 ]
 				}
 			}
 		}
@@ -500,53 +487,53 @@
 			"Normal_DustTail_Bone": {
 				"scale": [
 					{
-						"x": 0.918,
+						"x": 0.798,
 						"y": 0.75,
-						"curve": [ 0.021, 0.715, 0.122, 0.043, 0.056, 0.75, 0.124, 0.889 ]
+						"curve": [ 0.021, 0.594, 0.122, 0.43, 0.056, 0.75, 0.124, 0.889 ]
 					},
 					{
 						"time": 0.1667,
-						"x": 0.367,
+						"x": 0.754,
 						"y": 1.274,
-						"curve": [ 0.167, 0.786, 0.273, 1.163, 0.188, 2.268, 0.232, 1.717 ]
+						"curve": [ 0.167, 1.173, 0.273, 1.163, 0.202, 1.748, 0.229, 1.853 ]
 					},
 					{
 						"time": 0.3333,
 						"x": 0.918,
-						"y": 0.566,
-						"curve": [ 0.367, 0.736, 0.455, 0.043, 0.412, 0.576, 0.458, 0.889 ]
+						"y": 0.866,
+						"curve": [ 0.367, 0.736, 0.458, 0.671, 0.412, 0.876, 0.458, 0.889 ]
 					},
 					{
 						"time": 0.5,
-						"x": 0.367,
+						"x": 0.667,
 						"y": 1.274,
-						"curve": [ 0.5, 0.786, 0.607, 1.163, 0.521, 2.268, 0.565, 1.717 ]
+						"curve": [ 0.508, 0.986, 0.607, 1.063, 0.533, 1.355, 0.56, 1.356 ]
 					},
 					{
 						"time": 0.6667,
-						"x": 0.918,
+						"x": 0.818,
 						"y": 0.566,
-						"curve": [ 0.7, 0.736, 0.789, 0.043, 0.746, 0.576, 0.791, 0.889 ]
+						"curve": [ 0.7, 0.636, 0.789, 0.343, 0.746, 0.576, 0.791, 0.889 ]
 					},
 					{
 						"time": 0.8333,
-						"x": 0.367,
+						"x": 0.667,
 						"y": 1.274,
-						"curve": [ 0.833, 0.786, 0.94, 1.163, 0.854, 2.268, 0.898, 1.717 ]
+						"curve": [ 0.833, 1.086, 0.94, 1.063, 0.864, 1.846, 0.893, 1.356 ]
 					},
 					{
 						"time": 1,
-						"x": 0.918,
+						"x": 0.818,
 						"y": 0.566,
-						"curve": [ 1.033, 0.736, 1.122, 0.043, 1.079, 0.576, 1.124, 0.889 ]
+						"curve": [ 1.033, 0.636, 1.122, 0.344, 1.079, 0.576, 1.124, 0.889 ]
 					},
 					{
 						"time": 1.1667,
-						"x": 0.367,
+						"x": 0.669,
 						"y": 1.274,
-						"curve": [ 1.167, 0.786, 1.273, 1.163, 1.188, 2.268, 1.232, 1.717 ]
+						"curve": [ 1.176, 0.987, 1.273, 1.042, 1.203, 1.906, 1.232, 1.917 ]
 					},
-					{ "time": 1.3333, "x": 0.918, "y": 0.566 }
+					{ "time": 1.3333, "x": 0.798, "y": 0.766 }
 				]
 			},
 			"Mini_body_Bone": {
@@ -812,7 +799,7 @@
 				],
 				"scale": [
 					{ "x": 0.767, "y": 1.255 },
-					{ "time": 0.0667, "x": 0.302, "y": 1.764, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.502, "y": 1.764, "curve": "stepped" },
 					{ "time": 0.2667, "x": 0.5 },
 					{ "time": 0.3 },
 					{ "time": 0.4, "x": 0.302, "y": 1.764, "curve": "stepped" },

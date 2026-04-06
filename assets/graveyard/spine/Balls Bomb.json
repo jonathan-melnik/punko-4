@@ -1,14 +1,5 @@
 {
-"skeleton": {
-	"hash": "8vp6FcYGzPo",
-	"spine": "4.2.43",
-	"x": -47.51,
-	"y": -61.08,
-	"width": 100.01,
-	"height": 180.39,
-	"images": "./Balls Bomb/Balls Bomb/",
-	"audio": "./audio"
-},
+"skeleton": { "hash": "DQ5lZkPj90o", "spine": "4.2.43", "x": -47.51, "y": -61.08, "width": 100.01, "height": 180.39 },
 "bones": [
 	{ "name": "root" },
 	{ "name": "body", "parent": "root" },
