@@ -66,7 +66,7 @@ export const versionIds = {
     noAutomaticStoreOpen: "no-automatic-store-open",
     store4Shoots: "store-4-shoots",
     store5Shoots: "store-5-shoots",
-    store15Shoots: "store-15-shoots",
+    store10Shoots: "store-10-shoots",
     storeNever: "store-never",
 };
 

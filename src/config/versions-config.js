@@ -225,9 +225,9 @@ export const store5ShootsConfig = {
     storeOpenOnShotAttemptCount: 5,
 };
 
-export const store15ShootsConfig = {
+export const store10ShootsConfig = {
     ...baseConfig,
-    storeOpenOnShotAttemptCount: 15,
+    storeOpenOnShotAttemptCount: 10,
 };
 
 export const storeNeverConfig = {
@@ -243,5 +243,5 @@ export const debugVersion = versionIds.baseConfig;
 export const versionConfigMap = {};
 versionConfigMap[versionIds.store4Shoots] = store4ShootsConfig;
 versionConfigMap[versionIds.store5Shoots] = store5ShootsConfig;
-versionConfigMap[versionIds.store15Shoots] = store15ShootsConfig;
+versionConfigMap[versionIds.store10Shoots] = store10ShootsConfig;
 versionConfigMap[versionIds.storeNever] = storeNeverConfig;
