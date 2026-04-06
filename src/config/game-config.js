@@ -47,7 +47,7 @@ let gameConfig = {
         // Debug flag: Draw blocker collision bodies (toggle at runtime with "P")
         showBlockerPhysics: false,
         // Debug flag: Start runs with Fireball booster effect enabled.
-        defaultSelectFireballBooster: true,
+        defaultSelectFireballBooster: false,
         // Debug flag: Allow opening the external store URL in non-production.
         // Keep false for local dev to avoid accidental redirects.
         enableStoreLinkOpen: true,
@@ -58,7 +58,7 @@ let gameConfig = {
     isSoundEnabled: true,
     // Music can be disabled independently while keeping SFX enabled.
     // If `isSoundEnabled` is false, music is always disabled regardless of this flag.
-    isMusicEnabled: false,
+    isMusicEnabled: true,
     // Remote logging: Set to your desktop server URL to receive logs from mobile
     // Example: "http://192.168.1.100:9999/log" — set to null/empty to disable
     remoteLogUrl: "",

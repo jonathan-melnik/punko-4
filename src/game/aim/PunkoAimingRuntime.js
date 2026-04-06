@@ -346,7 +346,7 @@ export class PunkoAimingRuntime {
         } else if (gameMode === "levels") {
             blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? blockerStepResult;
             if (blockerStepResult.movedDown) {
-                this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
+                this.onLevelsModeMovedDownToNextBand();
             }
         }
         if (blockerStepResult.reachedBase) {
@@ -376,7 +376,7 @@ export class PunkoAimingRuntime {
         this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = false;
         const blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? { reachedBase: false, movedDown: false };
         if (blockerStepResult.movedDown) {
-            this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
+            this.onLevelsModeMovedDownToNextBand();
         }
         if (blockerStepResult.reachedBase) {
             this.triggerFailFromBlockerBreach();
@@ -457,7 +457,46 @@ export class PunkoAimingRuntime {
         if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
             this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
         }
+        if (hitResult?.damaged && hitResult?.destroyed) {
+            this.tryAdvanceLevelsModeImmediatelyAfterWaveClear();
+        }
         return hitResult;
+    }
+
+    tryAdvanceLevelsModeImmediatelyAfterWaveClear() {
+        if (this.failTriggered || this.victoryTriggered || this.scene?.isGameOver) {
+            return;
+        }
+        if ((gameConfig.gameMode ?? "oneDown") !== "levels") {
+            return;
+        }
+        const hasActiveNonPrizeBlockers = this.blockerManager?.hasActiveNonPrizeBlockers?.() !== false;
+        if (hasActiveNonPrizeBlockers) {
+            return;
+        }
+        if (this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd) {
+            this.pendingPrizeBlockBoostersMenuOpenAtTurnEnd = false;
+            const startedOpening = this.startPrizeBlockBoostersMenuOpenSequenceAfterVisuals();
+            if (startedOpening) {
+                this.pendingLevelsAdvanceAfterPrizeBlockBoostersMenuClose = true;
+                this.pendingOutOfBallsFailAfterPrizeBlockBoostersMenuClose = this.pendingOutOfBallsFailAfterTurn;
+                return;
+            }
+        }
+        const blockerStepResult = this.blockerManager?.tryAdvanceLevelsModeAfterTurn?.() ?? { reachedBase: false, movedDown: false };
+        if (blockerStepResult.movedDown) {
+            this.onLevelsModeMovedDownToNextBand();
+        }
+        if (blockerStepResult.reachedBase) {
+            this.triggerFailFromBlockerBreach();
+        }
+    }
+
+    onLevelsModeMovedDownToNextBand() {
+        // Start the next band in a clean state: no leftover projectiles from previous band.
+        this.clearPendingBurstEvents();
+        this.clearAimBalls();
+        this.addShotTurnBonus(LEVEL_COMPLETE_SHOT_TURN_BONUS);
     }
 
     handleBossBlockDestroyed() {
@@ -1132,6 +1171,9 @@ export class PunkoAimingRuntime {
                     }
                     if (hitResult?.damaged && hitResult?.destroyed && hitResult?.prize) {
                         this.handleDestroyedPrizeBlock(hitResult.prize, hitResult?.prizeEffectOrigin);
+                    }
+                    if (hitResult?.damaged && hitResult?.destroyed) {
+                        this.tryAdvanceLevelsModeImmediatelyAfterWaveClear();
                     }
                     if (canThrottleByBlocker) {
                         timestamps.set(blockerIndex, nowMs);
